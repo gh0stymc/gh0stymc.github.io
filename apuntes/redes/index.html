@@ -1,0 +1,1630 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<title>Apuntes de Redes · gh0sty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: app de estudio — raíl lateral con el temario, una vista por sección (como pestañas de un analizador de paquetes), panel de inicio tipo bento, test y mazo de tarjetas como vistas propias */
+/* gh0sty: negro profundo, rojo, Unbounded + Space Grotesk, luces difuminadas, tarjetas con brillo */
+:root{
+  --bg:#030304; --panel:#111114; --panel2:#18181c; --ink:#f0f0f2; --muted:#8d8d96; --line:rgba(255,255,255,.09);
+  --t1:#e0282e; --t2:#9b5cff; --t3:#25f4ee; --hl:rgba(224,40,46,.35); --warn:#ff8a3d; --ok:#3ee08f; --bad:#ff4d55;
+  --code-bg:#08080a; --code-fg:#ececf0; --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+  --f-hero:"Unbounded","Space Grotesk",system-ui,sans-serif;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --accent:var(--t1); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.62 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+mark{background:linear-gradient(transparent 40%,var(--hl) 40%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .1em}
+code,kbd{font-family:var(--f-mono);font-size:.86em;background:color-mix(in srgb,var(--accent) 11%,transparent);padding:.06em .36em;border-radius:5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100%}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 22px max(14px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo svg{display:block}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:.76rem}
+.grp{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 10px 4px;display:flex;align-items:center;gap:8px}
+.grp i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.nav{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;font-size:.9rem;color:var(--ink);width:100%}
+.nav:hover{background:var(--panel2)}
+.nav:focus-visible{outline:2px solid var(--accent)}
+.nav .num{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);width:28px;flex:none}
+.nav .lbl{flex:1;min-width:0}
+.nav .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center}
+.nav .dot.done{background:var(--c,var(--accent));border-color:var(--c,var(--accent))}
+.nav .dot.done::after{content:"";width:6px;height:3px;border:2px solid var(--panel);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.nav.on{background:color-mix(in srgb,var(--c,var(--accent)) 13%,transparent);font-weight:600}
+.nav.on .num{color:var(--c,var(--accent))}
+.railfoot{margin-top:auto;padding:14px 10px 0;color:var(--muted);font-size:.75rem}
+
+.topbar{display:none}
+.scrim{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:40;transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow);padding-top:calc(22px + env(safe-area-inset-top,0px))}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(10,12,25,.45);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+  .topbar b{font-family:var(--f-display);font-weight:800}
+  .menu{all:unset;cursor:pointer;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel)}
+}
+main{min-width:0;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+.view[hidden]{display:none!important}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--ink);color:var(--bg);border-radius:22px;padding:28px clamp(20px,4vw,36px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t2) 55%,transparent),transparent 70%);opacity:.5;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-140px auto auto -80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t1) 60%,transparent),transparent 70%);opacity:.45;pointer-events:none}
+.hero > *{position:relative;z-index:1}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1;letter-spacing:-.035em;margin:10px 0 12px;text-wrap:balance}
+.hero p{margin:0;opacity:.8;max-width:52ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-family:var(--f-display);font-weight:700;font-size:.92rem;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.pri{background:var(--accent);color:#fff;border-color:transparent}
+.hero .btn{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.hero .btn.pri{background:var(--bg);color:var(--ink)}
+.ring{width:132px;height:132px;flex:none}
+.ring text{font-family:var(--f-display);font-weight:800}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.ring{width:110px;height:110px}}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.tile h3{font-family:var(--f-display);font-weight:700;font-size:1.15rem;margin:0;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.tile h3 .tag{font-family:var(--f-mono);font-size:.68rem;font-weight:600;letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+.tile p{margin:0;color:var(--muted);font-size:.9rem}
+.bento .span3{grid-column:span 3}.bento .span2{grid-column:span 2}.bento .span4{grid-column:span 4}.bento .span6{grid-column:span 6}
+@media (max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .span3,.bento .span4,.bento .span6{grid-column:span 2}.bento .span2{grid-column:span 1}}
+@media (max-width:420px){.bento .span2{grid-column:span 2}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:.84rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);display:inline-flex;gap:7px;align-items:center}
+.chip:hover{border-color:var(--c)}
+.chip:focus-visible{outline:2px solid var(--c)}
+.chip .k{font-family:var(--f-mono);font-size:.72rem;color:var(--c)}
+.chip.done{background:color-mix(in srgb,var(--c) 14%,var(--panel));border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.bar{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .4s}
+.tilebtn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.tilebtn:hover{transform:translateY(-2px);border-color:var(--c)}
+.tilebtn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.tilebtn .big{font-family:var(--f-display);font-weight:800;font-size:1.9rem;line-height:1;color:var(--c);letter-spacing:-.03em}
+.tilebtn b{font-family:var(--f-display);font-size:1.05rem}
+.tilebtn span{color:var(--muted);font-size:.86rem}
+
+/* ---------- topic view ---------- */
+.crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.crumbs .pill{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.mark{all:unset;cursor:pointer;margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-family:var(--f-body);font-size:.84rem;color:var(--ink);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.mark[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:transparent}
+.mark:focus-visible{outline:2px solid var(--accent)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pg{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pg:hover{border-color:var(--accent)}
+.pg:focus-visible{outline:2px solid var(--accent)}
+.pg small{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.pg b{font-family:var(--f-display);font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg.next{text-align:right}
+.pg[hidden]{visibility:hidden;display:flex!important}
+
+section.s{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px clamp(18px,4vw,42px);box-shadow:var(--shadow);animation:rise .28s ease}
+@keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+section.s > h3{font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 14px;text-wrap:balance;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+section.s > h3 .n{font-family:var(--f-mono);font-size:.85rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 9px;border-radius:7px;letter-spacing:.02em}
+h5{font-family:var(--f-display);font-size:1.12rem;font-weight:700;margin:30px 0 8px;letter-spacing:-.01em}
+.s p,.s li{max-width:70ch}
+.s ul,.s ol{padding-left:1.2em}.s li{margin:4px 0}.s li::marker{color:var(--accent)}
+
+.exam{border:1.5px dashed var(--warn);border-radius:14px;padding:13px 17px;margin:18px 0;font-size:.95rem;background:color-mix(in srgb,var(--warn) 5%,transparent)}
+.exam::before{content:"OJO EXAMEN";display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--warn);font-weight:600;margin-bottom:3px}
+.formula{font-family:var(--f-mono);background:color-mix(in srgb,var(--accent) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:14px;padding:14px 18px;margin:16px 0;overflow-x:auto;font-size:.9rem;line-height:1.85}
+.formula b{color:var(--accent)}
+.formula small{display:block;font-family:var(--f-body);color:var(--muted);font-size:.84rem;line-height:1.5}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0;background:var(--panel2)}
+.ex .tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;font-weight:600}
+.ex p{margin:6px 0}
+.ex .sol{font-family:var(--f-mono);font-size:.84rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:8px;overflow-x:auto;line-height:1.8}
+.video{border-radius:14px;padding:14px 18px;margin:20px 0;background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-left:4px solid var(--accent)}
+.video > .vt{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;color:var(--accent);font-weight:600;text-transform:uppercase;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}
+.video > .vt::before{content:"";width:0;height:0;border-left:7px solid var(--accent);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;align-self:center}
+.video > .vt a{font-weight:400;letter-spacing:.02em;text-transform:none}
+.video ul{margin:6px 0 0}.video p{margin:6px 0}
+pre.term{background:var(--code-bg);color:var(--code-fg);font-family:var(--f-mono);font-size:.8rem;line-height:1.65;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+pre.term .c{color:#93A4FF} pre.term .s{color:#FFB0D2} pre.term .d{color:#8A90B4}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;font-size:.8rem;background:var(--panel2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.y{color:var(--ok);font-weight:600} td.no{color:var(--bad);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;background:var(--panel2)}
+.box h6{font-family:var(--f-display);font-size:.98rem;margin:0 0 6px;color:var(--accent)}
+.box p,.box ul{margin:0;font-size:.92rem}.box ul{padding-left:1.1em}
+.layers{display:grid;gap:4px;margin:16px 0;font-size:.86rem}
+.layer{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) calc(var(--k)*6%),var(--panel));border:1px solid var(--line)}
+.layer b{font-family:var(--f-display)}
+.layer .u{color:var(--muted);font-size:.76rem;font-family:var(--f-mono)}
+@media (max-width:560px){.layer{grid-template-columns:1fr}}
+.enc{display:grid;gap:5px;margin:14px 0;font-family:var(--f-mono);font-size:.78rem;overflow-x:auto}
+.enc div{display:flex;gap:3px;align-items:center}
+.enc span{padding:5px 9px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.enc span.m{background:color-mix(in srgb,var(--t2) 18%,var(--panel))}
+.enc em{font-style:normal;color:var(--muted);width:90px;flex:none}
+
+/* ---------- quiz ---------- */
+.gamehead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.gamehead h2{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.035em;margin:0;line-height:1}
+.gamehead p{margin:0;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.optrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.88rem;background:var(--panel2)}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg:focus-visible{outline:2px solid var(--accent)}
+.lab{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.qtop .streak{color:var(--warn);font-weight:600}
+.prog{height:8px;border-radius:9px;background:var(--panel2);margin:10px 0 20px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--t1),var(--t2));transition:width .3s}
+.qtext{font-family:var(--f-display);font-weight:700;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.3;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);font-size:.96rem;line-height:1.45}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt .L{font-family:var(--f-mono);font-weight:600;font-size:.78rem;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);flex:none}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--panel))}
+.opt.right .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.opt.wrong .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{margin-top:16px;padding:13px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-size:.93rem}
+.fb b{font-family:var(--f-display)}
+.fb.ok b{color:var(--ok)} .fb.ko b{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:560px){.score{grid-template-columns:1fr}}
+.bignum{font-family:var(--f-display);font-weight:800;font-size:clamp(3.4rem,10vw,5.6rem);line-height:.9;letter-spacing:-.05em}
+.bignum small{font-size:.38em;color:var(--muted);letter-spacing:-.02em}
+.grade{display:inline-block;font-family:var(--f-mono);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.misslist{display:grid;gap:8px;margin-top:18px}
+.miss{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--panel2);font-size:.9rem}
+.miss b{font-family:var(--f-display);display:block;margin-bottom:2px}
+.miss .go{all:unset;cursor:pointer;color:var(--accent);font-size:.84rem;text-decoration:underline}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.stats b{color:var(--ink);font-family:var(--f-display);font-size:1.1rem}
+
+/* ---------- deck ---------- */
+.deck{perspective:1400px;margin:6px 0 16px}
+.fcard{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-height:270px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fcard.flip{transform:rotateY(180deg)}
+.fcard:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:22px}
+.face{position:absolute;inset:0;border-radius:22px;padding:28px clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.face.front{background:var(--panel)}
+.face.back{background:var(--ink);color:var(--bg);transform:rotateY(180deg)}
+.face .ft{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.face .fq{font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+.face .fa{font-size:1.02rem;line-height:1.55}
+.face .fh{margin-top:auto;font-family:var(--f-mono);font-size:.7rem;opacity:.6}
+@media (prefers-reduced-motion: reduce){.fcard{transition:none}}
+.deckbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deckbtns .btn{justify-content:center;padding:13px}
+.btn.ok{background:color-mix(in srgb,var(--ok) 15%,var(--panel));border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.btn.ko{background:color-mix(in srgb,var(--bad) 12%,var(--panel));border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+footer{margin-top:36px;color:var(--muted);font-size:.8rem;text-align:center}
+
+/* ---------- capa gh0sty ---------- */
+body{background:var(--bg);overflow-x:hidden}
+.bl{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+.b1{width:480px;height:480px;background:#7a0f14;top:-140px;left:-140px;animation:d1 18s ease-in-out infinite alternate}
+.b2{width:420px;height:420px;background:#2a2a3a;bottom:-120px;right:-120px;animation:d1 22s ease-in-out infinite alternate-reverse}
+.b3{width:300px;height:300px;background:#3b0a0d;top:45%;left:55%;animation:d1 26s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(120px,80px) scale(1.25)}}
+.vg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#000 100%)}
+.app{position:relative;z-index:1}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 95%,transparent 95%);color:#fff}
+.rail{background:rgba(10,10,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+.logo{background:linear-gradient(150deg,#1d1d21,#0c0c0e);border:1px solid var(--line);box-shadow:0 0 18px -4px rgba(224,40,46,.6)}
+.brand b{font-family:var(--f-hero);font-size:.92rem;letter-spacing:-.01em}
+.brand b em{font-style:normal;color:var(--t1)}
+.back{display:flex;align-items:center;gap:8px;margin:0 8px 6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:.84rem;transition:.2s}
+.back:hover{color:#fff;border-color:var(--t1);box-shadow:0 8px 22px -12px var(--t1)}
+.nav.on{background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent);box-shadow:inset 2px 0 0 var(--c,var(--accent))}
+.topbar{background:rgba(3,3,4,.8)}
+.topbar b{font-family:var(--f-hero);font-size:.9rem}
+.menu{background:var(--panel2)}
+
+.hero{background:linear-gradient(150deg,#19191c,#0b0b0d);color:var(--ink);border:1px solid var(--line)}
+.hero::after{background:radial-gradient(circle,rgba(224,40,46,.55),transparent 70%);opacity:.55}
+.hero::before{background:radial-gradient(circle,rgba(155,92,255,.35),transparent 70%);opacity:.5}
+.hero .eyebrow{color:var(--muted);letter-spacing:.3em}
+.hero h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.02em;position:relative;text-shadow:0 0 40px rgba(0,0,0,.9)}
+.hero h1 em{font-style:normal;color:var(--t1)}
+.hero h1:before,.hero h1:after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.hero h1.gl:before{opacity:.8;color:#0ff;transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}
+.hero h1.gl:after{opacity:.8;color:var(--t1);transform:translate(3px,-1px);clip-path:inset(50% 0 0 0)}
+.hero p{color:var(--muted);opacity:1}
+.hero .btn{background:rgba(255,255,255,.05);color:var(--ink);border-color:var(--line)}
+.hero .btn.pri,.btn.pri{background:linear-gradient(135deg,#e0282e,#9c1117);color:#fff;border-color:transparent}
+.btn.pri:hover{box-shadow:0 8px 24px -8px #e0282e;transform:translateY(-2px)}
+.btn{transition:transform .2s,box-shadow .2s,border-color .2s;background:var(--panel2)}
+.ring circle:first-child{stroke:#fff}
+
+.tile,.tilebtn,section.s,.panel,.pg{background:linear-gradient(150deg,#19191c,#0d0d0f);border:1px solid var(--line);position:relative;overflow:hidden}
+.tile:before,.tilebtn:before{content:"";position:absolute;width:150px;height:150px;right:-50px;top:-70px;border-radius:50%;background:var(--c,var(--t1));filter:blur(60px);opacity:.18;transition:.3s;pointer-events:none}
+.tilebtn:hover{transform:translateY(-5px) scale(1.02);border-color:var(--c);box-shadow:0 14px 36px -12px var(--c)}
+.tilebtn:hover:before,.tile:hover:before{opacity:.45}
+.tile > *,.tilebtn > *{position:relative}
+.tile h3,.tilebtn b{font-family:var(--f-hero);font-size:1rem;letter-spacing:-.01em}
+.tilebtn .big{font-family:var(--f-hero)}
+.chip{background:rgba(255,255,255,.04)}
+.chip:hover{box-shadow:0 6px 18px -10px var(--c)}
+.bar{background:rgba(255,255,255,.06)}
+.bar i{box-shadow:0 0 12px var(--c)}
+
+section.s:before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:var(--accent);filter:blur(80px);opacity:.14;pointer-events:none}
+section.s > *{position:relative}
+section.s > h3{font-family:var(--f-hero);font-weight:800;font-size:clamp(1.25rem,3vw,1.75rem);letter-spacing:-.02em;line-height:1.15}
+h5{display:flex;align-items:center;gap:12px}
+h5:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+.crumbs .pill{box-shadow:0 0 16px -6px var(--accent)}
+.mark[aria-pressed="true"]{background:var(--accent);color:#000}
+.pg:hover{border-color:var(--accent);box-shadow:0 12px 30px -14px var(--accent);transform:translateY(-3px)}
+.pg{transition:.25s}
+.box,.ex,.fb,.miss,.seg,.opt{background:rgba(255,255,255,.035)}
+.ex .sol{background:rgba(0,0,0,.4)}
+.exam{background:rgba(255,138,61,.05)}
+.formula{background:color-mix(in srgb,var(--accent) 8%,#0b0b0d)}
+.video{background:color-mix(in srgb,var(--accent) 7%,#0b0b0d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+pre.term{border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 0 40px rgba(224,40,46,.05)}
+pre.term .c{color:#ff7a7f} pre.term .s{color:#c9a6ff} pre.term .d{color:#6e6e7a}
+th{background:rgba(255,255,255,.04)}
+.layer{background:color-mix(in srgb,var(--accent) calc(var(--k)*5%),#0d0d0f)}
+
+.gamehead h2{font-family:var(--f-hero);font-weight:800;letter-spacing:-.02em}
+.seg[aria-pressed="true"]{background:var(--t1);color:#fff;border-color:var(--t1);box-shadow:0 6px 18px -8px var(--t1)}
+.prog i{background:linear-gradient(90deg,#e0282e,#9b5cff);box-shadow:0 0 14px rgba(224,40,46,.6)}
+.opt{transition:border-color .2s,transform .2s}
+.opt:hover:not([disabled]){transform:translateX(4px)}
+.bignum{font-family:var(--f-hero)}
+.face.front{background:linear-gradient(150deg,#1c1c20,#0c0c0e)}
+.face.back{background:linear-gradient(150deg,#e0282e,#7a0f14);color:#fff}
+.qtop .streak{color:var(--t1)}
+footer{color:#6a6a72}
+@media(prefers-reduced-motion:reduce){.bl{animation:none}}
+</style></head><body>
+<div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="vg"></div>
+
+<div class="topbar"><button class="menu" id="menuBtn" aria-label="Abrir índice"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 1h16M1 7h16M1 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><b>gh<em style="font-style:normal;color:var(--t1)">0</em>sty · Redes</b><a href="/" style="margin-left:auto;color:var(--muted);text-decoration:none;font-size:.85rem">← Inicio</a></div>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+  <aside class="rail" id="rail" aria-label="Índice"></aside>
+  <main>
+    <div class="wrap">
+      <!-- HOME -->
+      <div class="view" id="v-home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">gh0sty · apuntes · URJC</div>
+            <h1 id="hh" data-t="Apuntes de Redes">Apuntes de <em>Redes</em></h1>
+            <p>Temas 1 y 2 listos para el examen: teoría, vídeos del profe, las dos prácticas de DNS, un test con nota y un mazo de tarjetas. Marca cada sección como repasada y verás tu progreso aquí.</p>
+            <div class="cta"><button class="btn pri" data-go="quiz">Hacer el test</button><button class="btn" data-go="deck">Tarjetas</button><button class="btn" data-go="internet">Empezar por el Tema 1</button></div>
+          </div>
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Progreso"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s"/><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="var(--t1)"/><stop offset="1" stop-color="var(--t2)"/></linearGradient></defs><text id="ringTxt" x="60" y="62" text-anchor="middle" font-size="26" fill="currentColor">0/0</text><text x="60" y="82" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7" font-family="var(--f-mono)">repasadas</text></svg>
+        </div>
+        <div class="bento" id="bento"></div>
+      </div>
+      <!-- TOPIC -->
+      <div class="view" id="v-topic" hidden>
+        <div class="crumbs"><span class="pill" id="tPill"></span><span id="tPos"></span><button class="mark" id="tMark" aria-pressed="false">Marcar como repasada</button></div>
+        <div id="tBody"></div>
+        <div class="pager"><button class="pg" id="pPrev"><small>← Anterior</small><b></b></button><button class="pg next" id="pNext"><small>Siguiente →</small><b></b></button></div>
+      </div>
+      <!-- QUIZ -->
+      <div class="view" id="v-quiz" hidden>
+        <div class="gamehead"><h2>Test de repaso</h2><p>Preguntas tipo examen. Al acabar te da la nota.</p></div>
+        <div class="panel" id="quizBox"></div>
+      </div>
+      <!-- DECK -->
+      <div class="view" id="v-deck" hidden>
+        <div class="gamehead"><h2>Tarjetas</h2><p>Gira la tarjeta y sé sincero: las que falles vuelven al final.</p></div>
+        <div id="deckBox"></div>
+      </div>
+      <footer>Basado en las diapositivas de la asignatura (Kurose, <i>Computer Networking: A Top-Down Approach</i>), los vídeos oficiales del canal y los enunciados de las prácticas.</footer>
+    </div>
+  </main>
+</div>
+
+<div id="sections" hidden>
+<section class="s" id="internet">
+    <h3><span class="n">1.1</span>¿Qué es Internet?</h3>
+    <p>Se puede ver de tres formas, y las tres son correctas:</p>
+    <div class="cols">
+      <div class="box"><h6>Red de dispositivos</h6><p>Millones de <b>hosts</b> (sistemas terminales) conectados mediante <b>enlaces</b> (cobre, fibra, radio) y <b>routers/switches</b> que reenvían paquetes.</p></div>
+      <div class="box"><h6>Red de servicios</h6><p>Una infraestructura que da servicio a aplicaciones distribuidas: web, correo, juegos, streaming…</p></div>
+      <div class="box"><h6>Red de redes</h6><p>ISPs interconectados: redes domésticas, institucionales, móviles, ISPs regionales y globales.</p></div>
+    </div>
+    <h5>Protocolo</h5>
+    <p>Un protocolo define <mark>el formato y el orden de los mensajes</mark> intercambiados entre entidades, y <mark>las acciones</mark> que se toman al enviar o recibir un mensaje. Ejemplo: petición de conexión TCP → respuesta → <code>GET http://www.urjc.es/redes</code> → se recibe el fichero.</p>
+    <p>Los estándares de Internet se publican en las <b>RFC</b> (Request For Comments), gestionadas por la IETF.</p>
+    <h5>Estructura de la red</h5>
+    <ol><li><b>Frontera</b>: hosts (clientes y servidores).</li><li><b>Redes de acceso y medio físico</b>: cómo llega el host al primer router.</li><li><b>Núcleo</b>: la malla de routers interconectados.</li></ol>
+    <div class="video"><div class="vt">Vídeo del profe · Internet <a href="https://www.youtube.com/watch?v=sgqaxE_SCM4">ver vídeo</a></div>
+      <ul>
+        <li>La asignatura sigue el <b>enfoque descendente</b> de Kurose y Ross: se empieza por la capa de aplicación (la más cercana al usuario) y se baja hasta enlace y física.</li>
+        <li>Hoy no solo se conectan ordenadores: electrodomésticos, teléfonos y sensores también. De ahí el término <mark>Internet de las cosas (IoT)</mark>.</li>
+        <li>Internet viene de <i>interconnected network</i>, interconexión de redes. Las redes privadas que se conectan a otras para formar la gran red pública se llaman <b>intranets</b>.</li>
+        <li>Un protocolo es "un conjunto de reglas que hay que seguir para comunicarse correctamente". Sus <mark>tres funciones</mark>: definir el <b>formato</b>, el <b>orden</b> de los mensajes y las <b>acciones</b> al enviarlos y recibirlos.</li>
+        <li>Quién los define: empresas privadas (<b>protocolos propietarios</b>) u organismos públicos o internacionales: <b>IETF</b>, Internet Society, IEEE, ISO, ITU. Las RFC son documentos donde se piden contribuciones de expertos.</li>
+        <li><b>Redes de acceso</b>: están entre la frontera y el núcleo. Ejemplo: el router ADSL de casa y el cable que va hasta la central del ISP.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="frontera">
+    <h3><span class="n">1.2</span>Frontera de la red, acceso y medios físicos</h3>
+    <p>Los <b>sistemas terminales</b> ejecutan las aplicaciones y siguen dos modelos: <b>cliente/servidor</b> (el cliente pide, un servidor siempre activo responde) o <b>peer-to-peer</b> (los pares se comunican directamente, sin servidor dedicado o con uso mínimo).</p>
+
+    <h5>Medios físicos</h5>
+    <div class="tbl"><table>
+      <tr><th>Medio</th><th>Cómo es</th><th>Datos clave</th></tr>
+      <tr><td>Par trenzado (TP/UTP)</td><td>Dos cables de cobre aislados en espiral</td><td>Cat 5e: 1 Gbps; Cat 6a: 10 Gbps (ambos &lt; 100 m)</td></tr>
+      <tr><td>Coaxial</td><td>Dos conductores de cobre concéntricos</td><td><b>Baseband</b>: 1 canal digital, 50 Ω · <b>Broadband</b>: varios canales analógicos, 75 Ω</td></tr>
+      <tr><td>Fibra óptica</td><td>Vidrio que transporta pulsos de luz (cada pulso, un bit)</td><td>10–100 Gbps, pocos errores, repetidores lejanos, inmune al ruido electromagnético</td></tr>
+      <tr><td>Radio</td><td>Sin cable, sufre reflexión, obstáculos e interferencias</td><td>WiFi, microondas terrestres, 3G/4G, satélite (≈ 270 ms de retardo)</td></tr>
+    </table></div>
+
+    <h5>Redes de acceso</h5>
+    <div class="tbl"><table>
+      <tr><th>Tecnología</th><th>Infraestructura</th><th>¿Dedicada?</th><th>Lo importante</th></tr>
+      <tr><td>Módem telefónico</td><td>Red telefónica</td><td>Sí</td><td>Hasta 56 kbps (128 en RDSI). <mark>No puedes hablar y navegar a la vez</mark>.</td></tr>
+      <tr><td>DSL (ADSL, VDSL…)</td><td>Red telefónica</td><td>Sí, línea hasta la central</td><td>Divide por frecuencias: voz 0–4 kHz, subida 4–50 kHz, bajada 50 kHz–1 MHz. Teléfono + datos a la vez (splitter). Velocidad depende de la <mark>distancia a la central</mark>. En la central está el <b>DSLAM</b>.</td></tr>
+      <tr><td>Cable (HFC)</td><td>Red de TV por cable (fibra + coaxial)</td><td><mark>No, compartida</mark></td><td>Asimétrica. Comparte el medio entre 500–5000 casas: la velocidad depende de cuántos usan la red.</td></tr>
+      <tr><td>FTTH</td><td>Fibra hasta casa</td><td>Splitter óptico pasivo</td><td><b>OLT</b> en la central, <b>ONT</b> en casa. PON (pasiva, la más usada) o AON (activa). GPON. Triple-play.</td></tr>
+      <tr><td>Ethernet</td><td>LAN de empresa/universidad</td><td>—</td><td>Hosts conectados a un switch: 10 Mbps–10 Gbps.</td></tr>
+      <tr><td>Inalámbrico</td><td>Punto de acceso / estación base</td><td>Compartido</td><td>WiFi 802.11b/g/n (11, 54, 300 Mbps); WAN: 3G/4G, WiMAX (802.16, ~75 Mbps hasta 80 km).</td></tr>
+    </table></div>
+    <div class="exam">DSL es una línea <b>dedicada</b> a la central; el cable (HFC) es <b>compartido</b>. Si te preguntan por qué baja tu velocidad de cable por la noche: porque tus vecinos comparten el mismo medio.</div>
+    <div class="video"><div class="vt">Vídeo del profe · Frontera de red <a href="https://www.youtube.com/watch?v=OSrMxYjAmL8">ver vídeo</a></div>
+      <ul>
+        <li>Ejemplos de P2P: <b>Skype</b> y <b>BitTorrent</b>. De cliente-servidor: la web y el email.</li>
+        <li><b>Par trenzado</b>: el cobre se enrolla en espiral <mark>para reducir las interferencias eléctricas</mark>. El cable de red (Ethernet) lleva <b>4 pares</b> trenzados y un conector <b>RJ45</b>. Puede ser apantallado (STP, <i>shielded</i>) o no (UTP, <i>unshielded</i>). Categorías 5, 5e, 6, 6a, 7 y 8: cada una más rápida a la misma distancia. La 5e es la más usada.</li>
+        <li><b>Coaxial</b>: conductores concéntricos protegidos por una malla. Es el cable de la antena de la tele.</li>
+        <li><b>Fibra</b>: pulsos de luz, inmune a interferencias eléctricas, pero hay que cuidar los <b>ángulos de curvatura</b> extremos. Hasta 1 Tbps a grandes distancias: ideal para enlaces transoceánicos y el núcleo. Dos tipos: <mark>monomodo</mark> (equipos más caros, más distancia) y <mark>multimodo</mark>.</li>
+        <li><b>Aire</b>: más barato (no hay que tirar cable), pero tiene reflexión, obstrucción e interferencias, y el medio es <b>compartido</b> por todos. WiFi (hasta ~6 Gbps a muy corta distancia), Bluetooth, WiMAX. Microondas, WAN y satélite llegan más lejos pero <b>con más retardo</b>.</li>
+        <li><b>Módem</b>: transforma la señal digital del terminal en impulsos eléctricos por el par de cobre. RDSI daba 2 canales de 64 kbps.</li>
+        <li><b>DSL</b>: datos y voz en el mismo par, modulados a distinta frecuencia (splitters). Los hay <b>simétricos</b> (HDSL) y <b>asimétricos</b> (ADSL, VDSL; los más frecuentes). La versión más moderna es G.fast. Ventaja: infraestructura existente y línea <b>dedicada</b>. Desventaja: la señal sufre mucho con la calidad del cable y la distancia a la central.</li>
+        <li><b>HFC</b>: fibra hasta un nodo cercano y coaxial el último tramo (sobre todo en EE. UU.). Hasta 10 Gbps con DOCSIS 3.1, pero depende de los usuarios y su tráfico porque <mark>se comparte desde el cable-módem hasta el router del ISP</mark>.</li>
+        <li><b>FTTH</b>: fibra desde la central (<b>OLT</b>) hasta la <b>ONT</b> de casa. Redes pasivas (las más usadas) o activas. Simétrico, <mark>sin pérdidas por distancia</mark>, y lleva teléfono, tele e internet por el mismo cable.</li>
+        <li>Dentro de una empresa o universidad (Ethernet hasta 10 Gbps), esa velocidad es <b>solo dentro de la red institucional</b>. Hacia fuera depende de lo que la organización tenga contratado con su ISP.</li>
+      </ul>
+      <p style="color:var(--muted);font-size:.9rem">Las cifras del vídeo son más actuales que las de las diapositivas. En el examen usa las de las diapositivas salvo que el profe diga otra cosa.</p>
+    </div>
+    <div class="ex"><div class="tag">Pregunta de test · Examen mayo 2015</div>
+      <p>Mis vecinos tienen el mismo ISP que yo, la central está a 1 km y navegan a las mismas horas que yo. ¿Qué acceso me interesa para que no me afecten? a) DSL · b) HFC · c) FTTH</p>
+      <div class="sol">DSL: buena opción. Estoy cerca de la central y el par es <b>solo mío</b> hasta la central<br>HFC: mala opción. Comparto el cable con los vecinos hasta el nodo de cabecera<br>FTTH: <b>la mejor (c)</b>. No la comparto y la distancia apenas influye (será la más cara, pero no preguntan por el precio)</div>
+    </div>
+  </section>
+<section class="s" id="nucleo">
+    <h3><span class="n">1.3</span>Núcleo de la red: conmutación de circuitos vs. paquetes</h3>
+    <p>La pregunta del núcleo es: ¿cómo viaja la información por la malla de routers? Hay dos respuestas.</p>
+    <div class="cols">
+      <div class="box"><h6>Conmutación de circuitos (CC)</h6><ul><li>Se <b>reservan recursos</b> extremo a extremo antes de hablar (como el teléfono clásico).</li><li>Rendimiento garantizado, pero si no transmites, el recurso se desperdicia.</li><li>El enlace se divide por <b>FDM</b> (cada usuario una banda de frecuencia) o <b>TDM</b> (cada usuario una ranura de tiempo).</li></ul></div>
+      <div class="box"><h6>Conmutación de paquetes (CP)</h6><ul><li>Los datos se trocean en paquetes que <b>comparten</b> los enlaces bajo demanda: <mark>multiplexación estadística</mark>.</li><li>No hay reserva: puede haber colas, retardos y pérdidas.</li><li><b>Almacenamiento y reenvío</b>: el router necesita el paquete <i>entero</i> antes de reenviarlo.</li></ul></div>
+    </div>
+    <div class="formula">Transmitir un paquete de L bits a R bps: <b>L / R</b> segundos<br>Con N enlaces y almacenamiento-reenvío (sin propagación): <b>N · L / R</b><small>Las diapositivas usan 3 enlaces → 3L/R.</small></div>
+
+    <div class="ex"><div class="tag">Ejercicio resuelto · CC</div>
+      <p>Fichero de 640.000 bits, enlaces de 1,536 Mbps con TDM de 24 slots, 500 ms para establecer el circuito.</p>
+      <div class="sol">Tasa por circuito = 1,536 Mbps / 24 = 64 kbps<br>Transmisión = 640.000 / 64.000 = 10 s<br>Total = 10 s + 0,5 s = <b>10,5 s</b></div>
+    </div>
+    <div class="ex"><div class="tag">Ejercicio resuelto · CP</div>
+      <p>Mismo fichero como un paquete, R = 1,536 Mbps, 3 enlaces.</p>
+      <div class="sol">L/R = 640.000 / 1.536.000 ≈ 0,417 s por enlace<br>3L/R ≈ <b>1,25 s</b> (sin establecer circuito, sin propagación)</div>
+    </div>
+
+    <h5>¿Por qué CP admite más usuarios?</h5>
+    <p>Enlace de 1 Mbps, cada usuario necesita 100 kbps cuando está activo y solo está activo el 10 % del tiempo.</p>
+    <ul><li><b>CC</b>: reservas 100 kbps a cada uno → caben <b>10 usuarios</b>.</li>
+      <li><b>CP</b>: con <b>35 usuarios</b>, la probabilidad de que haya más de 10 activos a la vez es &lt; 0,0004. Casi nunca se satura.</li></ul>
+    <div class="formula">P(más de 10 activos) = 1 − Σ<sub>k=0..10</sub> C(35,k) · 0,1<sup>k</sup> · 0,9<sup>35−k</sup> ≈ <b>0,0004</b><small>Es una binomial: cada usuario está activo con p = 0,1, de forma independiente.</small></div>
+    <p><b>Pregunta 2 de la diapo</b>: si un único usuario manda 1000 paquetes de 1000 bits, en CP puede usar el enlace entero (1 Mbps) y tarda 1 s; en CC estaría limitado a sus 100 kbps y tardaría 10 s.</p>
+    <div class="exam">CP no es el ganador absoluto. Es ideal para tráfico a <b>ráfagas</b> y es simple, pero con congestión hay retardos y pérdidas. Las aplicaciones en tiempo real (audio/vídeo) quieren el comportamiento de CC, y eso sigue sin resolverse del todo.</div>
+    <div class="video"><div class="vt">Vídeo del profe · CC vs CP <a href="https://www.youtube.com/watch?v=fszi0Ds_VoI">ver vídeo</a></div>
+      <ul>
+        <li>El núcleo es la infraestructura que no vemos (routers, switches, cableado del ISP). Sus recursos son <b>limitados y compartidos</b>, y según cómo se compartan hay CC o CP.</li>
+        <li><b>CC</b>: una vez reservados, los recursos son dedicados y, si no los usas, se pierden para los demás. Es <mark>ideal si el tráfico sigue un patrón conocido</mark>. Establecer el circuito cuesta tiempo y recursos.</li>
+        <li>La multiplexación puede ser en <b>tiempo</b> (TDM), en <b>frecuencia</b> (FDM) o <mark>por código</mark>. FDM con 4 usuarios: cada uno tiene ¼ del ancho de banda todo el tiempo. TDM: cada uno tiene <b>todo</b> el ancho de banda durante su ranura (1.er segundo usuario 1, 2.º usuario 2… y vuelta a empezar).</li>
+        <li><b>CP</b>: los paquetes usan el ancho de banda completo sin reservar. Puedes tener suerte (canal libre) o encontrar congestión. La propusieron <mark>Kleinrock y Baran en los años 60</mark> y es la que usa Internet.</li>
+        <li>Cada salida de un conmutador tiene su <b>buffer</b>: ahí aparecen los retardos de cola, y si se llena se pierden paquetes.</li>
+        <li>Cuando hace falta comportamiento de circuito (multimedia, donde el retardo es vital), los proveedores usan protocolos como <mark>MPLS</mark>, que crean <b>circuitos virtuales</b> sobre la red de paquetes.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="isps">
+    <h3><span class="n">1.3</span>Estructura de Internet: la jerarquía de ISPs</h3>
+    <div class="cols">
+      <div class="box"><h6>Nivel 1 (Tier 1)</h6><p>Troncales con cobertura nacional/internacional. Se conectan entre sí como <b>iguales</b> (peering, sin pagar). Ej.: Level 3, Telia, NTT, Telefónica Global Solutions.</p></div>
+      <div class="box"><h6>Nivel 2</h6><p>ISPs nacionales o regionales. <b>Pagan</b> a uno o varios de nivel 1 para llegar al resto de Internet, y pueden hacer peering entre ellos.</p></div>
+      <div class="box"><h6>Nivel 3 / locales</h6><p>Redes de acceso, las más cercanas al usuario. Son clientes de los ISPs de nivel superior.</p></div>
+    </div>
+    <p><b>POP / NAP / IX</b>: los routers o puntos donde un ISP se conecta con otros. Un paquete atraviesa <mark>muchas redes</mark> distintas. La idea de fondo: <mark>todo depende de por dónde fluye el dinero</mark> (quién compra tránsito a quién).</p>
+    <p>Redes académicas en España: <b>Redimadrid</b> → <b>RedIRIS</b> → <b>GÉANT</b> (red europea de investigación).</p>
+    <div class="video"><div class="vt">Vídeo del profe · Estructura de Internet <a href="https://www.youtube.com/watch?v=8nyK24aeNt8">ver vídeo</a></div>
+      <ul>
+        <li>Internet <mark>no tiene una estructura plana</mark>: hay redes más importantes por capacidad y cobertura.</li>
+        <li><b>Nivel 1</b>: cobertura internacional, velocidades muy altas, y lo más importante: <mark>se tratan como iguales y no pagan a nadie</mark> para que lleven su tráfico. Ejemplos: Level 3, Telia Sonera, AT&amp;T, Deutsche Telekom, Telecom Italia, Telefónica.</li>
+        <li><b>Nivel 2</b>: llegan a acuerdos con algunos iguales, pero <b>pagan</b> a los de nivel 1 (son sus clientes). Cobertura nacional o regional.</li>
+        <li><b>Nivel 3 y locales</b>: dan acceso local. <mark>Solo se conectan con sus proveedores de nivel superior, no entre sí.</mark></li>
+        <li>Un mismo ISP puede ser de nivel 1 y también de nivel 2 o local (relación <b>vertical</b>). Dos ISPs del mismo nivel son <b>igualitarios</b>.</li>
+        <li>Los puntos de conexión entre ISPs se llaman <b>puntos de presencia (POP)</b>.</li>
+        <li>En el mapa de CAIDA, el tráfico entre continentes pasa por el centro (nivel 1) y el tráfico local (de Europa a Europa) se queda en la periferia.</li>
+        <li>Regla de oro: <mark>si un ISP no paga a nadie para enviar información, es de nivel 1.</mark></li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="retardos">
+    <h3><span class="n">1.4</span>Retardos y pérdida de paquetes</h3>
+    <p>Un paquete sufre <b>cuatro retardos</b> en cada nodo (router) que atraviesa:</p>
+    <div class="formula"><b>d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>cola</sub> + d<sub>trans</sub> + d<sub>prop</sub></b></div>
+    <div class="tbl"><table>
+      <tr><th>Retardo</th><th>Qué es</th><th>Cómo se calcula</th><th>Orden</th></tr>
+      <tr><td><b>Procesamiento</b></td><td>Comprobar errores de bits y decidir el enlace de salida</td><td>—</td><td>µs o menos</td></tr>
+      <tr><td><b>Cola</b></td><td>Esperar a que el enlace de salida quede libre</td><td>Depende de la congestión</td><td>µs – ms</td></tr>
+      <tr><td><b>Transmisión</b></td><td>Tiempo de <i>meter</i> todos los bits en el enlace</td><td><mark>L / R</mark> (bits / bps)</td><td>µs – ms</td></tr>
+      <tr><td><b>Propagación</b></td><td>Tiempo que tarda un bit en <i>viajar</i> por el cable</td><td><mark>s / v</mark> (metros / ~2·10⁸ m/s)</td><td>µs – cientos de ms</td></tr>
+    </table></div>
+    <div class="exam">No confundas transmisión y propagación. <b>Transmisión</b> depende del tamaño del paquete y la velocidad del enlace, no de la distancia. <b>Propagación</b> depende solo de la distancia y del medio, no del tamaño del paquete.</div>
+
+    <h5>La analogía de la caravana</h5>
+    <div class="ex"><div class="tag">Analogía I</div>
+      <p>10 coches (bits) forman una caravana (paquete). El peaje tarda 12 s por coche (transmisión). Los peajes están a 100 km y los coches van a 100 km/h (propagación). ¿Cuándo llega toda la caravana al segundo peaje?</p>
+      <div class="sol">Transmisión: 10 × 12 s = 120 s = 2 min<br>Propagación del último coche: 100 km / 100 km/h = 60 min<br>Total = <b>62 minutos</b></div>
+    </div>
+    <div class="ex"><div class="tag">Analogía II</div>
+      <p>Ahora a 1000 km/h y el peaje tarda 1 min por coche. ¿Llegan coches al 2.º peaje mientras quedan en el 1.º?</p>
+      <div class="sol">El 1.er coche sale a los 1 min, tarda 6 min en recorrer 100 km → llega al minuto 7<br>En el minuto 7 todavía quedan 3 coches en el primer peaje<br><b>Sí</b>: el primer bit llega antes de que el último salga</div>
+    </div>
+
+    <h5>Retardo de cola e intensidad de tráfico</h5>
+    <div class="formula">Intensidad de tráfico = <b>L · a / R</b><small>a = tasa media de llegada (paquetes/s), L = bits por paquete, R = velocidad del enlace.</small></div>
+    <ul><li><b>La/R ≈ 0</b>: retardo de cola pequeño.</li><li><b>La/R → 1</b>: retardos muy grandes (crecen de forma no lineal).</li><li><b>La/R &gt; 1</b>: llega más trabajo del que se puede atender, <mark>retardo infinito</mark> y la cola se llena.</li></ul>
+    <h5>Pérdida de paquetes</h5>
+    <p>El buffer tiene capacidad finita: si un paquete llega con la cola llena, <b>se descarta</b>. Puede retransmitirlo el nodo anterior, el emisor original o nadie.</p>
+    <h5>Traceroute</h5>
+    <p>Envía paquetes que van "muriendo" en cada router del camino; cada router contesta y así se miden <b>3 retardos por salto</b>. Un <code>* * *</code> significa que no hubo respuesta (pérdida). Un salto brusco de ~20 a ~100 ms suele indicar un <b>enlace transoceánico</b>.</p>
+    <div class="video"><div class="vt">Vídeo del profe · Retardos <a href="https://www.youtube.com/watch?v=LCV-sf359lo">ver vídeo</a></div>
+      <ul>
+        <li>Procesamiento: comprobar errores y decidir el enlace de salida, del orden de <b>µs</b>. Cola: depende de la congestión, de µs a ms. Transmisión: L/R, de µs a ms. Propagación: s/v con v ≈ 2·10⁸ m/s, normalmente µs pero a larga distancia puede llegar a ms.</li>
+        <li>El más interesante de estudiar es el <mark>retardo de cola</mark>, porque depende de la congestión y de cómo llega el tráfico (a ráfagas o periódico), así que varía de un paquete a otro.</li>
+        <li>Intensidad La/R: lo que llega (L·a bits/s) entre lo que se puede sacar (R bits/s). Al acercarse a 1, el retardo <mark>tiende a infinito incluso antes de llegar a 1</mark>, y empiezan a perderse paquetes.</li>
+        <li>Cuando se pierde un paquete, el protocolo puede avisar al origen para reenviarlo o no (se verá en la capa de transporte).</li>
+      </ul>
+    </div>
+    <div class="ex"><div class="tag">Ejercicio 11 · Examen mayo 2015 (resuelto por el profe)</div>
+      <p>Fichero MP4 de 100 Mbit en <b>5 paquetes de 20 Mbit</b>. Cuatro enlaces de <b>2 km</b> con tres routers: 20 Mbps → 10 Mbps → 10 Mbps → <b>1 Mbps</b>. v = 2·10⁸ m/s. Sin congestión, sin procesamiento, almacenamiento y reenvío.</p>
+      <div class="sol">Propagación (todos): 2000 / 2·10⁸ = <b>10 µs</b> por enlace<br>
+      Transmisión de un paquete: A = 20/20 = 1 s · R1 = R2 = 20/10 = 2 s · R3 = 20/1 = 20 s<br>
+      Transmisión de <b>un bit</b> en R3: 1/10⁶ = 1 µs<br><br>
+      <b>a) Primer bit en destino</b> = 1 + 2 + 2 s (paquete completo hasta R3) + 1 µs (un bit) + 4·10 µs = <b>5 s + 41 µs</b><br>
+      <small style="font-family:var(--f-body)">Clave: por almacenamiento y reenvío, ningún bit sale de R3 hasta que el paquete entero ha llegado a R3.</small><br>
+      <b>b) Dónde están los demás</b> (con tabla de tiempos): P2 entre R2 y R3, P3 entre R1 y R2, <b>P4 y P5 esperando en R1</b>. Se agolpan en R1 porque el primer enlace es el doble de rápido que el segundo.<br>
+      <b>c) Fichero completo</b>: primer paquete entero = 1+2+2+20 s + 4·10 µs = 25 s + 40 µs. Mientras tanto los demás ya han llegado a R3 y solo falta que pasen por el <b>enlace más lento</b>:<br>
+      T = 25 s + 40 µs + 4·20 s = <b>105 s + 40 µs</b></div>
+    </div>
+    <div class="exam">Truco del profe para el apartado c: <b>retardo total = retardo del primer paquete + (N−1) × transmisión en el enlace más lento</b>. Vale cuando el cuello de botella va al final y los demás paquetes tienen tiempo de alcanzarlo.</div>
+    <div class="ex"><div class="tag">Ejercicio "Retardos Nuevo 1" · dos fuentes y prioridad (resuelto por el profe)</div>
+      <p>A envía 5 paquetes de 6 Mbit (enlace de 6 Mbps, 2 km) y B envía 5 de 4 Mbit (2 Mbps, 2 km) al mismo R1. R1 → R2: 10 Mbps, 10 km. R2 → C: 2 Mbps, 1 km. <b>En caso de empate en R1, tiene prioridad B.</b></p>
+      <div class="sol">Transmisión A: 1 s (en A) · 0,6 s (R1) · 3 s (R2)<br>Transmisión B: 2 s (en B) · 0,4 s (R1) · 2 s (R2)<br>Propagación: 10 µs · 50 µs · 5 µs<br><br>
+      Primer paquete de A en C: 1 + 0,6 + 3 s + 65 µs = <b>4,6 s + 65 µs</b><br>
+      Empate en t = 2 s + 10 µs: P2 de A y P1 de B llegan a la vez a R1 → sale primero <b>B</b><br>
+      Fichero completo de A en C: <b>20,6 s + 65 µs</b><br>
+      Fichero completo de B en C: <b>26,6 s + 65 µs</b></div>
+      <p style="font-size:.92rem;color:var(--muted)">Método: calcular primero todos los retardos de transmisión y propagación, y después hacer la <b>tabla de tiempos</b> evento a evento (cuándo sale cada paquete de cada enlace y cuándo llega su último bit). Los paquetes se acumulan en R2, porque es el enlace lento.</p>
+    </div>
+  </section>
+<section class="s" id="throughput">
+    <h3><span class="n">1.4</span>Tasa de transferencia (throughput)</h3>
+    <p>Bits por segundo que realmente llegan del emisor al receptor. Puede ser <b>instantánea</b> (en un momento) o <b>media</b> (en un periodo largo). Piensa en tuberías: el agua no puede ir más rápido que la tubería más estrecha.</p>
+    <div class="formula">Dos enlaces en serie: throughput = <b>min{ R<sub>s</sub>, R<sub>c</sub> }</b> → el <mark>cuello de botella</mark><br>10 conexiones compartiendo un enlace troncal R: <b>min{ R<sub>s</sub>, R<sub>c</sub>, R/10 }</b></div>
+    <p>En la práctica, el cuello de botella suele estar en el <b>acceso</b> (R<sub>s</sub> o R<sub>c</sub>), no en el núcleo.</p>
+    <div class="video"><div class="vt">Vídeo del profe · Throughput <a href="https://www.youtube.com/watch?v=LCV-sf359lo">ver vídeo</a></div>
+      <ul>
+        <li>Ejemplo de instantánea vs media: bajando un fichero de 20 MB ves 32,3 KB/s en un momento dado (<b>instantánea</b>), pero si tarda 1000 s en total la <b>media</b> es 20 MB / 1000 s = <b>20 KB/s</b>.</li>
+        <li>Normalmente los servidores tienen enlaces más rápidos que los clientes en casa, así que suele limitar <b>el enlace del cliente</b>.</li>
+        <li>El núcleo de Internet está <mark>sobredimensionado</mark>: casi nunca es el que limita, sino las redes de acceso de los extremos.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="capas">
+    <h3><span class="n">1.5</span>Capas de protocolos y encapsulación</h3>
+    <p>Las redes son enormes y complejas, así que se organizan en <b>capas</b> (como los pasos en un aeropuerto: billete, equipaje, embarque, despegue). Cada capa ofrece un servicio <mark>usando sus propias acciones y los servicios de la capa inferior</mark>.</p>
+    <div class="cols">
+      <div class="box"><h6>Ventajas</h6><ul><li>Estructura explícita: modelo de referencia.</li><li>Modularidad: cambiar una capa es <b>transparente</b> para el resto.</li></ul></div>
+      <div class="box"><h6>Inconvenientes</h6><ul><li>Funcionalidad duplicada (detección de errores en enlace y en extremo a extremo).</li><li>Una capa puede necesitar información de otra (p. ej. una marca temporal), rompiendo el aislamiento.</li></ul></div>
+    </div>
+    <h5>Pila de Internet (5 capas)</h5>
+    <div class="layers">
+      <div class="layer" style="--k:5"><b>Aplicación</b><span>Da soporte a las aplicaciones intercambiando <b>mensajes</b></span><span class="u">HTTP · SMTP · FTP · DNS</span></div>
+      <div class="layer" style="--k:4"><b>Transporte</b><span>Lleva <b>segmentos</b> de proceso a proceso</span><span class="u">TCP · UDP</span></div>
+      <div class="layer" style="--k:3"><b>Red</b><span>Encamina <b>datagramas</b> de host origen a host destino</span><span class="u">IP · enrutamiento</span></div>
+      <div class="layer" style="--k:2"><b>Enlace</b><span>Pasa <b>tramas</b> entre nodos vecinos</span><span class="u">Ethernet · WiFi · PPP</span></div>
+      <div class="layer" style="--k:1"><b>Física</b><span>Los <b>bits</b> en el cable</span><span class="u">cobre · fibra · radio</span></div>
+    </div>
+    <div class="exam"><b>OSI tiene 7 capas</b>: añade <b>Presentación</b> (cifrado, compresión, formato de datos) y <b>Sesión</b> (sincronización, puntos de recuperación) entre Aplicación y Transporte. <mark>La pila de Internet no las tiene</mark>: si hacen falta, se implementan en la capa de aplicación.</div>
+
+    <h5>Encapsulación</h5>
+    <p>Al bajar por la pila, cada capa añade su propia <b>cabecera</b> al dato de la capa de arriba. Al subir en el destino, cada capa quita la suya (<b>desencapsulación</b>).</p>
+    <div class="enc">
+      <div><em>mensaje</em><span class="m">M</span></div>
+      <div><em>segmento</em><span>H<sub>t</sub></span><span class="m">M</span></div>
+      <div><em>datagrama</em><span>H<sub>n</sub></span><span>H<sub>t</sub></span><span class="m">M</span></div>
+      <div><em>trama</em><span>H<sub>l</sub></span><span>H<sub>n</sub></span><span>H<sub>t</sub></span><span class="m">M</span></div>
+    </div>
+    <p>Ejemplo: <code>802.11 | IP | TCP | HTTP</code>. Al desencapsular, cada capa sabe a quién entregar los datos gracias a un campo: <b>Ethertype</b> (Ethernet → IP o ARP), <b>campo Protocolo</b> de IP (→ TCP o UDP) y <b>número de puerto</b> (→ HTTP, SMTP, DNS…).</p>
+    <div class="exam">Un <b>switch</b> llega solo hasta la capa de <b>enlace</b> (2 capas). Un <b>router</b> llega hasta la capa de <b>red</b> (3 capas). Solo los <b>hosts</b> implementan las 5 capas.</div>
+    <div class="video"><div class="vt">Vídeo del profe · Capas <a href="https://www.youtube.com/watch?v=eMqxJ3VjXlg">ver vídeo</a></div>
+      <ul>
+        <li>Cada capa ofrece servicios a las de arriba para que <b>no tengan que preocuparse</b> de esas acciones.</li>
+        <li>Si un servicio no está en ninguna capa, se puede meter una <mark>capa intermedia</mark>. Ejemplo: la seguridad, que en Internet se añade con <b>SSL</b>.</li>
+        <li>La capa de red de Internet tiene un <mark>único protocolo: IP</mark>.</li>
+        <li>La capa de enlace envía la trama al <b>siguiente elemento de la red</b>, no al destino final.</li>
+        <li>Encapsular es como ir metiendo el mensaje en <b>sobres</b>.</li>
+        <li>Para entenderse, dos hosts tienen que usar <mark>el mismo protocolo en cada capa</mark>. Navegador y servidor web: HTTP + TCP + IP + Ethernet. Una consulta DNS a mi router: <b>UDP</b> + IP + WiFi.</li>
+        <li>En casa: el navegador habla con el router por WiFi, y el router sale por Ethernet. El router <b>desencapsula hasta la capa de red</b>, mira por qué salida va y lo reenvía.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="principios">
+    <h3><span class="n">2.1</span>Principios de las aplicaciones de red</h3>
+    <p>Las aplicaciones solo se programan en los <b>sistemas terminales</b>. Los dispositivos del núcleo (routers) no ejecutan aplicaciones, y eso facilita mucho desarrollarlas.</p>
+    <h5>Arquitecturas</h5>
+    <div class="cols">
+      <div class="box"><h6>Cliente-servidor</h6><p><b>Servidor</b>: siempre activo, IP fija, a menudo en granjas. <b>Clientes</b>: conexión intermitente, IP dinámica, <mark>no hablan entre sí</mark>.</p></div>
+      <div class="box"><h6>P2P pura</h6><p>Sin servidor siempre activo. Los pares se conectan directamente, de forma intermitente y cambiando de IP. <mark>Muy escalable pero difícil de gestionar</mark>. Problemas: seguridad, incentivos, relación con el ISP.</p></div>
+      <div class="box"><h6>Híbrida</h6><p><b>Skype</b>: un servidor central localiza al contacto y luego la llamada va directa. <b>Mensajería</b>: el chat es P2P, pero un servidor registra las IPs de los usuarios.</p></div>
+    </div>
+    <h5>Procesos y sockets</h5>
+    <ul><li><b>Proceso cliente</b>: el que inicia la comunicación. <b>Proceso servidor</b>: espera a que lo contacten. <mark>En P2P también hay procesos cliente y servidor</mark>.</li>
+      <li><b>Socket</b>: la puerta entre el proceso y la capa de transporte (es una API). El desarrollador controla todo lo de la capa de aplicación y casi nada de transporte (como mucho elegir TCP/UDP y algún parámetro).</li>
+      <li>Para dirigirse a un proceso hace falta la <b>IP del host + el número de puerto</b>.</li></ul>
+    <h5>Qué define un protocolo de aplicación</h5>
+    <p>Tipo de mensajes, <b>sintaxis</b> (campos), <b>semántica</b> (significado) y <b>reglas</b> de cuándo y cómo se envían. Los hay <b>públicos</b> (RFC: HTTP, SMTP, BitTorrent) y <b>propietarios</b> (Skype, Spotify).</p>
+    <h5>Qué necesita una aplicación del transporte</h5>
+    <p>Cuatro cosas: <b>fiabilidad</b>, <b>tasa de transferencia</b> (las <i>sensibles al ancho de banda</i> piden un mínimo; las <i>elásticas</i> usan lo que haya), <b>temporización</b> (bajo retardo) y <b>seguridad</b>.</p>
+    <div class="tbl"><table>
+      <tr><th>Aplicación</th><th>Pérdidas</th><th>Ancho de banda</th><th>Sensible al tiempo</th></tr>
+      <tr><td>Ficheros, correo, web</td><td>Sin pérdidas</td><td>Elástica</td><td>No</td></tr>
+      <tr><td>Telefonía / videoconferencia</td><td>Tolerante</td><td>Audio 5 kbps–1 Mbps · Vídeo 10 kbps–5 Mbps</td><td>Sí, décimas de s</td></tr>
+      <tr><td>Audio/vídeo almacenado</td><td>Tolerante</td><td>Igual que la anterior</td><td>Sí, pocos s</td></tr>
+      <tr><td>Juegos interactivos</td><td>Tolerante</td><td>Pocos kbps – 10 kbps</td><td>Sí, décimas de s</td></tr>
+      <tr><td>Mensajería instantánea</td><td>Sin pérdidas</td><td>Elástica</td><td>Sí y no</td></tr>
+    </table></div>
+    <h5>TCP vs UDP</h5>
+    <div class="tbl"><table>
+      <tr><th></th><th>TCP</th><th>UDP</th></tr>
+      <tr><td>Orientado a conexión</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td>Transporte fiable</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td>Control de flujo</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td>Control de congestión</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td>Temporización, tasa mínima, seguridad</td><td class="no">No</td><td class="no">No</td></tr>
+    </table></div>
+    <div class="exam"><mark>Ni TCP ni UDP garantizan retardo, ancho de banda mínimo ni seguridad.</mark> ¿Para qué sirve UDP entonces? Es ligero y sin conexión: ideal para telefonía por Internet, que tolera pérdidas pero no esperas.</div>
+    <div class="tbl"><table>
+      <tr><th>Aplicación</th><th>Protocolo</th><th>Transporte</th></tr>
+      <tr><td>Correo</td><td>SMTP</td><td>TCP</td></tr><tr><td>Terminal remoto</td><td>Telnet</td><td>TCP</td></tr>
+      <tr><td>Web</td><td>HTTP</td><td>TCP</td></tr><tr><td>Ficheros</td><td>FTP</td><td>TCP</td></tr>
+      <tr><td>Multimedia</td><td>HTTP (YouTube), RTP</td><td>TCP o UDP</td></tr>
+      <tr><td>Telefonía IP</td><td>SIP, RTP, propietario</td><td>Normalmente UDP</td></tr>
+      <tr><td>DNS</td><td>DNS</td><td>UDP (puerto 53)</td></tr>
+    </table></div>
+    <div class="video"><div class="vt">Vídeo del profe · Arquitecturas de red <a href="https://www.youtube.com/watch?v=HVWjeP1cQrM">ver vídeo</a></div>
+      <ul>
+        <li>Hoy hay que añadir la arquitectura <mark>cloud</mark>: simplificando, es cliente-servidor con el servidor <b>distribuido en la nube</b>.</li>
+        <li>El servidor tiene <b>IP fija, permanente y conocida</b>. Su principal problema es <mark>el escalado</mark> según la demanda. Los clientes pueden cambiar de IP (direccionamiento dinámico).</li>
+        <li>En P2P un host puede ser <b>cliente y servidor a la vez</b>.</li>
+        <li>Problemas de P2P: (1) <b>ISP</b>: sus redes están pensadas para cliente-servidor, con más bajada que subida (la fibra lo está haciendo más simétrico); (2) <b>seguridad</b>: tan distribuido y abierto que "es como poner puertas al campo"; (3) <b>incentivos</b>: hay que convencer a los usuarios de que ofrezcan ancho de banda, almacenamiento y cómputo.</li>
+        <li><b>Skype</b> es híbrido porque no todos los hosts son iguales: pares normales y súper-pares, más un <b>servidor de login</b> centralizado. Usa protocolo propietario, por eso se dice que "probablemente" usa DHT.</li>
+      </ul>
+    </div>
+    <div class="video"><div class="vt">Vídeo del profe · Procesos, sockets y transporte <a href="https://www.youtube.com/watch?v=4YCqius0CiQ">ver vídeo</a></div>
+      <ul>
+        <li>La comunicación entre procesos <b>del mismo host</b> la define el sistema operativo y no es lo que estudiamos. Nos importan los mensajes por la red entre hosts distintos.</li>
+        <li><mark>No confundas</mark> la clasificación de procesos (cliente/servidor según quién inicia) con la arquitectura de la red: en P2P cada par tiene procesos cliente y servidor.</li>
+        <li>Según el transporte (TCP o UDP) se usa un tipo de socket u otro. De la capa de transporte solo se pueden configurar unos pocos parámetros (tamaño de buffer o de segmento).</li>
+        <li>Lo que TCP y UDP no ofrecen (temporización, tasa mínima, seguridad) <mark>se implementa en capas intermedias o en las propias aplicaciones</mark>.</li>
+        <li>TCP establece una conexión <b>full duplex</b> (en ambos sentidos) antes de enviar. Es fiable: sin errores, sin pérdidas, sin duplicados y en orden. El <b>control de flujo</b> evita inundar al receptor y el <b>control de congestión</b> evita saturar la red.</li>
+        <li>¿Para qué UDP? Es tan ligero que da <mark>control absoluto de cuándo se envían los datos</mark>. Si no importa perder algún paquete (streaming en tiempo real), es mejor que TCP.</li>
+        <li>La IP es como el número de teléfono o la dirección postal del host, pero <b>no basta</b> para identificar un proceso. Para eso está el <b>puerto</b>. Ejemplo: el navegador en el puerto 24000 de 1.2.3.4 habla con el servidor web en el puerto <b>80</b> de 5.5.5.5.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="http">
+    <h3><span class="n">2.2</span>La Web y HTTP</h3>
+    <p>Una URL tiene <b>protocolo + host + ruta</b>: <code>http://www.etsii.urjc.es/dcc/index.html</code>. Una página es un fichero HTML base que referencia otros <b>objetos</b> (imágenes, CSS…).</p>
+    <p><b>HTTP</b> (HyperText Transfer Protocol): modelo cliente/servidor, usa <b>TCP en el puerto 80</b> y es <mark>sin estado (stateless)</mark>: el servidor no recuerda peticiones anteriores. ¿Por qué? Porque los protocolos con estado son complejos: si alguien se cae, su memoria queda inconsistente.</p>
+
+    <h5>Conexiones no persistentes vs persistentes</h5>
+    <p>Primero, el <b>RTT</b> (Round-Trip Time): lo que tarda un paquete pequeño en ir al servidor y volver. Abrir una conexión TCP (acuerdo en tres fases) cuesta 1 RTT; pedir y recibir un fichero, otro RTT.</p>
+    <div class="formula">
+      Un objeto, no persistente: <b>2 RTT + t<sub>transmisión</sub></b><br>
+      N objetos, no persistente: <b>N · 2 RTT</b><br>
+      N objetos, persistente: <b>RTT + N · RTT</b><br>
+      N objetos, persistente con k conexiones paralelas: <b>RTT + (N/k) · RTT</b>
+      <small>En la diapo: 2 objetos no persistente = 4 RTT; persistente = 3 RTT; 4 objetos con k conexiones = RTT + 4/k · RTT. (Ignorando el tiempo de transmisión.)</small>
+    </div>
+    <div class="cols">
+      <div class="box"><h6>No persistente (HTTP/1.0)</h6><ul><li>Como mucho <b>un objeto por conexión TCP</b>.</li><li>2 RTT por objeto y sobrecarga en el servidor.</li><li>Los navegadores lo mitigan abriendo conexiones paralelas.</li></ul></div>
+      <div class="box"><h6>Persistente (por defecto en HTTP/1.1)</h6><ul><li>El servidor deja la conexión abierta tras responder.</li><li>Solo 1 RTT para abrir la conexión para todos los objetos.</li><li>Admite <b>pipelining</b>: mandar peticiones seguidas sin esperar respuestas.</li></ul></div>
+    </div>
+    <p>Pasos de una conexión no persistente: (1) el cliente abre TCP al puerto 80, (2) envía la petición con la ruta, (3) el servidor responde con el objeto, (4) el servidor cierra, (5) el cliente lee el HTML y encuentra 10 imágenes, (6) se repite todo para cada imagen.</p>
+    <div class="video"><div class="vt">Vídeo del profe · HTTP (parte 1) <a href="https://www.youtube.com/watch?v=m70H0wC6JRQ">ver vídeo</a></div>
+      <ul>
+        <li>Cómo funciona una web clásica: el navegador pide el HTML, lo mira, ve que necesita más ficheros (CSS, imágenes, un applet, música…) y los pide <b>al mismo servidor o a otros</b>. Solo cuando lo tiene todo, muestra la página.</li>
+        <li>La versión más extendida ha sido la 1.1, pero <mark>hoy casi todos los clientes y servidores usan HTTP/2</mark>. Las persistentes son las de por defecto en 1.1 y 2.0.</li>
+        <li><b>RTT</b>: lo que tarda un paquete en ir y volver <mark>sin tener en cuenta su tamaño</mark>. El tiempo de transmitir los ficheros normalmente se desprecia.</li>
+        <li>Abrir 3 conexiones en paralelo multiplica por 3 el rendimiento. Los navegadores abren <mark>hasta 6 conexiones en paralelo</mark> con un mismo servidor.</li>
+        <li><b>Pipelining</b>: hacer varias peticiones sin esperar a recibir cada objeto. Da problemas de estabilidad (unos objetos bloquean a otros más importantes) y es difícil de implementar bien, así que <mark>casi todos los navegadores lo tienen desactivado por defecto</mark>. HTTP/2 lo sustituye por la <b>multiplexación</b>.</li>
+      </ul>
+    </div>
+
+    <h5>Mensajes HTTP (en ASCII, legibles)</h5>
+<pre class="term"><span class="c">GET /somedir/page.html HTTP/1.1</span>   <span class="d">← línea de solicitud (método, ruta, versión)</span>
+Host: www.urjc.es                  <span class="d">← líneas de cabecera</span>
+User-agent: Mozilla/4.0
+Connection: close
+Accept-language: es-ES
+                                   <span class="d">← línea en blanco (CR LF) = fin</span></pre>
+<pre class="term"><span class="s">HTTP/1.1 200 OK</span>                    <span class="d">← línea de estado</span>
+Connection: close
+Date: Thu, 06 Aug 1998 12:00:15 GMT
+Server: Apache/1.3.0 (Unix)
+Last-Modified: Mon, 22 Jun 1998 ...
+Content-Length: 6821
+Content-Type: text/html
+
+data data data data ...            <span class="d">← el objeto pedido</span></pre>
+    <h5>Métodos</h5>
+    <div class="tbl"><table>
+      <tr><th>Método</th><th>Versión</th><th>Para qué</th></tr>
+      <tr><td><code>GET</code></td><td>1.0 y 1.1</td><td>Pedir el objeto de la URL. Cuerpo vacío. Puede llevar datos de formulario en la URL (<code>?mono&amp;platano</code>).</td></tr>
+      <tr><td><code>POST</code></td><td>1.0 y 1.1</td><td>Enviar datos de un formulario en el <b>cuerpo</b>.</td></tr>
+      <tr><td><code>HEAD</code></td><td>1.0 y 1.1</td><td>Como GET pero el servidor <b>no envía el objeto</b>, solo cabeceras (depuración).</td></tr>
+      <tr><td><code>PUT</code></td><td>Solo 1.1</td><td>Subir un objeto a una ruta concreta.</td></tr>
+      <tr><td><code>DELETE</code></td><td>Solo 1.1</td><td>Borrar un objeto del servidor.</td></tr>
+    </table></div>
+    <h5>Códigos de estado</h5>
+    <div class="tbl"><table>
+      <tr><th>Código</th><th>Significado</th></tr>
+      <tr><td><code>200 OK</code></td><td>Éxito, el objeto va en la respuesta.</td></tr>
+      <tr><td><code>301 Moved Permanently</code></td><td>Se ha movido; la nueva URL va en <code>Location:</code> y el cliente la sigue solo.</td></tr>
+      <tr><td><code>304 Not Modified</code></td><td>Respuesta al GET condicional: tu copia vale.</td></tr>
+      <tr><td><code>400 Bad Request</code></td><td>El servidor no entiende la petición.</td></tr>
+      <tr><td><code>404 Not Found</code></td><td>El objeto no existe.</td></tr>
+      <tr><td><code>505 HTTP Version Not Supported</code></td><td>Versión de HTTP no soportada.</td></tr>
+    </table></div>
+    <p>Puedes probarlo a mano: <code>telnet www.google.es 80</code>, escribir <code>GET / HTTP/1.1</code>, <code>Host: www.google.es</code> y pulsar Intro dos veces.</p>
+
+    <h5>Problemas de HTTP/1.1 y HTTP/2</h5>
+    <p>La web ha crecido mucho desde 1999. Problemas de HTTP/1.1: cabeceras pesadas, redundantes y <b>sin comprimir</b>, y el <mark>bloqueo HOL</mark> (Head-Of-Line: una respuesta lenta bloquea las que van detrás). Parches: conexiones concurrentes, <i>domain sharding</i>, CDNs, concatenar archivos, <i>sprite sheets</i>, <i>resource inlining</i>.</p>
+    <p><b>SPDY / HTTP/2</b>: <mark>una sola conexión TCP</mark>; las peticiones son <b>streams</b> multiplexados y priorizables; mensajes <b>binarios</b>; cabeceras separadas de los datos y <b>comprimidas</b>; <b>server push</b> (el servidor manda recursos antes de que se los pidan); funciona sobre TLS.</p>
+    <div class="video"><div class="vt">Vídeo del profe · HTTP (parte 2) <a href="https://www.youtube.com/watch?v=YcRfqNhSA5M">ver vídeo</a></div>
+      <ul>
+        <li>Formato de la línea de solicitud: <code>MÉTODO␣URL␣VERSIÓN</code>. Las cabeceras son <code>nombre: valor</code>. Tras la línea en blanco va el <b>cuerpo</b>, solo si el método envía datos (POST, PUT).</li>
+        <li>Con GET el cuerpo va vacío: para mandar datos hay que <b>codificarlos en la URL</b>.</li>
+        <li>Respuesta: línea de estado con versión, código numérico y texto explicativo. Cabeceras: fecha, servidor, última modificación, longitud del objeto, tipo…</li>
+        <li>En los últimos cinco años se ha <b>triplicado</b> el tamaño medio de lo que se transfiere y han aumentado las peticiones por página.</li>
+        <li>Problemas de 1.1: <mark>tres por las cabeceras</mark> (pesadas, redundantes, sin comprimir) y <mark>uno por el bloqueo HOL</mark>, que aparece al intentar hacer pipelining: si el servidor tarda con un objeto, retrasa a todos los de detrás.</li>
+        <li>Parches: <b>domain sharding</b> (poner distintos nombres de dominio a los recursos para <i>engañar</i> al navegador y que abra más conexiones), <b>CDN</b> como Akamai (réplicas más cercanas, menos retardo), concatenar ficheros, <i>sprite sheets</i>, meter los scripts en el propio HTML.</li>
+        <li><b>SPDY</b> lo propuso <mark>Google en 2012</mark> y dio lugar a HTTP/2.</li>
+        <li>Lo siguiente: <mark>QUIC</mark> (Google, probado en Chrome). Reduce la latencia <b>evitando TCP y usando UDP</b>, con mecanismos ligeros de cifrado, control de congestión y fiabilidad. Ofrece lo mismo que TCP + TLS pero mucho más ligero.</li>
+      </ul>
+    </div>
+    <div class="ex"><div class="tag">Pregunta de test · Examen mayo 2015 (resuelta por el profe)</div>
+      <p>Una página HTML con 6 objetos muy pequeños en el mismo servidor (se desprecia la transmisión). ¿Cuánto tarda con (1) HTTP no persistente con 3 conexiones en paralelo y (2) HTTP persistente con pipelining?</p>
+      <div class="sol">(1) Página: 2 RTT · objetos 1–3 en paralelo: 2 RTT · objetos 4–6 en paralelo: 2 RTT → <b>6 RTT</b><br>
+      (2) Conexión + página: 2 RTT · los 6 objetos de golpe con pipelining por la misma conexión: 1 RTT → <b>3 RTT</b></div>
+    </div>
+    <div class="formula">Persistente <b>con pipelining</b>: <b>2 RTT</b> (conexión + HTML) <b>+ 1 RTT</b> (todos los objetos a la vez)<br>No persistente con k paralelas: <b>2 RTT + ⌈N/k⌉ · 2 RTT</b></div>
+  </section>
+<section class="s" id="cookies">
+    <h3><span class="n">2.2</span>Cookies y cachés web</h3>
+    <h5>Cookies: estado sobre un protocolo sin estado</h5>
+    <p>HTTP no recuerda nada, pero a los sitios les interesa identificar a los usuarios. Una cookie es un <b>par nombre-valor</b> + <b>fecha de expiración</b> + <b>dominio y ruta</b> a los que se envía.</p>
+    <p>Hay cuatro piezas: (1) la cabecera <code>Set-cookie:</code> en la respuesta, (2) la cabecera <code>Cookie:</code> en las siguientes peticiones, (3) el fichero de cookies del navegador, (4) una base de datos en el servidor.</p>
+    <div class="ex"><div class="tag">Ejemplo de Susana</div>
+      <div class="sol">1ª visita a Amazon → servidor crea ID 1678 y entrada en su BBDD<br>Respuesta: <b>Set-cookie: 1678</b> → navegador guarda "amazon 1678" (ya tenía "ebay 8734")<br>Siguientes peticiones (y una semana después): <b>Cookie: 1678</b> → acción específica para ese usuario</div>
+    </div>
+    <p>Sirven para autorización, carritos, recomendaciones y personalización. Problema: <b>privacidad</b> (anuncios personalizados, venta de datos a terceros).</p>
+    <div class="video"><div class="vt">Vídeo del profe · Cookies y proxy <a href="https://www.youtube.com/watch?v=svzqZrzZP-I">ver vídeo</a></div>
+      <p>Sin cookies, para reconocer a un usuario habría que hacer que se registrara y guardar sus interacciones en una base de datos. Con cookies, <mark>el navegador guarda ciertos datos en el lado del cliente</mark> y los reenvía en cada petición a ese servidor, aunque vuelvas una semana después.</p>
+      <p>Tipos de cookies según su uso:</p>
+      <ul>
+        <li><b>De sesión</b>: para entrar sin escribir usuario y contraseña cada vez, o mantener el carrito.</li>
+        <li><b>De personalización</b>: color favorito, idioma, tamaño de letra…</li>
+        <li><b>De seguimiento (tracking)</b>: ayudan a entender los hábitos de navegación dentro del sitio. Son <mark>las más polémicas</mark>, porque recuerdan información entre páginas distintas (por ejemplo, qué anuncios has visto) y permiten seguir tu historial.</li>
+      </ul>
+      <p>Por estos problemas de privacidad se han limitado: la <mark>directiva europea obliga a pedir consentimiento explícito</mark> para guardar ciertos tipos de cookies.</p>
+    </div>
+
+    <h5>Caché web (proxy)</h5>
+    <p>Objetivo: <mark>responder al cliente sin molestar al servidor original</mark>. El navegador manda todo al proxy: si tiene el objeto, lo devuelve; si no, lo pide al servidor original, guarda una copia y lo entrega. La caché es <b>cliente y servidor a la vez</b>, y suele instalarla el ISP o la institución.</p>
+    <p>Ventajas: navegación más rápida, menos tráfico en el enlace de acceso, control de tráfico (malware), anonimato, navegación segura y "desde otro país".</p>
+    <div class="ex"><div class="tag">Ejemplo de caché (muy típico)</div>
+      <p>Objetos de 1 Mbit, 15 peticiones/s, LAN de 100 Mbps, enlace de acceso de 15 Mbps, 2 s de retardo de Internet.</p>
+      <div class="sol">Intensidad LAN = 15 × 1 / 100 = 0,15 → ms<br>Intensidad enlace = 15 × 1 / 15 = <b>1,0</b> → retardo de minutos ✗<br><br>
+      Opción A · enlace de 100 Mbps: intensidad 0,15 → total ≈ 2 s + ms + ms. Funciona pero es <b>muy caro</b><br><br>
+      Opción B · caché con tasa de acierto 0,4: al enlace solo va el 60 % → intensidad 0,6 → ~10 ms<br>Retardo medio = 0,6 × 2,01 s + 0,4 × ms ≈ <b>1,2 s</b>. Mejor y <b>mucho más barato</b></div>
+    </div>
+    <h5>GET condicional</h5>
+    <p>Para no reenviar objetos que la caché ya tiene actualizados. La caché pregunta con <code>If-modified-since: &lt;fecha&gt;</code>. Si no ha cambiado, el servidor contesta <code>304 Not Modified</code> <b>sin el objeto</b>; si ha cambiado, <code>200 OK</code> con el objeto.</p>
+    <div class="video"><div class="vt">Vídeo del profe · Proxy <a href="https://www.youtube.com/watch?v=svzqZrzZP-I">ver vídeo</a></div>
+      <ul>
+        <li><mark>Ojo: la caché web (proxy) no es la caché del navegador.</mark> El navegador ya guarda objetos que visitas mucho; el proxy es un <b>servidor intermedio aparte</b> que comparten muchos clientes. Si otro cliente pide el mismo objeto, también se lo sirve el proxy.</li>
+        <li>El proxy actúa como <b>servidor para tu navegador</b> y como <b>cliente frente a los servidores web</b>.</li>
+        <li>Los ISPs e instituciones lo instalan para acelerar la navegación y evitar congestión innecesaria.</li>
+        <li><b>De dónde sale la fecha del GET condicional</b>: el proxy la guardó del campo <code>Last-Modified</code> de la respuesta la última vez que le llegó el objeto. GET condicional significa que en la cabecera se ponen <b>condiciones</b> y el servidor solo manda el objeto si se cumplen.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="ftp">
+    <h3><span class="n">2.3</span>FTP: transferencia de ficheros</h3>
+    <p>Cliente/servidor sobre TCP (RFC 959). Su rasgo clave son las <mark>dos conexiones separadas</mark>:</p>
+    <div class="cols">
+      <div class="box"><h6>Control · puerto 21</h6><p>La abre el cliente. Lleva usuario, contraseña y comandos. Se mantiene durante toda la sesión. Es control <b>fuera de banda</b>.</p></div>
+      <div class="box"><h6>Datos · puerto 20</h6><p>La abre el <b>servidor</b> cuando hay que transferir. <b>Un fichero por conexión</b>: se cierra al terminar y se abre otra para el siguiente.</p></div>
+    </div>
+    <p>El servidor FTP <mark>mantiene estado</mark>: directorio actual y usuario autenticado.</p>
+    <div class="tbl"><table>
+      <tr><th>Comando (4 letras ASCII)</th><th>Respuesta (3 dígitos)</th></tr>
+      <tr><td><code>USER username</code>, <code>PASS password</code></td><td><code>331</code> Username OK, password required</td></tr>
+      <tr><td><code>LIST</code> lista el directorio actual</td><td><code>125</code> Data connection already open; transfer starting</td></tr>
+      <tr><td><code>RETR filename</code> descarga un fichero</td><td><code>425</code> Can't open data connection</td></tr>
+      <tr><td><code>STOR filename</code> sube un fichero</td><td><code>452</code> Error writing file</td></tr>
+    </table></div>
+    <div class="exam"><b>FTP vs HTTP</b>. Iguales: ambos transfieren ficheros sobre TCP. Diferentes: FTP usa <b>dos conexiones</b> y control <b>fuera de banda</b>; HTTP manda cabeceras y datos por la misma conexión (<b>en banda</b>). FTP <b>tiene estado</b>; HTTP no.</div>
+    <div class="video"><div class="vt">Vídeo del profe · FTP <a href="https://youtu.be/WK7B7d1Zne4">ver vídeo</a></div>
+      <p>Hoy se usa menos, pero sigue sirviendo para <b>mantenimiento de servidores</b> y <b>administrar webs</b>. Permite moverse por los directorios de los dos hosts. Lo nuevo del vídeo son los <mark>dos modos de abrir la conexión de datos</mark>:</p>
+      <div class="cols">
+        <div class="box"><h6>Modo activo (PORT)</h6><ul><li>El cliente elige un puerto aleatorio <b>&gt; 1024</b> (p. ej. 2000).</li><li>Se lo dice al servidor con el comando <code>PORT</code>.</li><li>El <b>servidor</b> abre la conexión de datos <b>desde su puerto 20</b> hacia ese puerto del cliente.</li><li><mark>Problema de seguridad</mark>: el cliente tiene que aceptar cualquier conexión entrante en puertos &gt; 1023, lo que choca con el <b>cortafuegos</b>.</li></ul></div>
+        <div class="box"><h6>Modo pasivo (PASV)</h6><ul><li>El cliente manda <code>PASV</code> por el canal de control.</li><li>El servidor le indica un puerto suyo <b>&gt; 1023</b> (p. ej. 2040).</li><li>El <b>cliente</b> abre la conexión desde el puerto siguiente a su puerto de control (si el de control es 1035, usa el 1036).</li><li>Como es el cliente quien inicia, <mark>no hay problema de seguridad</mark>.</li></ul></div>
+      </div>
+      <ul>
+        <li>Para cada fichero nuevo hay que abrir <b>otra conexión de datos</b>.</li>
+        <li>Los navegadores también entienden FTP y pueden hacer de cliente.</li>
+        <li>El estado del servidor incluye la carpeta donde está el usuario y el <b>modo de transferencia</b> elegido.</li>
+        <li>Respuestas como en HTTP: código numérico + frase (<code>331 Username OK</code>).</li>
+        <li>Hoy se usa <mark>SFTP</mark>, la versión segura, para que todo el tráfico entre cliente y servidor vaya <b>cifrado</b>.</li>
+      </ul>
+    </div>
+  </section>
+<section class="s" id="correo">
+    <h3><span class="n">2.4</span>Correo electrónico: SMTP, POP3, IMAP</h3>
+    <p>Tres piezas: <b>agente de usuario</b> (Outlook, Thunderbird…), <b>servidores de correo</b> (con el buzón de cada usuario y una cola de salida) y el protocolo <b>SMTP</b> entre servidores.</p>
+    <div class="ex"><div class="tag">El viaje de un correo de Alicia a Bob</div>
+      <div class="sol">1. Alicia escribe en su agente y lo envía a bob@etsii.urjc.es<br>2. Su agente lo manda a <b>su</b> servidor de correo → queda en la cola<br>3. El lado cliente SMTP abre TCP con el servidor de Bob<br>4. Envía el mensaje por esa conexión<br>5. El servidor de Bob lo guarda en su buzón<br>6. Bob lo lee cuando quiere con su agente (POP3/IMAP/HTTP)</div>
+    </div>
+    <h5>SMTP (RFC 5321)</h5>
+    <ul><li><b>TCP, puerto 25</b>. Transferencia <b>directa</b> del servidor emisor al receptor.</li>
+      <li>Tres fases: saludo (handshake), transferencia y cierre.</li>
+      <li>Muy antiguo: <mark>cabecera y cuerpo en ASCII de 7 bits</mark>, así que los adjuntos binarios hay que codificarlos.</li>
+      <li>El final del mensaje se marca con <code>CRLF.CRLF</code> (un punto solo en una línea).</li></ul>
+<pre class="term"><span class="s">S: 220 hamburger.edu</span>
+<span class="c">C: HELO crepes.fr</span>
+<span class="s">S: 250 Hello crepes.fr, pleased to meet you</span>
+<span class="c">C: MAIL FROM: &lt;alice@crepes.fr&gt;</span>
+<span class="s">S: 250 alice@crepes.fr... Sender ok</span>
+<span class="c">C: RCPT TO: &lt;bob@hamburger.edu&gt;</span>
+<span class="s">S: 250 bob@hamburger.edu ... Recipient ok</span>
+<span class="c">C: DATA</span>
+<span class="s">S: 354 Enter mail, end with "." on a line by itself</span>
+<span class="c">C: Do you like ketchup?</span>
+<span class="c">C: .</span>
+<span class="s">S: 250 Message accepted for delivery</span>
+<span class="c">C: QUIT</span>
+<span class="s">S: 221 hamburger.edu closing connection</span></pre>
+    <div class="exam"><b>SMTP vs HTTP</b>. <mark>HTTP es pull</mark> (el cliente tira de los datos); <mark>SMTP es push</mark> (el emisor empuja). SMTP exige ASCII de 7 bits; HTTP no. En HTTP cada objeto va en su propia respuesta; en SMTP varios objetos van en <b>un solo mensaje</b>. Iguales: los dos usan conexiones persistentes y comandos/códigos en ASCII.</div>
+    <div class="video"><div class="vt">Vídeo del profe · Correo <a href="https://youtu.be/cCnaDwsLQ58">ver vídeo</a></div>
+      <ul>
+        <li>El cliente de correo puede ser una aplicación (Thunderbird, Outlook) o <b>directamente el navegador</b>.</li>
+        <li>Los adjuntos se tienen que pasar a ASCII; para eso se suele usar <mark>MIME</mark>.</li>
+        <li>SMTP <b>no usa servidores intermedios</b>. Si el servidor de destino está caído, <mark>el mensaje se queda en el servidor de origen</mark>, que lo reintenta varias veces hasta conseguirlo o, pasado un tiempo, falla y avisa al usuario.</li>
+        <li>Las tres fases: (1) se indican emisor y receptor, (2) se envía el mensaje, (3) si hay más mensajes para ese servidor van <b>por la misma conexión</b>; si no, se cierra.</li>
+        <li><b>Por qué push/pull</b>: en SMTP la máquina que <b>inicia</b> la conexión es la que <b>quiere enviar</b> el fichero. En HTTP el que envía el fichero es el <b>servidor que recibe</b> la conexión.</li>
+        <li>POP3, por defecto, <b>descarga y borra</b>, aunque se puede configurar para dejar los correos. IMAP es mucho más potente: gestionas el buzón y las carpetas en el propio servidor.</li>
+      </ul>
+    </div>
+    <p><b>Formato del mensaje (RFC 5322)</b>: cabeceras (<code>To:</code>, <code>From:</code>, <code>Subject:</code>), una línea en blanco y el cuerpo. <mark>Ojo: estas cabeceras no son los comandos SMTP</mark> (<code>MAIL FROM</code> ≠ <code>From:</code>).</p>
+    <h5>Protocolos de acceso: descargar del servidor</h5>
+    <p>SMTP solo <b>envía y almacena</b>. Para que Bob lea su buzón se usa:</p>
+    <div class="cols">
+      <div class="box"><h6>POP3 (RFC 1939)</h6><ul><li>Tres fases: <b>autorización</b> (<code>user</code>, <code>pass</code>; respuestas <code>+OK</code>/<code>-ERR</code>), <b>transacción</b> (<code>list</code>, <code>retr</code>, <code>dele</code>, <code>quit</code>) y <b>actualización</b> (borra los marcados).</li><li>Modo "descargar y borrar" o "descargar y guardar".</li><li><mark>Sin estado entre sesiones</mark>.</li></ul></div>
+      <div class="box"><h6>IMAP (RFC 3501)</h6><ul><li>Deja los mensajes <b>en el servidor</b>.</li><li>Permite organizarlos en <b>carpetas</b>.</li><li><mark>Mantiene estado entre sesiones</mark>.</li><li>Puede descargar solo una parte (p. ej. las cabeceras).</li></ul></div>
+      <div class="box"><h6>HTTP</h6><p>Webmail: Gmail, Hotmail, Yahoo! Mail. Del agente al servidor va por HTTP, pero entre servidores sigue siendo SMTP.</p></div>
+    </div>
+  </section>
+<section class="s" id="dns">
+    <h3><span class="n">2.5</span>DNS: Domain Name System</h3>
+    <p>Las personas usamos nombres (<code>www.yahoo.com</code>), los routers usan IPs de 32 bits (<code>87.248.122.122</code>). DNS traduce entre ambos. Es dos cosas a la vez: una <b>base de datos distribuida y jerárquica</b> y un <b>protocolo de aplicación</b> para consultarla. Funciona sobre <mark>UDP, puerto 53</mark> (servidores BIND en Unix; RFC 1034 y 1035).</p>
+    <div class="cols">
+      <div class="box"><h6>Servicios</h6><ul><li>Traducir nombre → IP.</li><li><b>Alias</b> de host (nombre canónico + alias).</li><li>Alias de servidores de correo.</li><li><b>Distribución de carga</b>: varias IPs para un mismo nombre.</li></ul></div>
+      <div class="box"><h6>¿Por qué no centralizado?</h6><ul><li>Único punto de fallo.</li><li>Volumen de tráfico enorme.</li><li>Base de datos lejos de muchos.</li><li>Mantenimiento.</li><li><b>No escala</b>.</li></ul></div>
+    </div>
+    <h5>La jerarquía</h5>
+    <div class="layers">
+      <div class="layer" style="--k:4"><b>Raíz</b><span><b>13</b> "servidores" lógicos (A–M), cada uno replicado en clúster por todo el mundo</span><span class="u">.</span></div>
+      <div class="layer" style="--k:3"><b>TLD</b><span>Dominios de nivel superior: .com, .org, .edu y de país: .es, .uk, .jp</span><span class="u">.es</span></div>
+      <div class="layer" style="--k:2"><b>Autoritativo</b><span>De cada organización (o de un proveedor), con los registros de sus hosts públicos</span><span class="u">urjc.es</span></div>
+    </div>
+    <p>El <b>DNS local</b> (servidor predeterminado del ISP) <mark>no pertenece estrictamente a la jerarquía</mark>. El host siempre le pregunta a él, y él actúa como proxy: si tiene la respuesta en caché la da; si no, recorre la jerarquía.</p>
+    <h5>Consulta iterativa vs recursiva</h5>
+    <div class="cols">
+      <div class="box"><h6>Iterativa (la habitual)</h6><p>El DNS local pregunta a la raíz → "pregunta al TLD .es" → pregunta al TLD → "pregunta al autoritativo de urjc.es" → pregunta al autoritativo → IP. Cada servidor contesta "no lo sé, pregunta a este". <b>8 mensajes</b> en el ejemplo.</p></div>
+      <div class="box"><h6>Recursiva</h6><p>Cada servidor pregunta él mismo al siguiente y devuelve la respuesta final. <mark>Desaconsejada por la carga</mark> que pone en los servidores de arriba (sobre todo la raíz).</p></div>
+    </div>
+    <p><b>Caché DNS</b>: los servidores guardan las respuestas un tiempo (TTL, días). Los TLD suelen estar en la caché del DNS local, así que <mark>los servidores raíz se visitan poco</mark>.</p>
+    <h5>Registros de recursos (RR)</h5>
+    <div class="formula">Formato: <b>(Nombre, Valor, Tipo, TTL)</b></div>
+    <div class="tbl"><table>
+      <tr><th>Tipo</th><th>Nombre</th><th>Valor</th><th>Ejemplo</th></tr>
+      <tr><td><b>A</b></td><td>Nombre de host</td><td>Su IP</td><td>(www.urjc.es, 193.147.x.x, A)</td></tr>
+      <tr><td><b>NS</b></td><td>Dominio</td><td>Nombre del DNS autoritativo de ese dominio</td><td>(google.com, ns1.google.com, NS)</td></tr>
+      <tr><td><b>CNAME</b></td><td>Alias</td><td>Nombre canónico (real)</td><td>(www.ibm.com, servereast.backup2.ibm.com, CNAME)</td></tr>
+      <tr><td><b>MX</b></td><td>Alias de correo</td><td>Nombre canónico del servidor de correo</td><td>(urjc.es, mail.urjc.es, MX)</td></tr>
+    </table></div>
+    <h5>Mensajes DNS</h5>
+    <p>Solo hay <b>consulta y respuesta</b>, con el <mark>mismo formato</mark>. Cabecera: <b>identificación</b> de 16 bits (la respuesta lleva el mismo número) y <b>flags</b>: consulta/respuesta, recursión deseada, recursión disponible, respuesta autoritativa. Luego cuatro secciones: <b>preguntas</b> (nombre + tipo), <b>respuestas</b> (RRs), <b>autoridad</b> (RRs de otros autoritativos) e <b>información adicional</b> (p. ej. el registro A con la IP del servidor de una respuesta MX). Herramienta: <code>nslookup</code>.</p>
+    <div class="video"><div class="vt">Vídeo del profe · DNS <a href="https://youtu.be/DxeYtI9tMdw">ver vídeo</a></div>
+      <ul>
+        <li><b>TTL</b> = <mark>cuánto tiempo hay que guardar ese registro en la caché</mark>. Pasado ese tiempo caduca; hay mecanismos de actualización y notificación para mantener la información correcta.</li>
+        <li>Lo más habitual es la consulta <b>iterativa</b>: el DNS local va preguntando a la raíz, luego al TLD y por último al autoritativo hasta conseguir el registro con la IP.</li>
+        <li>Matiz importante: <mark>el host le manda al DNS local una consulta recursiva</mark> (que lo resuelva entero por él), y el DNS local hace <b>consultas iterativas</b> con el resto de servidores.</li>
+        <li>Si un servidor <b>es autoritativo</b> para un host, tendrá su registro <b>A</b> con la IP. Si no lo es, puede tener en caché un registro <b>NS</b> con el nombre del servidor del dominio de ese host y otro registro <b>A</b> con la IP de ese servidor.</li>
+        <li>MX es como CNAME pero para servidores de correo.</li>
+      </ul>
+      <p><b>Captura de ejemplo</b> (respuesta del DNS local con la IP del servidor web de la Sorbona):</p>
+<pre class="term"><span class="d">UDP · puerto origen 53</span>
+Identificación: 0x....                 <span class="d">← igual que en la consulta</span>
+Flags: <span class="s">respuesta</span>, recursión deseada, recursión disponible
+Preguntas: 1 · Respuestas: 1 · Autoridad: 0 · Adicionales: 0
+Pregunta:  www.sorbonne-universite... tipo <span class="c">A</span>
+Respuesta: www.sorbonne-universite... tipo <span class="c">A</span>  IP ...  TTL <span class="s">43200 s</span>  <span class="d">← 12 horas</span></pre>
+    </div>
+    <div class="ex"><div class="tag">Registrar "Network Utopia"</div>
+      <div class="sol">Se registra networkutopia.com en un registrador, que inserta en el TLD .com:<br>(networkutopia.com, dns1.networkutopia.com, <b>NS</b>)<br>(dns1.networkutopia.com, 212.212.212.1, <b>A</b>)<br>En el autoritativo propio: tipo <b>A</b> para www.networkutopia.com y tipo <b>MX</b> para el correo</div>
+    </div>
+  </section>
+<section class="s" id="p2p">
+    <h3><span class="n">2.6</span>Aplicaciones P2P</h3>
+    <h5>Distribuir un fichero a N pares: C-S vs P2P</h5>
+    <p>Fichero de F bits. u<sub>s</sub> = velocidad de subida del servidor; u<sub>i</sub> y d<sub>i</sub> = subida y bajada del par i.</p>
+    <div class="formula">
+      Cliente-servidor: <b>T<sub>cs</sub> = max{ N·F / u<sub>s</sub> , F / d<sub>min</sub> }</b><small>El servidor tiene que mandar N copias; el par más lento tiene que bajarse F. Crece <b>linealmente con N</b>.</small><br>
+      P2P: <b>T<sub>p2p</sub> = max{ F / u<sub>s</sub> , F / d<sub>min</sub> , N·F / (u<sub>s</sub> + Σu<sub>i</sub>) }</b><small>El servidor manda solo una copia; los pares también suben. La capacidad de subida <b>crece con N</b>, por eso escala mucho mejor.</small>
+    </div>
+    <div class="exam">Explicación de cada término P2P: (1) el servidor tiene que subir al menos una copia, (2) el par con menor bajada limita, (3) en total hay que mover N·F bits y la capacidad de subida total del sistema es u<sub>s</sub> + Σu<sub>i</sub>.</div>
+
+    <h5>BitTorrent</h5>
+    <ul>
+      <li><b>Torrent</b>: el grupo de pares intercambiando trozos (<b>chunks</b> de 256 KB) de un fichero. <b>Tracker</b>: lleva la cuenta de qué pares participan.</li>
+      <li>Al unirse, el par no tiene chunks; el tracker le da IPs de un subconjunto aleatorio de pares; se conecta con los que responden (sus <b>vecinos</b>).</li>
+      <li>Mientras descarga, también sube. Al terminar puede irse (<b>egoísta</b>) o quedarse (<b>altruista</b>).</li>
+      <li><b>Qué pedir</b>: pregunta a sus vecinos qué chunks tienen y pide primero <mark>el más raro</mark> (rarest first).</li>
+      <li><b>A quién enviar: tit-for-tat</b>. Envía a los <mark>4 vecinos que más rápido le envían</mark>, y reevalúa cada 10 s. Cada <mark>30 s elige uno al azar</mark> (<i>optimistically unchoke</i>) para dar oportunidad a nuevos.</li>
+    </ul>
+    <p>Resultado: los pares con velocidades parecidas tienden a emparejarse. Alicia "desbloquea" a Bob, Bob le empieza a mandar datos, y si es rápido entra en el top 4 de Alicia.</p>
+
+    <h5>Tablas hash distribuidas (DHT)</h5>
+    <p>Una base de datos <b>(clave, valor)</b> repartida entre los pares (p. ej. clave = nombre del contenido, valor = IP). Cada par tiene un ID entero en <b>[0, 2<sup>n</sup>−1]</b> y las claves se pasan por una función <b>hash</b> para caer en el mismo rango.</p>
+    <div class="formula">Regla: la clave se asigna al par con ID <b>más próximo</b>, definido como el <b>inmediato sucesor</b>.</div>
+    <div class="ex"><div class="tag">Ejemplo (n = 4, rango 0–15)</div>
+      <p>Pares: 1, 3, 4, 5, 8, 10, 12, 14.</p>
+      <div class="sol">Clave 13 → par <b>14</b> (siguiente ≥ 13)<br>Clave 15 → par <b>1</b> (no hay nadie ≥ 15, se da la vuelta)</div>
+    </div>
+    <ul>
+      <li><b>DHT circular</b>: cada par solo conoce a su predecesor y sucesor (una <i>red solapada</i>, lógica sobre la física). Resolver una consulta cuesta <mark>O(N) mensajes</mark>.</li>
+      <li><b>Con atajos</b>: cada par conoce además algunos pares lejanos. Bien diseñado, vecinos y mensajes son <mark>O(log N)</mark>. En el ejemplo, de 6 a 4 mensajes.</li>
+      <li><b>Abandono de pares</b>: cada par conoce a sus <b>dos sucesores</b> y les hace ping periódicamente. Si el 5 se va, el 4 lo detecta, pone al 8 como sucesor inmediato y le pide su sucesor para tener el segundo.</li>
+    </ul>
+
+    <h5>Skype</h5>
+    <p>P2P con protocolo <b>propietario</b> y red jerárquica: pares normales y <b>súper-pares</b> (SN). El índice usuario → IP está repartido entre los súper-pares (probablemente con DHT). Si los dos usuarios están detrás de <b>NAT</b> (que impide que alguien de fuera inicie la conexión), cada uno habla con su SN y se elige un tercer SN sin NAT como <mark>relay</mark> que retransmite los datos.</p>
+  </section>
+<section class="s" id="sockets">
+    <h3><span class="n">2.7–2.8</span>Programación con sockets</h3>
+    <p>El ejemplo del tema: el cliente lee una línea del teclado y la manda; el servidor la pasa a <b>mayúsculas</b> y la devuelve; el cliente la muestra. El servidor tiene que estar ejecutándose antes, y el cliente tiene que saber su <b>IP y puerto</b>.</p>
+    <div class="cols">
+      <div class="box"><h6>UDP (puerto 9876 en el ejemplo)</h6><ul><li><b>Sin conexión</b>: no hay negociación previa.</li><li>El emisor pone <mark>IP y puerto destino en cada datagrama</mark>.</li><li>El servidor saca la IP y el puerto del cliente del datagrama recibido (<code>getAddress()</code>, <code>getPort()</code>).</li><li>Cliente y servidor usan <code>DatagramSocket</code>; los paquetes son <code>DatagramPacket</code>.</li><li>No fiable: los datagramas se pueden perder o desordenar.</li></ul></div>
+      <div class="box"><h6>TCP (puerto 6789 en el ejemplo)</h6><ul><li>El cliente <b>inicia</b> el contacto creando un <code>Socket(host, puerto)</code>, que hace el acuerdo en tres fases.</li><li>El servidor tiene <mark>dos tipos de socket</mark>: <code>ServerSocket</code> (de acogida/bienvenida) y el <code>Socket</code> que devuelve <code>accept()</code> para cada cliente.</li><li>Fiable y en orden, como una tubería de bytes: se usan <b>streams</b> (<code>DataOutputStream</code>, <code>BufferedReader</code>).</li><li>IP y puerto <b>no</b> van en cada envío: ya están en la conexión.</li></ul></div>
+    </div>
+<pre class="term"><span class="d">// UDP · cliente</span>
+DatagramSocket socketCliente = <span class="c">new DatagramSocket</span>();
+InetAddress ip = InetAddress.getByName(<span class="s">"hostname"</span>);   <span class="d">// usa DNS</span>
+DatagramPacket p = <span class="c">new DatagramPacket</span>(datos, datos.length, ip, <span class="s">9876</span>);
+socketCliente.send(p);  socketCliente.receive(respuesta);
+
+<span class="d">// TCP · servidor</span>
+ServerSocket socketAcogida = <span class="c">new ServerSocket</span>(<span class="s">6789</span>);
+while (true) {
+  Socket socketConexion = socketAcogida.<span class="c">accept</span>();      <span class="d">// espera a un cliente</span>
+  ... readLine() → toUpperCase() → writeBytes(...)
+}</pre>
+    <div class="exam">Preguntas de las diapos. <b>¿Varios clientes en UDP?</b> Sí, responde a la IP/puerto de cada datagrama, pero según el profe <mark>solo atiende una petición cada vez</mark> y tendría que encolar las simultáneas para no perderlas. <b>¿Varios clientes en TCP?</b> Sí, y <mark>a la vez</mark>, porque <code>accept()</code> crea un socket distinto para cada cliente. <b>¿Puede el cliente enviar sin saber la IP/puerto del servidor?</b> No.</div>
+    <div class="video"><div class="vt">Vídeos del profe · Sockets UDP y TCP <a href="https://www.youtube.com/watch?v=v20amqH9mqs">UDP</a> <a href="https://www.youtube.com/watch?v=0i3hmXEkLRU">TCP</a></div>
+      <p>Esto es la base de la <b>práctica</b>. Clases de Java que usa el profe:</p>
+      <div class="tbl"><table>
+        <tr><th>Clase</th><th>Para qué</th></tr>
+        <tr><td><code>InputStream</code> / <code>OutputStream</code></td><td>Flujos de <b>bytes</b> de entrada y salida</td></tr>
+        <tr><td><code>Reader</code> / <code>Writer</code></td><td>Flujos de <b>caracteres</b> (UTF-16)</td></tr>
+        <tr><td><code>InputStreamReader</code></td><td>Convierte un flujo de bytes en un flujo de caracteres</td></tr>
+        <tr><td><code>BufferedReader</code></td><td>Va acumulando caracteres <b>hasta el fin de línea</b> (<code>readLine()</code>)</td></tr>
+        <tr><td><code>DatagramSocket</code> / <code>DatagramPacket</code></td><td>UDP: abrir el socket y formar paquetes con <b>datos + IP + puerto destino</b></td></tr>
+        <tr><td><code>Socket</code></td><td>TCP: el extremo de la conexión, con <code>getInputStream()</code> y <code>getOutputStream()</code></td></tr>
+        <tr><td><code>ServerSocket</code></td><td>TCP: socket de acogida, genera un <code>Socket</code> por cada conexión aceptada</td></tr>
+        <tr><td><code>DataOutputStream</code></td><td>Convierte tipos Java en flujo de bytes de salida (<code>writeBytes()</code>)</td></tr>
+      </table></div>
+      <ul>
+        <li>Un <b>flujo (stream)</b> es una cadena de caracteres que entra en un proceso (teclado, socket) o sale de él (monitor, socket).</li>
+        <li>UDP: <code>receive()</code> <mark>bloquea hasta recibir el paquete</mark>. Se intercambian <b>paquetes, no flujos</b>. Si no conoces la IP y el puerto destino, no puedes enviar.</li>
+        <li>TCP: no hay un <code>receive()</code> bloqueante; los bytes se van leyendo de la "tubería" de entrada. La IP y el puerto destino <mark>no van en cada mensaje, sino en el socket</mark>.</li>
+      </ul>
+    </div>
+    <h5>Resumen del tema (lo que el profe destaca)</h5>
+    <ul><li>Intercambio típico <b>petición/respuesta</b>; mensajes con <b>cabeceras + datos</b>.</li><li>Control vs datos: <b>en banda</b> (HTTP, SMTP) o <b>fuera de banda</b> (FTP).</li><li>Centralizado vs descentralizado · <b>con estado</b> (FTP, IMAP) vs <b>sin estado</b> (HTTP, POP3 entre sesiones).</li><li>Transferencia fiable (TCP) vs no fiable (UDP) · "la complejidad, en la frontera de la red".</li></ul>
+  </section>
+  <section class="s" id="p-dns">
+    <h3><span class="n">P3</span>Práctica 3 · DNS con nslookup, ipconfig y Wireshark</h3>
+    <p>Es la práctica de Kurose. La idea: ver el DNS desde el lado del <b>cliente</b>, que es muy simple (manda una consulta a su DNS local y recibe una respuesta), aunque por debajo los servidores de la jerarquía trabajen de forma iterativa o recursiva.</p>
+
+    <h5>1 · nslookup: qué hace y cómo se lee</h5>
+    <div class="formula">nslookup <b>[-opciones]</b> host-a-buscar <b>[servidor-dns]</b><small>Todo es opcional menos el host. Sin servidor, pregunta al DNS local por defecto. Sin <code>-type</code>, pide un registro <b>A</b>.</small></div>
+    <div class="tbl"><table>
+      <tr><th>Comando</th><th>Qué le estás pidiendo</th><th>Lo que hay que saber</th></tr>
+      <tr><td><code>nslookup www.mit.edu</code></td><td>"Dame la IP de www.mit.edu"</td><td>Responde tu DNS local. Primero sale <b>qué servidor contesta</b> (nombre + IP) y después la respuesta. Seguramente el DNS local consultó de forma <b>iterativa</b> a otros servidores.</td></tr>
+      <tr><td><code>nslookup -type=NS mit.edu</code></td><td>"Dame los servidores <b>autoritativos</b> de mit.edu"</td><td>Sale <mark>"Non-authoritative answer"</mark> porque la respuesta viene de la <b>caché</b> de un servidor, no de un autoritativo del MIT. Además te da sus IPs "de regalo" (van en la sección de <b>información adicional</b>).</td></tr>
+      <tr><td><code>nslookup www.aiit.or.kr bitsy.mit.edu</code></td><td>"Pregúntale a <b>bitsy.mit.edu</b> la IP de www.aiit.or.kr"</td><td>La consulta va <mark>directamente</mark> de tu host a bitsy.mit.edu, saltándose tu DNS local.</td></tr>
+    </table></div>
+
+    <h5>Ejercicios 1–3 · cómo resolverlos</h5>
+    <div class="ex"><div class="tag">Ejercicio 1 · IP de un servidor web en Asia</div>
+<pre class="term"><span class="c">nslookup www.baidu.com</span>        <span class="d">← China (vale cualquiera: www.u-tokyo.ac.jp, www.naver.com…)</span></pre>
+      <p>Por qué funciona: no hay <code>-type</code>, así que pide un registro <b>A</b>, y no hay servidor, así que pregunta a tu DNS local. Es normal que antes del A salga un <b>CNAME</b> (alias → nombre canónico), porque las webs grandes usan CDNs.</p>
+    </div>
+    <div class="ex"><div class="tag">Ejercicio 2 · DNS autoritativos de una universidad europea</div>
+<pre class="term"><span class="c">nslookup -type=NS ox.ac.uk</span>     <span class="d">← Oxford (o urjc.es, uam.es, ethz.ch…)</span></pre>
+      <p>Por qué: un registro <b>NS</b> asocia un <b>dominio</b> con el nombre de su servidor autoritativo. Fíjate en que te dice "Non-authoritative answer": la ha resuelto tu DNS local, que la tenía en caché o la buscó.</p>
+    </div>
+    <div class="ex"><div class="tag">Ejercicio 3 · Preguntar a otros servidores</div>
+<pre class="term"><span class="c">nslookup dns0.ox.ac.uk bitsy.mit.edu</span>        <span class="d">← usa un NS del ejercicio 2</span>
+<span class="c">nslookup dns0.ox.ac.uk neptuno.urjc.es</span>
+<span class="c">nslookup -type=MX gmail.com</span>                  <span class="d">← primero sacas los servidores de correo de Gmail</span>
+<span class="c">nslookup dns0.ox.ac.uk gmail-smtp-in.l.google.com</span></pre>
+      <p>Qué esperar y por qué:</p>
+      <ul>
+        <li>Si un servidor <b>no es autoritativo</b> para ese nombre y tiene la <b>recursión desactivada</b> para gente de fuera, te responderá <code>REFUSED</code> o no te responderá (<i>timed out</i>). Es lo normal hoy: casi ningún servidor es un "resolver abierto" para cualquiera, por seguridad (ataques de amplificación).</li>
+        <li>Un <b>servidor de correo</b> de Gmail <mark>no ejecuta un servidor DNS</mark>, así que lo esperable es un <i>timeout</i>. Que no conteste también es una respuesta válida, siempre que expliques por qué.</li>
+        <li>Para sacar los servidores de correo usas <code>-type=MX</code>, el tipo de registro de los servidores de correo.</li>
+      </ul>
+    </div>
+
+    <h5>2 · ipconfig / ifconfig</h5>
+    <div class="tbl"><table>
+      <tr><th>Comando</th><th>Para qué</th></tr>
+      <tr><td><code>ipconfig /all</code></td><td>Toda tu info TCP/IP: tu IP, máscara, puerta de enlace, <b>servidores DNS</b>, tipo de adaptador, MAC… (en Linux: <code>ifconfig</code> o <code>ip a</code>, y los DNS en <code>/etc/resolv.conf</code>)</td></tr>
+      <tr><td><code>ipconfig /displaydns</code></td><td>Muestra la <b>caché DNS</b> de tu host. Cada entrada lleva el <mark>TTL que le queda, en segundos</mark>.</td></tr>
+      <tr><td><code>ipconfig /flushdns</code></td><td>Borra la caché DNS y recarga las entradas del fichero <code>hosts</code>.</td></tr>
+    </table></div>
+    <div class="exam">¿Por qué hay que hacer <code>/flushdns</code> (y vaciar la caché del navegador) antes de capturar? Si el nombre ya está en caché, el host <b>no manda ninguna consulta DNS</b> y no verás nada en Wireshark.</div>
+
+    <h5>3 · Wireshark · traza 1 (visitar www.ietf.org)</h5>
+    <p>En el laboratorio se usan las trazas ya capturadas (<code>dns-ethereal-trace-1</code> a <code>-4</code>). Filtro útil: <code>dns</code>. En cada paquete, despliega <b>Domain Name System</b>: ahí están <i>Transaction ID</i>, <i>Flags</i>, <i>Questions</i>, <i>Answer RRs</i>, <i>Authority RRs</i>, <i>Additional RRs</i> y las secciones.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Pregunta</th><th>Respuesta</th><th>Por qué</th></tr>
+      <tr><td>4</td><td>¿UDP o TCP?</td><td><b>UDP</b></td><td>DNS es una consulta y una respuesta cortas: abrir una conexión TCP (3 fases) costaría más que el propio intercambio.</td></tr>
+      <tr><td>5</td><td>Puerto destino de la consulta / origen de la respuesta</td><td><b>53 / 53</b></td><td>El servidor DNS escucha en el 53. La respuesta sale de ese mismo puerto hacia el puerto aleatorio (efímero) del cliente.</td></tr>
+      <tr><td>6</td><td>¿A qué IP va la consulta? ¿Es tu DNS local?</td><td>A tu <b>DNS local</b>: <b>sí, coinciden</b> (compruébalo con <code>ipconfig /all</code>)</td><td>El host <mark>siempre pregunta a su DNS local</mark>, que es el que recorre la jerarquía.</td></tr>
+      <tr><td>7</td><td>¿Tipo de consulta? ¿Lleva respuestas?</td><td><b>Tipo A</b>, <i>standard query</i>. <b>Answer RRs: 0</b></td><td>El navegador necesita una IP para abrir el TCP. Una consulta lleva solo la pregunta (el formato es el mismo, pero las secciones de respuesta van vacías).</td></tr>
+      <tr><td>8</td><td>¿Cuántas respuestas? ¿Qué contiene cada una?</td><td>Mira <b>Answer RRs</b>. Cada respuesta lleva: <b>nombre, tipo (A o CNAME), clase IN, TTL, longitud de datos y la dirección</b></td><td>Cada respuesta es un registro de recurso (Nombre, Valor, Tipo, TTL). Si hay un CNAME, primero viene el alias y luego el A con la IP.</td></tr>
+      <tr><td>9</td><td>¿El SYN posterior va a una IP de la respuesta DNS?</td><td><b>Sí</b></td><td>Para eso se hizo la consulta: el navegador abre TCP (SYN) con la IP que le dio el DNS.</td></tr>
+      <tr><td>10</td><td>¿Hace nuevas consultas DNS antes de cada imagen?</td><td><b>No</b></td><td>Las imágenes están en el mismo servidor y la IP ya está en la <b>caché</b>. No hace falta volver a preguntar hasta que caduque el TTL.</td></tr>
+    </table></div>
+
+    <h5>4 · Traza 2 (<code>nslookup www.mit.edu</code>)</h5>
+    <p>Salen <b>tres</b> consultas y respuestas. Se ignoran las dos primeras: son cosas propias de nslookup (por ejemplo, una consulta <b>inversa PTR</b> para averiguar el <i>nombre</i> de tu servidor DNS y mostrarlo arriba). Una aplicación normal no las haría. Hay que fijarse en la <b>última</b>.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Respuesta</th><th>Por qué</th></tr>
+      <tr><td>11</td><td>Destino <b>53</b>, origen de la respuesta <b>53</b></td><td>Igual que antes: el servidor DNS siempre en el 53.</td></tr>
+      <tr><td>12</td><td>Va a tu <b>DNS local por defecto</b>: sí</td><td>No has indicado servidor en el comando.</td></tr>
+      <tr><td>13</td><td><b>Tipo A</b>, sin respuestas</td><td>nslookup sin <code>-type</code> pide A por defecto.</td></tr>
+      <tr><td>14</td><td>Las que indique <b>Answer RRs</b>: el registro A con la IP de www.mit.edu (y un CNAME delante si www es un alias)</td><td>Cada una con nombre, tipo, clase, TTL y dirección.</td></tr>
+    </table></div>
+
+    <h5>5 · Traza 3 (<code>nslookup -type=NS mit.edu</code>)</h5>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Respuesta</th><th>Por qué</th></tr>
+      <tr><td>15</td><td>A tu <b>DNS local por defecto</b>: sí</td><td>Tampoco se indica servidor.</td></tr>
+      <tr><td>16</td><td><b>Tipo NS</b>, sin respuestas</td><td>Lo fija <code>-type=NS</code>.</td></tr>
+      <tr><td>17</td><td>Los nameservers del MIT: <b>bitsy.mit.edu, strawb.mit.edu y w20ns.mit.edu</b>. <mark>Sí</mark>, también da sus IPs</td><td>Las IPs van en la sección <b>Additional records</b> como registros <b>A</b>. El servidor las añade porque es muy probable que las vayas a necesitar, y así te ahorra otra consulta.</td></tr>
+    </table></div>
+
+    <h5>6 · Traza 4 (<code>nslookup www.aiit.or.kr bitsy.mit.edu</code>)</h5>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Respuesta</th><th>Por qué</th></tr>
+      <tr><td>18</td><td>A la IP de <b>bitsy.mit.edu</b>. <mark>No</mark> es tu DNS local</td><td>El segundo argumento de nslookup elige el servidor al que preguntar.</td></tr>
+      <tr><td>19</td><td><b>Tipo A</b>, sin respuestas</td><td>Pregunta por defecto.</td></tr>
+      <tr><td>20</td><td>Una respuesta (o CNAME + A) con la <b>IP de www.aiit.or.kr</b></td><td>bitsy.mit.edu resuelve el nombre y devuelve el registro A.</td></tr>
+    </table></div>
+    <p style="color:var(--muted);font-size:.9rem">Las cifras concretas (IPs, TTL, número de respuestas) compruébalas en tu Wireshark. Lo que te van a preguntar es el razonamiento de la columna "Por qué".</p>
+  </section>
+
+  <section class="s" id="p-seed">
+    <h3><span class="n">EJ</span>Ejercicio práctico Tema 2 · Infraestructura DNS (SEED)</h3>
+    <p>Montas tú mismo una mini-Internet DNS con BIND dentro del emulador de SEED (más de 70 contenedores Docker) y la configuras <mark>de abajo arriba</mark>: primero los servidores de dominio, luego los TLD, la raíz, el DNS local y el cliente, y al final la búsqueda inversa. No hay memoria que entregar: hay una <b>prueba individual de comprensión</b>, así que lo importante es entender <i>por qué</i> se hace cada paso.</p>
+
+    <div class="layers">
+      <div class="layer" style="--k:5"><b>Cliente</b><span>Máquinas de AS-155 → preguntan a su DNS local (<code>/etc/resolv.conf</code>)</span><span class="u">tarea 5</span></div>
+      <div class="layer" style="--k:4"><b>DNS local</b><span>Global_DNS-1 <code>10.153.0.53</code> · Global_DNS-2 <code>10.163.0.53</code> · <b>recursion yes</b></span><span class="u">tarea 4</span></div>
+      <div class="layer" style="--k:3"><b>Raíz</b><span>Root-A <code>10.150.0.72</code> · Root-B <code>10.160.0.72</code></span><span class="u">tarea 3</span></div>
+      <div class="layer" style="--k:2"><b>TLD</b><span>COM-A <code>10.151.0.72</code> (master) · COM-B <code>10.161.0.72</code> (slave) · EDU <code>10.152.0.71</code></span><span class="u">tarea 2</span></div>
+      <div class="layer" style="--k:1"><b>Dominio</b><span>Example <code>10.154.0.71</code> (example.com) · AAAAA <code>10.162.0.72</code> (apellido2026.edu)</span><span class="u">tarea 1</span></div>
+    </div>
+    <div class="exam">¿Por qué de abajo arriba? Cada nivel solo sabe <b>delegar</b> en el de debajo: la raíz apunta a los TLD y el TLD apunta a tu servidor. Si configuras la raíz primero, apuntaría a servidores que todavía no responden.</div>
+
+    <h5>Paso 0 · Entorno (estrella 0)</h5>
+<pre class="term"><span class="c">dcbuild</span>  <span class="d"># docker-compose build (la 1ª vez tarda: +70 contenedores)</span>
+<span class="c">dcup</span>     <span class="d"># docker-compose up (quedan en segundo plano)</span>
+<span class="c">dockps | grep DNS</span>          <span class="d"># lista los servidores DNS con su IP en el nombre</span>
+<span class="c">docksh cfab</span>                <span class="d"># shell en el contenedor (bastan los primeros caracteres del ID)</span>
+<span class="c">st Example</span>                 <span class="d"># cambia el título de la ventana (set_title)</span>
+
+<span class="c">./getzone.sh Example example.com.</span>   <span class="d"># contenedor → anfitrión  (crea Example_example.com.)</span>
+<span class="c">./sendzone.sh Example example.com.</span>  <span class="d"># anfitrión → contenedor + service named restart</span></pre>
+    <ul>
+      <li><b>¿Por qué getzone/sendzone?</b> Si editas dentro del contenedor, <mark>los cambios se pierden cuando el contenedor se para y se elimina</mark>. Editas en el anfitrión y lo mandas de vuelta. Por dentro usan <code>docker ps | grep palabra_clave</code> para encontrar el ID y <code>docker cp</code> para copiar. sendzone además reinicia BIND.</li>
+      <li>Los ficheros de zona están en <code>/etc/bind/zones/</code>. Ojo: getzone/sendzone solo copian de ahí. Para <code>named.conf.zones</code> (en <code>/etc/bind/</code>) usa <code>docker cp</code> a mano o edítalo dentro.</li>
+      <li><b>Mapa</b>: <code>http://localhost:8080/map.html</code>. Filtro con sintaxis de tcpdump (por ejemplo, <code>udp and dst port 53</code>), con <b>Record/Replay</b> para verlo despacio.</li>
+    </ul>
+
+    <h5>Tarea 1.A · Servidor de example.com (estrella 1.A)</h5>
+    <p><b>Paso 1.</b> Decirle a BIND que aloja la zona, en <code>/etc/bind/named.conf.zones</code>:</p>
+<pre class="term">zone <span class="s">"example.com."</span> {
+    type <span class="c">master</span>;                         <span class="d">← es el servidor principal de la zona</span>
+    allow-update { any; };
+    file <span class="s">"/etc/bind/zones/example.com."</span>;  <span class="d">← el fichero de zona (con punto final)</span>
+};</pre>
+    <p><b>Paso 2.</b> Fichero de zona con al menos 4 registros A:</p>
+<pre class="term">$TTL 300                      <span class="d">← TTL por defecto: 300 s en caché</span>
+$ORIGIN example.com.          <span class="d">← lo que no acabe en "." se completa con esto</span>
+@ SOA ns1.example.com. admin.example.com. <span class="s">1635647623</span> 900 900 1800 60
+<span class="d">;     master autoritativo   email (admin@…)  serie↑  refresh retry expire TTL-caché-neg</span>
+
+@                  NS   ns1.example.com.   <span class="d">← @ = example.com.</span>
+ns1.example.com.   A    10.154.0.71
+www                A    10.154.0.72        <span class="d">← www.example.com.</span>
+abc                A    10.154.0.73
+mail               A    10.154.0.74
+*                  A    1.2.3.6            <span class="d">← comodín: cualquier otro nombre</span></pre>
+    <div class="tbl"><table>
+      <tr><th>Concepto</th><th>Qué es y por qué importa</th></tr>
+      <tr><td><b>SOA</b></td><td><i>Start of Authority</i>: es obligatorio. Lleva el <b>master</b> autoritativo, el <b>email</b> del responsable (la @ se escribe como punto: <code>admin.example.com.</code>) y los tiempos: <b>serie</b>, refresco del slave, reintento del slave, expiración del slave y tiempo máximo en caché.</td></tr>
+      <tr><td><b>Número de serie</b></td><td><mark>Si cambias la zona, súbelo.</mark> Los slaves comparan la serie para saber si tienen que sincronizarse. Si no lo subes, el cambio no se propaga.</td></tr>
+      <tr><td><b>Punto final</b></td><td><code>ns1.example.com.</code> es un nombre <b>completo</b> (FQDN). <code>www</code>, sin punto, es <b>relativo</b> a <code>$ORIGIN</code> → <code>www.example.com.</code>. Error típico: escribir <code>ns1.example.com</code> sin punto, que se convierte en <code>ns1.example.com.example.com.</code></td></tr>
+      <tr><td><b>@</b></td><td>Abreviatura del propio origen (<code>example.com.</code>).</td></tr>
+      <tr><td><b>Comodín *</b></td><td>Responde a cualquier nombre que no tenga registro propio. Por eso <code>xyz.example.com</code> devuelve <code>1.2.3.6</code>.</td></tr>
+    </table></div>
+    <p><b>Paso 3.</b> <code>service named restart</code> (lo hace sendzone). Si hay errores de sintaxis, BIND no arranca. Si la configuración está bien y aun así falla, reinicia los contenedores.</p>
+    <p><b>Paso 4.</b> Probar <mark>preguntándole directamente</mark>, porque la cadena raíz → TLD todavía no existe:</p>
+<pre class="term"><span class="c">dig @10.154.0.71 www.example.com</span>
+<span class="c">dig @10.154.0.71 xyz.example.com</span>
+;; ANSWER SECTION:
+xyz.example.com.    300   IN   A   <span class="s">1.2.3.6</span>      <span class="d">← sale del comodín · TTL 300 del $TTL</span></pre>
+
+    <h5>Tarea 1.B · Tu dominio apellido2026.edu (estrella 1.B)</h5>
+    <p>Exactamente lo mismo, en el contenedor <b>AAAAA</b> (<code>10.162.0.72</code>), con tu primer apellido sin tildes ni eñes y el año actual (por ejemplo, Núñez → <code>nunez2026.edu</code>).</p>
+<pre class="term"><span class="d"># named.conf.zones del contenedor AAAAA</span>
+zone <span class="s">"nunez2026.edu."</span> { type master; file <span class="s">"/etc/bind/zones/nunez2026.edu."</span>; };
+
+<span class="d"># zona</span>
+$TTL 300
+$ORIGIN nunez2026.edu.
+@  SOA ns1.nunez2026.edu. admin.nunez2026.edu. 2026102601 900 900 1800 60
+@                    NS  ns1.nunez2026.edu.
+ns1.nunez2026.edu.   A   10.162.0.72
+www                  A   10.162.0.80
+
+<span class="c">dig @10.162.0.72 www.nunez2026.edu</span></pre>
+
+    <h5>Tarea 2 · Registrar los dominios en los TLD (estrella 2)</h5>
+    <p>Si tu dominio no está en su TLD, <mark>nadie puede encontrarlo</mark>. Por cada dominio se añaden <b>dos registros</b> en la zona del TLD:</p>
+<pre class="term"><span class="d"># zona com. del master COM-A (10.151.0.72). El slave COM-B se sincroniza solo</span>
+example.com.        NS   ns1.example.com.     <span class="d">← quién es el autoritativo de example.com</span>
+ns1.example.com.    A    10.154.0.71          <span class="d">← su IP (registro "glue")</span>
+
+<span class="d"># zona edu. del servidor EDU (10.152.0.71)</span>
+nunez2026.edu.      NS   ns1.nunez2026.edu.
+ns1.nunez2026.edu.  A    10.162.0.72</pre>
+    <div class="exam"><b>¿Por qué el registro A además del NS?</b> El NS dice que el servidor se llama <code>ns1.example.com</code>, pero para saber la IP de ese nombre habría que preguntar… a ns1.example.com. Es un círculo. El A en el TLD (el <b>glue record</b>) lo rompe. Es el mismo caso que vimos en teoría: NS + A en el TLD .com al registrar "Network Utopia".</div>
+    <ul>
+      <li><b>Master y slave</b>: COM-A es <code>type master; allow-transfer { any; }</code> y COM-B es <code>type slave; masters { 10.151.0.72; }</code>. Solo editas el master, <b>subes la serie</b>, y el slave copia la zona (transferencia de zona).</li>
+      <li>Sube la serie y reinicia.</li>
+    </ul>
+<pre class="term"><span class="c">dig @10.151.0.72 www.example.com</span>     <span class="d"># COM-A</span>
+<span class="c">dig @10.161.0.72 www.example.com</span>     <span class="d"># COM-B (comprueba que el slave se ha sincronizado)</span>
+<span class="c">dig @10.152.0.71 www.nunez2026.edu</span>   <span class="d"># EDU</span></pre>
+    <div class="exam"><b>¿Por qué el TLD no te da la IP de www?</b> Los TLD tienen <code>recursion no;</code> en <code>named.conf.options</code>. Solo dicen lo que saben: devuelven una <b>referencia</b> (ANSWER vacía, el <b>NS</b> en AUTHORITY y el <b>A del glue</b> en ADDITIONAL). Es la consulta <b>iterativa</b> de teoría: "no lo sé, pregúntale a este".</div>
+
+    <h5>Tarea 3 · Servidores raíz (estrella 3)</h5>
+    <p>Todos los TLD tienen que estar registrados en la raíz. En el mundo real son 13 servidores sincronizados con un fichero que mantiene <b>IANA</b>. Aquí son dos, y los sincronizas <mark>a mano poniendo el mismo contenido</mark> en las dos zonas.</p>
+<pre class="term"><span class="c">./getzone.sh Root-A root</span>   <span class="d"># → Root-A_root</span>
+<span class="c">./getzone.sh Root-B root</span>   <span class="d"># → Root-B_root</span>
+
+<span class="d"># añadir en AMBOS (NS + A por cada TLD)</span>
+com.       NS   ns1.com.
+com.       NS   ns2.com.
+ns1.com.   A    10.151.0.72
+ns2.com.   A    10.161.0.72
+edu.       NS   ns1.edu.
+ns1.edu.   A    10.152.0.71
+
+<span class="c">./sendzone.sh Root-A root</span>  ;  <span class="c">./sendzone.sh Root-B root</span>
+
+<span class="c">dig @10.150.0.72 cualquiera.com</span>   <span class="d"># referencia a los servidores com</span>
+<span class="c">dig @10.150.0.72 cualquiera.edu</span>
+<span class="c">dig @10.150.0.72 com</span>
+<span class="c">dig @10.150.0.72 edu</span></pre>
+    <p style="color:var(--muted);font-size:.9rem">Los nombres <code>ns1.com.</code> y <code>ns2.com.</code> son los que usa el propio enunciado en la zona in-addr.arpa. Para el de .edu, comprueba qué nombre de NS tiene la zona del servidor EDU (<code>./getzone.sh EDU edu.</code>) y usa ese.</p>
+
+    <h5>Tarea 4 · DNS local o resolver (estrella 4)</h5>
+<pre class="term">options { <span class="s">recursion yes</span>; ... };          <span class="d">← al contrario que raíz, TLD y dominios</span>
+
+zone "." { type <span class="c">hint</span>; file "/usr/share/dns/root.hints"; };
+
+<span class="d"># root.hints del emulador</span>
+.      NS  ns1.
+.      NS  ns2.
+ns1.   A   10.150.0.72
+ns2.   A   10.160.0.72</pre>
+    <ul>
+      <li>El DNS local es el que hace <mark>todo el trabajo</mark> por el cliente, así que necesita la recursión activada. No hace falta que esté en tu red: 8.8.8.8 de Google es un DNS "local" público.</li>
+      <li>Si no tiene la respuesta en caché, empieza el proceso iterativo <b>por la raíz</b>, así que necesita sus IPs. Para eso está el fichero <b>hints</b> ("pista").</li>
+    </ul>
+    <div class="ex"><div class="tag">Experimento: estropear root.hints</div>
+      <p>Cambia las IPs (por ejemplo, de 72 a 75) y ejecuta <code>dig @10.153.0.53 example.com</code> y <code>dig @10.163.0.53 example.com</code>.</p>
+      <div class="sol">Resultado esperado: la resolución <b>falla</b> (SERVFAIL o tiempo de espera), porque el resolver no puede empezar la iteración: pregunta a una "raíz" que no existe<br>Si ya tenía la respuesta en <b>caché</b>, puede seguir respondiendo bien hasta que caduque el TTL. Reinicia named para vaciarla y ver el fallo<br><b>Vuelve a poner las IPs correctas</b> antes de seguir</div>
+    </div>
+
+    <h5>Tarea 5 · Configurar el cliente (estrella 5)</h5>
+<pre class="term"><span class="c">dockps | grep 155</span>          <span class="d"># máquinas de AS-155 (las únicas sin DNS configurado)</span>
+<span class="c">docksh &lt;id&gt;</span>
+<span class="d"># /etc/resolv.conf</span>
+nameserver 10.153.0.53     <span class="d">← primario (el primero de la lista)</span>
+nameserver 10.163.0.53     <span class="d">← de reserva si el primero falla</span>
+
+<span class="c">dig www.example.com</span>          <span class="d"># ahora SIN @ → usa el resolver del sistema</span>
+<span class="c">dig nunez2026.edu</span></pre>
+    <p>Por qué: las aplicaciones no eligen el DNS, <mark>usan el que tiene configurado el sistema operativo</mark>, que está en <code>/etc/resolv.conf</code>. En el mapa, filtra <code>udp and dst port 53</code> y graba con Record: verás <b>cliente → DNS local</b> (recursiva) y después <b>DNS local → raíz → TLD → dominio</b> (iterativas), justo como en teoría.</p>
+
+    <h5>Tarea 6 · Búsqueda inversa (estrella 6)</h5>
+    <p>De IP a nombre. Para <code>212.128.240.50</code> (la web de la URJC), el resolver construye el nombre "falso" <code>50.240.128.212.in-addr.arpa</code> y lo resuelve de forma iterativa como siempre: raíz → <code>in-addr.arpa</code> → <code>212.in-addr.arpa</code> → <code>128.212.in-addr.arpa</code> (que es el mismo servidor de urjc.es).</p>
+    <div class="exam"><b>¿Por qué al revés?</b> En DNS lo <b>general va a la derecha</b> (www.urjc<b>.es</b>), pero en una IP lo general va a la <b>izquierda</b> (<b>212</b>.128…). Dando la vuelta a la IP, la jerarquía DNS encaja: primero se delega el 212, luego el 128, etc.</div>
+    <p><b>Paso 1 · Raíz</b> (en las dos zonas <code>root</code>): delegar <code>in-addr.arpa</code> en los servidores com:</p>
+<pre class="term">in-addr.arpa.   NS   ns1.com.
+in-addr.arpa.   NS   ns2.com.        <span class="d">(las A de ns1.com/ns2.com ya están de la tarea 3)</span></pre>
+    <p><b>Paso 2 · Servidor in-addr.arpa</b> alojado en COM-A (<mark>un servidor puede alojar varias zonas</mark>). En <code>named.conf.zones</code>:</p>
+<pre class="term">zone "in-addr.arpa." { type master; notify yes; allow-transfer { any; };
+                       allow-update { any; }; file "/etc/bind/zones/in-addr.arpa."; };
+
+<span class="d"># zona in-addr.arpa. (huecos del enunciado rellenados)</span>
+$TTL 300
+$ORIGIN in-addr.arpa.
+@  SOA ns1.com. admin.com. 1565237345 900 900 1800 60
+@  NS  ns1.com.
+@  NS  ns2.com.
+ns1.com. A 10.151.0.72
+ns2.com. A 10.161.0.72
+154.10.in-addr.arpa.   NS   <span class="s">ns1.example.com.</span>    <span class="d">← quién lleva la subzona 10.154.x.x</span>
+<span class="s">ns1.example.com.</span>       A    <span class="s">10.154.0.71</span>         <span class="d">← su IP (glue)</span></pre>
+    <ul>
+      <li>Se delega directamente la subzona <code>154.10</code>, sin pasar por <code>10.in-addr.arpa</code>, para simplificar.</li>
+      <li>Ojo: la raíz anuncia también <code>ns2.com.</code> (COM-B). Si COM-B no tiene la zona in-addr.arpa, las consultas que le lleguen fallarán. Lo más seguro es añadirla en COM-B como slave (<code>type slave; masters { 10.151.0.72; };</code>) o anunciar solo <code>ns1.com.</code>.</li>
+    </ul>
+    <p><b>Paso 3 · Servidor 154.10.in-addr.arpa</b>, en el mismo contenedor que example.com:</p>
+<pre class="term">zone "154.10.in-addr.arpa." { type master; file "/etc/bind/zones/154.10.in-addr.arpa."; };
+
+$TTL 300
+$ORIGIN 154.10.in-addr.arpa.
+@ SOA ns1.example.com. admin.example.com. 1635647622 900 900 1800 60
+@                  NS  ns1.example.com.
+ns1.example.com.   A   10.154.0.71
+71.0   IN  <span class="c">PTR</span>  ns1.example.com.     <span class="d">← 71.0 + origen = 71.0.154.10.in-addr.arpa = 10.154.0.71</span>
+72.0   IN  <span class="c">PTR</span>  www.example.com.
+73.0   IN  <span class="c">PTR</span>  abc.example.com.</pre>
+    <p>El registro <b>PTR</b> es el que va de nombre inverso a nombre de host. El nombre <code>71.0</code> es relativo al origen: los dos últimos bytes de la IP, al revés.</p>
+<pre class="term"><span class="c">service named restart</span>       <span class="d"># en los servidores tocados</span>
+<span class="c">dig -x 10.154.0.71</span>          <span class="d"># -x hace la inversa: construye 71.0.154.10.in-addr.arpa y pide un PTR</span>
+<span class="c">dig -x 10.154.0.72</span>          <span class="d"># → www.example.com.</span>
+<span class="c">dig -x 10.154.0.73</span>          <span class="d"># → abc.example.com.</span></pre>
+
+    <h5>Preguntas típicas de la prueba de comprensión</h5>
+    <div class="cols">
+      <div class="box"><h6>¿Por qué los TLD y la raíz tienen recursion no?</h6><p>Para no cargar con el trabajo de todos: solo delegan (consultas iterativas). La recursión la hace el DNS local.</p></div>
+      <div class="box"><h6>¿Qué pasa si no subo la serie?</h6><p>El slave cree que su copia está al día y no se sincroniza.</p></div>
+      <div class="box"><h6>¿Qué es un glue record?</h6><p>El registro A de un servidor de nombres que está dentro del dominio que delega. Evita el círculo.</p></div>
+      <div class="box"><h6>¿Para qué sirve root.hints?</h6><p>Para que el resolver sepa las IPs de la raíz y pueda empezar la iteración.</p></div>
+      <div class="box"><h6>dig con @ vs sin @</h6><p>Con @ eliges el servidor. Sin @ usa el primer <code>nameserver</code> de <code>/etc/resolv.conf</code>.</p></div>
+      <div class="box"><h6>¿Qué registro hace la inversa?</h6><p>PTR, bajo <code>in-addr.arpa</code>, con la IP escrita al revés.</p></div>
+    </div>
+  </section>
+
+<section class="s" id="chuleta">
+    <h3>Chuleta de números y fórmulas</h3>
+    <div class="cols">
+      <div class="box"><h6>Puertos</h6><ul><li>HTTP <code>80</code> (TCP)</li><li>FTP control <code>21</code>, datos <code>20</code> (modo activo)</li><li>SMTP <code>25</code></li><li>DNS <code>53</code> (UDP)</li></ul></div>
+      <div class="box"><h6>Retardos</h6><ul><li>d<sub>trans</sub> = L/R</li><li>d<sub>prop</sub> = s/v, v ≈ 2·10⁸ m/s</li><li>Intensidad = La/R (&gt;1 → ∞)</li><li>N enlaces: N·L/R</li></ul></div>
+      <div class="box"><h6>HTTP (N objetos)</h6><ul><li>No persistente: N·2RTT</li><li>Persistente: RTT + N·RTT</li><li>k paralelas: RTT + (N/k)·RTT</li></ul></div>
+      <div class="box"><h6>P2P</h6><ul><li>C-S: max{NF/u<sub>s</sub>, F/d<sub>min</sub>}</li><li>P2P: max{F/u<sub>s</sub>, F/d<sub>min</sub>, NF/(u<sub>s</sub>+Σu<sub>i</sub>)}</li><li>Chunks 256 KB · top 4 · 10 s · 30 s</li></ul></div>
+      <div class="box"><h6>Con / sin estado</h6><ul><li>Sin estado: HTTP, POP3 (entre sesiones)</li><li>Con estado: FTP, IMAP</li><li>Cookies = estado sobre HTTP</li></ul></div>
+      <div class="box"><h6>Unidades por capa</h6><ul><li>Aplicación: mensaje</li><li>Transporte: segmento</li><li>Red: datagrama</li><li>Enlace: trama</li></ul></div>
+    </div>
+  </section>
+<section class="s" id="videos">
+    <h3>Vídeos oficiales del profe</h3>
+    <p>Todos los vídeos de los temas 1 y 2 del canal de la asignatura. Lo que aportan está en los recuadros de color de cada sección.</p>
+    <div class="cols">
+      <div class="box"><h6>Tema 1</h6><ul>
+        <li><a href="https://www.youtube.com/watch?v=sgqaxE_SCM4">Internet</a></li>
+        <li><a href="https://www.youtube.com/watch?v=OSrMxYjAmL8">Frontera de red</a></li>
+        <li><a href="https://www.youtube.com/watch?v=fszi0Ds_VoI">CC vs CP</a></li>
+        <li><a href="https://www.youtube.com/watch?v=8nyK24aeNt8">Estructura de Internet</a></li>
+        <li><a href="https://www.youtube.com/watch?v=LCV-sf359lo">Retardos</a></li>
+        <li><a href="https://www.youtube.com/watch?v=eMqxJ3VjXlg">Capas</a></li>
+      </ul></div>
+      <div class="box"><h6>Tema 2</h6><ul>
+        <li><a href="https://www.youtube.com/watch?v=HVWjeP1cQrM">Arquitecturas de red</a></li>
+        <li><a href="https://www.youtube.com/watch?v=4YCqius0CiQ">Procesos, sockets y transporte</a></li>
+        <li><a href="https://www.youtube.com/watch?v=m70H0wC6JRQ">HTTP (parte 1)</a> · <a href="https://www.youtube.com/watch?v=YcRfqNhSA5M">HTTP (parte 2)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=svzqZrzZP-I">Cookies y proxies</a></li>
+        <li><a href="https://www.youtube.com/watch?v=WK7B7d1Zne4">FTP</a> · <a href="https://www.youtube.com/watch?v=cCnaDwsLQ58">Email</a> · <a href="https://www.youtube.com/watch?v=DxeYtI9tMdw">DNS</a></li>
+        <li><a href="https://www.youtube.com/watch?v=v20amqH9mqs">Sockets UDP</a> · <a href="https://www.youtube.com/watch?v=0i3hmXEkLRU">Sockets TCP</a></li>
+      </ul></div>
+      <div class="box"><h6>Ejercicios resueltos</h6><ul>
+        <li><a href="https://www.youtube.com/watch?v=9drPhhS9euA">Examen mayo 2015 · Ej. 11 (retardos)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=TR9wGQnjmDU">Retardos Nuevo 1</a></li>
+        <li><a href="https://www.youtube.com/watch?v=2qkMbgMS8ME">Examen mayo 2015 · Test</a> (preguntas 2 y 10)</li>
+        <li><a href="https://www.youtube.com/watch?v=RylM38hbY6w">Solución ejercicio 2b HTTP</a> (sin subtítulos, no incluido)</li>
+      </ul></div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">El Tema 2 no tiene vídeo de P2P, así que esa parte sale solo de las diapositivas.</p>
+  </section>
+</div>
+
+<script>
+const TOPICS=[
+ {id:"internet",g:1,n:"1.1",t:"¿Qué es Internet?"},
+ {id:"frontera",g:1,n:"1.2",t:"Frontera y acceso"},
+ {id:"nucleo",g:1,n:"1.3",t:"Conmutación CC vs CP"},
+ {id:"isps",g:1,n:"1.3",t:"Jerarquía de ISPs"},
+ {id:"retardos",g:1,n:"1.4",t:"Retardos y pérdidas"},
+ {id:"throughput",g:1,n:"1.4",t:"Throughput"},
+ {id:"capas",g:1,n:"1.5",t:"Capas y encapsulación"},
+ {id:"principios",g:2,n:"2.1",t:"Principios de aplicaciones"},
+ {id:"http",g:2,n:"2.2",t:"HTTP"},
+ {id:"cookies",g:2,n:"2.2",t:"Cookies y cachés"},
+ {id:"ftp",g:2,n:"2.3",t:"FTP"},
+ {id:"correo",g:2,n:"2.4",t:"SMTP, POP3, IMAP"},
+ {id:"dns",g:2,n:"2.5",t:"DNS"},
+ {id:"p2p",g:2,n:"2.6",t:"P2P, BitTorrent, DHT"},
+ {id:"sockets",g:2,n:"2.7",t:"Sockets UDP y TCP"},
+ {id:"p-dns",g:3,n:"P3",t:"Práctica 3 · nslookup y Wireshark"},
+ {id:"p-seed",g:3,n:"EJ",t:"Ejercicio · Infraestructura DNS"},
+ {id:"chuleta",g:4,n:"★",t:"Chuleta de fórmulas"},
+ {id:"videos",g:4,n:"▶",t:"Vídeos del profe"},
+];
+const GROUPS={1:{name:"Tema 1 · Introducción",c:"var(--t1)"},2:{name:"Tema 2 · Aplicación",c:"var(--t2)"},3:{name:"Prácticas",c:"var(--t3)"},4:{name:"Repaso",c:"var(--warn)"}};
+const STUDY=TOPICS.filter(t=>t.g<=3);
+
+const FC=[
+ [1,"¿Qué define un protocolo?","El formato y el orden de los mensajes entre entidades, y las acciones que se toman al enviar o recibir un mensaje."],
+ [1,"¿DSL es dedicado o compartido? ¿Y el cable HFC?","DSL: línea dedicada hasta la central (su velocidad depende de la distancia). Cable: compartido entre muchas casas."],
+ [1,"¿Qué es la multiplexación estadística?","En conmutación de paquetes, el enlace se comparte bajo demanda, sin patrón fijo ni reserva de recursos."],
+ [1,"Fichero de 640.000 bits, CC con 1,536 Mbps, TDM 24 slots, 500 ms de establecimiento.","64 kbps por circuito → 10 s + 0,5 s = 10,5 s."],
+ [1,"¿Por qué CP admite 35 usuarios donde CC admite 10?","Cada usuario solo está activo el 10 % del tiempo: la probabilidad de más de 10 activos a la vez es ≈ 0,0004."],
+ [1,"Los 4 retardos nodales","Procesamiento + cola + transmisión (L/R) + propagación (s/v)."],
+ [1,"Transmisión vs propagación","Transmisión: meter los bits en el enlace, depende de L y R. Propagación: el viaje por el medio, depende de la distancia y la velocidad del medio."],
+ [1,"¿Qué pasa si La/R > 1?","Llega más trabajo del que se puede atender: el retardo de cola tiende a infinito y se pierden paquetes."],
+ [1,"Throughput de dos enlaces en serie Rs y Rc","min{Rs, Rc}: el cuello de botella."],
+ [1,"Capas de Internet y su unidad de datos","Aplicación (mensaje), transporte (segmento), red (datagrama), enlace (trama), física (bits)."],
+ [1,"¿Qué dos capas tiene OSI que Internet no tiene?","Presentación y sesión. En Internet esas funciones se hacen en la capa de aplicación."],
+ [1,"¿Hasta qué capa llegan un switch y un router?","Switch: enlace (capa 2). Router: red (capa 3)."],
+ [1,"ISPs de nivel 1","Troncales internacionales que se interconectan entre sí como iguales (peering). Los de nivel 2 les pagan tránsito."],
+ [1,"¿Los ISPs de nivel 3 se conectan entre sí?","No. Solo con sus proveedores de nivel superior."],
+ [1,"¿Quién propuso la conmutación de paquetes?","Kleinrock y Baran, en los años 60."],
+ [1,"¿Cómo se consigue comportamiento de circuito sobre Internet?","Con protocolos como MPLS, que crean circuitos virtuales sobre la red de paquetes."],
+ [1,"Tres formas de multiplexar en CC","En tiempo (TDM), en frecuencia (FDM) y por código."],
+ [1,"Fibra monomodo vs multimodo","Monomodo: equipos más caros pero más distancia. Multimodo: más barata, menos distancia."],
+ [1,"¿Por qué se trenza el par de cobre?","Para reducir las interferencias eléctricas."],
+ [1,"Ej. 11 mayo 2015: 5 paquetes de 20 Mbit, enlaces 20/10/10/1 Mbps de 2 km. ¿Primer bit en destino?","1 + 2 + 2 s + 1 µs + 4·10 µs = 5 s + 41 µs."],
+ [1,"Mismo ejercicio: ¿fichero completo?","25 s + 40 µs (primer paquete) + 4·20 s (enlace más lento) = 105 s + 40 µs."],
+ [1,"¿Qué acceso elegir si tus vecinos navegan a la vez que tú?","FTTH (no compartido, la distancia no influye). DSL también es dedicado. HFC es el peor, porque es compartido."],
+ [1,"¿Qué protocolo usa una consulta DNS al router?","UDP sobre IP."],
+ [1,"¿Hasta qué capa desencapsula un router?","Hasta la capa de red, para decidir por qué salida reenviar."],
+ [2,"3 arquitecturas de aplicación","Cliente-servidor, P2P pura e híbrida (p. ej. Skype o mensajería)."],
+ [2,"¿Qué garantiza TCP y qué no?","Sí: conexión, fiabilidad, control de flujo y de congestión. No: temporización, tasa mínima ni seguridad."],
+ [2,"¿Por qué HTTP es sin estado?","El servidor no guarda información de peticiones anteriores. Los protocolos con estado son complejos y se vuelven inconsistentes si alguien se cae."],
+ [2,"Tiempo de N objetos con HTTP no persistente vs persistente","No persistente: N·2RTT. Persistente: RTT + N·RTT."],
+ [2,"¿Diferencia entre GET y HEAD?","HEAD devuelve solo las cabeceras, sin el objeto (se usa para depurar)."],
+ [2,"Código 301 vs 304","301: movido permanentemente (nueva URL en Location). 304: Not Modified, respuesta al GET condicional."],
+ [2,"¿Qué es el bloqueo HOL?","Head-Of-Line: una respuesta lenta bloquea a las que van detrás en la misma conexión. HTTP/2 lo mitiga con streams multiplexados."],
+ [2,"4 componentes de las cookies","Cabecera Set-cookie en la respuesta, cabecera Cookie en la petición, fichero en el navegador y base de datos en el servidor."],
+ [2,"Ventaja de la caché frente a ampliar el enlace","Consigue un retardo parecido (≈1,2 s frente a ≈2 s) siendo mucho más barata."],
+ [2,"¿Por qué FTP es fuera de banda?","Usa una conexión de control (puerto 21) separada de la de datos (puerto 20)."],
+ [2,"FTP activo (PORT) vs pasivo (PASV)","Activo: el servidor abre la conexión de datos desde su puerto 20 al puerto (>1024) que le indicó el cliente, lo que da problemas de cortafuegos. Pasivo: el servidor indica un puerto suyo y es el cliente quien conecta, sin problema de seguridad."],
+ [2,"¿Qué se usa hoy en lugar de FTP?","SFTP, que cifra todo el tráfico entre cliente y servidor."],
+ [2,"Tipos de cookies y cuál es la más polémica","De sesión, de personalización y de seguimiento. Las de seguimiento son las más polémicas; la directiva europea exige consentimiento explícito."],
+ [2,"¿Caché web = caché del navegador?","No. El proxy es un servidor intermedio aparte que comparten muchos clientes; hace de servidor para el navegador y de cliente para los servidores web."],
+ [2,"¿Qué pasa en SMTP si el servidor de destino está caído?","El mensaje se queda en el servidor de origen, que lo reintenta; si al cabo de un tiempo no lo consigue, avisa al usuario."],
+ [2,"¿Qué significa el TTL de un registro DNS?","Cuánto tiempo se puede guardar ese registro en la caché."],
+ [2,"¿Qué tipo de consulta manda el host al DNS local?","Recursiva. El DNS local hace después consultas iterativas a raíz, TLD y autoritativo."],
+ [2,"Push vs pull en correo","SMTP es push (el emisor empuja). HTTP es pull (el cliente pide)."],
+ [2,"POP3 vs IMAP","POP3: descarga y sin estado entre sesiones. IMAP: deja los mensajes en el servidor, carpetas, con estado."],
+ [2,"¿Por qué DNS no es centralizado?","Punto único de fallo, mucho tráfico, distancia, mantenimiento: no escala."],
+ [2,"Consulta iterativa vs recursiva","Iterativa: cada servidor dice a quién preguntar. Recursiva: cada servidor pregunta por ti (más carga, desaconsejada)."],
+ [2,"Registros A, NS, CNAME y MX","A: host → IP. NS: dominio → su DNS autoritativo. CNAME: alias → nombre canónico. MX: alias → servidor de correo."],
+ [2,"DHT con pares 1,3,4,5,8,10,12,14: ¿quién guarda la clave 13? ¿y la 15?","La 13 va al 14. La 15 va al 1 (se da la vuelta)."],
+ [2,"Tit-for-tat en BitTorrent","Envía a los 4 que más rápido le envían (reevalúa cada 10 s) y cada 30 s desbloquea uno al azar (optimistic unchoke)."],
+ [2,"¿Qué chunk pide primero un par de BitTorrent?","El más raro entre sus vecinos (rarest first)."],
+ [2,"Sockets en un servidor TCP","Dos tipos: ServerSocket (acogida) y el Socket que devuelve accept() para cada cliente."],
+ [2,"Principal problema de un servidor en cliente-servidor","El escalado según la demanda."],
+ [2,"Tres problemas de P2P","Orientación de los ISPs (redes asimétricas), seguridad e incentivos."],
+ [2,"¿Qué es la arquitectura cloud?","Cliente-servidor con el servidor distribuido en la nube."],
+ [2,"6 objetos: no persistente con 3 paralelas vs persistente con pipelining","6 RTT frente a 3 RTT."],
+ [2,"¿Por qué los navegadores desactivan el pipelining?","Da problemas de estabilidad: unos objetos bloquean a otros (HOL) y es difícil implementarlo bien."],
+ [2,"¿Cuántas conexiones paralelas abre un navegador con un servidor?","Hasta 6."],
+ [2,"¿Qué es QUIC?","Protocolo de Google que evita TCP y usa UDP con cifrado, fiabilidad y control de congestión ligeros. Ofrece lo mismo que TCP + TLS."],
+ [2,"¿Qué es domain sharding?","Poner distintos nombres de dominio a los recursos para engañar al navegador y que abra más conexiones."],
+ [2,"¿Por qué existe UDP si no garantiza nada?","Da control absoluto de cuándo se envían los datos y es muy ligero. Ideal si no importa perder algún paquete."],
+ [2,"¿Qué identifica a un proceso en la red?","La IP del host más el número de puerto."],
+ [2,"¿Un servidor UDP atiende varias peticiones a la vez?","Según el profe, no: atiende una cada vez y tendría que encolar las demás."],
+ [2,"¿Qué hace receive() en UDP?","Bloquea hasta que llega un paquete."],
+ [3,"¿Por qué hay que hacer ipconfig /flushdns antes de capturar?","Si el nombre está en caché, el host no manda ninguna consulta DNS y no verías nada en Wireshark."],
+ [3,"¿Qué significa 'Non-authoritative answer' en nslookup?","Que la respuesta viene de la caché de un servidor (tu DNS local), no de un servidor autoritativo del dominio."],
+ [3,"¿Dónde van las IPs de los nameservers en una respuesta NS?","En la sección Additional records, como registros A. Te ahorran otra consulta."],
+ [3,"¿Por qué nslookup genera consultas extra al principio?","Son propias de nslookup (por ejemplo, un PTR para saber el nombre de tu servidor DNS). Se ignoran."],
+ [3,"¿Qué es el registro SOA?","Start of Authority: master autoritativo, email del responsable y tiempos (serie, refresco, reintento, expiración, caché)."],
+ [3,"¿Para qué se sube el número de serie de una zona?","Para que los slaves detecten el cambio y se sincronicen."],
+ [3,"¿Qué es un glue record?","El registro A con la IP de un nameserver que está dentro del dominio que delega. Rompe la dependencia circular."],
+ [3,"¿Qué diferencia hay entre www y www.example.com. en un fichero de zona?","www es relativo a $ORIGIN; con punto final el nombre es completo (FQDN)."],
+ [3,"¿Qué contiene root.hints?","Las IPs de los servidores raíz, para que el resolver pueda empezar la iteración."],
+ [3,"¿Qué hace dig -x 10.154.0.72?","Una búsqueda inversa: pide el PTR de 72.0.154.10.in-addr.arpa."],
+ [3,"¿Dónde mira dig sin @ qué servidor usar?","En el primer nameserver de /etc/resolv.conf."],
+ [3,"¿Por qué raíz y TLD tienen recursion no?","Solo delegan (iterativa). La recursión la hace el DNS local, que tiene recursion yes."],
+];
+
+const QZ=[
+ {g:1,s:"internet",q:"¿Cuáles son las tres funciones de un protocolo de red?",o:["Cifrar, comprimir y enviar","Definir formato, orden de los mensajes y acciones al enviar/recibir","Direccionar, encaminar y entregar","Establecer, mantener y cerrar la conexión"],a:1,e:"Formato y orden de los mensajes, y las acciones que se ejecutan al enviarlos o recibirlos."},
+ {g:1,s:"frontera",q:"Tus vecinos usan tu mismo ISP y navegan a la vez que tú. ¿Qué acceso se ve menos afectado?",o:["HFC (cable)","Módem telefónico","FTTH","Wifi compartido"],a:2,e:"FTTH no se comparte y apenas le influye la distancia. HFC se comparte hasta el nodo de cabecera."},
+ {g:1,s:"frontera",q:"¿Qué es lo que más limita la velocidad de una línea DSL?",o:["El número de vecinos conectados","La distancia a la central y la calidad del cable","El tamaño del buffer del router","El TTL de los paquetes"],a:1,e:"DSL es dedicado hasta la central, pero la señal se degrada con la distancia y con un cable de mala calidad."},
+ {g:1,s:"nucleo",q:"Fichero de 640.000 bits, CC con enlaces de 1,536 Mbps con TDM de 24 slots y 500 ms para establecer el circuito. ¿Cuánto tarda?",o:["0,42 s","1,25 s","10,5 s","10 s"],a:2,e:"1,536 Mbps / 24 = 64 kbps por circuito → 640.000/64.000 = 10 s + 0,5 s = 10,5 s."},
+ {g:1,s:"nucleo",q:"Un enlace de 1 Mbps con usuarios de 100 kbps activos el 10 % del tiempo. ¿Cuántos usuarios admite CC?",o:["10","35","100","1"],a:0,e:"CC reserva 100 kbps por usuario: 1 Mbps / 100 kbps = 10. CP podría admitir unos 35."},
+ {g:1,s:"nucleo",q:"¿Qué protocolo usan los ISPs para crear circuitos virtuales sobre la red de paquetes?",o:["BGP","MPLS","ARP","DHCP"],a:1,e:"MPLS, para aplicaciones que necesitan comportamiento de circuito, como la multimedia."},
+ {g:1,s:"isps",q:"¿Qué caracteriza a un ISP de nivel 1?",o:["Da acceso a los hogares","No paga a nadie para enviar tráfico: hace peering con sus iguales","Solo se conecta con ISPs de nivel 3","Es siempre una red académica"],a:1,e:"Todo depende del flujo del dinero: si no paga a nadie, es de nivel 1."},
+ {g:1,s:"retardos",q:"¿Qué retardo depende de la distancia del enlace y NO del tamaño del paquete?",o:["Transmisión","Propagación","Cola","Procesamiento"],a:1,e:"d_prop = s/v. La transmisión es L/R, que depende del tamaño y de la velocidad del enlace."},
+ {g:1,s:"retardos",q:"Si la intensidad de tráfico La/R es mayor que 1…",o:["El retardo de cola es casi nulo","Se reduce el retardo de propagación","El retardo medio tiende a infinito y se pierden paquetes","El enlace se divide por TDM"],a:2,e:"Llega más trabajo del que se puede sacar: la cola crece sin límite."},
+ {g:1,s:"retardos",q:"Ej. 11 (mayo 2015): 5 paquetes de 20 Mbit, enlaces de 20, 10, 10 y 1 Mbps de 2 km. ¿Cuándo llega el primer bit al destino?",o:["25 s + 40 µs","5 s + 41 µs","1 s + 10 µs","105 s + 40 µs"],a:1,e:"Paquete completo hasta R3: 1+2+2 s; un bit en el último enlace: 1 µs; propagación: 4·10 µs → 5 s + 41 µs."},
+ {g:1,s:"retardos",q:"Mismo ejercicio: ¿cuánto tarda el fichero completo?",o:["25 s + 40 µs","45 s","105 s + 40 µs","125 s"],a:2,e:"Primer paquete: 25 s + 40 µs. Los otros 4 pasan por el enlace más lento a 20 s cada uno: +80 s."},
+ {g:1,s:"throughput",q:"Servidor a 10 Mbps y cliente a 2 Mbps, con el núcleo sobrado. ¿Throughput medio?",o:["10 Mbps","12 Mbps","2 Mbps","5 Mbps"],a:2,e:"min{Rs, Rc} = 2 Mbps: el cuello de botella."},
+ {g:1,s:"capas",q:"¿Qué dos capas de OSI no tiene la pila de Internet?",o:["Red y enlace","Presentación y sesión","Transporte y aplicación","Física y enlace"],a:1,e:"Si hacen falta, sus funciones se implementan en la capa de aplicación."},
+ {g:1,s:"capas",q:"¿Cómo se llama la unidad de datos de la capa de transporte?",o:["Trama","Datagrama","Segmento","Mensaje"],a:2,e:"Mensaje (aplicación), segmento (transporte), datagrama (red), trama (enlace)."},
+ {g:1,s:"capas",q:"¿Hasta qué capa desencapsula un router?",o:["Enlace","Red","Transporte","Aplicación"],a:1,e:"Hasta la capa de red, para decidir por qué salida reenviar. Un switch llega solo hasta enlace."},
+ {g:2,s:"principios",q:"¿Qué garantiza TCP?",o:["Retardo mínimo","Tasa de transferencia mínima","Entrega fiable y ordenada con control de flujo y de congestión","Cifrado de los datos"],a:2,e:"Ni TCP ni UDP garantizan temporización, tasa mínima ni seguridad."},
+ {g:2,s:"principios",q:"¿Qué identifica a un proceso concreto en Internet?",o:["Solo la IP","Solo el puerto","La IP del host más el número de puerto","La dirección MAC"],a:2,e:"La IP identifica la máquina; el puerto, el proceso dentro de ella."},
+ {g:2,s:"principios",q:"¿Cuál es el principal problema de un servidor en cliente-servidor?",o:["Cambia de IP","El escalado según la demanda","No está siempre activo","No puede usar TCP"],a:1,e:"El servidor tiene IP fija y está siempre activo; el reto es escalar."},
+ {g:2,s:"http",q:"Página con 6 objetos pequeños, HTTP no persistente con 3 conexiones en paralelo. ¿Cuántos RTT?",o:["3 RTT","4 RTT","6 RTT","12 RTT"],a:2,e:"Página: 2 RTT + objetos 1–3: 2 RTT + objetos 4–6: 2 RTT = 6 RTT."},
+ {g:2,s:"http",q:"La misma página con HTTP persistente y pipelining:",o:["3 RTT","2 RTT","7 RTT","6 RTT"],a:0,e:"2 RTT (conexión + HTML) + 1 RTT para todos los objetos a la vez."},
+ {g:2,s:"http",q:"¿Qué método devuelve solo las cabeceras, sin el objeto?",o:["GET","POST","HEAD","PUT"],a:2,e:"HEAD es como GET pero sin el cuerpo; se usa para depurar."},
+ {g:2,s:"http",q:"¿Qué es el bloqueo HOL?",o:["Un ataque a las cookies","Que una respuesta lenta bloquee a las que van detrás","Que el DNS no responda","Que se llene el buffer del router"],a:1,e:"Head-Of-Line. HTTP/2 lo mitiga con streams multiplexados."},
+ {g:2,s:"http",q:"QUIC, el protocolo de Google, se apoya en…",o:["TCP","UDP","SCTP","ICMP"],a:1,e:"Evita TCP y usa UDP, con cifrado, fiabilidad y control de congestión propios."},
+ {g:2,s:"cookies",q:"¿Qué respuesta da el servidor a un GET condicional si el objeto no ha cambiado?",o:["200 OK con el objeto","301 Moved Permanently","304 Not Modified sin el objeto","404 Not Found"],a:2,e:"La caché envía If-modified-since con la fecha que guardó de Last-Modified."},
+ {g:2,s:"cookies",q:"En el ejemplo de la caché con tasa de acierto 0,4, ¿qué intensidad tiene el enlace de acceso?",o:["1,0","0,6","0,4","0,15"],a:1,e:"Solo llega al enlace el 60 % del tráfico: 0,6, con retardos despreciables."},
+ {g:2,s:"ftp",q:"FTP envía la información de control…",o:["En banda, por la misma conexión","Fuera de banda, por el puerto 21","Por UDP","En las cabeceras HTTP"],a:1,e:"Hay dos conexiones: control (21) y datos (20 en modo activo)."},
+ {g:2,s:"ftp",q:"¿Por qué se creó el modo pasivo (PASV) de FTP?",o:["Para cifrar los datos","Porque en modo activo el cliente debe aceptar conexiones entrantes, lo que choca con el cortafuegos","Para usar UDP","Para mantener el estado"],a:1,e:"En PASV es el cliente quien abre la conexión de datos hacia un puerto del servidor."},
+ {g:2,s:"correo",q:"¿Por qué SMTP es un protocolo push?",o:["Porque usa UDP","Porque quien inicia la conexión es quien quiere enviar el fichero","Porque el servidor pide los correos","Porque usa el puerto 110"],a:1,e:"En HTTP (pull), el que envía el objeto es el servidor que recibe la conexión."},
+ {g:2,s:"correo",q:"¿Qué protocolo de acceso mantiene carpetas y estado entre sesiones en el servidor?",o:["POP3","SMTP","IMAP","FTP"],a:2,e:"POP3 no tiene estado entre sesiones; IMAP sí."},
+ {g:2,s:"dns",q:"¿Qué tipo de registro asocia un dominio con su servidor de nombres autoritativo?",o:["A","MX","NS","CNAME"],a:2,e:"A: host → IP. CNAME: alias → canónico. MX: servidor de correo."},
+ {g:2,s:"dns",q:"¿Por qué se desaconsejan las consultas recursivas en la jerarquía DNS?",o:["Son más lentas para el cliente","Cargan demasiado a los servidores raíz y TLD","No las soporta UDP","No usan caché"],a:1,e:"Por eso el host pregunta de forma recursiva al DNS local, y este hace iterativas al resto."},
+ {g:2,s:"dns",q:"¿Qué significa el TTL de un registro DNS?",o:["Número de saltos máximo","Cuánto tiempo puede guardarse en caché","El tiempo de ida y vuelta","La prioridad del servidor"],a:1,e:"Al caducar, el registro se descarta de la caché."},
+ {g:2,s:"p2p",q:"DHT con pares 1, 3, 4, 5, 8, 10, 12, 14 (rango 0–15). ¿Quién guarda la clave 15?",o:["14","15","1","12"],a:2,e:"Va al inmediato sucesor; no hay nadie ≥ 15, así que se da la vuelta al 1."},
+ {g:2,s:"p2p",q:"En BitTorrent, ¿qué chunk pide primero un par?",o:["El primero del fichero","El más raro entre sus vecinos","El más grande","Uno aleatorio"],a:1,e:"Rarest first. Y envía a los 4 que más rápido le envían (tit-for-tat)."},
+ {g:2,s:"p2p",q:"Distribución C-S de un fichero F a N pares: el tiempo…",o:["Es constante","Crece linealmente con N","Decrece con N","Depende solo de dmin"],a:1,e:"T_cs = max{NF/us, F/dmin}: el servidor manda N copias. En P2P la capacidad crece con N."},
+ {g:2,s:"sockets",q:"En un servidor TCP en Java, ¿qué crea el socket para atender a cada cliente?",o:["new DatagramSocket()","ServerSocket.accept()","Socket.receive()","InetAddress.getByName()"],a:1,e:"El ServerSocket de acogida devuelve un Socket nuevo por cada conexión aceptada."},
+ {g:2,s:"sockets",q:"En UDP, ¿dónde va la IP y el puerto de destino?",o:["En el socket, al conectar","En cada DatagramPacket","En el ServerSocket","No hace falta"],a:1,e:"No hay conexión: cada datagrama lleva su destino. En TCP está asociado al socket."},
+ {g:3,s:"p-dns",q:"En la traza de www.ietf.org, ¿por qué protocolo van las consultas DNS?",o:["TCP, puerto 80","UDP, puerto 53","TCP, puerto 53","UDP, puerto 80"],a:1,e:"Consulta y respuesta cortas: no compensa el acuerdo en tres fases de TCP."},
+ {g:3,s:"p-dns",q:"nslookup -type=NS mit.edu muestra 'Non-authoritative answer'. ¿Por qué?",o:["El MIT no tiene DNS","La respuesta viene de la caché de un servidor que no es autoritativo","La consulta ha fallado","Se ha usado TCP"],a:1,e:"La da tu DNS local, no un autoritativo del MIT."},
+ {g:3,s:"p-dns",q:"Antes de descargar cada imagen de www.ietf.org, ¿hace el host nuevas consultas DNS?",o:["Sí, una por imagen","No, la IP ya está en caché","Solo si son PNG","Solo con HTTP/2"],a:1,e:"Mismo servidor e IP en caché hasta que caduque el TTL."},
+ {g:3,s:"p-seed",q:"Modificas la zona en COM-A pero COM-B (slave) no se entera. ¿Qué has olvidado?",o:["Poner recursion yes","Subir el número de serie del SOA","Borrar root.hints","Añadir un PTR"],a:1,e:"El slave compara la serie para decidir si sincroniza."},
+ {g:3,s:"p-seed",q:"¿Qué dos registros añades en el TLD com. para registrar example.com?",o:["SOA y MX","NS de example.com y A de su nameserver (glue)","PTR y CNAME","Solo un A de www"],a:1,e:"El NS dice quién es el autoritativo y el A (glue) dice su IP, para romper el círculo."},
+ {g:3,s:"p-seed",q:"Haces dig @10.151.0.72 www.example.com al TLD. ¿Qué devuelve?",o:["La IP de www directamente","Una referencia: el NS de example.com y el glue, sin respuesta final","Error de sintaxis","El SOA de la raíz"],a:1,e:"Los TLD tienen recursion no: solo delegan."},
+ {g:3,s:"p-seed",q:"En el fichero de zona, escribes ns1.example.com sin punto final. ¿Qué pasa?",o:["Nada","BIND lo interpreta como ns1.example.com.example.com.","Se convierte en un PTR","Se ignora la línea"],a:1,e:"Sin punto, el nombre es relativo a $ORIGIN."},
+ {g:3,s:"p-seed",q:"¿Qué servidor necesita recursion yes?",o:["Los raíz","Los TLD","El DNS local (resolver)","El autoritativo de example.com"],a:2,e:"Es el que resuelve entero por el cliente, empezando por la raíz (root.hints)."},
+ {g:3,s:"p-seed",q:"¿Qué nombre consulta dig -x 10.154.0.73?",o:["10.154.0.73.in-addr.arpa","73.0.154.10.in-addr.arpa","abc.example.com","154.10.arpa"],a:1,e:"La IP se escribe al revés bajo in-addr.arpa y se pide un registro PTR."},
+];
+
+/* ---------- storage (best effort) ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get("redes-done",[]));
+const saveDone=()=>store.set("redes-done",[...done]);
+
+/* ---------- elements ---------- */
+const $=s=>document.querySelector(s);
+const secs={};document.querySelectorAll('#sections > section.s').forEach(s=>{secs[s.id]=s});
+const rail=$('#rail');
+
+function color(g){return GROUPS[g].c}
+function buildRail(){
+  let h=`<div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="4" cy="4" r="2.4" fill="var(--t1)"/><circle cx="16" cy="4" r="2.4" fill="var(--t2)"/><circle cx="10" cy="16" r="2.4" fill="var(--t3)"/><path d="M4 4L16 4M4 4L10 16M16 4L10 16" stroke="var(--bg)" stroke-width="1.4"/></svg></div><div><b>gh<em>0</em>sty</b><small>Apuntes · Redes de Computadores</small></div></div><a class="back" href="/">← Volver a gh0sty</a>`;
+  h+=`<button class="nav" data-go="home"><span class="num">⌂</span><span class="lbl">Inicio</span></button>`;
+  h+=`<button class="nav" data-go="quiz" style="--c:var(--t2)"><span class="num">?</span><span class="lbl">Test con nota</span></button>`;
+  h+=`<button class="nav" data-go="deck" style="--c:var(--t1)"><span class="num">⇄</span><span class="lbl">Tarjetas</span></button>`;
+  [1,2,3,4].forEach(g=>{
+    h+=`<div class="grp"><i style="background:${color(g)}"></i>${GROUPS[g].name}</div>`;
+    TOPICS.filter(t=>t.g===g).forEach(t=>{
+      h+=`<button class="nav" data-go="${t.id}" style="--c:${color(g)}"><span class="num">${t.n}</span><span class="lbl">${t.t}</span>${g<=3?`<span class="dot${done.has(t.id)?' done':''}"></span>`:''}</button>`;
+    });
+  });
+  h+=`<div class="railfoot">Tu progreso se guarda en este navegador.</div>`;
+  rail.innerHTML=h;
+}
+function buildHome(){
+  const n=STUDY.filter(t=>done.has(t.id)).length, tot=STUDY.length;
+  $('#ringTxt').textContent=`${n}/${tot}`;
+  $('#ringArc').style.strokeDashoffset=314.16*(1-n/tot);
+  const best=store.get("redes-best",null);
+  const grp=g=>{const ts=TOPICS.filter(t=>t.g===g);const d=ts.filter(t=>done.has(t.id)).length;
+    return `<div class="tile ${g===3?'span6':'span3'}" style="--c:${color(g)}"><h3>${g===3?'Prácticas':'Tema '+g}<span class="tag">${d}/${ts.length} repasadas</span></h3><p>${g===1?'Internet, acceso, conmutación, ISPs, retardos y capas.':g===2?'HTTP, cookies, FTP, correo, DNS, P2P y sockets.':'Cómo hacer la Práctica 3 (nslookup y Wireshark) y el ejercicio de infraestructura DNS en SEED, paso a paso y con el porqué de cada cosa.'}</p><div class="chips">${ts.map(t=>`<button class="chip${done.has(t.id)?' done':''}" data-go="${t.id}"><span class="k">${t.n}</span>${t.t}</button>`).join('')}</div><div class="bar"><i style="width:${d/ts.length*100}%"></i></div></div>`};
+  $('#bento').innerHTML=grp(1)+grp(2)+
+   `<button class="tilebtn span2" data-go="quiz" style="--c:var(--t2)"><span class="big">${best?best.s+'/'+best.n:'—'}</span><b>Test con nota</b><span>${QZ.length} preguntas tipo examen. ${best?'Tu mejor nota: '+best.g.toFixed(1)+'/10':'Aún no lo has hecho'}</span></button>`+
+   `<button class="tilebtn span2" data-go="deck" style="--c:var(--t1)"><span class="big">${FC.length}</span><b>Tarjetas</b><span>Gira, contesta y repite las que falles</span></button>`+
+   `<button class="tilebtn span2" data-go="chuleta" style="--c:var(--warn)"><span class="big">★</span><b>Chuleta</b><span>Puertos, fórmulas de retardo, HTTP y P2P</span></button>`+
+   grp(3)+
+   `<button class="tilebtn span6" data-go="videos" style="--c:var(--t3)"><b>Vídeos oficiales del profe</b><span>Todos los vídeos de los temas 1 y 2 y los ejercicios resueltos, enlazados. Su contenido está en los recuadros con ▶ de cada sección.</span></button>`;
+}
+
+/* ---------- router ---------- */
+let current="home";
+function go(id,push=true){
+  if(!(id==="home"||id==="quiz"||id==="deck"||secs[id]))id="home";
+  current=id;
+  document.querySelectorAll('.view').forEach(v=>v.hidden=true);
+  if(id==="home"){$('#v-home').hidden=false;buildHome()}
+  else if(id==="quiz"){$('#v-quiz').hidden=false;if(!quiz.active)renderQuizSetup()}
+  else if(id==="deck"){$('#v-deck').hidden=false;if(!deck.cards)renderDeckSetup()}
+  else showTopic(id);
+  rail.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+  closeMenu();
+  if(push){try{history.replaceState(null,"","#"+id)}catch(e){}}
+  window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
+}
+function showTopic(id){
+  const t=TOPICS.find(x=>x.id===id);const v=$('#v-topic');v.hidden=false;
+  v.style.setProperty('--accent',color(t.g));
+  $('#tPill').textContent=GROUPS[t.g].name;
+  const list=TOPICS.filter(x=>x.g===t.g);const i=list.indexOf(t);
+  $('#tPos').textContent=`${i+1} de ${list.length}`;
+  const body=$('#tBody');body.innerHTML='';const clone=secs[id].cloneNode(true);clone.removeAttribute('id');body.appendChild(clone);
+  const m=$('#tMark');m.hidden=t.g>3;m.setAttribute('aria-pressed',done.has(id));m.textContent=done.has(id)?'Repasada ✓':'Marcar como repasada';
+  const all=TOPICS;const gi=all.indexOf(t);
+  const prev=all[gi-1],next=all[gi+1];
+  const pp=$('#pPrev'),pn=$('#pNext');
+  pp.hidden=!prev;if(prev){pp.querySelector('b').textContent=prev.t;pp.dataset.go=prev.id}
+  pn.hidden=!next;if(next){pn.querySelector('b').textContent=next.t;pn.dataset.go=next.id}
+}
+$('#tMark').addEventListener('click',()=>{if(done.has(current))done.delete(current);else done.add(current);saveDone();buildRail();showTopic(current);rail.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===current))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+const openMenu=()=>{rail.classList.add('open');$('#scrim').classList.add('open')};
+const closeMenu=()=>{rail.classList.remove('open');$('#scrim').classList.remove('open')};
+$('#menuBtn').addEventListener('click',openMenu);$('#scrim').addEventListener('click',closeMenu);
+
+/* ---------- quiz ---------- */
+const quiz={active:false,n:10,g:"all",list:[],i:0,ok:0,streak:0,best:0,miss:[],answered:false};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function segs(name,opts,val){return `<div class="optrow" role="group" aria-label="${name}">${opts.map(([v,l])=>`<button class="seg" data-${name}="${v}" aria-pressed="${String(v)===String(val)}">${l}</button>`).join('')}</div>`}
+function renderQuizSetup(){
+  quiz.active=false;const best=store.get("redes-best",null);
+  $('#quizBox').innerHTML=`<div class="lab">Cuántas preguntas</div>${segs('qn',[[10,'10 · rápido'],[20,'20'],[0,'Todas ('+QZ.length+')']],quiz.n)}
+  <div class="lab">De qué</div>${segs('qg',[['all','Todo'],[1,'Tema 1'],[2,'Tema 2'],[3,'Prácticas']],quiz.g)}
+  <p style="color:var(--muted);margin:4px 0 18px;font-size:.92rem">Preguntas y opciones en orden aleatorio. Después de cada respuesta verás la explicación, y al final tu nota sobre 10 con las que has fallado enlazadas a su sección.${best?` Mejor nota hasta ahora: <b style="color:var(--ink)">${best.g.toFixed(1)}/10</b> (${best.s}/${best.n}).`:''}</p>
+  <button class="btn pri" id="qStart">Empezar</button>`;
+  $('#quizBox').querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{quiz.n=+b.dataset.qn;renderQuizSetup()});
+  $('#quizBox').querySelectorAll('[data-qg]').forEach(b=>b.onclick=()=>{quiz.g=b.dataset.qg;renderQuizSetup()});
+  $('#qStart').onclick=()=>startQuiz();
+}
+function startQuiz(only){
+  let pool=only||QZ.filter(q=>quiz.g==="all"||String(q.g)===String(quiz.g));
+  pool=shuffle(pool);if(!only&&quiz.n)pool=pool.slice(0,quiz.n);
+  quiz.list=pool.map(q=>{const idx=shuffle(q.o.map((_,i)=>i));return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),orig:q}});
+  Object.assign(quiz,{active:true,i:0,ok:0,streak:0,best:0,miss:[]});renderQ();
+}
+function renderQ(){
+  const q=quiz.list[quiz.i];quiz.answered=false;
+  $('#quizBox').innerHTML=`<div class="qtop"><span>Pregunta ${quiz.i+1} / ${quiz.list.length} · ${q.g===3?'Prácticas':'Tema '+q.g}</span><span>Aciertos ${quiz.ok}${quiz.streak>=3?` · <span class="streak">racha de ${quiz.streak}</span>`:''}</span></div>
+  <div class="prog"><i style="width:${quiz.i/quiz.list.length*100}%"></i></div>
+  <p class="qtext"></p><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span class="ot"></span></button>`).join('')}</div>
+  <div id="qfb"></div><div class="qnav"><button class="btn" id="qQuit">Salir</button><button class="btn pri" id="qNext" hidden>${quiz.i+1<quiz.list.length?'Siguiente':'Ver nota'}</button></div>`;
+  $('#quizBox .qtext').textContent=q.q;
+  $('#quizBox').querySelectorAll('.opt').forEach((b,i)=>{b.querySelector('.ot').textContent=q.o[i];b.onclick=()=>answer(i)});
+  $('#qQuit').onclick=renderQuizSetup;
+  $('#qNext').onclick=()=>{quiz.i++;quiz.i<quiz.list.length?renderQ():renderScore()};
+  const f=$('#quizBox .opt');f&&f.focus({preventScroll:true});
+}
+function answer(i){
+  if(quiz.answered)return;quiz.answered=true;const q=quiz.list[quiz.i];const ok=i===q.a;
+  if(ok){quiz.ok++;quiz.streak++;quiz.best=Math.max(quiz.best,quiz.streak)}else{quiz.streak=0;quiz.miss.push(q.orig)}
+  $('#quizBox').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  const fb=$('#qfb');fb.className='fb '+(ok?'ok':'ko');fb.innerHTML=`<b>${ok?'Correcto.':'No es esa.'}</b> <span></span>`;fb.querySelector('span').textContent=q.e;
+  const n=$('#qNext');n.hidden=false;n.focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{
+  if(current!=="quiz"||!quiz.active)return;
+  const k=e.key.toUpperCase();const idx='ABCD'.indexOf(k);const num='1234'.indexOf(e.key);
+  if(!quiz.answered&&(idx>=0||num>=0)){const i=idx>=0?idx:num;if(i<quiz.list[quiz.i].o.length){answer(i);e.preventDefault()}}
+});
+function renderScore(){
+  quiz.active=false;const n=quiz.list.length,s=quiz.ok,g=s/n*10;
+  const prev=store.get("redes-best",null);const rec=!prev||g>prev.g;if(rec)store.set("redes-best",{s,n,g});
+  const tier=g>=9?['Sobresaliente','var(--ok)','Lo tienes. Repasa las fórmulas y a dormir.']:g>=7?['Notable','var(--t1)','Muy bien. Mira las que has fallado y repite.']:g>=5?['Aprobado','var(--warn)','Vas justo: repasa las secciones de las preguntas falladas.']:['Suspenso','var(--bad)','Toca repasar. Abre las secciones de abajo y vuelve a intentarlo.'];
+  const sec=id=>TOPICS.find(t=>t.id===id);
+  $('#quizBox').innerHTML=`<div class="score"><div class="bignum">${g.toFixed(1)}<small> /10</small></div><div><span class="grade" style="background:color-mix(in srgb,${tier[1]} 16%,transparent);color:${tier[1]}">${tier[0]}${rec?' · nuevo récord':''}</span><p style="margin:0;font-size:1.05rem">${tier[2]}</p><div class="stats"><span><b>${s}</b> aciertos</span><span><b>${n-s}</b> fallos</span><span><b>${quiz.best}</b> mejor racha</span></div></div></div>
+  ${quiz.miss.length?`<h5>Las que has fallado</h5><div class="misslist">${quiz.miss.map((q,k)=>`<div class="miss"><b data-k="${k}"></b><span class="me"></span><br><button class="go" data-go="${q.s}">Repasar: ${sec(q.s).t} →</button></div>`).join('')}</div>`:''}
+  <div class="qnav"><button class="btn" id="qAgain">Otro test</button>${quiz.miss.length?`<button class="btn pri" id="qMiss">Repetir solo las falladas</button>`:''}</div>`;
+  $('#quizBox').querySelectorAll('.miss').forEach((m,k)=>{const q=quiz.miss[k];m.querySelector('b').textContent=q.q;m.querySelector('.me').textContent='Respuesta: '+q.o[q.a]+'. '+q.e});
+  $('#qAgain').onclick=renderQuizSetup;
+  const qm=$('#qMiss');if(qm){const m=quiz.miss.slice();qm.onclick=()=>startQuiz(m)}
+}
+
+/* ---------- deck ---------- */
+const deck={cards:null,g:"all",i:0,know:0,again:[],flipped:false};
+function renderDeckSetup(){
+  deck.cards=null;
+  $('#deckBox').innerHTML=`<div class="panel"><div class="lab">Mazo</div>${segs('dg',[['all','Todas ('+FC.length+')'],[1,'Tema 1'],[2,'Tema 2'],[3,'Prácticas']],deck.g)}<button class="btn pri" id="dStart">Barajar y empezar</button></div>`;
+  $('#deckBox').querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{deck.g=b.dataset.dg;renderDeckSetup()});
+  $('#dStart').onclick=()=>startDeck(shuffle(FC.filter(c=>deck.g==="all"||String(c[0])===String(deck.g))));
+}
+function startDeck(cards){Object.assign(deck,{cards,i:0,know:0,again:[],total:cards.length});renderCard()}
+function renderCard(){
+  if(deck.i>=deck.cards.length){
+    $('#deckBox').innerHTML=`<div class="panel"><div class="score"><div class="bignum">${deck.know}<small> /${deck.total}</small></div><div><p style="margin:0;font-size:1.05rem">${deck.again.length?`Te quedan <b>${deck.again.length}</b> por afianzar.`:'Las sabías todas.'}</p></div></div><div class="qnav"><button class="btn" id="dNew">Otro mazo</button>${deck.again.length?`<button class="btn pri" id="dAgain">Repasar las ${deck.again.length} que fallé</button>`:''}</div></div>`;
+    $('#dNew').onclick=renderDeckSetup;const a=$('#dAgain');if(a){const ag=deck.again.slice();a.onclick=()=>startDeck(shuffle(ag))}
+    return;
+  }
+  const [g,q,a]=deck.cards[deck.i];deck.flipped=false;
+  $('#deckBox').innerHTML=`<div class="qtop"><span>Tarjeta ${deck.i+1} / ${deck.cards.length}</span><span>Sabidas ${deck.know}</span></div><div class="prog"><i style="width:${deck.i/deck.cards.length*100}%"></i></div>
+  <div class="deck"><button class="fcard" id="fc" aria-label="Girar tarjeta"><div class="face front"><span class="ft">${g===3?'Prácticas':'Tema '+g} · pregunta</span><span class="fq"></span><span class="fh">Pulsa para girar (o espacio)</span></div><div class="face back"><span class="ft">Respuesta</span><span class="fa"></span></div></button></div>
+  <div class="deckbtns"><button class="btn ko" id="dNo">No la sabía</button><button class="btn ok" id="dYes">La sabía</button></div>`;
+  $('#deckBox .fq').textContent=q;$('#deckBox .fa').textContent=a;
+  const fc=$('#fc');fc.onclick=()=>{deck.flipped=!deck.flipped;fc.classList.toggle('flip',deck.flipped)};
+  $('#dYes').onclick=()=>{deck.know++;deck.i++;renderCard()};
+  $('#dNo').onclick=()=>{deck.again.push(deck.cards[deck.i]);deck.i++;renderCard()};
+  fc.focus({preventScroll:true});
+}
+
+/* ---------- boot ---------- */
+const hh=document.getElementById("hh");if(hh&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{hh.classList.add("gl");setTimeout(()=>hh.classList.remove("gl"),140)},3200);
+buildRail();
+const h=(location.hash||"").slice(1);go(h||"home",false);
+</script>
+</body></html>

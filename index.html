@@ -2214,4 +2214,48 @@ const l=document.createElement('span');l.textContent=s.n;b.append(c,l);
 b.onclick=()=>{if(cur==i)return;cur=i;pk.querySelectorAll('.pk').forEach((e,j)=>e.classList.toggle('on',j==i));$('sn').textContent=s.n;
 if(v)v.loadSkin(s.u,{model:'slim'});else fb();if(!RM)cv.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'})}}
 pk.append(b)})})();
-</script></body></html>
+</script><style>
+#nb{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:64px;height:64px}
+#nb .fab{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--tx);background:linear-gradient(150deg,#1d1d21,#0c0c0e);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px -10px rgba(224,40,46,.55),0 0 0 0 rgba(224,40,46,.4);transition:transform .3s,border-color .3s,box-shadow .3s;animation:nbp 3.2s ease-in-out infinite;padding:0;font:inherit}
+#nb .fab:hover{border-color:var(--ac);transform:scale(1.06)}
+#nb .fab:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#nb .fab:before{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,var(--ac) 85%,transparent);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);animation:nbs 4s linear infinite;opacity:.8}
+#nb .fab svg{width:26px;height:26px;position:relative;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#nb .fab .cx{position:absolute;opacity:0;transform:rotate(-90deg) scale(.6)}
+#nb.open .fab{animation:none;border-color:var(--ac);box-shadow:0 0 0 6px rgba(224,40,46,.12),0 14px 36px -10px var(--ac)}
+#nb.open .fab .bk{opacity:0;transform:rotate(90deg) scale(.6)}
+#nb.open .fab .cx{opacity:1;transform:none}
+@keyframes nbp{50%{box-shadow:0 10px 30px -10px rgba(224,40,46,.55),0 0 0 10px rgba(224,40,46,0)}}
+@keyframes nbs{to{transform:rotate(360deg)}}
+#nb .lbl{position:absolute;right:76px;bottom:20px;white-space:nowrap;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);pointer-events:none;opacity:1;transition:opacity .25s}
+#nb.open .lbl{opacity:0}
+#nb .op{--a:0deg;--r:104px;position:absolute;left:5px;top:5px;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:var(--c,#fff);text-decoration:none;background:linear-gradient(150deg,#1a1a1d,#0c0c0e);border:1px solid rgba(255,255,255,.1);opacity:0;pointer-events:none;transform:rotate(var(--a)) translate(0) rotate(calc(-1*var(--a))) scale(.4);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .25s,border-color .25s,box-shadow .25s;transition-delay:calc(var(--i)*45ms)}
+#nb .op:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 130%,var(--c,#fff),transparent 65%);opacity:.22}
+#nb .op svg{position:relative;width:24px;height:24px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c,#fff) 60%,transparent))}
+#nb.open .op{opacity:1;pointer-events:auto;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1*var(--a))) scale(1)}
+#nb .op.on{border-color:var(--ac);box-shadow:0 10px 28px -8px var(--ac)}
+#nb .op.on:hover{transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1*var(--a))) scale(1.1)}
+#nb .op.lk{opacity:0;color:var(--mut);cursor:not-allowed}#nb.open .op.lk{opacity:.5}
+#nb .op span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 9px;border-radius:8px;background:#000;border:1px solid rgba(255,255,255,.12);font-size:.7rem;color:var(--tx)}
+#nb .op.lk span{opacity:0;transition:opacity .2s}#nb .op.lk:hover span{opacity:1}
+#nb .op.on span{border-color:rgba(224,40,46,.6);color:#fff}
+#nb .op .bd{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #0c0c0e,0 0 12px var(--ac)}
+#nbsc{position:fixed;inset:0;z-index:14;background:radial-gradient(circle at calc(100% - 48px) calc(100% - 48px),rgba(3,3,4,.6),rgba(3,3,4,.82));opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#nbsc.on{opacity:1;pointer-events:auto}
+@media(max-width:560px){#nb .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){#nb .fab,#nb .fab:before{animation:none}}
+</style>
+<div id="nbsc"></div>
+<div id="nb">
+<span class="lbl">Apuntes</span>
+<a class="op on" style="--a:180deg;--i:0;--c:#e0282e" href="apuntes/redes/" aria-label="Apuntes de Redes de Computadores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.2 7.9l4.6 8.2M17.8 7.9l-4.6 8.2"/></svg><span>Redes</span><i class="bd"></i></a>
+<a class="op lk" style="--a:225deg;--i:1;--c:#9b5cff" aria-disabled="true" tabindex="-1" title="Próximamente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Próximamente</span></a>
+<a class="op lk" style="--a:270deg;--i:2;--c:#25f4ee" aria-disabled="true" tabindex="-1" title="Próximamente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Próximamente</span></a>
+<button class="fab" id="nbb" aria-expanded="false" aria-label="Abrir apuntes"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5A2.5 2.5 0 014 20.5zM9 8h7M9 11.5h5"/></svg><svg class="cx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script>(()=>{const n=document.getElementById('nb'),b=document.getElementById('nbb'),s=document.getElementById('nbsc');
+const set=o=>{n.classList.toggle('open',o);s.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar apuntes':'Abrir apuntes')};
+b.addEventListener('click',()=>set(!n.classList.contains('open')));s.addEventListener('click',()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+n.querySelectorAll('.op.lk').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));})();</script>
+</body></html>
