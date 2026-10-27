@@ -1,0 +1,1769 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<title>Apuntes de Programación · gh0sty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: app de estudio — raíl lateral con el temario, una vista por sección (como pestañas de un analizador de paquetes), panel de inicio tipo bento, test y mazo de tarjetas como vistas propias */
+/* gh0sty: negro profundo, rojo, Unbounded + Space Grotesk, luces difuminadas, tarjetas con brillo */
+:root{
+  --bg:#030304; --panel:#111114; --panel2:#18181c; --ink:#f0f0f2; --muted:#8d8d96; --line:rgba(255,255,255,.09);
+  --t1:#e0282e; --t2:#9b5cff; --t3:#25f4ee; --hl:rgba(224,40,46,.35); --warn:#ff8a3d; --ok:#3ee08f; --bad:#ff4d55;
+  --code-bg:#08080a; --code-fg:#ececf0; --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+  --f-hero:"Unbounded","Space Grotesk",system-ui,sans-serif;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --accent:var(--t1); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.62 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+mark{background:linear-gradient(transparent 40%,var(--hl) 40%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .1em}
+code,kbd{font-family:var(--f-mono);font-size:.86em;background:color-mix(in srgb,var(--accent) 11%,transparent);padding:.06em .36em;border-radius:5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100%}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 22px max(14px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo svg{display:block}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:.76rem}
+.grp{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 10px 4px;display:flex;align-items:center;gap:8px}
+.grp i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.nav{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;font-size:.9rem;color:var(--ink);width:100%}
+.nav:hover{background:var(--panel2)}
+.nav:focus-visible{outline:2px solid var(--accent)}
+.nav .num{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);width:28px;flex:none}
+.nav .lbl{flex:1;min-width:0}
+.nav .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center}
+.nav .dot.done{background:var(--c,var(--accent));border-color:var(--c,var(--accent))}
+.nav .dot.done::after{content:"";width:6px;height:3px;border:2px solid var(--panel);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.nav.on{background:color-mix(in srgb,var(--c,var(--accent)) 13%,transparent);font-weight:600}
+.nav.on .num{color:var(--c,var(--accent))}
+.railfoot{margin-top:auto;padding:14px 10px 0;color:var(--muted);font-size:.75rem}
+
+.topbar{display:none}
+.scrim{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:40;transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow);padding-top:calc(22px + env(safe-area-inset-top,0px))}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(10,12,25,.45);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+  .topbar b{font-family:var(--f-display);font-weight:800}
+  .menu{all:unset;cursor:pointer;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel)}
+}
+main{min-width:0;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+.view[hidden]{display:none!important}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--ink);color:var(--bg);border-radius:22px;padding:28px clamp(20px,4vw,36px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t2) 55%,transparent),transparent 70%);opacity:.5;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-140px auto auto -80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t1) 60%,transparent),transparent 70%);opacity:.45;pointer-events:none}
+.hero > *{position:relative;z-index:1}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1;letter-spacing:-.035em;margin:10px 0 12px;text-wrap:balance}
+.hero p{margin:0;opacity:.8;max-width:52ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-family:var(--f-display);font-weight:700;font-size:.92rem;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.pri{background:var(--accent);color:#fff;border-color:transparent}
+.hero .btn{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.hero .btn.pri{background:var(--bg);color:var(--ink)}
+.ring{width:132px;height:132px;flex:none}
+.ring text{font-family:var(--f-display);font-weight:800}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.ring{width:110px;height:110px}}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.tile h3{font-family:var(--f-display);font-weight:700;font-size:1.15rem;margin:0;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.tile h3 .tag{font-family:var(--f-mono);font-size:.68rem;font-weight:600;letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+.tile p{margin:0;color:var(--muted);font-size:.9rem}
+.bento .span3{grid-column:span 3}.bento .span2{grid-column:span 2}.bento .span4{grid-column:span 4}.bento .span6{grid-column:span 6}
+@media (max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .span3,.bento .span4,.bento .span6{grid-column:span 2}.bento .span2{grid-column:span 1}}
+@media (max-width:420px){.bento .span2{grid-column:span 2}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:.84rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);display:inline-flex;gap:7px;align-items:center}
+.chip:hover{border-color:var(--c)}
+.chip:focus-visible{outline:2px solid var(--c)}
+.chip .k{font-family:var(--f-mono);font-size:.72rem;color:var(--c)}
+.chip.done{background:color-mix(in srgb,var(--c) 14%,var(--panel));border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.bar{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .4s}
+.tilebtn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.tilebtn:hover{transform:translateY(-2px);border-color:var(--c)}
+.tilebtn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.tilebtn .big{font-family:var(--f-display);font-weight:800;font-size:1.9rem;line-height:1;color:var(--c);letter-spacing:-.03em}
+.tilebtn b{font-family:var(--f-display);font-size:1.05rem}
+.tilebtn span{color:var(--muted);font-size:.86rem}
+
+/* ---------- topic view ---------- */
+.crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.crumbs .pill{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.mark{all:unset;cursor:pointer;margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-family:var(--f-body);font-size:.84rem;color:var(--ink);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.mark[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:transparent}
+.mark:focus-visible{outline:2px solid var(--accent)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pg{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pg:hover{border-color:var(--accent)}
+.pg:focus-visible{outline:2px solid var(--accent)}
+.pg small{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.pg b{font-family:var(--f-display);font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg.next{text-align:right}
+.pg[hidden]{visibility:hidden;display:flex!important}
+
+section.s{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px clamp(18px,4vw,42px);box-shadow:var(--shadow);animation:rise .28s ease}
+@keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+section.s > h3{font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 14px;text-wrap:balance;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+section.s > h3 .n{font-family:var(--f-mono);font-size:.85rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 9px;border-radius:7px;letter-spacing:.02em}
+h5{font-family:var(--f-display);font-size:1.12rem;font-weight:700;margin:30px 0 8px;letter-spacing:-.01em}
+.s p,.s li{max-width:70ch}
+.s ul,.s ol{padding-left:1.2em}.s li{margin:4px 0}.s li::marker{color:var(--accent)}
+
+.exam{border:1.5px dashed var(--warn);border-radius:14px;padding:13px 17px;margin:18px 0;font-size:.95rem;background:color-mix(in srgb,var(--warn) 5%,transparent)}
+.exam::before{content:"OJO EXAMEN";display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--warn);font-weight:600;margin-bottom:3px}
+.formula{font-family:var(--f-mono);background:color-mix(in srgb,var(--accent) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:14px;padding:14px 18px;margin:16px 0;overflow-x:auto;font-size:.9rem;line-height:1.85}
+.formula b{color:var(--accent)}
+.formula small{display:block;font-family:var(--f-body);color:var(--muted);font-size:.84rem;line-height:1.5}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0;background:var(--panel2)}
+.ex .tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;font-weight:600}
+.ex p{margin:6px 0}
+.ex .sol{font-family:var(--f-mono);font-size:.84rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:8px;overflow-x:auto;line-height:1.8}
+.video{border-radius:14px;padding:14px 18px;margin:20px 0;background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-left:4px solid var(--accent)}
+.video > .vt{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;color:var(--accent);font-weight:600;text-transform:uppercase;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}
+.video > .vt::before{content:"";width:0;height:0;border-left:7px solid var(--accent);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;align-self:center}
+.video > .vt a{font-weight:400;letter-spacing:.02em;text-transform:none}
+.video ul{margin:6px 0 0}.video p{margin:6px 0}
+pre.term{background:var(--code-bg);color:var(--code-fg);font-family:var(--f-mono);font-size:.8rem;line-height:1.65;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+pre.term .c{color:#93A4FF} pre.term .s{color:#FFB0D2} pre.term .d{color:#8A90B4}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;font-size:.8rem;background:var(--panel2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.y{color:var(--ok);font-weight:600} td.no{color:var(--bad);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;background:var(--panel2)}
+.box h6{font-family:var(--f-display);font-size:.98rem;margin:0 0 6px;color:var(--accent)}
+.box p,.box ul{margin:0;font-size:.92rem}.box ul{padding-left:1.1em}
+.layers{display:grid;gap:4px;margin:16px 0;font-size:.86rem}
+.layer{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) calc(var(--k)*6%),var(--panel));border:1px solid var(--line)}
+.layer b{font-family:var(--f-display)}
+.layer .u{color:var(--muted);font-size:.76rem;font-family:var(--f-mono)}
+@media (max-width:560px){.layer{grid-template-columns:1fr}}
+.enc{display:grid;gap:5px;margin:14px 0;font-family:var(--f-mono);font-size:.78rem;overflow-x:auto}
+.enc div{display:flex;gap:3px;align-items:center}
+.enc span{padding:5px 9px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.enc span.m{background:color-mix(in srgb,var(--t2) 18%,var(--panel))}
+.enc em{font-style:normal;color:var(--muted);width:90px;flex:none}
+
+/* ---------- quiz ---------- */
+.gamehead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.gamehead h2{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.035em;margin:0;line-height:1}
+.gamehead p{margin:0;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.optrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.88rem;background:var(--panel2)}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg:focus-visible{outline:2px solid var(--accent)}
+.lab{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.qtop .streak{color:var(--warn);font-weight:600}
+.prog{height:8px;border-radius:9px;background:var(--panel2);margin:10px 0 20px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--t1),var(--t2));transition:width .3s}
+.qtext{font-family:var(--f-display);font-weight:700;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.3;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);font-size:.96rem;line-height:1.45}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt .L{font-family:var(--f-mono);font-weight:600;font-size:.78rem;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);flex:none}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--panel))}
+.opt.right .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.opt.wrong .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{margin-top:16px;padding:13px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-size:.93rem}
+.fb b{font-family:var(--f-display)}
+.fb.ok b{color:var(--ok)} .fb.ko b{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:560px){.score{grid-template-columns:1fr}}
+.bignum{font-family:var(--f-display);font-weight:800;font-size:clamp(3.4rem,10vw,5.6rem);line-height:.9;letter-spacing:-.05em}
+.bignum small{font-size:.38em;color:var(--muted);letter-spacing:-.02em}
+.grade{display:inline-block;font-family:var(--f-mono);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.misslist{display:grid;gap:8px;margin-top:18px}
+.miss{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--panel2);font-size:.9rem}
+.miss b{font-family:var(--f-display);display:block;margin-bottom:2px}
+.miss .go{all:unset;cursor:pointer;color:var(--accent);font-size:.84rem;text-decoration:underline}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.stats b{color:var(--ink);font-family:var(--f-display);font-size:1.1rem}
+
+/* ---------- deck ---------- */
+.deck{perspective:1400px;margin:6px 0 16px}
+.fcard{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-height:270px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fcard.flip{transform:rotateY(180deg)}
+.fcard:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:22px}
+.face{position:absolute;inset:0;border-radius:22px;padding:28px clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.face.front{background:var(--panel)}
+.face.back{background:var(--ink);color:var(--bg);transform:rotateY(180deg)}
+.face .ft{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.face .fq{font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+.face .fa{font-size:1.02rem;line-height:1.55}
+.face .fh{margin-top:auto;font-family:var(--f-mono);font-size:.7rem;opacity:.6}
+@media (prefers-reduced-motion: reduce){.fcard{transition:none}}
+.deckbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deckbtns .btn{justify-content:center;padding:13px}
+.btn.ok{background:color-mix(in srgb,var(--ok) 15%,var(--panel));border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.btn.ko{background:color-mix(in srgb,var(--bad) 12%,var(--panel));border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+footer{margin-top:36px;color:var(--muted);font-size:.8rem;text-align:center}
+
+/* ---------- capa gh0sty ---------- */
+body{background:var(--bg);overflow-x:hidden}
+.bl{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+.b1{width:480px;height:480px;background:#7a0f14;top:-140px;left:-140px;animation:d1 18s ease-in-out infinite alternate}
+.b2{width:420px;height:420px;background:#2a2a3a;bottom:-120px;right:-120px;animation:d1 22s ease-in-out infinite alternate-reverse}
+.b3{width:300px;height:300px;background:#3b0a0d;top:45%;left:55%;animation:d1 26s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(120px,80px) scale(1.25)}}
+.vg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#000 100%)}
+.app{position:relative;z-index:1}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 95%,transparent 95%);color:#fff}
+.rail{background:rgba(10,10,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+.logo{background:linear-gradient(150deg,#1d1d21,#0c0c0e);border:1px solid var(--line);box-shadow:0 0 18px -4px rgba(224,40,46,.6)}
+.brand b{font-family:var(--f-hero);font-size:.92rem;letter-spacing:-.01em}
+.brand b em{font-style:normal;color:var(--t1)}
+.back{display:flex;align-items:center;gap:8px;margin:0 8px 6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:.84rem;transition:.2s}
+.back:hover{color:#fff;border-color:var(--t1);box-shadow:0 8px 22px -12px var(--t1)}
+.nav.on{background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent);box-shadow:inset 2px 0 0 var(--c,var(--accent))}
+.topbar{background:rgba(3,3,4,.8)}
+.topbar b{font-family:var(--f-hero);font-size:.9rem}
+.menu{background:var(--panel2)}
+
+.hero{background:linear-gradient(150deg,#19191c,#0b0b0d);color:var(--ink);border:1px solid var(--line)}
+.hero::after{background:radial-gradient(circle,rgba(224,40,46,.55),transparent 70%);opacity:.55}
+.hero::before{background:radial-gradient(circle,rgba(155,92,255,.35),transparent 70%);opacity:.5}
+.hero .eyebrow{color:var(--muted);letter-spacing:.3em}
+.hero h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.02em;position:relative;text-shadow:0 0 40px rgba(0,0,0,.9)}
+.hero h1 em{font-style:normal;color:var(--t1)}
+.hero h1:before,.hero h1:after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.hero h1.gl:before{opacity:.8;color:#0ff;transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}
+.hero h1.gl:after{opacity:.8;color:var(--t1);transform:translate(3px,-1px);clip-path:inset(50% 0 0 0)}
+.hero p{color:var(--muted);opacity:1}
+.hero .btn{background:rgba(255,255,255,.05);color:var(--ink);border-color:var(--line)}
+.hero .btn.pri,.btn.pri{background:linear-gradient(135deg,#e0282e,#9c1117);color:#fff;border-color:transparent}
+.btn.pri:hover{box-shadow:0 8px 24px -8px #e0282e;transform:translateY(-2px)}
+.btn{transition:transform .2s,box-shadow .2s,border-color .2s;background:var(--panel2)}
+.ring circle:first-child{stroke:#fff}
+
+.tile,.tilebtn,section.s,.panel,.pg{background:linear-gradient(150deg,#19191c,#0d0d0f);border:1px solid var(--line);position:relative;overflow:hidden}
+.tile:before,.tilebtn:before{content:"";position:absolute;width:150px;height:150px;right:-50px;top:-70px;border-radius:50%;background:var(--c,var(--t1));filter:blur(60px);opacity:.18;transition:.3s;pointer-events:none}
+.tilebtn:hover{transform:translateY(-5px) scale(1.02);border-color:var(--c);box-shadow:0 14px 36px -12px var(--c)}
+.tilebtn:hover:before,.tile:hover:before{opacity:.45}
+.tile > *,.tilebtn > *{position:relative}
+.tile h3,.tilebtn b{font-family:var(--f-hero);font-size:1rem;letter-spacing:-.01em}
+.tilebtn .big{font-family:var(--f-hero)}
+.chip{background:rgba(255,255,255,.04)}
+.chip:hover{box-shadow:0 6px 18px -10px var(--c)}
+.bar{background:rgba(255,255,255,.06)}
+.bar i{box-shadow:0 0 12px var(--c)}
+
+section.s:before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:var(--accent);filter:blur(80px);opacity:.14;pointer-events:none}
+section.s > *{position:relative}
+section.s > h3{font-family:var(--f-hero);font-weight:800;font-size:clamp(1.25rem,3vw,1.75rem);letter-spacing:-.02em;line-height:1.15}
+h5{display:flex;align-items:center;gap:12px}
+h5:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+.crumbs .pill{box-shadow:0 0 16px -6px var(--accent)}
+.mark[aria-pressed="true"]{background:var(--accent);color:#000}
+.pg:hover{border-color:var(--accent);box-shadow:0 12px 30px -14px var(--accent);transform:translateY(-3px)}
+.pg{transition:.25s}
+.box,.ex,.fb,.miss,.seg,.opt{background:rgba(255,255,255,.035)}
+.ex .sol{background:rgba(0,0,0,.4)}
+.exam{background:rgba(255,138,61,.05)}
+.formula{background:color-mix(in srgb,var(--accent) 8%,#0b0b0d)}
+.video{background:color-mix(in srgb,var(--accent) 7%,#0b0b0d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+pre.term{border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 0 40px rgba(224,40,46,.05)}
+pre.term .c{color:#ff7a7f} pre.term .s{color:#c9a6ff} pre.term .d{color:#6e6e7a}
+th{background:rgba(255,255,255,.04)}
+.layer{background:color-mix(in srgb,var(--accent) calc(var(--k)*5%),#0d0d0f)}
+
+.gamehead h2{font-family:var(--f-hero);font-weight:800;letter-spacing:-.02em}
+.seg[aria-pressed="true"]{background:var(--t1);color:#fff;border-color:var(--t1);box-shadow:0 6px 18px -8px var(--t1)}
+.prog i{background:linear-gradient(90deg,#e0282e,#9b5cff);box-shadow:0 0 14px rgba(224,40,46,.6)}
+.opt{transition:border-color .2s,transform .2s}
+.opt:hover:not([disabled]){transform:translateX(4px)}
+.bignum{font-family:var(--f-hero)}
+.face.front{background:linear-gradient(150deg,#1c1c20,#0c0c0e)}
+.face.back{background:linear-gradient(150deg,#e0282e,#7a0f14);color:#fff}
+.qtop .streak{color:var(--t1)}
+footer{color:#6a6a72}
+@media(prefers-reduced-motion:reduce){.bl{animation:none}}
+</style></head><body>
+<div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="vg"></div>
+<style>
+/* ---------- programación: extras ---------- */
+:root{--t1:#25f4ee;--t2:#ffae2b;--t3:#a46bff;--t4:#e0282e}
+pre.java{background:var(--code-bg);color:#d9dbe6;font-family:var(--f-mono);font-size:.8rem;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0;border:1px solid rgba(255,255,255,.07);position:relative;tab-size:2}
+pre.java .k{color:#ff6b9a}.java .ty{color:#25f4ee}.java .st{color:#c3e88d}.java .nu{color:#ffae2b}.java .cm{color:#6c6f85;font-style:italic}.java .an{color:#a46bff}
+pre.java .cm.ok{color:#3ee08f;font-style:normal}.java .cm.bad{color:#ff4d55;font-style:normal}
+.umlrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.uml{font-family:var(--f-mono);font-size:.76rem;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:10px;background:rgba(0,0,0,.35);min-width:150px;overflow:hidden}
+.uml > b,.uml > i{display:block;text-align:center;padding:6px 10px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-family:var(--f-display)}
+.uml > i{padding-bottom:0;font-size:.7rem;color:var(--muted)}
+.uml > div{padding:6px 10px;border-top:1px solid rgba(255,255,255,.08);line-height:1.6}
+.uml.obj > b{text-decoration:underline}
+.arrow{font-family:var(--f-mono);color:var(--accent);font-size:1rem;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.fstep{flex:1 1 160px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:2px;min-width:0}
+.fstep small{font-family:var(--f-mono);color:var(--accent);font-size:.7rem}
+.fstep b{font-family:var(--f-display)}.fstep span{font-size:.86rem;color:var(--muted)}
+.farrow{align-self:center;font-family:var(--f-mono);color:var(--accent);font-size:.8rem}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--bad);font-weight:700}
+
+/* widgets */
+.widget{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:16px;padding:16px;margin:18px 0;background:linear-gradient(150deg,rgba(255,255,255,.04),rgba(0,0,0,.2))}
+.wt{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.wt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.refs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.refs{grid-template-columns:1fr}}
+.lines{font-family:var(--f-mono);font-size:.78rem;background:var(--code-bg);border-radius:10px;padding:8px 0;overflow-x:auto}
+.lines div{padding:3px 14px;white-space:pre;opacity:.45;transition:.2s}
+.lines div.done{opacity:.85}.lines div.cur{opacity:1;background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
+.heap{display:grid;gap:8px;align-content:start}
+.vars{display:flex;flex-wrap:wrap;gap:6px}
+.var{font-family:var(--f-mono);font-size:.76rem;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.var b{color:var(--accent)}
+.objs{display:flex;flex-wrap:wrap;gap:8px}
+.ob{border-radius:12px;padding:10px 12px;border:1.5px solid var(--c);min-width:120px;background:color-mix(in srgb,var(--c) 10%,transparent);transition:.3s}
+.ob small{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);display:block}
+.ob b{font-family:var(--f-display);font-size:1rem}
+.ob.gc{opacity:.35;border-style:dashed;filter:grayscale(1)}
+.ob.flash{animation:fl .5s}
+@keyframes fl{50%{transform:scale(1.06);box-shadow:0 0 22px var(--c)}}
+.note{font-size:.88rem;color:var(--ink);background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;min-height:2.6em}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.poli{display:grid;gap:12px}
+.selrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.selrow label{display:grid;gap:4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selrow select{font:inherit;font-family:var(--f-mono);font-size:.85rem;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.verdict{border-radius:12px;padding:12px 14px;border:1px solid var(--line);font-size:.92rem}
+.verdict b{font-family:var(--f-display);display:block;margin-bottom:2px}
+.verdict.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 8%,transparent)}.verdict.ok b{color:var(--ok)}
+.verdict.ko{border-color:color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent)}.verdict.ko b{color:var(--bad)}
+.verdict .out{font-family:var(--f-mono);display:inline-block;margin-top:4px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.4);color:#c3e88d}
+
+/* games hub */
+.ghub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:620px){.ghub{grid-template-columns:1fr}}
+.gcard{all:unset;box-sizing:border-box;cursor:pointer;border-radius:20px;padding:22px;min-height:170px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(150deg,#19191c,#0d0d0f);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.gcard:before{content:"";position:absolute;width:170px;height:170px;right:-60px;top:-80px;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.25;transition:.3s}
+.gcard:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 16px 36px -14px var(--c)}
+.gcard:hover:before{opacity:.5}.gcard:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.gcard > *{position:relative}
+.gcard .gi{font-family:var(--f-mono);font-size:1.5rem;color:var(--c);font-weight:700}
+.gcard b{font-family:var(--f-hero);font-size:1.05rem}
+.gcard span{color:var(--muted);font-size:.9rem}
+.gcard em{font-style:normal;margin-top:auto;font-family:var(--f-mono);font-size:.72rem;color:var(--c)}
+.choice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:560px){.choice3{grid-template-columns:1fr}}
+.choice3 .opt{justify-content:center;text-align:center;font-weight:600}
+/* emparejar */
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin-top:6px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mc{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);font-size:.9rem;line-height:1.35;transition:.2s;min-height:48px;display:flex;align-items:center}
+.mc.l{font-family:var(--f-display);font-weight:700}
+.mc:hover:not(.ok){border-color:var(--accent)}.mc:focus-visible{outline:2px solid var(--accent)}
+.mc.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:0 0 18px -6px var(--accent)}
+.mc.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);opacity:.55;cursor:default}
+.mc.bad{animation:sh .35s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* visibilidad */
+.vgrid{display:grid;grid-template-columns:minmax(90px,1.1fr) repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.vgrid .h{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);text-align:center;align-self:end;padding-bottom:4px;letter-spacing:.04em}
+.vgrid .r{font-family:var(--f-mono);font-size:.82rem;font-weight:600;align-self:center}
+.vc{all:unset;box-sizing:border-box;cursor:pointer;height:46px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;background:rgba(255,255,255,.04);transition:.15s}
+.vc:hover{border-color:var(--accent)}.vc:focus-visible{outline:2px solid var(--accent)}
+.vc.si{background:color-mix(in srgb,var(--t1) 16%,transparent);border-color:color-mix(in srgb,var(--t1) 50%,transparent)}
+.vc.no{background:rgba(255,255,255,.02);color:var(--muted)}
+.vc.right{box-shadow:0 0 0 2px var(--ok)}.vc.wrong{box-shadow:0 0 0 2px var(--bad);animation:sh .35s}
+.timer{font-family:var(--f-mono);color:var(--accent);font-weight:600}
+</style>
+
+<div class="topbar"><button class="menu" id="menuBtn" aria-label="Abrir índice"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 1h16M1 7h16M1 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><b>gh<em style="font-style:normal;color:var(--t4)">0</em>sty · Programación</b><a href="/" style="margin-left:auto;color:var(--muted);text-decoration:none;font-size:.85rem">← Inicio</a></div>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+  <aside class="rail" id="rail" aria-label="Índice"></aside>
+  <main>
+    <div class="wrap">
+      <div class="view" id="v-home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">gh0sty · apuntes · POO en Java</div>
+            <h1 id="hh" data-t="Apuntes de Programación">Apuntes de <em>Programación</em></h1>
+            <p>Temas 1, 2 y 3: introducción a la POO, el lenguaje Java y herencia y polimorfismo. Con ejemplos, widgets interactivos, test con nota y cuatro juegos con código Java comprobado con el compilador.</p>
+            <div class="cta"><button class="btn pri" data-go="quiz">Hacer el test</button><button class="btn" data-go="juegos">Juegos</button><button class="btn" data-go="t1-complejidad">Empezar por el Tema 1</button></div>
+          </div>
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Progreso"><circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s"/><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset=".5" stop-color="#a46bff"/><stop offset="1" stop-color="#e0282e"/></linearGradient></defs><text id="ringTxt" x="60" y="62" text-anchor="middle" font-size="26" fill="currentColor">0/0</text><text x="60" y="82" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">repasadas</text></svg>
+        </div>
+        <div class="bento" id="bento"></div>
+      </div>
+      <div class="view" id="v-topic" hidden>
+        <div class="crumbs"><span class="pill" id="tPill"></span><span id="tPos"></span><button class="mark" id="tMark" aria-pressed="false">Marcar como repasada</button></div>
+        <div id="tBody"></div>
+        <div class="pager"><button class="pg" id="pPrev"><small>← Anterior</small><b></b></button><button class="pg next" id="pNext"><small>Siguiente →</small><b></b></button></div>
+      </div>
+      <div class="view" id="v-quiz" hidden>
+        <div class="gamehead"><h2>Test de repaso</h2><p>Preguntas tipo examen de los tres temas. Al acabar te da la nota.</p></div>
+        <div class="panel" id="quizBox"></div>
+      </div>
+      <div class="view" id="v-deck" hidden>
+        <div class="gamehead"><h2>Tarjetas</h2><p>Gira la tarjeta y sé sincero: las que falles vuelven al final.</p></div>
+        <div id="deckBox"></div>
+      </div>
+      <div class="view" id="v-juegos" hidden>
+        <div class="gamehead"><h2 id="gTitle">Juegos</h2><p id="gSub">Elige uno. Todo el código Java se ha comprobado compilándolo y ejecutándolo.</p></div>
+        <div id="gameBox"></div>
+      </div>
+      <footer>Basado en las diapositivas de POO de José F. Vélez Serrano (URJC, CC BY 4.0). Los ejemplos de código de los juegos se han verificado con javac/java 21.</footer>
+    </div>
+  </main>
+</div>
+
+<div id="sections" hidden>
+  <section class="s" id="t1-complejidad">
+    <h3><span class="n">1.1</span>La complejidad del software y cómo atacarla</h3>
+    <p>Idea de partida del tema: <mark>la complejidad es una propiedad inherente al software</mark>. No es un accidente por haberlo gestionado o diseñado mal. Los lenguajes evolucionan precisamente para ayudarnos a tratarla.</p>
+    <h5>De dónde sale la complejidad</h5>
+    <div class="cols">
+      <div class="box"><h6>Dominio del problema</h6><p>Si el problema es complejo, el software que lo resuelve también lo será.</p></div>
+      <div class="box"><h6>Proceso de desarrollo</h6><p>Comunicarse entre personas y gestionar equipos y habilidades añade complejidad.</p></div>
+      <div class="box"><h6>Flexibilidad de las herramientas</h6><p>Cuanto más flexible es una herramienta, <b>más formas hay de equivocarse</b> usándola.</p></div>
+      <div class="box"><h6>Comportamiento impredecible</h6><p>Un programa puede pasar a un estado totalmente distinto cambiando <b>un solo bit</b> (<code>deleteAll = 0</code>).</p></div>
+    </div>
+    <h5>Las 3 herramientas humanas contra la complejidad</h5>
+    <div class="cols">
+      <div class="box"><h6>Abstraer</h6><p>Ignorar los detalles poco significativos y concentrarse en lo esencial.</p></div>
+      <div class="box"><h6>Descomponer</h6><p>Partir el problema en problemas más simples que se resuelven por separado (un coche en carrocería, ruedas, cristales…).</p></div>
+      <div class="box"><h6>Jerarquizar</h6><p>Ordenar los elementos del problema, localizando semejanzas y diferencias.</p></div>
+    </div>
+    <h5>Dos formas de descomponer</h5>
+    <div class="tbl"><table>
+      <tr><th>Descomposición</th><th>Cómo divide</th><th>Ejemplo de la diapo</th></tr>
+      <tr><td><b>Algorítmica</b></td><td>En <b>tareas</b> más simples (pasos)</td><td>Cómo freír un huevo: calentar aceite → cascar → echar sal…</td></tr>
+      <tr><td><b>Orientada a objetos</b></td><td>En <b>objetos</b> de cuya <b>interacción</b> surge la solución</td><td>Cómo jugar al fútbol: jugadores, balón, árbitro, portería… y cómo interactúan</td></tr>
+    </table></div>
+    <div class="exam">No son excluyentes: <mark>las dos formas de descomponer se pueden usar para describir partes diferentes del mismo problema</mark>. La pregunta típica es clasificar un ejemplo como algorítmico u OO.</div>
+    <h5>Paradigmas y lenguajes</h5>
+    <p>La POO es un paradigma más, junto a procedimental, funcional, lógica, concurrente, dirigida por eventos, orientada a aspectos, metaprogramación, genericidad… Algunos pares aparecen enfrentados: <b>imperativo ↔ declarativo</b> y <b>secuencial ↔ dirigido por eventos</b>. Lenguajes clave en la historia de la POO: <b>Simula</b> (años 60), <b>Smalltalk</b> (70), <b>C++</b> (80), <b>Java</b> y Python (90), C# (2000) y Kotlin, Swift, Rust (2010).</p>
+  </section>
+
+  <section class="s" id="t1-objeto">
+    <h3><span class="n">1.2</span>¿Qué es un objeto? Características de la POO</h3>
+    <div class="formula">Un <b>objeto</b> es un componente software que:<br>· puede <b>recibir mensajes</b> y responder a ellos<br>· tiene <b>identidad</b><br>· tiene un <b>estado</b><br>· tiene un <b>comportamiento</b> bien definido</div>
+    <h5>Identidad ≠ estado</h5>
+    <p>Ejemplo de la diapo: un programa con 4 cadenas y una imagen. Dos cadenas contienen "Juan": <mark>tienen el mismo estado, pero son objetos distintos</mark> (distinta identidad). Si a una le pides que se pase a mayúsculas, su estado cambia a "JUAN" y la otra sigue igual.</p>
+    <div class="umlrow">
+      <div class="uml obj"><b>s1:String</b><div>Juan → JUAN</div></div>
+      <div class="uml obj"><b>s2:String</b><div>Juan</div></div>
+      <div class="uml obj"><b>s3:String</b><div>Pedro</div></div>
+      <div class="uml obj"><b>i:Image</b><div>512×512 color</div></div>
+    </div>
+    <p>En <b>UML</b> (el lenguaje gráfico de Booch, Rumbaugh y Jacobson para modelar software OO) un objeto es un rectángulo con <b>dos partes</b>: arriba la identidad <u>subrayada</u> (<code>nombre:Clase</code>) y abajo su estado.</p>
+    <h5>Las capacidades de un lenguaje OO</h5>
+    <div class="cols">
+      <div class="box"><h6>Primarias</h6><ul><li>Abstraer</li><li>Encapsular</li><li>Modularizar</li><li>Jerarquizar</li></ul></div>
+      <div class="box"><h6>Secundarias</h6><ul><li>Tipado</li><li>Concurrencia</li><li>Persistencia</li></ul></div>
+    </div>
+    <div class="exam">Un lenguaje es OO <mark>porque proporciona mecanismos que dan soporte a estas capacidades</mark>. Apréndete cuáles son primarias y cuáles secundarias: es pregunta de test.</div>
+  </section>
+
+  <section class="s" id="t1-abstraccion">
+    <h3><span class="n">1.3</span>Abstracción</h3>
+    <p><b>Abstraer</b> es distinguir las características fundamentales de un objeto que lo hacen diferente del resto y que dan <b>límites conceptuales bien definidos</b> según la perspectiva de quien lo mira. Trabajamos con un modelo simplificado, no con todos los detalles.</p>
+    <h5>Interfaz, método y clase</h5>
+    <div class="cols">
+      <div class="box"><h6>Interfaz</h6><p>Declaración de los <b>métodos</b> que debe tener una abstracción, <mark>sin decir cómo se implementan</mark>.</p></div>
+      <div class="box"><h6>Método</h6><p>Una función que se aplica sobre un objeto, o un <b>mensaje</b> que se le envía.</p></div>
+      <div class="box"><h6>Clase</h6><p>Un <b>molde</b> para crear objetos. Añade a la interfaz una <b>implementación</b>: propiedades (variables del objeto) y el código de los métodos.</p></div>
+    </div>
+    <div class="umlrow">
+      <div class="uml"><i>«interfaz»</i><b><i>IntegerStack</i></b><div><i>pop():int<br>push(int)<br>isEmpty():boolean</i></div></div>
+      <div class="uml"><b>MutableString</b><div>letters:char[ ]<br>size:int</div><div>charAt(int):char<br>setChar(int,char)<br>length():int</div></div>
+    </div>
+    <p>En UML la interfaz lleva la palabra <code>«interfaz»</code> y sus métodos en <i>cursiva</i> (no tienen implementación). La clase tiene <b>tres compartimentos</b>: nombre, propiedades y métodos.</p>
+    <div class="cols">
+      <div class="box"><h6>Basados en clases</h6><p>C++, Java: defines la clase y luego creas objetos con ella.</p></div>
+      <div class="box"><h6>Basados en prototipos</h6><p>Smalltalk, JavaScript (según la diapo): defines el comportamiento sobre un <b>objeto modelo</b> y creas más objetos <b>clonándolo</b>.</p></div>
+    </div>
+    <h5>Cliente / servidor, contrato y protocolo</h5>
+    <ul>
+      <li>Entre objetos siempre hay relaciones <b>cliente/servidor</b>: el cliente conoce al servidor y le pide cosas.</li>
+      <li><b>Contrato</b>: establece las responsabilidades del servidor (qué promete hacer).</li>
+      <li><b>Protocolo</b>: <mark>el orden en que el cliente puede aplicar las operaciones</mark>. Suele implicar <b>precondiciones</b> y <b>poscondiciones</b>.</li>
+      <li>Si el servidor no puede cumplir las poscondiciones, se produce una <b>excepción</b>.</li>
+    </ul>
+    <div class="ex"><div class="tag">Ejemplo de la pila de enteros</div>
+      <div class="sol">Contrato: la pila puede almacenar y devolver enteros<br>Protocolo: hay que insertar algo antes de poder sacarlo<br>1. La calculadora crea una pila · 2. push(7) · 3. pop() → 7<br>4. pop() otra vez con la pila vacía → <b>la pila lanza una excepción</b></div>
+    </div>
+    <h5>Cómo encontrar abstracciones</h5>
+    <ul><li>Piensa en los elementos que <b>almacenan datos</b>.</li><li>Piensa en los <b>nombres (sustantivos)</b> que aparecen en la descripción del problema.</li><li>Piensa en las <b>partes</b> del programa.</li><li><mark>No modelas la realidad: modelas un software que resuelve un problema concreto.</mark></li></ul>
+    <h5>Calidad de una abstracción</h5>
+    <div class="tbl"><table>
+      <tr><th>Criterio</th><th>Objetivo</th><th>Qué significa</th></tr>
+      <tr><td><b>Acoplamiento</b></td><td><span class="dn">Minimizar</span></td><td>Grado de asociación <b>entre</b> abstracciones. Están acopladas si para tener una necesitas la otra.</td></tr>
+      <tr><td><b>Cohesión</b></td><td><span class="up">Maximizar</span></td><td>Grado de asociación <b>dentro</b> de una abstracción: sus métodos tienen una temática común.</td></tr>
+      <tr><td><b>Suficiencia y completitud</b></td><td>Que tenga lo necesario</td><td>No le faltan métodos para cumplir su objetivo de forma eficiente y completa.</td></tr>
+      <tr><td><b>Primitividad</b></td><td>Operaciones básicas</td><td>No incluir operaciones que se pueden construir con otras más básicas.</td></tr>
+    </table></div>
+    <div class="exam">Regla para memorizar: <b>bajo acoplamiento, alta cohesión</b>. Si te preguntan cuál se minimiza: el acoplamiento.</div>
+    <h5>Sintaxis OO vs funcional</h5>
+<pre class="java">s = IntegerStack()
+s.push(25)          // OO: el método va "dentro" del objeto
+push(s, 25)         // funcional: función independiente que recibe el objeto</pre>
+    <h5>Diagrama de clases vs diagrama de objetos</h5>
+    <p>El <b>diagrama estático de clases</b> describe la estructura (clases e interfaces). El <b>diagrama de objetos</b> muestra <b>una posible instancia</b> concreta de ese diagrama de clases, por ejemplo una <code>c:Company</code> con tres <code>Person</code> (Ana 35, Pedro 21, Andrés 45).</p>
+  </section>
+
+  <section class="s" id="t1-encapsulacion">
+    <h3><span class="n">1.4</span>Encapsulación</h3>
+    <p><b>Encapsular</b> es mantener <mark>oculta la implementación de una abstracción</mark> para los que la usan. Objetivo: <b>que un sistema no dependa de cómo se ha implementado otro</b>. Así, si cambias el interior de una clase, sus clientes ni se enteran.</p>
+    <div class="tbl"><table>
+      <tr><th>Lenguaje</th><th>Cómo encapsula</th></tr>
+      <tr><td>Java, C++</td><td>Etiquetas <code>public</code> / <code>private</code> en el código</td></tr>
+      <tr><td>Rust</td><td>Todo es <b>privado por defecto</b></td></tr>
+      <tr><td>Python</td><td>Solo una <b>convención</b>: es "privado" si el identificador empieza por <code>_</code></td></tr>
+      <tr><td>Go</td><td>La unidad más pequeña que se puede marcar como privada es el <b>paquete</b></td></tr>
+    </table></div>
+    <h5>Encapsulación en UML</h5>
+    <div class="cols">
+      <div class="box"><h6>Símbolos</h6><ul><li><code>+</code> público</li><li><code>-</code> privado</li><li><code>#</code> protegido</li><li><code>~</code> de paquete (lo verás en el Tema 2)</li></ul></div>
+      <div class="uml"><b>Coche</b><div>- velocidad:int<br>- enMarcha:boolean</div><div>+ acelerar(int)<br>+ parar()<br>+ dameVelocidad():int</div></div>
+    </div>
+    <p>Lo habitual: <mark>propiedades privadas y métodos públicos</mark> (salvo los auxiliares, que también son privados).</p>
+    <div class="exam">En UML la ausencia de un adorno <b>no</b> implica que no exista luego en el código. Pero si pones un adorno, hay que implementarlo tal cual: si marcas algo con <code>-</code>, en el código tiene que ser privado. Consejo del profe: <mark>si no sabes si un adorno es correcto, mejor no ponerlo que ponerlo mal</mark>. Un diagrama sin adornos es pobre, pero no da instrucciones equivocadas.</div>
+  </section>
+
+  <section class="s" id="t1-jerarquias">
+    <h3><span class="n">1.5</span>Jerarquías: asociación, uso y herencia</h3>
+    <p><b>Jerarquizar</b> es ordenar abstracciones para detectar estructuras y comportamientos comunes. Hay dos grandes tipos: <b>entre objetos</b> y <b>entre clases e interfaces</b>.</p>
+    <h5>Jerarquías entre objetos</h5>
+    <div class="tbl"><table>
+      <tr><th>Relación</th><th>Se lee</th><th>En UML</th><th>Cuándo</th></tr>
+      <tr><td><b>Asociación</b></td><td>"A <b>tiene / contiene</b> un B"</td><td>Línea continua (o una propiedad), con nombre, multiplicidad, navegación…</td><td>B es una <b>propiedad</b> de A</td></tr>
+      <tr><td><b>Dependencia o uso</b></td><td>"A <b>usa</b> un B"</td><td><mark>Línea punteada con flecha</mark></td><td>B <b>no</b> es propiedad de A, pero A lo necesita: lo usa dentro de un método o lo recibe como parámetro</td></tr>
+    </table></div>
+    <div class="ex"><div class="tag">Ejemplo del Currículum</div>
+      <ul>
+        <li><code>Curriculum</code> —1 ─ vive&gt; ─ 1— <code>Direccion</code>: cada currículum contiene <b>1</b> dirección.</li>
+        <li><code>Archivo</code> guarda de <b>0..*</b> currículums en su propiedad privada <code>-cvArray</code>.</li>
+        <li><code>Curriculum</code> tiene <b>0,1</b> <code>Imagen</code>.</li>
+        <li><code>Direccion</code> está asociada con <code>String</code>, porque tiene 3 (calle, ciudad, país).</li>
+        <li><code>Calculator</code> ┄┄&gt; <code>Math</code> y ┄┄&gt; <code>Stack</code>: los <b>usa</b> en un método o como parámetro, pero no los guarda como propiedad.</li>
+      </ul>
+    </div>
+    <h5>Jerarquías entre clases: herencia ("B <b>es un</b> A")</h5>
+    <p>Se dibuja con una <mark>flecha de punta hueca</mark> de B (más especializada) a A (más general). Un Renault <b>es un</b> Coche; un águila <b>es un</b> pájaro.</p>
+    <div class="tbl"><table>
+      <tr><th>Tipo</th><th>Qué se hereda</th><th>Línea en UML</th></tr>
+      <tr><td>Interfaz → interfaz</td><td>Solo la <b>declaración</b> de los métodos</td><td>Punteada</td></tr>
+      <tr><td>Clase → interfaz ("B <b>implementa</b> / cumple A")</td><td>Solo la definición de métodos; la clase pone el comportamiento</td><td>Punteada</td></tr>
+      <tr><td>Clase → clase</td><td><b>Interfaz + comportamiento</b>: todos los métodos y propiedades. Se comporta igual que A salvo lo que B modifique</td><td><mark>Continua</mark></td></tr>
+    </table></div>
+    <div class="exam">Truco: <b>si en la relación hay una interfaz, la línea es punteada</b>. Clase con clase: línea continua.</div>
+    <div class="umlrow">
+      <div class="uml"><i>«interfaz»</i><b><i>CocheCombustion</i></b><div><i>+ acelerar()<br>+ frenar()<br>+ ponerGasolina()</i></div></div>
+      <div class="arrow">◁┈┈</div>
+      <div class="uml"><b>Renault</b><div>+ acelerar()<br>+ frenar()<br>+ ponerGasolina()<br>+ arrancar()</div></div>
+      <div class="arrow">◁──</div>
+      <div class="uml"><b>Megane</b><div>- turbo:bool</div><div>+ subirCristales()</div></div>
+    </div>
+    <h5>Para qué sirve heredar</h5>
+    <div class="cols">
+      <div class="box"><h6>1 · Especializar</h6><p>Tras heredar puedes añadir métodos. Si el que hereda es una clase, además puedes añadir propiedades e implementar algunos o todos los métodos. <mark>Si queda algún método sin implementar, es una clase abstracta.</mark></p></div>
+      <div class="box"><h6>2 · Polimorfismo</h6><p>Usar <b>una misma variable</b> para designar objetos de clases diferentes que cumplen la misma interfaz. Si a un "Coche" le dices acelerar(), ¿se ejecuta el de Renault o el de Ferrari? Depende del objeto.</p></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Polimorfismo</th><th>Cuándo se decide qué método se llama</th></tr>
+      <tr><td><b>Estático</b></td><td>En <b>compilación</b></td></tr>
+      <tr><td><b>Dinámico</b> (o transferencia de control indirecto)</td><td>Solo en <b>ejecución</b></td></tr>
+    </table></div>
+  </section>
+
+  <section class="s" id="t1-modularidad">
+    <h3><span class="n">1.6</span>Modularidad</h3>
+    <p>Capacidad de dividir un programa en <b>agrupaciones lógicas de sentencias llamadas módulos</b>. En Java y C++ hay varios niveles:</p>
+    <div class="layers">
+      <div class="layer" style="--k:1"><b>Fichero</b><span>El nivel más bajo: cada fichero se escribe y compila por separado</span><span class="u">nivel 1</span></div>
+      <div class="layer" style="--k:2"><b>Biblioteca / paquete</b><span>C++ usa bibliotecas. Java tiene <b>paquetes</b>, con niveles ilimitados gracias a los <b>directorios</b></span><span class="u">nivel 2</span></div>
+      <div class="layer" style="--k:3"><b>Componente / programa</b><span>Módulos con funcionalidad completa e independiente</span><span class="u">nivel 3</span></div>
+    </div>
+    <div class="cols">
+      <div class="box"><h6>Ventajas</h6><ul><li><b>Mantenimiento, diseño y revisión</b> más fáciles: varias personas trabajan a la vez en módulos distintos</li><li><b>Compilación más rápida</b>: si cambias un módulo, solo se recompila ese y los que dependen de él</li><li><b>Organización y reutilización</b>: las abstracciones parecidas están agrupadas</li></ul></div>
+      <div class="box"><h6>Cómo diseñarlos</h6><ul><li><b>Maximizar la coherencia</b>: agrupar lo que está relacionado</li><li><b>Minimizar las dependencias</b> entre módulos</li><li><b>Controlar el tamaño</b>: muy pequeños → desorganización; muy grandes → compilación lenta y poco manejables</li></ul></div>
+    </div>
+    <p>En UML, los <b>paquetes</b> se dibujan como <b>carpetas</b> con su nombre, y los <b>componentes</b> como cajas con dos cajitas en el lateral. Entre paquetes puede haber asociación y dependencia.</p>
+  </section>
+
+  <section class="s" id="t1-otras">
+    <h3><span class="n">1.7</span>Tipado, concurrencia y persistencia</h3>
+    <h5>Tipado</h5>
+    <p>Un <b>tipo</b> es una caracterización precisa asociada a un conjunto de datos; asociar un tipo a un dato es <b>tipar</b>. Refuerza el diseño: impide confundir abstracciones y usarlas de formas no previstas. En Java, <mark>cada abstracción define un tipo</mark>.</p>
+    <div class="tbl"><table>
+      <tr><th>Eje</th><th>Pregunta</th><th>C</th><th>Pascal</th><th>Java</th><th>Python</th></tr>
+      <tr><td><b>Débil / fuerte</b></td><td>¿Se puede cambiar el tipo de un dato?</td><td>Débil</td><td>Fuerte</td><td>Fuerte</td><td>Fuerte</td></tr>
+      <tr><td><b>Explícito / implícito</b></td><td>¿Hay que declarar el tipo de las variables?</td><td>Explícito</td><td>Explícito</td><td>Explícito</td><td>Implícito</td></tr>
+      <tr><td><b>Estático / dinámico</b></td><td>¿Sabiendo el tipo de la variable se deduce qué código se ejecuta?</td><td>Dinámico*</td><td>Estático</td><td>Dinámico*</td><td>Dinámico</td></tr>
+    </table></div>
+    <p style="color:var(--muted);font-size:.9rem">*La diapositiva coloca C y Java hacia el lado dinámico: C por los punteros a función, Java por el polimorfismo dinámico. Pascal es el ejemplo de estático.</p>
+<pre class="java">// C: explícito, débil y dinámico
+float a = 25.0;
+void *b = &amp;a;
+int *c = (int*) b;              // débil: el float se "ve" como int → 1103626240
+void (*f)(int) = rand() &gt; 0.5 ? &amp;fun1 : &amp;fun2;   // dinámico: no se sabe qué función se llamará</pre>
+<pre class="java"># Python: implícito, fuerte y dinámico
+a = 24.0
+len(a)                  # TypeError: un float no tiene len()  → fuerte
+d = random.choice([2, 3.5])   # ¿int o float? solo se sabe al ejecutar → dinámico</pre>
+    <h5>Casting: coerción vs conversión</h5>
+    <div class="cols">
+      <div class="box"><h6>Coerción</h6><p>Se <b>reinterpreta</b> el valor según otro tipo <b>sin transformarlo</b>. En C, ver los bits del float 25.0 como int da <code>1103626240</code>.</p></div>
+      <div class="box"><h6>Conversión</h6><p>Se ejecuta una función que <b>transforma</b> el dato de forma coherente (a veces implícitamente). <code>(int) 25.0</code> da <code>25</code>.</p></div>
+    </div>
+    <h5>Concurrencia</h5>
+    <p>Permite ejecutar <b>varias secuencias de instrucciones a la vez</b> (varios puntos de ejecución). Antes la daba el sistema operativo: en Unix, <code>fork()</code> divide la ejecución en varios <b>hilos (threads)</b>. Los lenguajes OO pueden hacer que un objeto se ejecute en su propio hilo: los <mark>objetos activos</mark> frente a los <b>pasivos</b>. Java crea hilos al crear ciertos objetos, aunque luego ese hilo puede ejecutar código de otros objetos.</p>
+    <h5>Persistencia</h5>
+    <p>Permite que los datos <b>trasciendan en el tiempo y en el espacio</b>. Por tiempo de vida, de menos a más:</p>
+    <div class="layers">
+      <div class="layer" style="--k:1"><b>Expresiones</b><span>Menos de una línea de código</span><span class="u">1</span></div>
+      <div class="layer" style="--k:2"><b>Variables locales</b><span>Lo que dura una función</span><span class="u">2</span></div>
+      <div class="layer" style="--k:3"><b>Variables globales</b><span>Mientras se ejecuta el programa</span><span class="u">3</span></div>
+      <div class="layer" style="--k:4"><b>Entre ejecuciones</b><span>Persisten de una ejecución a otra</span><span class="u">4</span></div>
+      <div class="layer" style="--k:5"><b>Entre versiones</b><span>Sobreviven a una versión del programa</span><span class="u">5</span></div>
+      <div class="layer" style="--k:6"><b>Más allá de todo</b><span>Sobreviven a los programas, SO e incluso ordenadores que los crearon</span><span class="u">6</span></div>
+    </div>
+    <p>Un lenguaje OO con persistencia debe poder grabar <b>objetos y la definición de sus clases</b> para cargarlos después sin ambigüedad, incluso en otro programa. En Java, una clase lo consigue en cierto grado <mark>implementando la interfaz <code>Serializable</code></mark>.</p>
+  </section>
+
+  <section class="s" id="t1-bascula">
+    <h3><span class="n">EJ</span>El ejercicio de la báscula</h3>
+    <p>Una balanza de supermercado: el cliente pone el producto, pulsa su imagen en la pantalla y la balanza imprime un ticket con producto, peso y precio. El fabricante da la clase <code>SiemensAPI</code>:</p>
+    <div class="umlrow"><div class="uml"><b>SiemensAPI</b><div>+ iniciar(ArrayList&lt;Image&gt; productImages)<br>+ printTicket(product, price, weight)<br>+ getWeight():double  <span style="opacity:.6">// kg</span><br>+ getProduct():int  <span style="opacity:.6">// bloquea hasta que se pulsa</span></div></div></div>
+    <p style="color:var(--muted);font-size:.9rem">Las diapositivas solo plantean las preguntas. Esta es una propuesta de solución razonada, aplicando lo del tema.</p>
+    <div class="ex"><div class="tag">a) ¿Qué clases para guardar nombres, precios y pesos?</div>
+      <p>Busca los <b>sustantivos que almacenan datos</b>: "producto". Una clase <code>Producto</code> encapsula sus datos (privados) y un <code>Catalogo</code> los agrupa. Así hay alta cohesión: cada clase hace una cosa.</p>
+      <div class="umlrow">
+        <div class="uml"><b>Producto</b><div>- nombre:String<br>- precioKg:double<br>- imagen:Image</div><div>+ getNombre():String<br>+ getPrecioKg():double<br>+ getImagen():Image<br>+ precio(peso:double):double</div></div>
+        <div class="arrow">◆── 0..*</div>
+        <div class="uml"><b>Catalogo</b><div>- productos:ArrayList&lt;Producto&gt;</div><div>+ añadir(Producto)<br>+ get(pos:int):Producto<br>+ imagenes():ArrayList&lt;Image&gt;</div></div>
+      </div>
+      <p>El peso no se guarda en el producto, porque es de cada pesada: lo da <code>getWeight()</code> en cada momento.</p>
+    </div>
+    <div class="ex"><div class="tag">b) ¿Qué objeto hace el bucle de atender al cliente?</div>
+      <p>Un objeto controlador, <code>Bascula</code>, que <b>usa</b> la <code>SiemensAPI</code> y <b>tiene</b> el <code>Catalogo</code>. Es el cliente de ambos:</p>
+<pre class="java">public class Bascula {
+  private final SiemensAPI api;
+  private final Catalogo catalogo;
+
+  public Bascula(SiemensAPI api, Catalogo catalogo) {
+    this.api = api;
+    this.catalogo = catalogo;
+    api.iniciar(catalogo.imagenes());
+  }
+
+  public void funcionar() {
+    while (true) {
+      int pos = api.getProduct();          // se bloquea hasta que alguien pulsa
+      Producto p = catalogo.get(pos);
+      double peso = api.getWeight();
+      api.printTicket(p.getNombre(), p.precio(peso), peso);
+    }
+  }
+}</pre>
+      <p>La <code>Bascula</code> no depende de cómo calcula el precio el producto (encapsulación) ni de cómo funciona el hardware por dentro (lo oculta <code>SiemensAPI</code>).</p>
+    </div>
+    <div class="ex"><div class="tag">c) ¿Ampliar productos solo añadiendo imágenes y una línea en un fichero?</div>
+      <p><b>Sí.</b> Se añade al <code>Catalogo</code> un método (o una clase <code>CargadorCatalogo</code>) que lea un fichero de texto con <code>nombre;precioKg;imagen.png</code> y cargue las imágenes de un directorio. Es <b>persistencia</b>: los datos viven fuera del programa. La <code>Bascula</code> no cambia nada, gracias a la <b>modularidad</b> y al <b>bajo acoplamiento</b>.</p>
+    </div>
+  </section>
+  <section class="s" id="t2-intro">
+    <h3><span class="n">2.1</span>Introducción a Java: compilar y ejecutar</h3>
+    <p>Lo creó <b>James Gosling</b> en Sun (se llamaba <i>Oak</i> en 1994). JDK 1.0 salió en 1995, OpenJDK en 2007, Oracle compró Sun en 2009 y desde JDK 11 (2018) se basa en OpenJDK.</p>
+    <h5>Cómo se ejecuta un programa Java</h5>
+    <div class="flow">
+      <div class="fstep"><small>1</small><b>Código fuente</b><span><code>HolaMundo.java</code></span></div>
+      <div class="farrow">javac →</div>
+      <div class="fstep"><small>2</small><b>Bytecode</b><span><code>HolaMundo.class</code></span></div>
+      <div class="farrow">java →</div>
+      <div class="fstep"><small>3</small><b>Máquina virtual (JVM)</b><span>+ API de Java + compilador <b>JIT HotSpot</b> → código objeto nativo</span></div>
+    </div>
+    <div class="exam"><b>¿Por qué Java es multiplataforma?</b> javac no genera código de una CPU concreta, sino <mark>bytecode</mark>, que ejecuta la <b>máquina virtual</b> de cada sistema. El <b>JIT</b> (<i>Just In Time</i>) traduce en ejecución a código nativo las partes que más se usan, para que vaya rápido. El <b>JDK</b> trae las herramientas de desarrollo (javac, javadoc, jar…); el <b>JRE</b> es lo necesario para ejecutar (JVM + bibliotecas).</div>
+    <h5>Hola mundo</h5>
+<pre class="java">/** Programa en Java que muestra un mensaje de bienvenida */
+public class HolaMundo {
+  // El método en el que comienza la ejecución del programa es main
+  public static void main(String[] arg) {
+    System.out.println("Bienvenidos a Java");
+  }
+}</pre>
+<pre class="term"><span class="c">javac HolaMundo.java</span>     <span class="d"># compila → HolaMundo.class</span>
+<span class="c">java HolaMundo</span>           <span class="d"># ejecuta (sin .class)</span>
+<span class="c">javadoc -author -version HolaMundo.java</span>   <span class="d"># genera la documentación HTML</span></pre>
+    <h5>Comentarios</h5>
+    <div class="tbl"><table>
+      <tr><th>Sintaxis</th><th>Uso</th></tr>
+      <tr><td><code>// …</code></td><td>Comentario de una línea</td></tr>
+      <tr><td><code>/* … */</code></td><td>Comentario de varias líneas</td></tr>
+      <tr><td><code>/** … */</code></td><td><b>Javadoc</b>: lo lee <code>javadoc</code> para generar documentación. Etiquetas: <code>@author</code>, <code>@version</code>, <code>@param</code>, <code>@return</code>, <code>@throws</code></td></tr>
+    </table></div>
+    <p>Las palabras reservadas se agrupan en <b>tipos primitivos</b> (int, double, boolean…), <b>control de flujo</b> (if, for, while, switch, break…) y <b>capacidades de POO</b> (class, extends, implements, interface, public, private, static, this, super, new…).</p>
+  </section>
+
+  <section class="s" id="t2-tipos">
+    <h3><span class="n">2.2</span>Tipos primitivos y operadores</h3>
+    <p>En Java <mark>todos los datos son objetos salvo los tipos primitivos</mark>, que existen por eficiencia.</p>
+<pre class="java">int mainCont, auxCont;        // declaración de dos enteros
+mainCont = 2;                 // inicialización
+int i = 5;                    // declaración + inicialización
+final double PI = 3.1416;     // constante: final impide cambiarla</pre>
+    <div class="tbl"><table>
+      <tr><th>Tipo</th><th>Bytes</th><th>Rango / descripción</th><th>Por defecto</th><th>Ejemplo</th></tr>
+      <tr><td><code>byte</code></td><td>1</td><td>−128 … 127</td><td>0</td><td><code>byte b = 100;</code></td></tr>
+      <tr><td><code>short</code></td><td>2</td><td>−32 768 … 32 767</td><td>0</td><td><code>short s = -8000;</code></td></tr>
+      <tr><td><code>int</code></td><td>4</td><td>−2³¹ … 2³¹−1</td><td>0</td><td><code>int i = 1400000;</code></td></tr>
+      <tr><td><code>long</code></td><td>8</td><td>−2⁶³ … 2⁶³−1</td><td>0</td><td><code>long l = -53L;</code></td></tr>
+      <tr><td><code>float</code></td><td>4</td><td>Real (precisión simple), con sufijo <code>f</code></td><td>0.0f</td><td><code>float x = -1.21f;</code></td></tr>
+      <tr><td><code>double</code></td><td>8</td><td>Real (precisión doble)</td><td>0.0</td><td><code>double pi = 3.14;</code></td></tr>
+      <tr><td><code>char</code></td><td>2</td><td>Carácter <b>Unicode</b></td><td>'\u0000'</td><td><code>char c = 'ñ';</code></td></tr>
+      <tr><td><code>boolean</code></td><td>—</td><td>true / false</td><td>false</td><td><code>boolean c = true;</code></td></tr>
+    </table></div>
+    <div class="exam">La diapositiva de tipos tiene erratas: dice "7 tipos primitivos" (son <b>8</b>), da para <code>short</code> el rango −16384…16383 (es −32768…32767) y pone <code>float</code> = 8 y <code>double</code> = 16 bytes (son <b>4 y 8</b>). Arriba tienes los valores reales de Java. Si en el examen te preguntan por la diapo, tenlo en cuenta.</div>
+    <h5>Conversiones</h5>
+    <div class="formula">byte → short → int → long → float → double  <small>y también char → int. A la derecha se convierte <b>solo</b> (ensanchamiento). Hacia la izquierda hace falta <b>casting explícito</b>, porque puede perderse información.</small></div>
+<pre class="java">float temperatura = 257.0f;
+byte truncada = (byte) temperatura;   // 257 no cabe en un byte → se queda con 8 bits → 1
+char caracter = 'A' + 10;             // 'A' = 65 → 75 = 'K'
+System.out.println(temperatura);      // 257.0
+System.out.println(truncada);         // 1
+System.out.println(caracter);         // K</pre>
+    <h5>Aritméticos</h5>
+    <p><code>+ - * / %</code> y los compuestos <code>+= -= *= /= %=</code>. Ojo: <mark>entre enteros, <code>/</code> es división entera</mark> (7/2 = 3) y <code>%</code> es el resto (7%2 = 1). Y solo para enteros, <code>++</code> y <code>--</code>:</p>
+    <div class="cols">
+      <div class="box"><h6>Post-incremento <code>a++</code></h6><p>Primero <b>usa</b> el valor y después suma.</p></div>
+      <div class="box"><h6>Pre-incremento <code>++a</code></h6><p>Primero <b>suma</b> y después usa el valor.</p></div>
+    </div>
+<pre class="java">int A = 12;
+A *= 2;                  // A = 24
+int B = A++;             // B = 24 (se usa antes), luego A = 25
+System.out.println(A);   // 25
+System.out.println(B);   // 24</pre>
+    <h5>Relacionales y de bits</h5>
+    <p>Relacionales: <code>== != &gt; &lt; &gt;= &lt;=</code>. De bits: <code>&amp;</code> (and), <code>|</code> (or), <code>^</code> (xor), <code>~</code> (not), <code>&lt;&lt;</code> (desplaza a la izquierda metiendo ceros), <code>&gt;&gt;</code> (a la derecha conservando el signo), <code>&gt;&gt;&gt;</code> (a la derecha metiendo ceros).</p>
+<pre class="java">int A = 0x5E;      // hexadecimal → 94
+byte B = -3;
+short C = 0b111;   // binario → 7
+System.out.println(C &lt;&lt; 1);         // 14
+System.out.println(A | (B &amp; C));    // 94 | 5 = 95</pre>
+    <h5>Booleanos: impacientes vs completos</h5>
+    <div class="tbl"><table>
+      <tr><th>Operador</th><th>Qué hace</th></tr>
+      <tr><td><code>&amp;&amp;</code>, <code>||</code></td><td><b>Impacientes</b> (cortocircuito): si con el lado izquierdo ya se sabe el resultado, <mark>no evalúan el derecho</mark></td></tr>
+      <tr><td><code>&amp;</code>, <code>|</code>, <code>^</code></td><td>Evalúan <b>siempre</b> los dos lados</td></tr>
+      <tr><td><code>!</code>, <code>&amp;=</code>, <code>|=</code></td><td>Negación y asignaciones combinadas</td></tr>
+    </table></div>
+<pre class="java">boolean A = true, B = false;
+boolean C = B &amp;&amp; (A || B);    // false: deja de evaluarse en el &amp;&amp;
+boolean D = A | (3 == 2 + 1);  // true: evalúa los dos lados</pre>
+  </section>
+
+  <section class="s" id="t2-control">
+    <h3><span class="n">2.3</span>Control de flujo</h3>
+    <h5>Ámbitos</h5>
+    <p>Un ámbito va entre <code>{ }</code>. Sirve para delimitar qué sentencias afectan a una declaración o a un if/while, y para agrupar sentencias. Se pueden anidar, y <mark>las variables son locales al ámbito donde se declaran</mark>.</p>
+<pre class="java">{
+  int a = 25;
+  int c = 15;
+  {
+    int b = 2;
+    // int c = 12;   ✗ Java no deja repetir el nombre de una variable visible
+  }
+  // aquí b ya no existe; a y c sí
+}</pre>
+    <p>Indentar es una convención muy aconsejable, aunque al compilador le da igual: <code>{int a;a=25;{int b;b=2;}}</code> es equivalente.</p>
+    <h5>if / else</h5>
+<pre class="java">if (a &gt; b) {
+  a = c;
+} else if (a &lt; b) {
+  a = d;
+} else {
+  a = 0;
+}</pre>
+    <h5>Bucles</h5>
+    <div class="cols">
+      <div class="box"><h6>for</h6><p>Buena práctica: úsalo <b>cuando sabes de antemano cuántas vueltas</b> va a dar y depende de una sola condición.</p></div>
+      <div class="box"><h6>while</h6><p>Cuando el número de iteraciones <b>no se sabe a priori</b> o depende de varias condiciones. Puede no ejecutarse nunca.</p></div>
+      <div class="box"><h6>do-while</h6><p>Igual, pero comprueba al final: <mark>se ejecuta al menos una vez</mark>.</p></div>
+    </div>
+<pre class="java">for (int cont = 0; cont &lt; 100; cont++) {
+  // la primera vez cont = 0, la última cont = 99
+}
+// aquí cont no existe (si existiera valdría 100)
+
+while (a &gt; b) { a--; }
+do { a--; } while (a &gt; b);</pre>
+    <h5>break y continue</h5>
+    <p><code>break</code> <b>sale</b> del bucle. <code>continue</code> <b>salta a la siguiente vuelta</b> (vuelve a evaluar la condición). Los dos admiten <b>etiquetas</b> (<code>fuera:</code>) para salir de varios bucles anidados a la vez.</p>
+    <h5>switch clásico: cuidado con el fall-through</h5>
+<pre class="java">switch (variable) {
+  case 5:
+    System.out.println("cinco");
+    break;            // sin break, seguiría ejecutando el case 6
+  case 6:
+    System.out.println("seis");
+    break;
+  default:
+    System.out.println("Más");
+}</pre>
+    <div class="exam"><mark>Si un case no termina en break, se ejecutan también las sentencias de los cases siguientes</mark>, aunque no coincida su valor. Mira el juego "¿Qué imprime?".</div>
+    <h5>switch moderno</h5>
+    <ul>
+      <li><b>Hasta JDK 7</b>: solo enteros. Luego también <b>String</b> y <b>enumerados</b>.</li>
+      <li><b>JDK 12</b>: sintaxis con <b>flechas</b> <code>-&gt;</code> (sin fall-through), <b>varios valores</b> por case y <code>yield</code> para devolver un valor desde un bloque.</li>
+      <li><b>JDK 18/21</b>: <i>pattern matching</i> de tipos y <b>guardas</b> con <code>when</code>.</li>
+    </ul>
+<pre class="java">String tipo = switch (dia) {
+  case 1, 7 -&gt; "finde";
+  case 2, 3, 4, 5, 6 -&gt; {
+    String s = "laboral";
+    yield s;                 // yield devuelve el valor desde un bloque
+  }
+  default -&gt; "error";
+};
+
+String desc = switch (obj) {
+  case Integer i when i &gt; 10 -&gt; "entero grande";   // JDK 21: tipo + guarda
+  case Integer i -&gt; "entero";
+  default -&gt; "otra cosa";
+};</pre>
+  </section>
+
+  <section class="s" id="t2-clases">
+    <h3><span class="n">2.4</span>Clases, objetos y referencias</h3>
+    <p>Primero se define la clase y luego se crean <b>tantos objetos como quieras</b>. Una clase en Java tiene: identificación, <b>miembros</b> (propiedades y métodos), clases internas y bloques de inicialización. Convención: <mark>clases en UpperCamelCase, miembros en lowerCamelCase</mark>.</p>
+    <h5>Referencias a objetos</h5>
+    <p>Una variable de tipo clase <b>no es el objeto</b>: es una <b>referencia</b> que lo apunta. Si no se inicializa vale <code>null</code>. Se inicializa con <code>new</code> (crea un objeto) o con otra referencia (apunta al mismo).</p>
+    <div class="widget" data-w="refs"></div>
+    <h5>Propiedades y métodos</h5>
+<pre class="java">class Coche {
+  boolean enMarcha;                    // propiedades: el estado de cada objeto
+  int velocidad;                       // si no se inicializan: 0, false, null…
+  Rueda ruedaRepuesto = new Rueda();
+
+  void parar() {                       // void: no devuelve nada
+    velocidad = 0;
+    enMarcha = false;
+  }
+  void acelerar(int incremento) {      // parámetro
+    velocidad += incremento;
+    enMarcha = true;
+  }
+  int dameVelocidad() {                // devuelve un int: todos los caminos con return
+    return velocidad;
+  }
+}</pre>
+    <ul>
+      <li>Miembro de <b>otro objeto</b>: <code>objeto.miembro</code> (<code>coche1.acelerar(10)</code>).</li>
+      <li>Miembro del <b>propio objeto</b>: basta su nombre (<code>velocidad = 0</code>).</li>
+      <li><code>this</code> es <b>el propio objeto</b>. Sirve, por ejemplo, para que el coche se pase él mismo al taller: <code>t.arreglar(this)</code>.</li>
+    </ul>
+<pre class="java">float reparar(int dinero, Taller t) {
+  float precio = t.precioReparar(this);   // el coche se pasa a sí mismo
+  if (precio &lt; dinero) {
+    parar();
+    t.arreglar(this);
+    return dinero - precio;
+  }
+  return dinero;
+}</pre>
+    <h5>Constructores</h5>
+    <p><code>new Clase(...)</code> llama al <b>constructor</b>: una función especial que <mark>se llama como la clase y no tiene tipo de retorno</mark>, y se usa para iniciar las propiedades.</p>
+<pre class="java">class Coche {
+  private boolean enMarcha;
+  public final int numRuedas;          // final: se puede iniciar en el constructor
+  private int velocidad;
+  private static int cochesCreados = 0;
+
+  public Coche(int velInicial, boolean on) {
+    this(on);                          // llama a otro constructor de la misma clase
+    velocidad = velInicial;
+  }
+  public Coche(boolean on) {
+    this();
+    enMarcha = on;
+  }
+  public Coche() {
+    cochesCreados++;
+    numRuedas = 4;
+  }
+}
+Coche c1 = new Coche();
+Coche c2 = new Coche(12, true);
+Coche c3 = new Coche(true);</pre>
+    <div class="cols">
+      <div class="box"><h6>Reglas</h6><ul><li>Si no defines ninguno, Java añade uno <b>por defecto sin parámetros</b> (no aparece en el código).</li><li>Puede haber varios, pero <b>no dos con los mismos parámetros</b>.</li><li><code>this(...)</code> llama a otro constructor de la clase. Lo normal es delegar en el que rellena lo básico.</li></ul></div>
+      <div class="box"><h6>Destrucción</h6><ul><li>No hay que liberar memoria: el <b>recolector de basura</b> (<i>garbage collector</i>) libera en segundo plano los objetos que <mark>ya no apunta ninguna variable</mark>.</li><li><code>finalize()</code> se ejecutaba antes de liberar, pero está <b>desaconsejado desde Java 9</b> porque no se sabe cuándo se ejecuta.</li></ul></div>
+    </div>
+    <h5>Control de acceso</h5>
+    <div class="tbl"><table>
+      <tr><th>Modificador</th><th>UML</th><th>Clase</th><th>Paquete</th><th>Todos</th></tr>
+      <tr><td><code>public</code></td><td>+</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+      <tr><td><i>(sin modificador)</i> = <b>friendly</b></td><td>~</td><td class="y">Sí</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td><code>private</code></td><td>−</td><td class="y">Sí</td><td class="no">No</td><td class="no">No</td></tr>
+    </table></div>
+    <p>Las propiedades casi siempre son <code>private</code>, y los métodos privados suelen ser funciones auxiliares. (<code>protected</code> llega en el Tema 3.)</p>
+    <ul>
+      <li>Una clase <code>public</code> es visible desde otros paquetes. <mark>Solo puede haber una clase pública por fichero, y el fichero se tiene que llamar igual</mark> (<code>Coche.java</code>).</li>
+      <li><b>Clase interna</b>: una clase definida dentro de otra. Si es <code>private</code>, solo se ve dentro de la clase que la contiene (por ejemplo, el <code>Node</code> privado de una <code>Stack</code>).</li>
+    </ul>
+  </section>
+
+  <section class="s" id="t2-props">
+    <h3><span class="n">2.5</span>Detalles de las propiedades: getters/setters, final y static</h3>
+    <h5>Getters y setters</h5>
+    <p>Las propiedades se dejan <b>privadas</b>, y si hace falta consultarlas o cambiarlas desde fuera se añaden métodos públicos. El setter permite <mark>controlar el cambio y no romper el invariante de la clase</mark>:</p>
+<pre class="java">class Car {
+  private int speed;
+  public int getSpeed() { return speed; }
+  public void setSpeed(int speed) {
+    if (speed &gt; 120) this.speed = 120;      // this.speed = la propiedad
+    else if (speed &lt; 0) this.speed = 0;      // speed = el parámetro
+    else this.speed = speed;
+  }
+}</pre>
+    <h5>final</h5>
+    <p>El valor no cambia durante la vida del objeto (se fija en compilación o en ejecución, por ejemplo en el constructor). <mark>Una referencia final no puede apuntar a otro objeto, pero el objeto sí puede cambiar su estado.</mark> Una constante primitiva final se puede dejar pública sin peligro. En UML se marca con <code>{readOnly}</code>.</p>
+    <h5>De objeto vs de clase (static)</h5>
+    <div class="cols">
+      <div class="box"><h6>Propiedad de objeto</h6><p>Cada objeto tiene <b>su propio valor</b>.</p></div>
+      <div class="box"><h6>Propiedad de clase (<code>static</code>)</h6><p>Una sola para la clase, <b>compartida por todos los objetos</b>. En UML va <u>subrayada</u>. Con <code>final static</code> se crean constantes de la clase.</p></div>
+    </div>
+<pre class="java">class Coche {
+  private boolean enMarcha;                // de objeto
+  public final int numRuedas = 4;          // de objeto y constante
+  public final static double PI = 3.14;    // de clase y constante
+}
+Coche coche = new Coche();
+System.out.println(coche.numRuedas);
+System.out.println(Coche.PI);    // estática con el nombre de la clase (lo correcto)
+System.out.println(coche.PI);    // también funciona con un objeto</pre>
+    <h5>Otros modificadores de propiedades</h5>
+    <div class="tbl"><table>
+      <tr><th>Modificador</th><th>Efecto</th></tr>
+      <tr><td><code>transient</code></td><td>La propiedad <b>no persiste</b> aunque el objeto se serialice</td></tr>
+      <tr><td><code>volatile</code></td><td>No se copia a la caché del procesador, siempre en memoria principal. Evita problemas cuando la usan <b>varios hilos</b></td></tr>
+    </table></div>
+  </section>
+
+  <section class="s" id="t2-metodos">
+    <h3><span class="n">2.6</span>Detalles de los métodos</h3>
+    <h5>Paso de parámetros: siempre por valor</h5>
+    <p>En Java <mark>todo se pasa por valor</mark>: se <b>copia</b> el contenido de la variable en una variable local del método.</p>
+    <div class="cols">
+      <div class="box"><h6>Primitivos</h6><p>Se copia el valor. Cambiarlo dentro del método <b>no afecta</b> fuera.</p></div>
+      <div class="box"><h6>Referencias</h6><p>Se copia <b>la referencia</b>, no el objeto. Las dos apuntan al mismo objeto, así que <b>sí puedes cambiar su estado</b>. Pero si reasignas la copia a otro objeto, fuera no se nota.</p></div>
+    </div>
+<pre class="java">static void f(int x)            { x = 99; }                        // no afecta
+static void g(int[] v)          { v[0] = 99; }                     // sí afecta: mismo array
+static void h(StringBuilder s)  { s = new StringBuilder("nuevo"); } // no afecta: reasigna la copia
+
+int n = 1;  int[] arr = {1};  StringBuilder sb = new StringBuilder("viejo");
+f(n); g(arr); h(sb);
+System.out.println(n + " " + arr[0] + " " + sb);   // 1 99 viejo</pre>
+    <h5>Métodos de objeto vs de clase (static)</h5>
+<pre class="java">class Coche {
+  private int velocidad;
+  private static int cochesCreados;
+
+  public static void sumarCoche() {   // de clase: se llama Coche.sumarCoche()
+    cochesCreados++;                  // ✓ puede usar propiedades static
+    // velocidad++;                   ✗ no hay objeto (no hay this)
+  }
+  public void acelerar() { velocidad++; }   // de objeto: coche.acelerar()
+}</pre>
+    <div class="exam">Dentro de un método <code>static</code> <mark>no se pueden usar las propiedades de instancia</mark>, porque no hay ningún objeto. Por eso <code>main</code>, que es <code>static</code>, crea objetos para trabajar. Todo programa Java empieza en <code>public static void main(String[] args)</code>.</div>
+    <h5>Sobrecarga</h5>
+    <p>Varios métodos con el <b>mismo nombre</b> en una clase, con <b>parámetros diferentes</b>. El compilador elige cuál llamar según los argumentos: es <b>polimorfismo estático</b>. Ejemplo: <code>println</code> tiene versiones para int, double, char, String, Object…</p>
+<pre class="java">public void acelerar(int v)         { velocidad += v; }
+public void acelerar(boolean marcha) { velocidad = marcha ? velocidad + 60 : 0; }</pre>
+    <p style="color:var(--muted);font-size:.9rem">La diapositiva dice "los parámetros o el tipo devuelto deben ser diferentes". En Java real, <b>solo cambiar el tipo devuelto no basta</b>: tienen que cambiar los parámetros.</p>
+    <h5>Otros modificadores de métodos</h5>
+    <div class="tbl"><table>
+      <tr><th>Modificador</th><th>Efecto</th></tr>
+      <tr><td><code>native</code></td><td>Se implementa en un lenguaje nativo (C, C++) y se enlaza mediante <b>JNI</b></td></tr>
+      <tr><td><code>synchronized</code></td><td>Solo <b>un hilo</b> a la vez puede ejecutarlo para cada objeto</td></tr>
+      <tr><td><code>strictfp</code></td><td>Aritmética flotante independiente del procesador (compatibilidad multiplataforma)</td></tr>
+    </table></div>
+  </section>
+
+  <section class="s" id="t2-arrays">
+    <h3><span class="n">2.7</span>Arrays</h3>
+<pre class="java">int[] vector;                          // referencia: vale null hasta inicializarla
+int[] v = new int[25];                 // 25 posiciones con su valor por defecto: 0
+Coche[] parking = new Coche[N];        // N posiciones con null (¡no crea coches!)
+int[] fib = {1, 1, 2, 3, 5, 8, 13};    // tamaño implícito: 7
+char[] cadena = {'j', 'u', 'a', 'n'};</pre>
+    <ul>
+      <li>Cada posición empieza con el <b>valor por defecto</b> del tipo.</li>
+      <li><mark>Una vez creado, un array no se puede redimensionar.</mark></li>
+      <li>Los índices van de <b>0</b> a <b>length − 1</b>. Fuera de ahí: <code>ArrayIndexOutOfBoundsException</code> en ejecución.</li>
+      <li><code>length</code> es una <b>propiedad</b> (sin paréntesis), no un método.</li>
+      <li>Los corchetes son la única excepción en la que Java "sobrecarga" un símbolo.</li>
+    </ul>
+<pre class="java">int resultado = 0;
+for (int x = 0; x &lt; v.length; x++)
+  resultado += v[x];
+
+int[][] vectores = new int[2][];      // array de arrays: pueden ser IRREGULARES
+vectores[0] = new int[5];
+vectores[1] = new int[8];
+for (int x = 0; x &lt; vectores.length; x++)
+  for (int y = 0; y &lt; vectores[x].length; y++)
+    vectores[x][y] = -1;
+
+Coche[][] tabla = new Coche[25][30];  // matriz 25×30 (los Coche hay que crearlos uno a uno)</pre>
+    <p><code>java.util.Arrays</code> trae métodos estáticos útiles: <code>sort</code>, <code>binarySearch</code>, <code>copyOf</code>, <code>copyOfRange</code>, <code>equals</code>, <code>fill</code>, <code>toString</code>, <code>hashCode</code>…</p>
+  </section>
+
+  <section class="s" id="t2-paquetes">
+    <h3><span class="n">2.8</span>Paquetes</h3>
+    <p>Las clases van en ficheros y los ficheros en <b>paquetes</b>. <mark>Cada paquete corresponde a un directorio</mark>, y así se organizan en árbol. Los nombres de paquete van en minúsculas y se anidan con puntos.</p>
+<pre class="java">package urjc.util.automovilismo;        // primera línea del fichero
+
+import vehiculos.utilitarios.Coche;     // importa una clase
+import vehiculos.camiones.*;            // importa todas las del paquete
+
+public class Parking {
+  Coche c = new Coche();
+  Camion c1 = new Camion();
+  vehiculos.agricolas.Tractor t = new vehiculos.agricolas.Tractor();  // nombre completamente calificado
+}</pre>
+    <div class="cols">
+      <div class="box"><h6>CLASSPATH</h6><p>El paquete <code>urjc.util.automovilismo</code> tiene que estar en <code>urjc/util/automovilismo/</code>, y ese directorio tiene que poder encontrarse desde la variable de entorno <b>CLASSPATH</b> (o con el parámetro <code>-classpath</code> de java).</p></div>
+      <div class="box"><h6>import vs nombre calificado</h6><p>Sin <code>import</code> tienes que escribir el nombre completo con todos los paquetes. <code>import</code> solo es un atajo de escritura.</p></div>
+    </div>
+    <div class="exam">Los miembros <b>friendly</b> (sin modificador) se comparten <b>solo dentro del mismo paquete</b>. <mark>El anidamiento de paquetes no da visibilidad</mark>: un paquete hijo no ve los friendly del padre, ni al revés. En el ejemplo, <code>Coche</code> ve el <code>~radio</code> de <code>Rueda</code> porque están en el mismo paquete, pero <code>Taller</code> no.</div>
+  </section>
+  <section class="s" id="t3-herencia">
+    <h3><span class="n">3.1</span>Herencia de clases</h3>
+    <p>La herencia deja continuar desarrollando una <b>clase base</b> (padre, superclase) en una <b>clase derivada</b> (hija, subclase). En Java se usa <code>extends</code>, y es <mark>herencia simple</mark>: una clase solo puede extender a otra.</p>
+<pre class="java">public class Car {                       // clase base
+  private int speed;
+  public int getSpeed() { return speed; }
+  public void acelerate() { speed++; }
+}
+
+public class SportsCar extends Car {     // clase derivada: tiene getSpeed y acelerate
+  public void turbo() {
+    for (int c = 0; c &lt; 10; c++)
+      acelerate();                       // ✓ heredado y público
+  }
+}
+
+public class Van extends Car {
+  private int load;
+  public void loadr(int load) { this.load = load; }
+}</pre>
+    <ul>
+      <li>En la derivada puedes <b>añadir miembros nuevos</b> e <b>invocar los de la base</b>.</li>
+      <li>Límite principal: <mark>los miembros private de la base no se ven en las derivadas</mark>. SportsCar tiene un <code>speed</code> dentro, pero no puede tocarlo directamente.</li>
+      <li><b>Cada objeto tiene sus propias propiedades</b>: un SportsCar y un Van tienen cada uno su <code>speed</code> independiente.</li>
+    </ul>
+    <h5>¿Para qué? Herencia vs copiar y pegar</h5>
+    <p>La herencia sirve para <b>añadir funcionalidad</b> (por ejemplo, heredar de <code>Stack</code> y añadir <code>toArray()</code>) <b>sin duplicar código</b> y <b>sin tocar una clase que ya funciona</b> y que otros clientes usan. Copiar y pegar Car dentro de SportsCar "funcionaría", pero tendrías dos copias que mantener.</p>
+    <h5>Una única jerarquía: Object</h5>
+    <p>En Java <mark>toda clase deriva de otra</mark> y hay un <b>único árbol de herencia</b> con <code>Object</code> en la raíz. Si no pones <code>extends</code>, la clase deriva de <code>Object</code>.</p>
+    <h5>Herencia múltiple y el problema del diamante</h5>
+    <div class="cols">
+      <div class="box"><h6>El problema</h6><p>Si <code>FlyingCar</code> heredase de <code>Airplane</code> y de <code>Car</code>, y los dos tienen <code>acelerate()</code>, ¿cuál se ejecuta? ¿Quién llama antes al constructor de Object?</p></div>
+      <div class="box"><h6>La solución de Java</h6><p><mark>No permite la herencia múltiple de clases.</mark> C++ y Python sí la permiten, con reglas complejas para resolver la ambigüedad. (Java sí permite implementar varias <b>interfaces</b>: lo vemos en 3.4.)</p></div>
+    </div>
+    <h5>protected y la tabla completa de acceso</h5>
+    <p>Un miembro <code>protected</code> (<code>#</code> en UML) se ve desde la propia clase, <b>las clases que heredan</b> y las del <b>mismo paquete</b>.</p>
+    <div class="tbl"><table>
+      <tr><th>Modificador</th><th>UML</th><th>Clase</th><th>Paquete</th><th>Subclase</th><th>Cualquiera</th></tr>
+      <tr><td><code>public</code></td><td>+</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+      <tr><td><code>protected</code></td><td>#</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td><i>sin modificador</i> (friendly)</td><td>~</td><td class="y">Sí</td><td class="y">Sí</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td><code>private</code></td><td>−</td><td class="y">Sí</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+    </table></div>
+    <div class="exam">Esta tabla cae seguro. Truco: cada fila tiene un "Sí" menos que la de arriba, de derecha a izquierda. Practícala en el juego <b>Tabla de visibilidad</b>.</div>
+    <h5>Ejemplo de la diapo: encuentra los errores</h5>
+<pre class="java">// Car (paquete carrera)
+public int speed;                 // compila, pero es MAL ESTILO: propiedad pública
+private int wheels = 4;
+private void changeTire() { wheels--; }    // private: no se hereda (no visible)
+protected void brake() { speed = 0; }      // protected: visible en la hija
+void acelerate() { speed++; }              // friendly: visible si estás en el paquete
+public void openDoor() { persons++; }      // public: visible para todos
+
+// SportsCar extends Car
+public void turbo() {
+  wheels++;        // ✗ ERROR: wheels es private en Car
+  changeTire();    // ✗ ERROR: método private
+  speed--;         // compila, pero mal estilo
+  brake();         // ✓ protected
+  openDoor();      // ✓ public
+  injectors++;     // ✓ propiedad propia
+  acelerate();     // ✓ mismo paquete
+}
+
+// Carrera.main
+d.injectors++;     // ✗ ERROR: private de SportsCar
+d.changeTire();    // ✗ ERROR: private de Car
+d.speed = 5;       // compila, pero mal estilo
+d.openDoor();      // ✓
+d.turbo();         // ✓</pre>
+  </section>
+
+  <section class="s" id="t3-sobrescritura">
+    <h3><span class="n">3.2</span>Sobrescritura, super, final y constructores</h3>
+    <h5>Sobrescribir un método</h5>
+    <p>Sobrescribir es <b>redefinir en la derivada un método que ya existe en la base</b>, con la <b>misma declaración</b>. Se marca con la anotación <code>@Override</code>, y <code>super.metodo()</code> llama a la versión del padre.</p>
+<pre class="java">public class Car {
+  private int speed;
+  public void acelerate() { speed++; }
+  public int getSpeed() { return speed; }
+}
+
+public class SportsCar extends Car {
+  private boolean turbo = false;
+
+  @Override
+  public void acelerate() {
+    super.acelerate();      // llama al acelerate de Car
+    super.acelerate();
+    turbo = true;
+  }
+}
+
+SportsCar f = new SportsCar();
+f.acelerate();
+System.out.println(f.getSpeed());   // 2</pre>
+    <div class="cols">
+      <div class="box"><h6>Sobrecarga (overload)</h6><p>Mismo nombre, <b>parámetros distintos</b>, en la misma clase. Se decide en <b>compilación</b>.</p></div>
+      <div class="box"><h6>Sobrescritura (override)</h6><p>Misma declaración, en una clase <b>derivada</b>. Se decide en <b>ejecución</b> según el objeto.</p></div>
+    </div>
+    <div class="exam">En las diapos aparece <code>@override</code> en minúscula. En Java es <mark><code>@Override</code>, con O mayúscula</mark>: Java distingue mayúsculas y la versión en minúscula no compila. Además, <code>@Override</code> hace que el compilador compruebe que de verdad sobrescribes algo: si te equivocas de nombre (<code>acelerar</code> en vez de <code>acelerate</code>), da error. Otra regla: <b>no puedes reducir la visibilidad</b> al sobrescribir. Si el padre tiene <code>public void acelerate()</code>, el hijo no puede declararlo sin <code>public</code>.</div>
+    <p>Los clientes de la derivada solo ven la versión nueva, no la sobrescrita.</p>
+    <h5>final en métodos y en clases</h5>
+    <div class="cols">
+      <div class="box"><h6>Método final</h6><p><b>No se puede sobrescribir.</b> Dos objetivos: <b>fijar el diseño</b> (impedir cambios) y <b>eficiencia</b>, porque permite ligadura estática, que es más rápida.</p></div>
+      <div class="box"><h6>Clase final</h6><p><b>No se puede heredar de ella.</b> Refuerza decisiones de diseño, por ejemplo impedir que alguien haga mutable una clase inmutable. Ejemplo: <code>String</code> es final.</p></div>
+    </div>
+    <h5>Herencia y constructores</h5>
+<pre class="java">public class Car {
+  private int speed;
+  public Car(int speed) { this.speed = speed; }
+}
+
+public class SportsCar extends Car {
+  private boolean turbo = false;
+  public SportsCar() {
+    super(120);        // llama al constructor del padre: SIEMPRE la primera sentencia
+    turbo = true;
+  }
+}</pre>
+    <ul>
+      <li>Los constructores <b>no se heredan</b>: los del padre no son visibles para los clientes de la hija. Cada clase declara los suyos.</li>
+      <li><code>super(...)</code> llama al constructor de la superclase.</li>
+      <li><mark>Si no llamas a <code>super(...)</code>, Java llama a <code>super()</code> sin parámetros.</mark> Si el padre no tiene constructor sin parámetros, <b>no compila</b>.</li>
+      <li>Por eso, al crear un objeto hijo, <b>primero se construye la parte del padre</b>: <code>new B()</code> imprime "A" y luego "B".</li>
+    </ul>
+  </section>
+
+  <section class="s" id="t3-poli">
+    <h3><span class="n">3.3</span>Polimorfismo dinámico</h3>
+    <p>Polimorfismo: poder <b>enviar mensajes sintácticamente iguales a objetos de tipos distintos</b>. En Java se consigue usando <mark>una referencia del tipo base para apuntar a objetos de tipos derivados</mark>.</p>
+    <div class="formula"><b>Regla 1</b> · Un objeto de tipo T puede ser apuntado por una referencia de tipo T <b>o de cualquier tipo padre de T</b>.<br><b>Regla 2</b> · Al invocar un método, <b>se ejecuta el del objeto creado</b>, sin importar el tipo de la referencia (ligadura dinámica).<br><b>Regla 3</b> · <b>El tipo de la referencia restringe</b>: solo puedes llamar a los métodos que tiene ese tipo.</div>
+    <div class="widget" data-w="poli"></div>
+<pre class="java">public class Car {
+  public void acelerate() { System.out.println("Run"); }
+}
+public class SportsCar extends Car {
+  @Override public void acelerate() { System.out.println("Brum, brum"); }
+  public void turbo() { System.out.println("Turbo!"); }
+}
+
+Car c = new SportsCar();
+c.acelerate();    // "Brum, brum": se ejecuta el del objeto (SportsCar)
+c.turbo();        // ✗ ERROR DE COMPILACIÓN: Car no tiene turbo()</pre>
+    <h5>¿Por qué se llama polimorfismo?</h5>
+<pre class="java">public static Car getCar() {
+  double azar = Math.random();
+  if (azar &gt; 0.75) return new Ambulance();     // "Ninoninonino..."
+  else if (azar &gt; 0.5) return new Van(true);   // "Bruuumm"
+  else if (azar &gt; 0.25) return new Car();      // "Puf, puf..."
+  else return new SportsCar();                 // "Fiuuuu"
+}
+
+Car c = getCar();
+c.acelerate();   // la llamada es idéntica; solo en EJECUCIÓN se sabe qué forma toma</pre>
+    <p>La referencia <code>c</code> es <b>polimorfa</b>: en ejecución puede tomar la forma de una Ambulance, una Van o un SportsCar.</p>
+    <h5>Para qué se usa</h5>
+    <div class="cols">
+      <div class="box"><h6>Métodos que valen para todos</h6><p><code>ZonaDeFrenado.stopCar(Car c)</code> frena <b>cualquier</b> tipo de coche llamando a <code>c.brake()</code>. Si el SportsCar frena de 2 en 2, usa su versión sin que ZonaDeFrenado lo sepa.</p></div>
+      <div class="box"><h6>Particularizar</h6><p><code>CorrectText extends Text</code> sobrescribe <code>insertWord</code> para insertar solo palabras del diccionario (y llama al del padre). Un cliente que usa <code>Text</code> usa CorrectText <b>sin saberlo</b>.</p></div>
+      <div class="box"><h6>Familias de algoritmos</h6><p><code>SortAlgorithm</code> con <code>QuickSort</code>, <code>MergeSort</code>, <code>BubbleSort</code>: comparten métodos (swap…) y tienen <b>la misma interfaz</b> <code>sort()</code>. También <code>CharArrayOperation</code> con Upper, Lower, Capitalize.</p></div>
+      <div class="box"><h6>Proyecto real</h6><p>En un procesador de textos, cada <code>Button</code> (Open, Save, Print, Undo…) tiene su <code>doOperation(Document)</code>. La aplicación no necesita saber qué hace cada botón: <mark>solo llama a doOperation cuando se pulsa</mark>.</p></div>
+    </div>
+    <h5>Object como tipo universal y el casting</h5>
+<pre class="java">public class Stack {
+  public void push(Object o) { ... }   // admite CUALQUIER objeto (todos derivan de Object)
+  public Object pop() { ... }
+}
+
+Stack p = new Stack();
+p.push(new Car());
+Object o = p.pop();
+// o.acelerate();           ✗ no compila: Object no tiene acelerate
+Car c2 = (Car) o;           // casting: "sé que en realidad es un Car"
+
+Car c = new SportsCar();
+if (c instanceof SportsCar) {          // comprobar antes evita el error
+  SportsCar d2 = (SportsCar) c;
+}</pre>
+    <div class="exam">Si el casting es imposible porque el objeto no es de ese tipo, <mark>compila, pero falla en ejecución</mark> con <code>ClassCastException</code>. Para evitarlo se comprueba con <code>instanceof</code>. Aun así, la idea del profe es que <b>un buen uso del polimorfismo evita los castings y los instanceof</b>.</div>
+  </section>
+
+  <section class="s" id="t3-abstractas">
+    <h3><span class="n">3.4</span>Clases abstractas e interfaces</h3>
+    <p>A veces la clase base solo debe <b>fijar qué operaciones existen</b>, sin implementarlas. Por ejemplo, que <code>Drawable.draw()</code> no tenga ningún comportamiento concreto.</p>
+    <h5>Clases abstractas</h5>
+<pre class="java">public abstract class Car {
+  protected int speed;
+  public abstract void acelerate();       // sin cuerpo: lo implementan las hijas
+  public final void brake() { speed = 0; } // puede tener métodos normales
+}
+
+public class SportsCar extends Car {
+  public void acelerate() { System.out.println("Fiuuuu"); speed += 20; }
+}</pre>
+    <ul>
+      <li><code>abstract</code> marca los métodos sin implementación. En UML lo abstracto va en <i>cursiva</i>.</li>
+      <li>Una clase con algún método abstracto es <b>abstracta</b>. Sirve para <b>agrupar comportamiento común</b> de las derivadas.</li>
+      <li><mark>No se pueden crear objetos de una clase abstracta</mark> (<code>new Car()</code> no compila).</li>
+      <li>La hija tiene que <b>implementar todos</b> los métodos abstractos o declararse <b>también abstracta</b>.</li>
+      <li>Si <b>todos</b> sus métodos son abstractos, es una clase <b>abstracta pura</b>.</li>
+    </ul>
+    <h5>Interfaces</h5>
+    <div class="formula">Una <b>interfaz</b> es una <b>clase abstracta pura y sin propiedades</b>. Se declara con <code>interface</code> y <b>todos sus métodos son públicos</b> por defecto.</div>
+<pre class="java">public interface Car {
+  void acelerate();          // public abstract implícitos
+  void brake();
+  int getSpeed();
+}
+
+public class SportsCar implements Car {     // implements, no extends
+  private int speed = 0;
+  public void acelerate() { speed++; }      // tienen que ser public
+  public void brake() { speed = 0; }
+  public int getSpeed() { return speed; }
+}</pre>
+    <div class="tbl"><table>
+      <tr><th>Relación</th><th>Palabra</th><th>UML</th></tr>
+      <tr><td>Clase hereda de clase</td><td><code>extends</code> (solo una)</td><td>Flecha hueca, línea continua</td></tr>
+      <tr><td>Interfaz hereda de interfaz</td><td><code>extends</code></td><td>Flecha hueca, línea punteada</td></tr>
+      <tr><td>Clase implementa interfaz</td><td><code>implements</code> (<b>una o varias</b>)</td><td>Flecha hueca, línea punteada · estereotipo <code>«interface»</code></td></tr>
+    </table></div>
+    <h5>Herencia múltiple de interfaz</h5>
+<pre class="java">public class CarVolador implements Car, Airplane {
+  private int speed = 0, altura = 0;
+  public void acelerate() { speed++; }
+  public void despegar() { altura++; }
+}
+// La Autopista puede cobrar(Car) y el Aeropuerto aterrizar(Airplane) al MISMO objeto</pre>
+    <p>Implementar varias interfaces permite que <mark>distintos tipos de clientes usen la misma clase</mark>. Aquí no hay diamante, porque solo hay <b>una implementación</b> (la de la clase). Uso real: un <code>Car</code> que implementa <code>Cloneable</code> (se puede copiar) y <code>Comparable</code> (se puede comparar).</p>
+    <h5>Métodos default (JDK 8) y el diamante otra vez</h5>
+<pre class="java">public interface Car {
+  void brake();
+  int getSpeed();
+  default void stopCar() {              // método con implementación en una interfaz
+    while (getSpeed() &gt; 0) brake();
+  }
+}</pre>
+    <p>Se añadieron para poder <b>añadir métodos a una interfaz sin romper</b> las clases que ya la implementaban: <mark>compatibilidad hacia atrás</mark>. Pero con <code>default</code> vuelve el diamante, porque dos interfaces pueden traer la misma implementación:</p>
+<pre class="java">interface Airplane { default void acelerate() { System.out.println("Ziuuuu..."); } }
+interface Car      { default void acelerate() { System.out.println("Puf, puf..."); } }
+
+public class FlyingCar implements Car, Airplane {
+  // sin esto NO COMPILA: Java obliga a resolver el conflicto
+  @Override
+  public void acelerate() {
+    Airplane.super.acelerate();     // elegimos una (o escribimos otra versión)
+  }
+}</pre>
+    <h5>Abstracta vs interfaz</h5>
+    <div class="tbl"><table>
+      <tr><th></th><th>Clase abstracta</th><th>Interfaz</th></tr>
+      <tr><td>Propiedades</td><td class="y">Sí</td><td class="no">No (solo constantes)</td></tr>
+      <tr><td>Métodos con código</td><td class="y">Sí</td><td>Solo <code>default</code> (desde JDK 8)</td></tr>
+      <tr><td>Constructores</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td>Se puede instanciar</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td>Cuántas puede usar una clase</td><td>Una (<code>extends</code>)</td><td>Varias (<code>implements</code>)</td></tr>
+      <tr><td>Visibilidad de los métodos</td><td>La que quieras</td><td>Públicos</td></tr>
+    </table></div>
+  </section>
+  <section class="s" id="chuleta">
+    <h3><span class="n">★</span>Chuleta</h3>
+    <div class="cols">
+      <div class="box"><h6>Capacidades de la POO</h6><ul><li><b>Primarias</b>: abstraer, encapsular, modularizar, jerarquizar</li><li><b>Secundarias</b>: tipado, concurrencia, persistencia</li></ul></div>
+      <div class="box"><h6>Objeto</h6><ul><li>Recibe mensajes</li><li>Identidad</li><li>Estado</li><li>Comportamiento</li></ul></div>
+      <div class="box"><h6>Calidad</h6><ul><li>Acoplamiento ↓</li><li>Cohesión ↑</li><li>Suficiencia y completitud</li><li>Primitividad</li></ul></div>
+      <div class="box"><h6>UML</h6><ul><li><code>+</code> public · <code>-</code> private · <code>#</code> protected · <code>~</code> paquete</li><li>Subrayado = static · cursiva = abstracto</li><li>Herencia ◁── · con interfaz ◁┈┈</li><li>Uso ┈┈&gt; · asociación ──</li></ul></div>
+      <div class="box"><h6>Tipos primitivos (8)</h6><ul><li>byte 1 · short 2 · int 4 · long 8</li><li>float 4 · double 8</li><li>char 2 (Unicode) · boolean</li></ul></div>
+      <div class="box"><h6>Trampas de Java</h6><ul><li><code>7/2 = 3</code>, <code>7%2 = 1</code></li><li><code>a++</code> usa y suma; <code>++a</code> suma y usa</li><li><code>&amp;&amp; ||</code> cortocircuitan</li><li>switch sin break → fall-through</li></ul></div>
+      <div class="box"><h6>Clases</h6><ul><li>Constructor: nombre de la clase, sin tipo de retorno</li><li><code>this(...)</code> otro constructor · <code>super(...)</code> el del padre</li><li>1 clase public por fichero</li><li>static: sin this, no usa propiedades de instancia</li></ul></div>
+      <div class="box"><h6>Herencia</h6><ul><li><code>extends</code> una clase · <code>implements</code> varias interfaces</li><li>Raíz única: <code>Object</code></li><li>final método → no se sobrescribe</li><li>final clase → no se hereda</li></ul></div>
+      <div class="box"><h6>Polimorfismo</h6><ul><li>Referencia padre → objeto hijo ✓</li><li>Se ejecuta el método <b>del objeto</b></li><li>Solo puedes llamar a lo que tiene la <b>referencia</b></li><li>Casting malo → ClassCastException</li></ul></div>
+    </div>
+    <h5>Tabla de visibilidad</h5>
+    <div class="tbl"><table>
+      <tr><th></th><th>Clase</th><th>Paquete</th><th>Subclase</th><th>Cualquiera</th></tr>
+      <tr><td><code>public</code></td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+      <tr><td><code>protected</code></td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="no">No</td></tr>
+      <tr><td>friendly</td><td class="y">Sí</td><td class="y">Sí</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td><code>private</code></td><td class="y">Sí</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+    </table></div>
+  </section>
+
+</div>
+
+<script>
+const QZ=[
+ {g:1,s:"t1-complejidad",q:"Según el tema, la complejidad del software…",o:["Es una propiedad inherente al software","Es siempre culpa de una mala gestión","Desaparece usando POO","Solo aparece en programas grandes"],a:0,e:"No es un accidente debido a una mala gestión o un mal diseño: es inherente."},
+ {g:1,s:"t1-complejidad",q:"¿Cuáles son las tres herramientas humanas para tratar la complejidad?",o:["Abstraer, descomponer y jerarquizar","Encapsular, heredar y compilar","Analizar, diseñar e implementar","Tipar, modularizar y persistir"],a:0,e:"Abstraer (ignorar detalles), descomponer (dividir) y jerarquizar (ordenar buscando semejanzas)."},
+ {g:1,s:"t1-complejidad",q:"Explicar cómo se juega al fútbol describiendo jugadores, balón y árbitro y cómo interactúan es una descomposición…",o:["Orientada a objetos","Algorítmica","Funcional","Lógica"],a:0,e:"La solución surge de la interacción de objetos. Freír un huevo paso a paso sería algorítmica."},
+ {g:1,s:"t1-objeto",q:"¿Qué NO forma parte de la definición de objeto?",o:["Tener identidad","Tener un estado","Recibir y responder mensajes","Pertenecer obligatoriamente a una clase"],a:3,e:"Un objeto recibe mensajes y tiene identidad, estado y comportamiento. Hay lenguajes basados en prototipos, sin clases."},
+ {g:1,s:"t1-objeto",q:"Dos objetos String con el texto \"Juan\"…",o:["Tienen el mismo estado pero distinta identidad","Son el mismo objeto","Tienen distinto estado","Comparten identidad"],a:0,e:"Mismo estado interno, pero objetos diferentes: si uno pasa a mayúsculas, el otro no cambia."},
+ {g:1,s:"t1-objeto",q:"¿Cuál es una capacidad SECUNDARIA de la POO?",o:["Persistencia","Encapsular","Jerarquizar","Abstraer"],a:0,e:"Primarias: abstraer, encapsular, modularizar, jerarquizar. Secundarias: tipado, concurrencia, persistencia."},
+ {g:1,s:"t1-abstraccion",q:"Una interfaz…",o:["Declara métodos sin especificar cómo se implementan","Contiene propiedades y código","Es un objeto modelo para clonar","Es un paquete de clases"],a:0,e:"La clase es la que añade la implementación (propiedades y código)."},
+ {g:1,s:"t1-abstraccion",q:"El orden en que un cliente puede aplicar las operaciones de un servidor se llama…",o:["Protocolo","Contrato","Interfaz","Precondición"],a:0,e:"El contrato fija las responsabilidades del servidor; el protocolo, el orden de las operaciones."},
+ {g:1,s:"t1-abstraccion",q:"Haces pop() sobre una pila vacía. Según el tema…",o:["La pila lanza una excepción","Devuelve 0","Devuelve null siempre","El programa no compila"],a:0,e:"Si el servidor no puede cumplir las poscondiciones, se produce una excepción."},
+ {g:1,s:"t1-abstraccion",q:"¿Qué se debe MINIMIZAR en una buena abstracción?",o:["El acoplamiento","La cohesión","La completitud","La primitividad"],a:0,e:"Bajo acoplamiento entre abstracciones y alta cohesión dentro de cada una."},
+ {g:1,s:"t1-abstraccion",q:"Una abstracción tiene una operación que se puede construir combinando otras más básicas. Incumple…",o:["La primitividad","La cohesión","El acoplamiento","La encapsulación"],a:0,e:"Primitividad: las operaciones deben ser lo más básicas posible."},
+ {g:1,s:"t1-abstraccion",q:"¿Qué muestra un diagrama de objetos?",o:["Una posible instancia de un diagrama de clases","La estructura de clases e interfaces","Los paquetes del sistema","El orden de los mensajes"],a:0,e:"El de clases describe la estructura; el de objetos, una instancia concreta (c:Company con sus Person)."},
+ {g:1,s:"t1-encapsulacion",q:"El objetivo de encapsular es…",o:["Que un sistema no dependa de cómo se implementa otro","Que el código ocupe menos","Poder heredar de varias clases","Ejecutar en varios hilos"],a:0,e:"Así los clientes no notan los cambios internos en la implementación."},
+ {g:1,s:"t1-encapsulacion",q:"En Python, una propiedad es 'privada' si…",o:["Su nombre empieza por guion bajo (_)","Se declara con private","Está en otro paquete","Es final"],a:0,e:"En Python es una convención de escritura. En Rust todo es privado por defecto y en Go la unidad privada es el paquete."},
+ {g:1,s:"t1-encapsulacion",q:"En UML, el símbolo # indica…",o:["Protegido","Privado","Público","Estático"],a:0,e:"+ público, - privado, # protegido (y ~ paquete)."},
+ {g:1,s:"t1-jerarquias",q:"Calculator recibe un Stack como parámetro en un método, pero no lo guarda como propiedad. Es una relación de…",o:["Dependencia o uso","Asociación","Herencia","Composición"],a:0,e:"Uso: B no es propiedad de A, pero A lo necesita. En UML es una línea punteada con flecha."},
+ {g:1,s:"t1-jerarquias",q:"En UML, la herencia entre una clase y una interfaz se dibuja con…",o:["Flecha de punta hueca y línea punteada","Flecha hueca y línea continua","Línea punteada con flecha abierta","Un rombo"],a:0,e:"Si hay una interfaz en la relación, la línea es punteada. Clase-clase: continua."},
+ {g:1,s:"t1-jerarquias",q:"Una clase que hereda y deja algún método sin implementar es…",o:["Una clase abstracta","Una interfaz","Una clase final","Un paquete"],a:0,e:"Si la clase resultante no tiene algún método implementado, es abstracta."},
+ {g:1,s:"t1-jerarquias",q:"Si solo en ejecución se puede saber qué método se va a llamar, hablamos de polimorfismo…",o:["Dinámico","Estático","Paramétrico","De compilación"],a:0,e:"El dinámico también se llama transferencia de control indirecto."},
+ {g:1,s:"t1-modularidad",q:"¿Qué ventaja tiene la modularidad en la compilación?",o:["Al cambiar un módulo solo se recompila ese y los que dependen de él","Se compila todo siempre","Elimina la compilación","El bytecode ocupa menos"],a:0,e:"Los compiladores trabajan por módulos."},
+ {g:1,s:"t1-modularidad",q:"Al diseñar módulos hay que…",o:["Maximizar la coherencia y minimizar las dependencias","Hacerlos lo más pequeños posible","Hacer un único módulo","Maximizar las dependencias"],a:0,e:"Además, controlar el tamaño: ni muy pequeños (desorganización) ni muy grandes (lentitud)."},
+ {g:1,s:"t1-otras",q:"Python es un lenguaje de tipado…",o:["Implícito, fuerte y dinámico","Explícito, débil y estático","Implícito, débil y dinámico","Explícito, fuerte y estático"],a:0,e:"No declaras tipos (implícito), no puedes cambiar el tipo de un dato (fuerte) y el tipo se conoce al ejecutar (dinámico)."},
+ {g:1,s:"t1-otras",q:"Reinterpretar los bits de un float como un int sin transformarlos es…",o:["Coerción","Conversión","Serialización","Sobrecarga"],a:0,e:"La conversión sí transforma el dato de forma coherente: (int) 25.0 da 25."},
+ {g:1,s:"t1-otras",q:"Los objetos que se ejecutan en su propio hilo se llaman…",o:["Objetos activos","Objetos pasivos","Objetos persistentes","Prototipos"],a:0,e:"Frente a los pasivos, que no tienen hilo propio."},
+ {g:1,s:"t1-otras",q:"En Java, una clase tiene soporte para la persistencia si implementa…",o:["Serializable","Cloneable","Comparable","Runnable"],a:0,e:"La interfaz Serializable."},
+ {g:2,s:"t2-intro",q:"¿Qué genera javac a partir de un fichero .java?",o:["Bytecode (.class)","Código máquina nativo (.exe)","Un fichero .jar","Código fuente optimizado"],a:0,e:"La JVM ejecuta el bytecode y el compilador JIT HotSpot lo traduce a código nativo en ejecución."},
+ {g:2,s:"t2-intro",q:"¿Qué tipo de comentario procesa javadoc?",o:["/** ... */","// ...","/* ... */","# ..."],a:0,e:"Con etiquetas como @author, @param, @return, @throws."},
+ {g:2,s:"t2-tipos",q:"¿Cuánto vale B? int A = 12; A *= 2; int B = A++;",o:["24","25","12","13"],a:0,e:"A++ usa el valor (24) y luego incrementa (A pasa a 25)."},
+ {g:2,s:"t2-tipos",q:"¿Cuántos tipos primitivos tiene Java?",o:["8","7","6","10"],a:0,e:"byte, short, int, long, float, double, char y boolean. La diapo dice 7, pero son 8."},
+ {g:2,s:"t2-tipos",q:"¿Cuánto vale 7 / 2 en Java si los dos son int?",o:["3","3.5","4","Error"],a:0,e:"La división entre enteros es entera. 7 / 2.0 sí da 3.5."},
+ {g:2,s:"t2-tipos",q:"En B && (A || B), si B es false…",o:["No se evalúa (A || B)","Se evalúan ambos lados","Da error","Siempre da true"],a:0,e:"&& es impaciente (cortocircuito). & evaluaría ambos lados."},
+ {g:2,s:"t2-control",q:"¿Qué bucle se ejecuta al menos una vez?",o:["do-while","while","for","Ninguno"],a:0,e:"do-while comprueba la condición al final."},
+ {g:2,s:"t2-control",q:"¿Qué hace continue dentro de un bucle?",o:["Salta a la siguiente iteración","Sale del bucle","Termina el programa","Repite la misma iteración"],a:0,e:"break sale del bucle; continue vuelve a evaluar la condición."},
+ {g:2,s:"t2-control",q:"En un switch clásico, si un case no termina en break…",o:["Se ejecutan también los cases siguientes","Da error de compilación","Se ejecuta el default","Se sale del switch"],a:0,e:"Es el fall-through. Con la sintaxis de flechas (JDK 12) no pasa."},
+ {g:2,s:"t2-clases",q:"Tras Coche c3 = coche1;…",o:["c3 y coche1 apuntan al mismo objeto","Se crea una copia del coche","c3 vale null","No compila"],a:0,e:"Las variables son referencias: asignar copia la referencia, no el objeto."},
+ {g:2,s:"t2-clases",q:"¿Qué es cierto de un constructor?",o:["Se llama como la clase y no tiene tipo de retorno","Devuelve void","Se hereda siempre","Solo puede haber uno"],a:0,e:"Puede haber varios con parámetros distintos. Si no defines ninguno, Java pone uno por defecto."},
+ {g:2,s:"t2-clases",q:"¿Cuándo libera Java la memoria de un objeto?",o:["Cuando ninguna variable lo referencia y pasa el recolector de basura","Al llamar a delete","Al terminar el método donde se creó","Nunca"],a:0,e:"El garbage collector trabaja en segundo plano. finalize() está desaconsejado desde Java 9."},
+ {g:2,s:"t2-clases",q:"Un miembro sin modificador de acceso (friendly) es visible…",o:["Desde la clase y su paquete","Desde cualquier clase","Solo desde la clase","Desde las subclases de cualquier paquete"],a:0,e:"En UML se marca con ~."},
+ {g:2,s:"t2-clases",q:"¿Cuántas clases public puede haber en un fichero .java?",o:["Una, y el fichero se llama como ella","Ninguna","Todas las que quieras","Dos"],a:0,e:"Por ejemplo, public class Coche va en Coche.java."},
+ {g:2,s:"t2-props",q:"Una propiedad static…",o:["Es de la clase y la comparten todos los objetos","Tiene un valor por objeto","No puede cambiar nunca","Es privada siempre"],a:0,e:"En UML va subrayada. Para constantes de clase se usa final static."},
+ {g:2,s:"t2-props",q:"final int[] v = {1,2}; ¿Qué está permitido?",o:["v[0] = 9;","v = new int[3];","Las dos cosas","Ninguna"],a:0,e:"final fija la referencia, no el contenido del objeto."},
+ {g:2,s:"t2-props",q:"¿Para qué sirven los setters?",o:["Para modificar una propiedad privada de forma controlada, sin romper el invariante","Para hacer públicas las propiedades","Para crear objetos","Para heredar"],a:0,e:"Por ejemplo, limitar la velocidad a 0..120."},
+ {g:2,s:"t2-props",q:"Una propiedad transient…",o:["No persiste al serializar el objeto","Es compartida entre hilos","Es constante","Es estática"],a:0,e:"volatile es la que se mantiene en memoria principal para varios hilos."},
+ {g:2,s:"t2-metodos",q:"En Java, los parámetros se pasan…",o:["Siempre por valor (también las referencias)","Por referencia los objetos","Por referencia todo","Depende del tipo"],a:0,e:"Se copia la referencia: puedes cambiar el estado del objeto, pero no hacer que la variable de fuera apunte a otro."},
+ {g:2,s:"t2-metodos",q:"Dentro de un método static…",o:["No se pueden usar propiedades de instancia","Se puede usar this","Solo se pueden usar parámetros final","No se puede llamar a otros métodos"],a:0,e:"No hay objeto. Sí puede usar propiedades static."},
+ {g:2,s:"t2-metodos",q:"Dos métodos con el mismo nombre y distintos parámetros en una clase es…",o:["Sobrecarga","Sobrescritura","Herencia","Polimorfismo dinámico"],a:0,e:"Es polimorfismo estático: se decide en compilación."},
+ {g:2,s:"t2-metodos",q:"Un método synchronized…",o:["Solo lo puede ejecutar un hilo a la vez por objeto","Se implementa en C","Usa aritmética independiente del procesador","No se puede sobrescribir"],a:0,e:"native → C/C++ por JNI; strictfp → aritmética flotante portable."},
+ {g:2,s:"t2-arrays",q:"int[] v = new int[25]; ¿Cuál es el último índice válido?",o:["24","25","26","0"],a:0,e:"De 0 a length − 1. v[25] lanza ArrayIndexOutOfBoundsException."},
+ {g:2,s:"t2-arrays",q:"Coche[] p = new Coche[3]; ¿Qué contiene p[0]?",o:["null","Un Coche nuevo","0","Error"],a:0,e:"Se crean las posiciones con el valor por defecto (null), no los coches."},
+ {g:2,s:"t2-arrays",q:"¿Se puede cambiar el tamaño de un array ya creado?",o:["No","Sí, con resize()","Sí, asignando v.length","Solo si es de int"],a:0,e:"Hay que crear otro (por ejemplo, con Arrays.copyOf)."},
+ {g:2,s:"t2-paquetes",q:"¿Con qué se corresponde un paquete en Java?",o:["Con un directorio","Con un fichero","Con una clase","Con un método"],a:0,e:"urjc.util.automovilismo → urjc/util/automovilismo/, localizable desde el CLASSPATH."},
+ {g:2,s:"t2-paquetes",q:"Un paquete hijo, ¿ve los miembros friendly de su paquete padre?",o:["No, el anidamiento no da visibilidad","Sí, siempre","Solo con import","Solo si son static"],a:0,e:"Friendly solo se comparte dentro del mismo paquete."},
+ {g:3,s:"t3-herencia",q:"¿De cuántas clases puede heredar una clase en Java?",o:["De una (herencia simple)","De dos","De todas las que quiera","De ninguna"],a:0,e:"Evita el problema del diamante. Interfaces sí puede implementar varias."},
+ {g:3,s:"t3-herencia",q:"Si una clase no declara extends, deriva de…",o:["Object","Nada","String","La clase del main"],a:0,e:"Java tiene un único árbol de herencia con Object en la raíz."},
+ {g:3,s:"t3-herencia",q:"Un miembro protected es accesible desde…",o:["La clase, su paquete y sus subclases","Solo la clase","Cualquier clase","Solo las subclases"],a:0,e:"La única columna con No es 'cualquiera'."},
+ {g:3,s:"t3-herencia",q:"¿Puede una subclase acceder a un atributo private de su superclase?",o:["No","Sí","Solo con super","Solo en el constructor"],a:0,e:"Los privados no son visibles en las derivadas. Se usa protected o un getter."},
+ {g:3,s:"t3-sobrescritura",q:"¿Qué hace super.acelerate() dentro de SportsCar?",o:["Llama al acelerate de la clase padre","Llama al constructor","Crea un Car","Llama a acelerate de Object"],a:0,e:"Permite ampliar el comportamiento del padre en vez de reescribirlo."},
+ {g:3,s:"t3-sobrescritura",q:"Un método final…",o:["No se puede sobrescribir","No se puede llamar","Es estático","Es abstracto"],a:0,e:"Fija el diseño y permite ligadura estática (más eficiente)."},
+ {g:3,s:"t3-sobrescritura",q:"¿Cuál es un ejemplo de clase final en Java?",o:["String","Object","ArrayList","Math.random"],a:0,e:"Impide que se derive de una clase inmutable para hacerla mutable."},
+ {g:3,s:"t3-sobrescritura",q:"El padre solo tiene el constructor Car(int). El hijo define SportsCar() sin llamar a super. ¿Qué pasa?",o:["No compila","Java llama a Car(0)","Funciona","Error en ejecución"],a:0,e:"Java intenta llamar a super() sin parámetros, que no existe."},
+ {g:3,s:"t3-sobrescritura",q:"¿Qué hace @Override?",o:["Hace que el compilador compruebe que el método sobrescribe otro","Hace el método final","Hace el método estático","Nada, es un comentario"],a:0,e:"Si te equivocas de nombre o de parámetros, da error de compilación. Va con O mayúscula."},
+ {g:3,s:"t3-poli",q:"Car c = new SportsCar(); c.acelerate(); ¿Qué versión se ejecuta?",o:["La de SportsCar","La de Car","Las dos","Ninguna, no compila"],a:0,e:"Se ejecuta el método del objeto creado: ligadura dinámica."},
+ {g:3,s:"t3-poli",q:"Car c = new SportsCar(); c.turbo(); (turbo solo existe en SportsCar)",o:["Error de compilación","Funciona","Error en ejecución","Ejecuta el acelerate"],a:0,e:"El tipo de la referencia restringe qué métodos puedes llamar."},
+ {g:3,s:"t3-poli",q:"¿Qué es correcto?",o:["Car c = new SportsCar();","SportsCar s = new Car();","SportsCar s = (Object) c;","Van v = new SportsCar();"],a:0,e:"Una referencia de tipo padre puede apuntar a un hijo, no al revés."},
+ {g:3,s:"t3-poli",q:"Un casting de Object a Car cuando el objeto es un String…",o:["Compila y lanza ClassCastException en ejecución","No compila","Convierte el String en Car","Devuelve null"],a:0,e:"Se evita comprobando antes con instanceof."},
+ {g:3,s:"t3-poli",q:"¿Por qué una Stack con push(Object) admite cualquier objeto?",o:["Porque todas las clases derivan de Object","Porque Object es una interfaz","Por la sobrecarga","Porque usa casting automático"],a:0,e:"Cualquier objeto puede ser apuntado por una referencia de tipo Object."},
+ {g:3,s:"t3-abstractas",q:"¿Se puede hacer new de una clase abstracta?",o:["No","Sí","Solo si no tiene propiedades","Solo desde una subclase"],a:0,e:"Tendría métodos sin implementación."},
+ {g:3,s:"t3-abstractas",q:"Una clase hereda de una abstracta y no implementa todos sus métodos abstractos. Entonces…",o:["Tiene que declararse también abstracta","Compila igualmente","Java los implementa vacíos","Se convierte en interfaz"],a:0,e:"O los implementa todos o se declara abstract."},
+ {g:3,s:"t3-abstractas",q:"Según el tema, una interfaz es…",o:["Una clase abstracta pura y sin propiedades","Una clase final","Un paquete","Una clase con un solo método"],a:0,e:"Todos sus métodos son públicos por defecto."},
+ {g:3,s:"t3-abstractas",q:"¿Qué palabra usa una clase para cumplir una interfaz?",o:["implements","extends","inherits","uses"],a:0,e:"extends se usa entre clases y entre interfaces."},
+ {g:3,s:"t3-abstractas",q:"¿Para qué se añadieron los métodos default (JDK 8)?",o:["Para añadir métodos a una interfaz sin romper las clases que ya la implementan","Para tener propiedades","Para permitir herencia múltiple de clases","Para hacer métodos privados"],a:0,e:"Compatibilidad hacia atrás. A cambio vuelve el problema del diamante."},
+ {g:3,s:"t3-abstractas",q:"Una clase implementa dos interfaces con el mismo método default. ¿Qué hace Java?",o:["Obliga a sobrescribir el método en la clase","Elige la primera interfaz","Elige la última","Lanza una excepción en ejecución"],a:0,e:"Se puede llamar a una de ellas con Interfaz.super.metodo()."},
+];
+
+const FC=[
+ [1,"¿Por qué es complejo el software?","Por la complejidad del dominio, la gestión del proceso de desarrollo, la flexibilidad de las herramientas y su comportamiento impredecible."],
+ [1,"Las 3 herramientas contra la complejidad","Abstraer, descomponer y jerarquizar."],
+ [1,"Descomposición algorítmica vs orientada a objetos","Algorítmica: en tareas. OO: en objetos de cuya interacción surge la solución."],
+ [1,"Definición de objeto","Componente que recibe mensajes y responde, y tiene identidad, estado y comportamiento bien definido."],
+ [1,"Capacidades primarias de la POO","Abstraer, encapsular, modularizar y jerarquizar."],
+ [1,"Capacidades secundarias de la POO","Tipado, concurrencia y persistencia."],
+ [1,"¿Qué es una interfaz?","Declaración de los métodos de una abstracción, sin implementación."],
+ [1,"¿Qué es una clase?","Un molde para crear objetos: añade a la interfaz una implementación (propiedades y código)."],
+ [1,"Lenguajes basados en prototipos","Definen el comportamiento sobre un objeto modelo y crean más objetos clonándolo."],
+ [1,"Contrato vs protocolo","Contrato: responsabilidades del servidor. Protocolo: orden en que el cliente puede usar las operaciones."],
+ [1,"¿Cuándo se produce una excepción?","Cuando el servidor no puede cumplir las poscondiciones de un mensaje."],
+ [1,"Acoplamiento y cohesión","Minimizar el acoplamiento (entre abstracciones) y maximizar la cohesión (dentro de una)."],
+ [1,"Primitividad","Las operaciones deben ser básicas: nada que se pueda construir con otras."],
+ [1,"Objetivo de la encapsulación","Que un sistema no dependa de cómo está implementado otro."],
+ [1,"Símbolos UML de visibilidad","+ público, - privado, # protegido, ~ paquete."],
+ [1,"Asociación vs dependencia","Asociación: 'tiene' (es una propiedad). Uso o dependencia: 'usa' (línea punteada con flecha)."],
+ [1,"¿Cuándo es punteada la flecha de herencia en UML?","Cuando en la relación interviene una interfaz."],
+ [1,"Polimorfismo estático vs dinámico","Estático: el método se decide en compilación. Dinámico: solo en ejecución."],
+ [1,"Ventajas de la modularidad","Mantenimiento y trabajo en paralelo, compilación más rápida, organización y reutilización."],
+ [1,"Tipado de Java","Explícito y fuerte. En la diapo aparece del lado dinámico por el polimorfismo."],
+ [1,"Coerción vs conversión","Coerción: reinterpreta los bits. Conversión: transforma el valor de forma coherente."],
+ [1,"Objetos activos","Los que se ejecutan en su propio hilo."],
+ [2,"¿Qué hace el JIT HotSpot?","Traduce en ejecución el bytecode a código nativo para acelerarlo."],
+ [2,"¿Por qué Java es multiplataforma?","Compila a bytecode, que ejecuta la máquina virtual de cada sistema."],
+ [2,"Tamaños de int, long, float y double","4, 8, 4 y 8 bytes."],
+ [2,"a++ vs ++a","a++ usa el valor y después incrementa; ++a incrementa y después lo usa."],
+ [2,"& vs &&","&& es impaciente (cortocircuito). & evalúa siempre los dos lados."],
+ [2,"¿Cuándo usar for y cuándo while?","for: si sabes el número de iteraciones. while: si no se sabe o depende de varias condiciones."],
+ [2,"Fall-through en switch","Sin break, se ejecutan también los cases siguientes."],
+ [2,"¿Qué introduce JDK 12 en switch?","Flechas ->, varios valores por case y yield para devolver valores."],
+ [2,"Referencia vs objeto","La variable es una referencia que apunta al objeto. Dos referencias pueden apuntar al mismo."],
+ [2,"¿Para qué sirve this?","Para referirse al propio objeto (por ejemplo, pasarse a sí mismo como parámetro)."],
+ [2,"¿Qué hace this(...) en un constructor?","Llama a otro constructor de la misma clase."],
+ [2,"Constructor por defecto","Si no defines ninguno, Java añade uno sin parámetros."],
+ [2,"¿Qué hace el recolector de basura?","Libera en segundo plano los objetos que no apunta ninguna variable."],
+ [2,"Visibilidad friendly","Sin modificador: visible en la clase y en su paquete."],
+ [2,"final en una referencia","No puede apuntar a otro objeto, pero el objeto sí puede cambiar su estado."],
+ [2,"Propiedad static","Pertenece a la clase y la comparten todos los objetos. En UML va subrayada."],
+ [2,"Paso de parámetros en Java","Siempre por valor. Con referencias se copia la referencia."],
+ [2,"¿Por qué main es static?","Para poder ejecutarse sin que exista ningún objeto."],
+ [2,"Sobrecarga","Mismo nombre y distintos parámetros. Se decide en compilación."],
+ [2,"length en arrays","Es una propiedad (sin paréntesis) con el tamaño. Los índices van de 0 a length−1."],
+ [2,"¿Cómo se relacionan paquetes y directorios?","Cada paquete es un directorio, localizable desde el CLASSPATH."],
+ [2,"import vs nombre completamente calificado","import evita escribir toda la ruta de paquetes (paquete.subpaquete.Clase)."],
+ [3,"¿Qué permite la herencia?","Añadir miembros e invocar los de la base, sin duplicar código ni tocar clases que ya funcionan."],
+ [3,"¿Por qué Java no tiene herencia múltiple de clases?","Para evitar el problema del diamante (ambigüedad entre métodos y constructores)."],
+ [3,"Clase raíz de Java","Object: si no pones extends, una clase deriva de Object."],
+ [3,"Tabla de visibilidad","public: todos. protected: clase, paquete y subclase. friendly: clase y paquete. private: solo la clase."],
+ [3,"Sobrescritura","Redefinir en la hija un método del padre con la misma declaración (@Override)."],
+ [3,"Método final y clase final","Método final: no se puede sobrescribir. Clase final: no se puede heredar (por ejemplo, String)."],
+ [3,"Constructores en la herencia","No se heredan. super(...) llama al del padre. Si no lo pones, Java llama a super()."],
+ [3,"Las 3 reglas del polimorfismo","Referencia padre → objeto hijo. Se ejecuta el método del objeto. La referencia limita qué puedes llamar."],
+ [3,"¿Cuándo falla un casting?","En ejecución (ClassCastException), si el objeto no es de ese tipo. Se comprueba con instanceof."],
+ [3,"Clase abstracta","Tiene algún método abstract. No se puede instanciar. Sus hijas lo implementan o son abstractas."],
+ [3,"Clase abstracta pura","Aquella en la que todos los métodos son abstractos."],
+ [3,"Interfaz","Clase abstracta pura sin propiedades. Métodos públicos. Una clase puede implementar varias."],
+ [3,"¿Para qué sirven los métodos default?","Para añadir métodos a interfaces sin romper las implementaciones existentes."],
+ [3,"Diamante con default","Java obliga a sobrescribir el método. Se puede usar Interfaz.super.metodo()."],
+];
+
+const PAIRS=[
+ ["Abstracción","Quedarse con lo esencial e ignorar los detalles"],
+ ["Encapsulación","Ocultar la implementación a los clientes"],
+ ["Modularidad","Dividir el programa en módulos"],
+ ["Jerarquía","Ordenar abstracciones buscando lo común"],
+ ["Polimorfismo","Una variable que designa objetos de distintas clases"],
+ ["Acoplamiento","Grado de asociación ENTRE abstracciones"],
+ ["Cohesión","Grado de asociación DENTRO de una abstracción"],
+ ["Primitividad","Solo operaciones básicas, nada derivable"],
+ ["Protocolo","Orden en que se aplican las operaciones"],
+ ["Contrato","Responsabilidades del servidor"],
+ ["Excepción","El servidor no puede cumplir la poscondición"],
+ ["Interfaz","Métodos declarados sin implementación"],
+ ["Prototipo","Objeto modelo que se clona"],
+ ["Asociación","Relación 'tiene': es una propiedad"],
+ ["Dependencia","Relación 'usa': línea punteada"],
+ ["Coerción","Reinterpretar bits sin transformar"],
+ ["Conversión","Transformar un dato de forma coherente"],
+ ["Persistencia","Datos que trascienden en el tiempo"],
+ ["Concurrencia","Varias secuencias ejecutándose a la vez"],
+ ["Bytecode","Lo que genera javac (.class)"],
+ ["JIT HotSpot","Traduce a código nativo en ejecución"],
+ ["Garbage collector","Libera objetos sin referencias"],
+ ["Constructor","Inicia el objeto; sin tipo de retorno"],
+ ["Sobrecarga","Mismo nombre, distintos parámetros"],
+ ["Sobrescritura","Redefinir en la hija un método del padre"],
+ ["static","Miembro de la clase, compartido"],
+ ["final (clase)","No se puede heredar de ella"],
+ ["protected","Clase, paquete y subclases"],
+ ["friendly","Sin modificador: clase y paquete"],
+ ["super","Acceder a lo del padre"],
+ ["this","El propio objeto"],
+ ["instanceof","Comprueba el tipo real del objeto"],
+ ["Object","Raíz de toda la jerarquía de Java"],
+ ["abstract","Método sin cuerpo; clase no instanciable"],
+ ["default","Método con código dentro de una interfaz"],
+ ["CLASSPATH","Dónde busca Java los paquetes"],
+];
+
+const GAMES={"compila": [{"s": "t3-poli", "t": 3, "code": "class Car { void acelerate() {} }\nclass SportsCar extends Car { void turbo() {} }\n\npublic class Main {\n  public static void main(String[] a) {\n    Car c = new SportsCar();\n    c.turbo();\n  }\n}", "c": "comp", "e": "La referencia es de tipo Car y Car no tiene turbo(). El tipo de la referencia restringe qué métodos puedes llamar, aunque el objeto sea un SportsCar."}, {"s": "t3-abstractas", "t": 3, "code": "abstract class Figura {\n  abstract double area();\n}\n\npublic class Main {\n  public static void main(String[] a) {\n    Figura f = new Figura();\n  }\n}", "c": "comp", "e": "No se pueden crear objetos de una clase abstracta: tiene métodos sin implementación."}, {"s": "t3-sobrescritura", "t": 3, "code": "class A { final void f() {} }\nclass B extends A { void f() {} }\n\npublic class Main {\n  public static void main(String[] a) { new B(); }\n}", "c": "comp", "e": "Un método final no se puede sobrescribir en las clases derivadas."}, {"s": "t3-sobrescritura", "t": 3, "code": "final class A {}\nclass B extends A {}\n\npublic class Main {\n  public static void main(String[] a) { new B(); }\n}", "c": "comp", "e": "De una clase final no se puede heredar (como pasa con String)."}, {"s": "t3-poli", "t": 3, "code": "public class Main {\n  public static void main(String[] a) {\n    Object o = \"hola\";\n    Integer i = (Integer) o;\n  }\n}", "c": "run", "e": "Compila porque el casting de Object a Integer es posible en principio, pero en ejecución el objeto es un String: ClassCastException. Se evita comprobando antes con instanceof."}, {"s": "t2-arrays", "t": 2, "code": "public class Main {\n  public static void main(String[] a) {\n    int[] v = new int[3];\n    v[3] = 1;\n  }\n}", "c": "run", "e": "Los índices van de 0 a length−1 (0, 1, 2). v[3] lanza ArrayIndexOutOfBoundsException en ejecución."}, {"s": "t3-sobrescritura", "t": 3, "code": "class A { A(int x) {} }\nclass B extends A {\n  B() {}\n}\n\npublic class Main {\n  public static void main(String[] a) { new B(); }\n}", "c": "comp", "e": "El constructor de B llama implícitamente a super(), pero A no tiene constructor sin parámetros. Hay que llamar a super(algo) explícitamente."}, {"s": "t3-sobrescritura", "t": 3, "code": "class A { A(int x) {} }\nclass B extends A {\n  B() { super(5); }\n}\n\npublic class Main {\n  public static void main(String[] a) { new B(); }\n}", "c": "ok", "e": "Ahora sí: B llama explícitamente al constructor A(int) con super(5), como primera sentencia."}, {"s": "t3-abstractas", "t": 3, "code": "interface I { void f(); }\nclass C implements I {\n  void f() {}\n}\n\npublic class Main {\n  public static void main(String[] a) { new C(); }\n}", "c": "comp", "e": "Los métodos de una interfaz son public. Al implementarlo sin public reduces la visibilidad, y eso no está permitido al sobrescribir."}, {"s": "t3-abstractas", "t": 3, "code": "interface Avion { default void acelerar() {} }\ninterface Coche { default void acelerar() {} }\nclass CocheVolador implements Coche, Avion {}\n\npublic class Main {\n  public static void main(String[] a) { new CocheVolador(); }\n}", "c": "comp", "e": "Problema del diamante con métodos default: Java obliga a sobrescribir acelerar() en CocheVolador para resolver la ambigüedad."}, {"s": "t3-abstractas", "t": 3, "code": "interface Avion { default void acelerar() {} }\ninterface Coche { default void acelerar() {} }\nclass CocheVolador implements Coche, Avion {\n  public void acelerar() { Avion.super.acelerar(); }\n}\n\npublic class Main {\n  public static void main(String[] a) { new CocheVolador().acelerar(); }\n}", "c": "ok", "e": "Diamante resuelto: CocheVolador sobrescribe acelerar() y elige la versión de Avion con Avion.super.acelerar()."}, {"s": "t3-herencia", "t": 3, "code": "class A { private int x; }\nclass B extends A {\n  void f() { x = 1; }\n}\n\npublic class Main {\n  public static void main(String[] a) { new B().f(); }\n}", "c": "comp", "e": "Los miembros private de la clase base no son visibles en las derivadas. Si hace falta, se usa protected."}, {"s": "t3-herencia", "t": 3, "code": "class A { protected int x; }\nclass B extends A {\n  void f() { x = 1; }\n}\n\npublic class Main {\n  public static void main(String[] a) { new B().f(); }\n}", "c": "ok", "e": "protected sí es accesible desde las clases que heredan (y desde el mismo paquete)."}, {"s": "t2-clases", "t": 2, "code": "public class Main {\n  static String s;\n  public static void main(String[] a) {\n    System.out.println(s.length());\n  }\n}", "c": "run", "e": "Una propiedad referencia sin inicializar vale null. Llamar a un método sobre null da NullPointerException en ejecución."}, {"s": "t2-tipos", "t": 2, "code": "public class Main {\n  public static void main(String[] a) {\n    int x = 3.5;\n  }\n}", "c": "comp", "e": "De double a int se pierde información, así que Java exige un casting explícito: int x = (int) 3.5; (que vale 3)."}, {"s": "t2-tipos", "t": 2, "code": "public class Main {\n  public static void main(String[] a) {\n    byte b = (byte) 300;\n    System.out.println(b);\n  }\n}", "c": "ok", "e": "Con casting explícito compila. Se queda con los 8 bits bajos: 300 − 256 = 44."}, {"s": "t2-props", "t": 2, "code": "public class Main {\n  public static void main(String[] a) {\n    final int[] v = {1, 2};\n    v[0] = 9;\n  }\n}", "c": "ok", "e": "final fija la referencia, no el contenido: puedes cambiar v[0], pero no hacer v = new int[2]."}, {"s": "t2-metodos", "t": 2, "code": "class Contador {\n  int n;\n  static void sumar() { n++; }\n}\n\npublic class Main {\n  public static void main(String[] a) { Contador.sumar(); }\n}", "c": "comp", "e": "Un método static no tiene objeto (no hay this), así que no puede usar propiedades de instancia como n."}, {"s": "t3-sobrescritura", "t": 3, "code": "class A { void acelerate() {} }\nclass B extends A {\n  @Override\n  void acelerar() {}\n}\n\npublic class Main {\n  public static void main(String[] a) { new B(); }\n}", "c": "comp", "e": "@Override obliga a que el método sobrescriba otro de la clase base. acelerar() no existe en A, así que el compilador avisa del error. Para eso sirve la anotación."}, {"s": "t2-clases", "t": 2, "code": "class Coche {\n  int velocidad(boolean b) {\n    if (b) return 10;\n  }\n}\n\npublic class Main {\n  public static void main(String[] a) {}\n}", "c": "comp", "e": "Si un método devuelve un valor, todos los caminos tienen que terminar en return. Si b es false, no hay return."}, {"s": "t3-herencia", "t": 3, "code": "class A {}\nclass B {}\nclass C extends A, B {}\n\npublic class Main {\n  public static void main(String[] a) {}\n}", "c": "comp", "e": "Java no permite la herencia múltiple de clases (evita el problema del diamante). Sí permite implementar varias interfaces."}, {"s": "t2-paquetes", "t": 2, "code": "public class Main {\n  public static void main(String[] a) {\n    int[] v = {5, 3, 9};\n    java.util.Arrays.sort(v);\n    System.out.println(v[0]);\n  }\n}", "c": "ok", "e": "Usar el nombre completamente calificado (java.util.Arrays) evita tener que hacer import. Imprime 3."}], "imprime": [{"s": "t2-tipos", "t": 2, "code": "int A = 12;\nA *= 2;\nint B = A++;\nSystem.out.println(A + \" \" + B);", "o": ["25 24", "25 25", "24 24", "24 25"], "e": "A *= 2 → 24. B = A++ asigna primero (B = 24) y después incrementa (A = 25)."}, {"s": "t2-tipos", "t": 2, "code": "int a = 12;\nint b = ++a;\nSystem.out.println(a == b);", "o": ["true", "false", "13", "12"], "e": "++a incrementa antes de asignar: a = 13 y b = 13."}, {"s": "t2-tipos", "t": 2, "code": "char c = 'A' + 10;\nSystem.out.println(c);", "o": ["K", "75", "A10", "J"], "e": "'A' es 65 en Unicode; 65 + 10 = 75, que es 'K'. Como la variable es char, imprime el carácter."}, {"s": "t2-tipos", "t": 2, "code": "float temperatura = 257.0f;\nbyte t = (byte) temperatura;\nSystem.out.println(t);", "o": ["1", "257", "127", "-1"], "e": "257 no cabe en un byte (−128..127): se queda con los 8 bits bajos, 257 − 256 = 1."}, {"s": "t2-tipos", "t": 2, "code": "System.out.println(7 / 2 + \" \" + 7 % 2 + \" \" + 7 / 2.0);", "o": ["3 1 3.5", "3.5 1 3.5", "3 1 3", "4 1 3.5"], "e": "Entre enteros, / es división entera (3) y % el resto (1). Si un operando es double, la división es real (3.5)."}, {"s": "t2-tipos", "t": 2, "code": "boolean A = true, B = false;\nboolean C = B && (A || B);\nboolean D = A | (3 == 2 + 1);\nSystem.out.println(C + \" \" + D);", "o": ["false true", "true true", "false false", "true false"], "e": "&& es impaciente: como B es false, ni evalúa lo demás → false. | evalúa ambos lados: true | true → true."}, {"s": "t2-tipos", "t": 2, "code": "int A = 0x5E;\nbyte B = -3;\nshort C = 0b111;\nSystem.out.println(A | (B & C));", "o": ["95", "94", "5", "-3"], "e": "0x5E = 94 (1011110). −3 & 7 = 5 (101). 94 | 5 = 1011111 = 95."}, {"s": "t2-control", "t": 2, "code": "int s = 0;\nfor (int i = 0; i < 5; i++) {\n  if (i == 2) continue;\n  if (i == 4) break;\n  s += i;\n}\nSystem.out.println(s);", "o": ["4", "6", "10", "3"], "e": "i = 0 → s = 0; i = 1 → s = 1; i = 2 se salta (continue); i = 3 → s = 4; i = 4 → break. Total 4."}, {"s": "t2-control", "t": 2, "code": "int v = 5;\nswitch (v) {\n  case 5: System.out.print(\"cinco \");\n  case 6: System.out.print(\"seis \");\n          break;\n  default: System.out.print(\"más\");\n}", "o": ["cinco seis ", "cinco ", "cinco seis más", "más"], "e": "El case 5 no tiene break, así que sigue ejecutando el case 6 (fall-through) hasta el break."}, {"s": "t2-control", "t": 2, "code": "int d = 7;\nString r = switch (d) {\n  case 1, 7 -> \"finde\";\n  default -> \"laboral\";\n};\nSystem.out.println(r);", "o": ["finde", "laboral", "7", "No compila"], "e": "Switch moderno (JDK 12+): con flechas no hay fall-through y varios valores por case. Devuelve un valor."}, {"s": "t2-clases", "t": 2, "pre": "class Coche {\n  int velocidad;\n  void acelerar(int i) { velocidad += i; }\n  void parar() { velocidad = 0; }\n}", "code": "Coche coche1 = new Coche();\nCoche coche2 = new Coche();\nCoche coche3 = coche1;\ncoche1.acelerar(10);\ncoche2.acelerar(20);\ncoche3.parar();\nSystem.out.println(coche1.velocidad + \" \" + coche2.velocidad);", "o": ["0 20", "10 20", "10 0", "0 0"], "e": "coche3 = coche1 no crea un coche nuevo: las dos variables apuntan al MISMO objeto. Parar coche3 es parar coche1."}, {"s": "t2-metodos", "t": 2, "pre": "class Util {\n  static void f(int x) { x = 99; }\n  static void g(int[] v) { v[0] = 99; }\n}", "code": "int n = 1;\nint[] arr = {1};\nUtil.f(n);\nUtil.g(arr);\nSystem.out.println(n + \" \" + arr[0]);", "o": ["1 99", "99 99", "1 1", "99 1"], "e": "En Java todo se pasa por valor. f recibe una copia del int, así que n no cambia. g recibe una copia de la referencia, que apunta al mismo array, así que su contenido sí cambia."}, {"s": "t2-metodos", "t": 2, "pre": "class Util {\n  static void h(StringBuilder s) {\n    s = new StringBuilder(\"nuevo\");\n  }\n}", "code": "StringBuilder sb = new StringBuilder(\"viejo\");\nUtil.h(sb);\nSystem.out.println(sb);", "o": ["viejo", "nuevo", "null", "viejonuevo"], "e": "Dentro de h, s es una copia de la referencia: reasignarla no afecta a sb, que sigue apuntando a \"viejo\"."}, {"s": "t2-props", "t": 2, "pre": "class Coche {\n  static int creados = 0;\n  Coche() { creados++; }\n}", "code": "new Coche(); new Coche(); new Coche();\nSystem.out.println(Coche.creados);", "o": ["3", "1", "0", "No compila"], "e": "Una propiedad static es de la clase y la comparten todos los objetos. Cada constructor suma 1."}, {"s": "t3-sobrescritura", "t": 3, "pre": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }", "code": "new B();", "o": ["AB", "B", "BA", "A"], "e": "El constructor de B llama primero (implícitamente) a super(), así que se construye antes la parte de A."}, {"s": "t2-metodos", "t": 2, "pre": "class P {\n  static void f(int x) { System.out.print(\"int \"); }\n  static void f(double x) { System.out.print(\"double \"); }\n}", "code": "P.f(5);\nP.f(5.0);", "o": ["int double ", "int int ", "double double ", "double int "], "e": "Sobrecarga: mismo nombre, distintos parámetros. El compilador elige la versión según el tipo del argumento."}, {"s": "t2-arrays", "t": 2, "code": "int[][] v = new int[2][];\nv[0] = new int[5];\nv[1] = new int[8];\nSystem.out.println(v.length + \" \" + v[1].length);", "o": ["2 8", "5 8", "2 5", "13 8"], "e": "Un array de arrays puede ser irregular. v tiene 2 filas; la fila 1 tiene 8 elementos."}, {"s": "t3-poli", "t": 3, "pre": "class Car {\n  public void acelerate() { System.out.println(\"Run\"); }\n}\nclass SportsCar extends Car {\n  public void acelerate() { System.out.println(\"Brum, brum\"); }\n}", "code": "Car c = new SportsCar();\nc.acelerate();", "o": ["Brum, brum", "Run", "Run Brum, brum", "No compila"], "e": "Ligadura dinámica: se ejecuta el método del objeto creado (SportsCar), no el del tipo de la referencia."}, {"s": "t3-sobrescritura", "t": 3, "pre": "class Car {\n  private int speed;\n  public void acelerate() { speed++; }\n  public int getSpeed() { return speed; }\n}\nclass SportsCar extends Car {\n  @Override\n  public void acelerate() {\n    super.acelerate();\n    super.acelerate();\n  }\n}", "code": "SportsCar f = new SportsCar();\nf.acelerate();\nSystem.out.println(f.getSpeed());", "o": ["2", "1", "0", "No compila"], "e": "El acelerate de SportsCar llama dos veces al del padre con super.acelerate(): speed vale 2."}, {"s": "t3-poli", "t": 3, "pre": "class Car {}\nclass SportsCar extends Car {}", "code": "Car c = new SportsCar();\nSystem.out.println((c instanceof Car) + \" \" + (c instanceof SportsCar));", "o": ["true true", "true false", "false true", "false false"], "e": "instanceof mira el objeto real: un SportsCar es un SportsCar y también es un Car."}, {"s": "t3-abstractas", "t": 3, "pre": "interface Avion { default void acelerar() { System.out.println(\"Ziuuuu...\"); } }\ninterface Coche { default void acelerar() { System.out.println(\"Puf, puf...\"); } }\nclass CocheVolador implements Coche, Avion {\n  public void acelerar() { Avion.super.acelerar(); }\n}", "code": "new CocheVolador().acelerar();", "o": ["Ziuuuu...", "Puf, puf...", "No compila", "Ziuuuu... Puf, puf..."], "e": "CocheVolador resuelve el diamante sobrescribiendo acelerar() y eligiendo la versión de Avion."}, {"s": "t3-poli", "t": 3, "pre": "class A { public void nombre() { System.out.print(\"A\"); } }\nclass B extends A { public void nombre() { System.out.print(\"B\"); } }\nclass C extends A { }", "code": "A[] v = { new A(), new B(), new C() };\nfor (A x : v) x.nombre();", "o": ["ABA", "AAA", "ABC", "No compila"], "e": "Polimorfismo: cada objeto ejecuta su versión. C no sobrescribe nombre(), así que usa la de A."}]};
+const TOPICS=[
+ {id:"t1-complejidad",g:1,n:"1.1",t:"Complejidad del software"},
+ {id:"t1-objeto",g:1,n:"1.2",t:"Objetos y capacidades POO"},
+ {id:"t1-abstraccion",g:1,n:"1.3",t:"Abstracción"},
+ {id:"t1-encapsulacion",g:1,n:"1.4",t:"Encapsulación"},
+ {id:"t1-jerarquias",g:1,n:"1.5",t:"Jerarquías y UML"},
+ {id:"t1-modularidad",g:1,n:"1.6",t:"Modularidad"},
+ {id:"t1-otras",g:1,n:"1.7",t:"Tipado, concurrencia, persistencia"},
+ {id:"t1-bascula",g:1,n:"EJ",t:"Ejercicio de la báscula"},
+ {id:"t2-intro",g:2,n:"2.1",t:"Compilar y ejecutar"},
+ {id:"t2-tipos",g:2,n:"2.2",t:"Tipos y operadores"},
+ {id:"t2-control",g:2,n:"2.3",t:"Control de flujo"},
+ {id:"t2-clases",g:2,n:"2.4",t:"Clases, objetos y referencias"},
+ {id:"t2-props",g:2,n:"2.5",t:"Propiedades: final, static"},
+ {id:"t2-metodos",g:2,n:"2.6",t:"Métodos: paso por valor"},
+ {id:"t2-arrays",g:2,n:"2.7",t:"Arrays"},
+ {id:"t2-paquetes",g:2,n:"2.8",t:"Paquetes"},
+ {id:"t3-herencia",g:3,n:"3.1",t:"Herencia y protected"},
+ {id:"t3-sobrescritura",g:3,n:"3.2",t:"Sobrescritura y super"},
+ {id:"t3-poli",g:3,n:"3.3",t:"Polimorfismo dinámico"},
+ {id:"t3-abstractas",g:3,n:"3.4",t:"Abstractas e interfaces"},
+ {id:"chuleta",g:4,n:"★",t:"Chuleta"},
+];
+const GROUPS={1:{name:"Tema 1 · Intro a la POO",short:"Tema 1",c:"var(--t1)"},2:{name:"Tema 2 · Java",short:"Tema 2",c:"var(--t2)"},3:{name:"Tema 3 · Herencia",short:"Tema 3",c:"var(--t3)"},4:{name:"Repaso",short:"Repaso",c:"var(--t4)"}};
+const STUDY=TOPICS.filter(t=>t.g<=3);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get("poo-done",[]));const saveDone=()=>store.set("poo-done",[...done]);
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const secs={};document.querySelectorAll('#sections > section.s').forEach(s=>{secs[s.id]=s});
+const rail=$('#rail');const color=g=>GROUPS[g].c;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- resaltado de Java ---------- */
+const KW="abstract|boolean|break|byte|case|catch|char|class|continue|default|do|double|else|extends|final|finally|float|for|if|implements|import|instanceof|int|interface|long|native|new|null|package|private|protected|public|return|short|static|strictfp|super|switch|synchronized|this|throw|throws|transient|true|false|try|void|volatile|while|yield|when|var";
+const RX=new RegExp(`(\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|("(?:\\\\.|[^"\\\\\\n])*"|'(?:\\\\.|[^'\\\\\\n])*')|(@[A-Za-z]+)|\\b(0x[0-9A-Fa-f]+|0b[01]+|\\d+(?:\\.\\d+)?[fFlLdD]?)\\b|\\b(${KW})\\b|\\b([A-Z][A-Za-z0-9_]*)\\b`,"g");
+function hl(code){let out="",last=0;code.replace(RX,(m,cm,st,an,nu,kw,ty,off)=>{out+=esc(code.slice(last,off));let cls=cm?"cm":st?"st":an?"an":nu?"nu":kw?"k":"ty";
+  if(cm&&/✗|ERROR|error/.test(m))cls+=" bad";else if(cm&&/✓/.test(m))cls+=" ok";
+  if(cm&&m[0]==="#"&&!/^#\s/.test(m)){out+=esc(m);last=off+m.length;return m}
+  out+=`<span class="${cls}">${esc(m)}</span>`;last=off+m.length;return m});return out+esc(code.slice(last))}
+function hlAll(root){root.querySelectorAll('pre.java').forEach(p=>{if(p.dataset.h)return;p.dataset.h=1;p.innerHTML=hl(p.textContent)})}
+
+/* ---------- shell ---------- */
+function buildRail(){
+  let h=`<div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5" stroke="var(--t1)"/><path d="M16 7l5 5-5 5" stroke="var(--t3)"/><path d="M13.5 4l-3 16" stroke="var(--t4)"/></svg></div><div><b>gh<em>0</em>sty</b><small>Apuntes · Programación (POO)</small></div></div><a class="back" href="/">← Volver a gh0sty</a>`;
+  h+=`<button class="nav" data-go="home"><span class="num">⌂</span><span class="lbl">Inicio</span></button>`;
+  h+=`<button class="nav" data-go="quiz" style="--c:var(--t4)"><span class="num">?</span><span class="lbl">Test con nota</span></button>`;
+  h+=`<button class="nav" data-go="juegos" style="--c:var(--t3)"><span class="num">▶</span><span class="lbl">Juegos</span></button>`;
+  h+=`<button class="nav" data-go="deck" style="--c:var(--t1)"><span class="num">⇄</span><span class="lbl">Tarjetas</span></button>`;
+  [1,2,3,4].forEach(g=>{h+=`<div class="grp"><i style="background:${color(g)}"></i>${GROUPS[g].name}</div>`;
+    TOPICS.filter(t=>t.g===g).forEach(t=>{h+=`<button class="nav" data-go="${t.id}" style="--c:${color(g)}"><span class="num">${t.n}</span><span class="lbl">${t.t}</span>${g<=3?`<span class="dot${done.has(t.id)?' done':''}"></span>`:''}</button>`})});
+  h+=`<div class="railfoot">Tu progreso se guarda en este navegador.</div>`;rail.innerHTML=h;
+}
+function buildHome(){
+  const n=STUDY.filter(t=>done.has(t.id)).length,tot=STUDY.length;
+  $('#ringTxt').textContent=`${n}/${tot}`;$('#ringArc').style.strokeDashoffset=314.16*(1-n/tot);
+  const best=store.get("poo-best",null);
+  const desc={1:"Complejidad, objeto, abstracción, encapsulación, jerarquías, UML, modularidad, tipado y el ejercicio de la báscula.",2:"Compilación y JVM, tipos, operadores, control de flujo, clases, constructores, static, paso por valor, arrays y paquetes.",3:"extends, protected, @Override, super, final, polimorfismo dinámico, casting, clases abstractas e interfaces."};
+  const grp=g=>{const ts=TOPICS.filter(t=>t.g===g);const d=ts.filter(t=>done.has(t.id)).length;
+    return `<div class="tile span6" style="--c:${color(g)}"><h3>${GROUPS[g].name}<span class="tag">${d}/${ts.length} repasadas</span></h3><p>${desc[g]}</p><div class="chips">${ts.map(t=>`<button class="chip${done.has(t.id)?' done':''}" data-go="${t.id}"><span class="k">${t.n}</span>${t.t}</button>`).join('')}</div><div class="bar"><i style="width:${d/ts.length*100}%"></i></div></div>`};
+  $('#bento').innerHTML=grp(1)+
+   `<button class="tilebtn span2" data-go="quiz" style="--c:var(--t4)"><span class="big">${best?best.g.toFixed(1):'—'}</span><b>Test con nota</b><span>${QZ.length} preguntas. ${best?'Tu mejor nota sobre 10':'Aún no lo has hecho'}</span></button>`+
+   `<button class="tilebtn span2" data-go="juegos" style="--c:var(--t3)"><span class="big">4</span><b>Juegos</b><span>¿Compila?, ¿Qué imprime?, Empareja y Tabla de visibilidad</span></button>`+
+   `<button class="tilebtn span2" data-go="deck" style="--c:var(--t1)"><span class="big">${FC.length}</span><b>Tarjetas</b><span>Gira, contesta y repite las que falles</span></button>`+
+   grp(2)+grp(3)+
+   `<button class="tilebtn span6" data-go="chuleta" style="--c:var(--t2)"><b>Chuleta</b><span>Capacidades, UML, tipos primitivos, trampas de Java, herencia, polimorfismo y la tabla de visibilidad en una sola página.</span></button>`;
+}
+let current="home";
+const VIEWS=["home","quiz","deck","juegos"];
+function go(id){
+  if(!(VIEWS.includes(id)||secs[id]||id.startsWith("j-")))id="home";
+  current=id;document.querySelectorAll('.view').forEach(v=>v.hidden=true);
+  if(id==="home"){$('#v-home').hidden=false;buildHome()}
+  else if(id==="quiz"){$('#v-quiz').hidden=false;if(!quiz.active)renderQuizSetup()}
+  else if(id==="deck"){$('#v-deck').hidden=false;if(!deck.cards)renderDeckSetup()}
+  else if(id==="juegos"||id.startsWith("j-")){$('#v-juegos').hidden=false;openGame(id)}
+  else showTopic(id);
+  rail.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===id||(id.startsWith('j-')&&n.dataset.go==='juegos')));
+  closeMenu();try{history.replaceState(null,"","#"+id)}catch(e){}
+  window.scrollTo(0,0);
+}
+function showTopic(id){
+  const t=TOPICS.find(x=>x.id===id);const v=$('#v-topic');v.hidden=false;v.style.setProperty('--accent',color(t.g));
+  $('#tPill').textContent=GROUPS[t.g].name;const list=TOPICS.filter(x=>x.g===t.g);$('#tPos').textContent=`${list.indexOf(t)+1} de ${list.length}`;
+  const body=$('#tBody');body.innerHTML='';const clone=secs[id].cloneNode(true);clone.removeAttribute('id');body.appendChild(clone);
+  hlAll(body);body.querySelectorAll('.widget').forEach(w=>WIDGETS[w.dataset.w]&&WIDGETS[w.dataset.w](w));
+  const m=$('#tMark');m.hidden=t.g>3;m.setAttribute('aria-pressed',done.has(id));m.textContent=done.has(id)?'Repasada ✓':'Marcar como repasada';
+  const gi=TOPICS.indexOf(t),prev=TOPICS[gi-1],next=TOPICS[gi+1];const pp=$('#pPrev'),pn=$('#pNext');
+  pp.hidden=!prev;if(prev){pp.querySelector('b').textContent=prev.t;pp.dataset.go=prev.id}
+  pn.hidden=!next;if(next){pn.querySelector('b').textContent=next.t;pn.dataset.go=next.id}
+}
+$('#tMark').addEventListener('click',()=>{done.has(current)?done.delete(current):done.add(current);saveDone();buildRail();const y=scrollY;showTopic(current);scrollTo(0,y);rail.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===current))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+const openMenu=()=>{rail.classList.add('open');$('#scrim').classList.add('open')};
+const closeMenu=()=>{rail.classList.remove('open');$('#scrim').classList.remove('open')};
+$('#menuBtn').addEventListener('click',openMenu);$('#scrim').addEventListener('click',closeMenu);
+
+/* ---------- widgets ---------- */
+const WIDGETS={
+ refs(el){
+  const L=["Coche coche1, coche2, coche3;","coche1 = new Coche();","coche2 = new Coche();","coche3 = coche1;","coche1.acelerar(10);","coche2.acelerar(20);","coche3.parar();","coche2 = null;"];
+  const S=[
+   {v:{coche1:null,coche2:null,coche3:null},o:{},n:"Se declaran tres referencias. Todavía no hay ningún coche: las tres valen <b>null</b>."},
+   {v:{coche1:"A",coche2:null,coche3:null},o:{A:0},n:"<code>new</code> crea un objeto Coche (lo llamamos A) y coche1 lo apunta.",f:"A"},
+   {v:{coche1:"A",coche2:"B",coche3:null},o:{A:0,B:0},n:"Otro <code>new</code>: un segundo objeto (B), independiente del primero.",f:"B"},
+   {v:{coche1:"A",coche2:"B",coche3:"A"},o:{A:0,B:0},n:"<b>No se crea ningún coche.</b> coche3 copia la referencia: ahora apunta al <mark>mismo</mark> objeto A que coche1.",f:"A"},
+   {v:{coche1:"A",coche2:"B",coche3:"A"},o:{A:10,B:0},n:"El objeto A pasa a 10 km/h.",f:"A"},
+   {v:{coche1:"A",coche2:"B",coche3:"A"},o:{A:10,B:20},n:"Cada objeto tiene <b>sus propias propiedades</b>: B va a 20 y A sigue a 10.",f:"B"},
+   {v:{coche1:"A",coche2:"B",coche3:"A"},o:{A:0,B:20},n:"Se para coche3… que es el objeto A. <mark>¡coche1 también está parado!</mark>",f:"A"},
+   {v:{coche1:"A",coche2:null,coche3:"A"},o:{A:0,B:20},gc:"B",n:"Ya nadie apunta a B: el <b>recolector de basura</b> lo liberará cuando le toque.",f:"B"},
+  ];
+  let i=0;
+  el.innerHTML=`<div class="wt">Paso a paso · referencias y objetos</div><div class="refs"><div class="lines"></div><div class="heap"><div class="vars"></div><div class="objs"></div></div></div><div class="note" style="margin-top:10px"></div><div class="wbtns"><button class="btn" data-a="p">← Atrás</button><button class="btn pri" data-a="n">Siguiente paso →</button><button class="btn" data-a="r">Reiniciar</button></div>`;
+  const lines=el.querySelector('.lines');lines.innerHTML=L.map(l=>`<div>${hl(l)}</div>`).join('');
+  const draw=()=>{const s=S[i];lines.querySelectorAll('div').forEach((d,j)=>{d.className=j<i?'done':j===i?'cur':''});
+   el.querySelector('.vars').innerHTML=Object.entries(s.v).map(([k,v])=>`<span class="var">${k} → <b>${v?'Coche '+v:'null'}</b></span>`).join('');
+   const cols={A:"var(--t1)",B:"var(--t2)"};
+   el.querySelector('.objs').innerHTML=Object.entries(s.o).map(([k,vel])=>{const refs=Object.entries(s.v).filter(([,v])=>v===k).map(([n])=>n);return `<div class="ob${s.gc===k?' gc':''}${s.f===k?' flash':''}" style="--c:${cols[k]}"><small>objeto Coche ${k}</small><b>${vel} km/h</b><small>${refs.length?'apuntado por '+refs.join(', '):'sin referencias'}</small></div>`}).join('')||'<div class="var">(no hay objetos)</div>';
+   el.querySelector('.note').innerHTML=s.n;el.querySelector('[data-a=p]').disabled=i===0;el.querySelector('[data-a=n]').disabled=i===S.length-1};
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='n'&&i<S.length-1)i++;if(a.dataset.a==='p'&&i>0)i--;if(a.dataset.a==='r')i=0;draw()});draw();
+ },
+ poli(el){
+  const CL={Car:{p:null,m:{acelerate:'"Puf, puf..."',brake:'"Frenando"'}},SportsCar:{p:"Car",m:{acelerate:'"Fiuuuu"',turbo:'"Turbo!"'}},Ambulance:{p:"Car",m:{acelerate:'"Ninoninonino..."'}}};
+  const isA=(t,p)=>{while(t){if(t===p)return true;t=CL[t].p}return false};
+  const find=(t,m)=>{while(t){if(CL[t].m[m])return[t,CL[t].m[m]];t=CL[t].p}return null};
+  el.innerHTML=`<div class="wt">Laboratorio de polimorfismo</div><pre class="java" style="margin:0 0 10px">${hl('class Car       { void acelerate() {"Puf, puf..."}   void brake() {"Frenando"} }\nclass SportsCar extends Car { void acelerate() {"Fiuuuu"}   void turbo() {"Turbo!"} }\nclass Ambulance extends Car { void acelerate() {"Ninoninonino..."} }')}</pre>
+  <div class="poli"><div class="selrow"><label>Referencia<select data-k="r"><option>Car</option><option>SportsCar</option><option>Ambulance</option></select></label><label>Objeto (new)<select data-k="o"><option>Car</option><option selected>SportsCar</option><option>Ambulance</option></select></label><label>Método<select data-k="m"><option>acelerate</option><option>turbo</option><option>brake</option></select></label></div>
+  <pre class="java code" style="margin:0"></pre><div class="verdict"></div></div>`;
+  const draw=()=>{const r=el.querySelector('[data-k=r]').value,o=el.querySelector('[data-k=o]').value,m=el.querySelector('[data-k=m]').value;
+   const pre=el.querySelector('pre.code');pre.innerHTML=hl(`${r} c = new ${o}();\nc.${m}();`);
+   const v=el.querySelector('.verdict');
+   if(!isA(o,r)){v.className='verdict ko';v.innerHTML=`<b>Error de compilación en la línea 1</b>Un <code>${o}</code> no es un <code>${r}</code>. Una referencia solo puede apuntar a objetos de <b>su tipo o de tipos hijos</b>.`;return}
+   if(!find(r,m)){v.className='verdict ko';v.innerHTML=`<b>Error de compilación en la línea 2</b>El tipo de la <b>referencia</b> (<code>${r}</code>) no tiene <code>${m}()</code>. Da igual que el objeto sí lo tenga: <mark>la referencia restringe</mark>.`;return}
+   const [cls,out]=find(o,m);v.className='verdict ok';
+   v.innerHTML=`<b>Compila y ejecuta</b>Se ejecuta la versión de <code>${cls}</code>${cls!==o?` (${o} no lo sobrescribe, así que hereda la de ${cls})`:r!==o?` porque el objeto es un ${o}, aunque la referencia sea ${r}`:''}.<br><span class="out">${out.replace(/"/g,'')}</span>`};
+  el.querySelectorAll('select').forEach(s=>s.addEventListener('change',draw));draw();
+ }
+};
+
+/* ---------- test ---------- */
+const quiz={active:false,n:10,g:"all",list:[],i:0,ok:0,streak:0,best:0,miss:[],answered:false};
+function segs(name,opts,val){return `<div class="optrow" role="group">${opts.map(([v,l])=>`<button class="seg" data-${name}="${v}" aria-pressed="${String(v)===String(val)}">${l}</button>`).join('')}</div>`}
+function renderQuizSetup(){quiz.active=false;const best=store.get("poo-best",null);
+  $('#quizBox').innerHTML=`<div class="lab">Cuántas preguntas</div>${segs('qn',[[10,'10 · rápido'],[20,'20'],[0,'Todas ('+QZ.length+')']],quiz.n)}<div class="lab">De qué</div>${segs('qg',[['all','Todo'],[1,'Tema 1'],[2,'Tema 2'],[3,'Tema 3']],quiz.g)}
+  <p style="color:var(--muted);margin:4px 0 18px;font-size:.92rem">Orden y opciones aleatorios. Se contesta también con las teclas A–D. Al final, nota sobre 10 y repaso de las falladas.${best?` Mejor nota: <b style="color:var(--ink)">${best.g.toFixed(1)}/10</b>.`:''}</p><button class="btn pri" id="qStart">Empezar</button>`;
+  $('#quizBox').querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{quiz.n=+b.dataset.qn;renderQuizSetup()});
+  $('#quizBox').querySelectorAll('[data-qg]').forEach(b=>b.onclick=()=>{quiz.g=b.dataset.qg;renderQuizSetup()});$('#qStart').onclick=()=>startQuiz()}
+function startQuiz(only){let pool=only||QZ.filter(q=>quiz.g==="all"||String(q.g)===String(quiz.g));pool=shuffle(pool);if(!only&&quiz.n)pool=pool.slice(0,quiz.n);
+  quiz.list=pool.map(q=>{const idx=shuffle(q.o.map((_,i)=>i));return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),orig:q}});Object.assign(quiz,{active:true,i:0,ok:0,streak:0,best:0,miss:[]});renderQ()}
+function renderQ(){const q=quiz.list[quiz.i];quiz.answered=false;
+  $('#quizBox').innerHTML=`<div class="qtop"><span>Pregunta ${quiz.i+1} / ${quiz.list.length} · ${GROUPS[q.g].short}</span><span>Aciertos ${quiz.ok}${quiz.streak>=3?` · <span class="streak">racha de ${quiz.streak}</span>`:''}</span></div><div class="prog"><i style="width:${quiz.i/quiz.list.length*100}%"></i></div><p class="qtext"></p><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span class="ot"></span></button>`).join('')}</div><div id="qfb"></div><div class="qnav"><button class="btn" id="qQuit">Salir</button><button class="btn pri" id="qNext" hidden>${quiz.i+1<quiz.list.length?'Siguiente':'Ver nota'}</button></div>`;
+  $('#quizBox .qtext').textContent=q.q;$('#quizBox').querySelectorAll('.opt').forEach((b,i)=>{b.querySelector('.ot').textContent=q.o[i];b.onclick=()=>answer(i)});
+  $('#qQuit').onclick=renderQuizSetup;$('#qNext').onclick=()=>{quiz.i++;quiz.i<quiz.list.length?renderQ():renderScore()}}
+function answer(i){if(quiz.answered)return;quiz.answered=true;const q=quiz.list[quiz.i],ok=i===q.a;
+  if(ok){quiz.ok++;quiz.streak++;quiz.best=Math.max(quiz.best,quiz.streak)}else{quiz.streak=0;quiz.miss.push(q.orig)}
+  $('#quizBox').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  const fb=$('#qfb');fb.className='fb '+(ok?'ok':'ko');fb.innerHTML=`<b>${ok?'Correcto.':'No es esa.'}</b> <span></span>`;fb.querySelector('span').textContent=q.e;const n=$('#qNext');n.hidden=false;n.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(current!=="quiz"||!quiz.active||quiz.answered)return;const k='ABCD'.indexOf(e.key.toUpperCase()),n='1234'.indexOf(e.key),i=k>=0?k:n;if(i>=0&&i<quiz.list[quiz.i].o.length){answer(i);e.preventDefault()}});
+function tier(g){return g>=9?['Sobresaliente','var(--ok)','Lo dominas.']:g>=7?['Notable','var(--t1)','Muy bien. Repasa las falladas.']:g>=5?['Aprobado','var(--warn)','Vas justo: repasa las secciones de abajo.']:['Suspenso','var(--bad)','Toca repasar y volver a intentarlo.']}
+function renderScore(){quiz.active=false;const n=quiz.list.length,s=quiz.ok,g=s/n*10;const prev=store.get("poo-best",null),rec=!prev||g>prev.g;if(rec)store.set("poo-best",{s,n,g});const t=tier(g);
+  $('#quizBox').innerHTML=`<div class="score"><div class="bignum">${g.toFixed(1)}<small> /10</small></div><div><span class="grade" style="background:color-mix(in srgb,${t[1]} 16%,transparent);color:${t[1]}">${t[0]}${rec?' · nuevo récord':''}</span><p style="margin:0;font-size:1.05rem">${t[2]}</p><div class="stats"><span><b>${s}</b> aciertos</span><span><b>${n-s}</b> fallos</span><span><b>${quiz.best}</b> mejor racha</span></div></div></div>
+  ${quiz.miss.length?`<h5>Las que has fallado</h5><div class="misslist">${quiz.miss.map(q=>`<div class="miss"><b></b><span class="me"></span><br><button class="go" data-go="${q.s}">Repasar: ${TOPICS.find(t=>t.id===q.s).t} →</button></div>`).join('')}</div>`:''}<div class="qnav"><button class="btn" id="qAgain">Otro test</button>${quiz.miss.length?`<button class="btn pri" id="qMiss">Repetir solo las falladas</button>`:''}</div>`;
+  $('#quizBox').querySelectorAll('.miss').forEach((m,k)=>{const q=quiz.miss[k];m.querySelector('b').textContent=q.q;m.querySelector('.me').textContent='Respuesta: '+q.o[q.a]+'. '+q.e});
+  $('#qAgain').onclick=renderQuizSetup;const qm=$('#qMiss');if(qm){const m=quiz.miss.slice();qm.onclick=()=>startQuiz(m)}}
+
+/* ---------- tarjetas ---------- */
+const deck={cards:null,g:"all",i:0,know:0,again:[]};
+function renderDeckSetup(){deck.cards=null;$('#deckBox').innerHTML=`<div class="panel"><div class="lab">Mazo</div>${segs('dg',[['all','Todas ('+FC.length+')'],[1,'Tema 1'],[2,'Tema 2'],[3,'Tema 3']],deck.g)}<button class="btn pri" id="dStart">Barajar y empezar</button></div>`;
+  $('#deckBox').querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{deck.g=b.dataset.dg;renderDeckSetup()});$('#dStart').onclick=()=>startDeck(shuffle(FC.filter(c=>deck.g==="all"||String(c[0])===String(deck.g))))}
+function startDeck(cards){Object.assign(deck,{cards,i:0,know:0,again:[],total:cards.length});renderCard()}
+function renderCard(){if(deck.i>=deck.cards.length){$('#deckBox').innerHTML=`<div class="panel"><div class="score"><div class="bignum">${deck.know}<small> /${deck.total}</small></div><div><p style="margin:0;font-size:1.05rem">${deck.again.length?`Te quedan <b>${deck.again.length}</b> por afianzar.`:'Las sabías todas.'}</p></div></div><div class="qnav"><button class="btn" id="dNew">Otro mazo</button>${deck.again.length?`<button class="btn pri" id="dAgain">Repasar las ${deck.again.length} que fallé</button>`:''}</div></div>`;
+   $('#dNew').onclick=renderDeckSetup;const a=$('#dAgain');if(a){const ag=deck.again.slice();a.onclick=()=>startDeck(shuffle(ag))}return}
+  const [g,q,a]=deck.cards[deck.i];
+  $('#deckBox').innerHTML=`<div class="qtop"><span>Tarjeta ${deck.i+1} / ${deck.cards.length}</span><span>Sabidas ${deck.know}</span></div><div class="prog"><i style="width:${deck.i/deck.cards.length*100}%"></i></div><div class="deck"><button class="fcard" id="fc" aria-label="Girar tarjeta"><div class="face front"><span class="ft">${GROUPS[g].short} · pregunta</span><span class="fq"></span><span class="fh">Pulsa para girar</span></div><div class="face back"><span class="ft">Respuesta</span><span class="fa"></span></div></button></div><div class="deckbtns"><button class="btn ko" id="dNo">No la sabía</button><button class="btn ok" id="dYes">La sabía</button></div>`;
+  $('#deckBox .fq').textContent=q;$('#deckBox .fa').textContent=a;const fc=$('#fc');fc.onclick=()=>fc.classList.toggle('flip');
+  $('#dYes').onclick=()=>{deck.know++;deck.i++;renderCard()};$('#dNo').onclick=()=>{deck.again.push(deck.cards[deck.i]);deck.i++;renderCard()};fc.focus({preventScroll:true})}
+
+/* ---------- juegos ---------- */
+const GLIST=[
+ {id:"j-compila",i:"{ ✓ }",t:"¿Compila?",d:"Lee el código y decide: compila y funciona, error de compilación o error en ejecución.",c:"var(--t4)",n:GAMES.compila.length+" programas"},
+ {id:"j-imprime",i:"&gt;_",t:"¿Qué imprime?",d:"Predice la salida exacta de cada fragmento: ++, switch, referencias, polimorfismo…",c:"var(--t1)",n:GAMES.imprime.length+" fragmentos"},
+ {id:"j-empareja",i:"⇆",t:"Empareja",d:"Une cada concepto con su definición contra el reloj. 3 rondas de 6 parejas.",c:"var(--t3)",n:PAIRS.length+" conceptos"},
+ {id:"j-visib",i:"#~",t:"Tabla de visibilidad",d:"Rellena la tabla de public, protected, friendly y private. La que cae siempre.",c:"var(--t2)",n:"16 casillas"},
+];
+let gtimer=null;const stopT=()=>{if(gtimer){clearInterval(gtimer);gtimer=null}};
+function setHead(t,s){$('#gTitle').textContent=t;$('#gSub').innerHTML=s}
+function openGame(id){stopT();const box=$('#gameBox');
+  if(id==="juegos"){setHead("Juegos","Elige uno. Todo el código Java se ha comprobado compilándolo y ejecutándolo.");
+   box.innerHTML=`<div class="ghub">${GLIST.map(g=>{const b=store.get("poo-g-"+g.id,null);return `<button class="gcard" data-go="${g.id}" style="--c:${g.c}"><span class="gi">${g.i}</span><b>${g.t}</b><span>${g.d}</span><em>${g.n}${b!=null?' · récord: '+b:''}</em></button>`}).join('')}</div>`;return}
+  const g=GLIST.find(x=>x.id===id);box.style.setProperty('--accent',g.c);
+  ({ "j-compila":gCompila,"j-imprime":gImprime,"j-empareja":gEmpareja,"j-visib":gVisib })[id](box,g);
+}
+function saveRec(id,val,better){const p=store.get("poo-g-"+id,null);const rec=p==null||better(val,p);if(rec)store.set("poo-g-"+id,val);return rec}
+function endPanel(box,g,big,txt,rec,again){box.innerHTML=`<div class="panel"><div class="score"><div class="bignum">${big}</div><div>${rec?'<span class="grade" style="background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)">Nuevo récord</span>':''}<p style="margin:0;font-size:1.05rem">${txt}</p></div></div><div class="qnav"><button class="btn" data-go="juegos">← Otros juegos</button><button class="btn pri" id="gAgain">Jugar otra vez</button></div></div>`;$('#gAgain').onclick=again}
+function codeRound(box,g,items,render,check,total){let i=0,ok=0,miss=[];
+  const step=()=>{if(i>=items.length){const rec=saveRec(g.id,ok+"/"+items.length,(a,b)=>parseInt(a)/items.length>parseInt(b)/parseInt(b.split('/')[1]));
+     endPanel(box,g,`${ok}<small> /${items.length}</small>`,ok===items.length?'Perfecto: ni un fallo.':ok>=items.length*.7?'Muy bien. Las que fallaste, revísalas en su sección.':'Repasa las explicaciones y vuelve a intentarlo.',rec,()=>openGame(g.id));
+     if(miss.length)box.querySelector('.panel').insertAdjacentHTML('beforeend',`<h5>Para repasar</h5><div class="misslist">${[...new Set(miss)].map(s=>`<div class="miss"><button class="go" data-go="${s}">${TOPICS.find(t=>t.id===s).t} →</button></div>`).join('')}</div>`);return}
+   const it=items[i];box.innerHTML=`<div class="panel"><div class="qtop"><span>${i+1} / ${items.length} · ${GROUPS[it.t].short}</span><span>Aciertos ${ok}</span></div><div class="prog"><i style="width:${i/items.length*100}%"></i></div>${render(it)}<div id="qfb"></div><div class="qnav"><button class="btn" data-go="juegos">Salir</button><button class="btn pri" id="gNext" hidden>${i+1<items.length?'Siguiente':'Ver resultado'}</button></div></div>`;
+   hlAll(box);let answered=false;
+   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const r=check(it,b.dataset.v);if(r.ok)ok++;else miss.push(it.s);
+     box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===r.right||x.dataset.right)x.classList.add('right')});if(!r.ok)b.classList.add('wrong');
+     const fb=$('#qfb');fb.className='fb '+(r.ok?'ok':'ko');fb.innerHTML=`<b>${r.ok?'Correcto.':'No.'}</b> <span></span>`;fb.querySelector('span').textContent=it.e;const n=$('#gNext');n.hidden=false;n.onclick=()=>{i++;step()};n.focus({preventScroll:true})});};
+  step();}
+function gCompila(box,g){setHead("¿Compila?","Elige qué pasa al compilar (<code>javac</code>) y ejecutar (<code>java</code>) este programa.");
+  const L={ok:"Compila y funciona",comp:"Error de compilación",run:"Error en ejecución"};
+  codeRound(box,g,shuffle(GAMES.compila).slice(0,10),it=>`<pre class="java">${esc(it.code)}</pre><div class="choice3">${Object.entries(L).map(([k,l])=>`<button class="opt" data-v="${k}" ${k===it.c?'data-right="1"':''}>${l}</button>`).join('')}</div>`,(it,v)=>({ok:v===it.c,right:it.c}));
+}
+function gImprime(box,g){setHead("¿Qué imprime?","Predice la salida exacta por consola.");
+  codeRound(box,g,shuffle(GAMES.imprime).slice(0,10),it=>{const ops=shuffle(it.o.map((o,k)=>({o,k})));return `${it.pre?`<pre class="java" style="opacity:.8">${esc(it.pre)}</pre>`:''}<pre class="java">${esc(it.code)}</pre><div class="opts">${ops.map((x,k)=>`<button class="opt" data-v="${x.k}" ${x.k===0?'data-right="1"':''}><span class="L">${'ABCD'[k]}</span><span class="ot" style="font-family:var(--f-mono);white-space:pre">${esc(x.o.replace(/ $/,'␣'))}</span></button>`).join('')}</div>`},
+   (it,v)=>({ok:v==="0",right:"0"}));
+}
+function gEmpareja(box,g){setHead("Empareja","Pulsa un concepto y después su definición. Cada error suma 3 segundos de penalización.");
+  const rounds=[],pool=shuffle(PAIRS);for(let r=0;r<3;r++)rounds.push(pool.slice(r*6,r*6+6));
+  let r=0,errs=0,t0=Date.now();
+  const tick=()=>{const el=box.querySelector('.timer');if(el)el.textContent=((Date.now()-t0)/1000+errs*3).toFixed(1)+' s'};
+  const round=()=>{const P=rounds[r];const L=shuffle(P.map((p,k)=>({k,t:p[0]}))),R=shuffle(P.map((p,k)=>({k,t:p[1]})));let sel=null,left=P.length;
+   box.innerHTML=`<div class="panel"><div class="qtop"><span>Ronda ${r+1} / 3 · errores ${errs}</span><span class="timer">0.0 s</span></div><div class="prog"><i style="width:${r/3*100}%"></i></div><div class="match"><div class="mcol">${L.map(x=>`<button class="mc l" data-k="${x.k}"></button>`).join('')}</div><div class="mcol">${R.map(x=>`<button class="mc r" data-k="${x.k}"></button>`).join('')}</div></div><div class="qnav"><button class="btn" data-go="juegos">Salir</button></div></div>`;
+   const ls=box.querySelectorAll('.mc.l'),rs=box.querySelectorAll('.mc.r');ls.forEach((b,k)=>b.textContent=L[k].t);rs.forEach((b,k)=>b.textContent=R[k].t);
+   ls.forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;ls.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
+   rs.forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('ok'))return;
+     if(b.dataset.k===sel.dataset.k){b.classList.add('ok');sel.classList.add('ok');sel.classList.remove('sel');sel=null;left--;
+       if(!left){r++;if(r<3)setTimeout(round,350);else{stopT();const tt=+((Date.now()-t0)/1000+errs*3).toFixed(1);const rec=saveRec(g.id,tt+" s",(a,b)=>parseFloat(a)<parseFloat(b));setTimeout(()=>endPanel(box,g,`${tt}<small> s</small>`,`18 parejas con ${errs} error${errs===1?'':'es'} (+${errs*3} s de penalización).`,rec,()=>openGame(g.id)),350)}}}
+     else{errs++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');box.querySelector('.qtop span').textContent=`Ronda ${r+1} / 3 · errores ${errs}`}});};
+  round();gtimer=setInterval(tick,100);
+}
+function gVisib(box,g){setHead("Tabla de visibilidad","Pulsa cada casilla para elegir Sí o No. ¿Desde dónde se ve un miembro con cada modificador?");
+  const M=["public","protected","friendly","private"],C=["Clase","Paquete","Subclase","Cualquiera"],SOL=[[1,1,1,1],[1,1,1,0],[1,1,0,0],[1,0,0,0]];
+  const st=M.map(()=>C.map(()=>null));const t0=Date.now();
+  box.innerHTML=`<div class="panel"><div class="qtop"><span>16 casillas</span><span class="timer">0.0 s</span></div><div class="vgrid"><div></div>${C.map(c=>`<div class="h">${c}</div>`).join('')}${M.map((m,i)=>`<div class="r">${m}</div>${C.map((c,j)=>`<button class="vc" data-i="${i}" data-j="${j}" aria-label="${m} desde ${c}">?</button>`).join('')}`).join('')}</div><div id="qfb"></div><div class="qnav"><button class="btn" data-go="juegos">Salir</button><button class="btn pri" id="vCheck">Comprobar</button></div></div>`;
+  gtimer=setInterval(()=>{const el=box.querySelector('.timer');if(el)el.textContent=((Date.now()-t0)/1000).toFixed(1)+' s'},100);
+  box.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;st[i][j]=st[i][j]===1?0:1;b.className='vc '+(st[i][j]?'si':'no');b.textContent=st[i][j]?'Sí':'No'});
+  $('#vCheck').onclick=()=>{stopT();let ok=0;box.querySelectorAll('.vc').forEach(b=>{const i=+b.dataset.i,j=+b.dataset.j,good=st[i][j]===SOL[i][j];if(good)ok++;b.classList.add(good?'right':'wrong');b.disabled=true;if(!good){b.textContent=SOL[i][j]?'Sí':'No'}});
+    const tt=((Date.now()-t0)/1000).toFixed(1);const rec=ok===16&&saveRec(g.id,tt+" s",(a,b)=>parseFloat(a)<parseFloat(b));
+    const fb=$('#qfb');fb.className='fb '+(ok===16?'ok':'ko');fb.innerHTML=`<b>${ok}/16 correctas${ok===16?' en '+tt+' s'+(rec?' · nuevo récord':''):''}.</b> Truco: cada fila tiene un "Sí" menos que la anterior, empezando por la derecha. protected solo falla en "Cualquiera"; friendly no llega a las subclases de otro paquete.`;
+    const b=$('#vCheck');b.textContent='Otra vez';b.onclick=()=>openGame(g.id)};
+}
+
+/* ---------- arranque ---------- */
+const hh=document.getElementById("hh");if(hh&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{hh.classList.add("gl");setTimeout(()=>hh.classList.remove("gl"),140)},3200);
+buildRail();go((location.hash||"").slice(1)||"home");
+</script>
+</body></html>
