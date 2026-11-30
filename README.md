@@ -1,5 +1,1 @@
-# Amochito — Calendario de Adviento 2026
-Copia la carpeta amochito completa a la raíz de la fuente publicada de GitHub Pages (junto a tu index.html principal). No cambies el CNAME ni la configuración de dominio. Visita /amochito/.
-Si usas un generador o un workflow, copia la carpeta a su directorio de archivos estáticos para que llegue al resultado publicado.
-Prueba local: desde la carpeta que contiene amochito ejecuta `python -m http.server 8000` y abre http://localhost:8000/amochito/. Los módulos JS requieren HTTP.
-Días 1 y 2 implementados. Para añadir un día, crea days/day03.js con export default {title: '...', render(root) { root.textContent = '...'; }} e importa y registra el módulo en js/calendar.js. Los demás días permanecen cerrados hasta que estén implementados y llegue su fecha. Una casilla nueva por día en horario de Madrid; las anteriores no abiertas caducan. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; noindex no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+w pagina web
