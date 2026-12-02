@@ -9,8 +9,52 @@ const $=s=>document.querySelector(s), modal=$('#modal'), content=$('#content');
 let opened=[];function read(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))opened=[...new Set(a.filter(n=>Number.isInteger(n)&&n>=1&&n<=24))]}catch{}return opened}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(opened))}catch{}}
 function today(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=k=>+p.find(x=>x.type===k).value;return {y:v('year'),m:v('month'),d:v('day')}}
+function hasArrived(day, date) {
+  return date.y > YEAR || (date.y === YEAR && date.m === 12 && date.d >= day);
+}
 function show(){if(!modal.open)modal.showModal()}
-function render(){read();const t=today(), active=t.y===YEAR&&t.m===12&&t.d<=24;$('#status').textContent=active?(opened.includes(t.d)?'La sorpresa de hoy ya está abierta ♡':days[t.d]?'Tu sorpresa de hoy te espera.':'La sorpresa de hoy llegará pronto.'):(t.y<YEAR||(t.y===YEAR&&t.m<12)?'La primera sorpresa llega el 1 de diciembre.':'Un diciembre para recordar.');$('#count').textContent=`${opened.length} de 24 sorpresas abiertas`;$('#bar').style.width=`${opened.length/24*100}%`;const grid=$('#calendar');grid.replaceChildren();for(let n=1;n<=24;n++){const b=document.createElement('button'), seen=opened.includes(n), available=active&&t.d===n&&!!days[n];b.className='door '+(seen?'opened':available?'today':'');b.disabled=!days[n]||(!seen&&!available);b.innerHTML=`<strong>${n}</strong><span>${seen?'♡ Abierta':available?'✧ Abrir':'✦ Cerrada'}</span>`;b.onclick=()=>{read();const now=today();if(!days[n])return;if(!opened.includes(n)){if(now.y!==YEAR||now.m!==12||now.d!==n)return;opened.push(n);save();render()}days[n].render(content);show()};grid.append(b)}}
+function render() {
+  read();
+  const date = today();
+  const active = date.y === YEAR && date.m === 12 && date.d <= 24;
+  let status = 'Un diciembre para recordar.';
+  if (!hasArrived(1, date)) {
+    status = 'La primera sorpresa llega el 1 de diciembre.';
+  } else if (active) {
+    status = 'La sorpresa de hoy llegará pronto.';
+    if (opened.includes(date.d)) status = 'La sorpresa de hoy ya está abierta ♡';
+    else if (days[date.d]) status = 'Tu sorpresa de hoy te espera.';
+  }
+  $('#status').textContent = status;
+  $('#count').textContent = `${opened.length} de 24 sorpresas abiertas`;
+  $('#bar').style.width = `${opened.length / 24 * 100}%`;
+
+  const grid = $('#calendar');
+  grid.replaceChildren();
+  for (let day = 1; day <= 24; day++) {
+    const surprise = days[day];
+    const seen = opened.includes(day);
+    const available = !!surprise && hasArrived(day, date);
+    const button = document.createElement('button');
+    button.className = 'door';
+    if (seen) button.classList.add('opened');
+    else if (available && active && day === date.d) button.classList.add('today');
+    button.disabled = !surprise || (!seen && !available);
+    button.innerHTML = `<strong>${day}</strong><span>${seen ? '♡ Abierta' : available ? '✧ Abrir' : '✦ Cerrada'}</span>`;
+    button.onclick = () => {
+      if (!surprise) return;
+      if (!read().includes(day)) {
+        if (!hasArrived(day, today())) return;
+        opened.push(day);
+        save();
+        render();
+      }
+      surprise.render(content);
+      show();
+    };
+    grid.append(button);
+  }
+}
 $('#vouchers').onclick = () => {
   const hasDayOne = read().includes(1);
   const dateVoucher = readDateVoucher();
