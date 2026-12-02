@@ -1,0 +1,29 @@
+.date-story {
+  max-width: 34em;
+  margin: 24px auto 0;
+}
+
+.date-options {
+  display: grid;
+  gap: 10px;
+  max-width: 19em;
+  margin: auto;
+}
+
+.date-ticket ul {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.song-dedication {
+  max-width: 34em;
+  margin: 1.25rem auto;
+}
+
+.song-link {
+  display: inline-block;
+  text-decoration: none;
+}
