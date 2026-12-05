@@ -2,8 +2,9 @@ import day01 from '../days/day01.js';
 import day02 from '../days/day02.js';
 import day03, { readDateVoucher, renderDateVoucher } from '../days/day03.js';
 import day04 from '../days/day04.js';
+import day05, { hasScratchVoucher, renderScratchVoucher } from '../days/day05.js';
 // Añade aquí los nuevos módulos cuando estén preparados.
-const days={1:day01,2:day02,3:day03,4:day04};
+const days={1:day01,2:day02,3:day03,4:day04,5:day05};
 const YEAR=2026, KEY='amochito-2026-opened';
 const $=s=>document.querySelector(s), modal=$('#modal'), content=$('#content');
 let opened=[];function read(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))opened=[...new Set(a.filter(n=>Number.isInteger(n)&&n>=1&&n<=24))]}catch{}return opened}
@@ -58,13 +59,15 @@ function render() {
 $('#vouchers').onclick = () => {
   const hasDayOne = read().includes(1);
   const dateVoucher = readDateVoucher();
+  const scratchVoucher = hasScratchVoucher();
   content.innerHTML = '<div class="center"><h2>Mis vales ♡</h2></div>';
   const vouchers = content.firstElementChild;
   if (hasDayOne) {
     vouchers.insertAdjacentHTML('beforeend', '<div class="ticket"><small>VALE Nº 001</small><strong>Vale por hacerme las cejas</strong>Sin fecha de caducidad · 1 uso</div>');
   }
   if (dateVoucher) renderDateVoucher(vouchers, dateVoucher);
-  if (!hasDayOne && !dateVoucher) {
+  if (scratchVoucher) renderScratchVoucher(vouchers);
+  if (!hasDayOne && !dateVoucher && !scratchVoucher) {
     vouchers.insertAdjacentHTML('beforeend', '<p>Tus vales aparecerán aquí al descubrirlos.</p>');
   }
   show();

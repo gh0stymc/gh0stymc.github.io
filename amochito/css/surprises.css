@@ -27,3 +27,52 @@
   display: inline-block;
   text-decoration: none;
 }
+
+.scratch-board:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 480px);
+  margin: 20px auto;
+}
+
+.scratch-slot {
+  position: relative;
+  min-width: 0;
+  min-height: 74px;
+  aspect-ratio: 20 / 13;
+  overflow: hidden;
+  border: 1px solid #bc8490;
+  border-radius: 12px;
+  background: #f8e4df;
+  padding: 4px;
+  font-size: clamp(.8rem, 3vw, 1rem);
+  line-height: 1.25;
+  cursor: crosshair;
+  touch-action: none;
+  animation: appear .25s both;
+}
+
+.scratch-slot:disabled {
+  cursor: default;
+}
+
+.scratch-gift:not([hidden]) {
+  display: grid;
+  align-content: center;
+  min-height: 180px;
+  max-width: 360px;
+  margin: 20px auto;
+}
+
+.scratch-slot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scratch-status {
+  min-height: 1.6em;
+}
