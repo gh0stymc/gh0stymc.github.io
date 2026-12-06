@@ -76,3 +76,25 @@
 .scratch-status {
   min-height: 1.6em;
 }
+
+.sky-map {
+  max-width: 520px;
+  margin: 20px auto;
+}
+
+.sky-map > a {
+  display: block;
+  border-radius: 16px;
+}
+
+.sky-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.sky-map figcaption {
+  margin-top: 10px;
+  font-size: .85rem;
+}

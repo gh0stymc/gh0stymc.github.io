@@ -3,8 +3,9 @@ import day02 from '../days/day02.js';
 import day03, { readDateVoucher, renderDateVoucher } from '../days/day03.js';
 import day04 from '../days/day04.js';
 import day05, { hasScratchVoucher, renderScratchVoucher } from '../days/day05.js';
+import day06 from '../days/day06.js';
 // Añade aquí los nuevos módulos cuando estén preparados.
-const days={1:day01,2:day02,3:day03,4:day04,5:day05};
+const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06};
 const YEAR=2026, KEY='amochito-2026-opened';
 const $=s=>document.querySelector(s), modal=$('#modal'), content=$('#content');
 let opened=[];function read(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))opened=[...new Set(a.filter(n=>Number.isInteger(n)&&n>=1&&n<=24))]}catch{}return opened}
