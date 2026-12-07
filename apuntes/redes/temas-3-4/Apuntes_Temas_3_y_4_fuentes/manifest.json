@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-07T11:28:09.299548+00:00",
+  "created": "2026-12-07T14:25:45.697490+00:00",
   "channel": "https://www.youtube.com/@urjc_redescomputadores7105",
   "pdfs": [
     {
@@ -739,202 +739,402 @@
   ],
   "practice_test_sources": [
     {
-      "question": "¿Dónde se ejecutan los protocolos de transporte en el modelo del tema?",
+      "question": "Señala la afirmación FALSA sobre la capa de transporte.",
       "section": "servicios",
       "topic": 3
     },
     {
-      "question": "¿Qué servicio NO garantiza TCP según las diapositivas?",
+      "question": "Indica la respuesta VERDADERA sobre los servicios de TCP.",
       "section": "servicios",
       "topic": 3
     },
     {
-      "question": "Dos datagramas UDP tienen distinta IP de origen pero la misma IP y puerto de destino. En el modelo explicado…",
+      "question": "Sobre UDP, indica la afirmación correcta.",
+      "section": "servicios",
+      "topic": 3
+    },
+    {
+      "question": "¿Qué servicios proporciona TCP en el modelo del tema? Marca TODAS las correctas.",
+      "section": "servicios",
+      "topic": 3
+    },
+    {
+      "question": "La multiplexación en transporte consiste en…",
       "section": "multiplexacion",
       "topic": 3
     },
     {
-      "question": "¿Qué identifica un socket de conexión TCP en los ejemplos?",
+      "question": "En la demultiplexación UDP del ejemplo del curso…",
       "section": "multiplexacion",
       "topic": 3
     },
     {
-      "question": "El campo longitud de UDP cuenta…",
+      "question": "Indica la afirmación FALSA sobre la demultiplexación TCP.",
+      "section": "multiplexacion",
+      "topic": 3
+    },
+    {
+      "question": "Un número de puerto de transporte…",
+      "section": "multiplexacion",
+      "topic": 3
+    },
+    {
+      "question": "Señala la asociación puerto–servicio INCORRECTA respecto a la tabla del tema.",
+      "section": "multiplexacion",
+      "topic": 3
+    },
+    {
+      "question": "La cabecera UDP contiene…",
       "section": "udp",
       "topic": 3
     },
     {
-      "question": "¿Qué mecanismo incorpora rdt2.1 para distinguir retransmisiones de paquetes nuevos?",
+      "question": "Indica la afirmación FALSA sobre el checksum UDP.",
+      "section": "udp",
+      "topic": 3
+    },
+    {
+      "question": "Si el campo longitud de un segmento UDP vale 28 bytes, sus datos de aplicación ocupan…",
+      "section": "udp",
+      "topic": 3
+    },
+    {
+      "question": "Señala las afirmaciones VERDADERAS sobre UDP. Marca TODAS las correctas.",
+      "section": "udp",
+      "topic": 3
+    },
+    {
+      "question": "En los protocolos RDT estudiados, ¿qué asociación es correcta?",
       "section": "rdt",
       "topic": 3
     },
     {
-      "question": "¿Qué nuevo problema hace necesario el temporizador de rdt3.0?",
+      "question": "Indica la afirmación correcta sobre rdt2.0 y rdt2.1.",
       "section": "rdt",
       "topic": 3
     },
     {
-      "question": "En el ejemplo GBN se pierde el paquete 2 y llegan 3, 4 y 5 fuera de orden. El receptor…",
+      "question": "Un protocolo de parada y espera retransmite un paquete con secuencia 0. La retransmisión debe llevar…",
+      "section": "rdt",
+      "topic": 3
+    },
+    {
+      "question": "En rdt2.2, que no utiliza NAK…",
+      "section": "rdt",
+      "topic": 3
+    },
+    {
+      "question": "Si se pierde un ACK en rdt3.0, pero los datos habían llegado correctamente…",
+      "section": "parada-espera",
+      "topic": 3
+    },
+    {
+      "question": "En parada y espera, con L/R = 0,008 ms y RTT = 30 ms, indica la correcta.",
+      "section": "parada-espera",
+      "topic": 3
+    },
+    {
+      "question": "Señala la afirmación correcta.",
       "section": "gbn-sr",
       "topic": 3
     },
     {
-      "question": "En SR, si vence el temporizador del paquete 2 y el resto ya está reconocido, se retransmite…",
+      "question": "En GBN, el receptor recibe el paquete 5 cuando todavía espera el 4. En el modelo del tema…",
       "section": "gbn-sr",
       "topic": 3
     },
     {
-      "question": "Con 8 valores de número de secuencia, ¿qué tamaño máximo de ventana admite SR según la relación del vídeo?",
+      "question": "Respecto a los temporizadores, indica la FALSA.",
       "section": "gbn-sr",
       "topic": 3
     },
     {
-      "question": "Un segmento TCP lleva SEQ = 100 y 20 bytes de datos en orden. El ACK correspondiente indica…",
+      "question": "En SR, con ocho valores posibles de secuencia, una ventana de cinco paquetes…",
+      "section": "gbn-sr",
+      "topic": 3
+    },
+    {
+      "question": "Señala la afirmación VERDADERA sobre la cabecera TCP.",
       "section": "tcp-segmento",
       "topic": 3
     },
     {
-      "question": "Se pierde ACK100 pero llega ACK120 antes del timeout. Si esos datos están recibidos en orden…",
+      "question": "Un segmento TCP transporta 12 bytes con SEQ = 200. Si se reciben todos en orden, el receptor anuncia…",
+      "section": "tcp-segmento",
+      "topic": 3
+    },
+    {
+      "question": "En TCP se pierde un ACK. Indica la afirmación correcta.",
       "section": "tcp-fiable",
       "topic": 3
     },
     {
-      "question": "«Tres ACK duplicados» significa, en la aclaración del profesor…",
+      "question": "El ACK retrasado del modelo del curso…",
       "section": "tcp-fiable",
       "topic": 3
     },
     {
-      "question": "¿Cuál es la expresión del intervalo de temporización presentado en el tema?",
+      "question": "Sobre la retransmisión rápida TCP, marca TODAS las afirmaciones correctas.",
+      "section": "tcp-fiable",
+      "topic": 3
+    },
+    {
+      "question": "Para elegir el timeout TCP, el material propone…",
       "section": "rtt",
       "topic": 3
     },
     {
-      "question": "El control de flujo intenta evitar…",
+      "question": "Señala la expresión INCORRECTA respecto a los parámetros del tema.",
+      "section": "rtt",
+      "topic": 3
+    },
+    {
+      "question": "Indica la respuesta correcta sobre el control de flujo.",
       "section": "flujo",
       "topic": 3
     },
     {
-      "question": "Si la ventana de congestión es 12.000 bytes y la de recepción 5.000, el límite de bytes en vuelo es…",
+      "question": "Si la ventana de recepción TCP anunciada vale cero…",
+      "section": "flujo",
+      "topic": 3
+    },
+    {
+      "question": "En el acuerdo TCP en tres fases, indica la correcta.",
+      "section": "conexion",
+      "topic": 3
+    },
+    {
+      "question": "En el cierre típico TCP de las diapositivas…",
+      "section": "conexion",
+      "topic": 3
+    },
+    {
+      "question": "Indica la afirmación FALSA sobre la congestión.",
+      "section": "congestion",
+      "topic": 3
+    },
+    {
+      "question": "Para calcular cuántos bytes puede mantener TCP en vuelo, se toma…",
       "section": "tcp-congestion",
       "topic": 3
     },
     {
-      "question": "En el arranque lento del modelo del curso, la ventana crece aproximadamente…",
+      "question": "En el modelo de arranque lento y evitación de la congestión del tema…",
       "section": "tcp-congestion",
       "topic": 3
     },
     {
-      "question": "En Reno, una pérdida detectada por timeout provoca…",
+      "question": "Suponiendo TCP Reno, marca TODAS las afirmaciones correctas.",
       "section": "tcp-congestion",
       "topic": 3
     },
     {
-      "question": "La equidad R/K del ejemplo TCP se refiere a…",
+      "question": "Respecto a la equidad TCP presentada en el PDF, señala la correcta.",
       "section": "tasa-equidad",
       "topic": 3
     },
     {
-      "question": "Sacar un datagrama de la entrada de un router hacia la salida indicada por su tabla es…",
+      "question": "Si se ignora el arranque lento y la ventana TCP oscila entre W y W/2 con RTT constante, la tasa media aproximada del tema es…",
+      "section": "tasa-equidad",
+      "topic": 3
+    },
+    {
+      "question": "Señala la afirmación FALSA sobre la capa de red.",
       "section": "red",
       "topic": 4
     },
     {
-      "question": "¿Qué afirmación es correcta sobre IP y TCP en el modelo explicado?",
+      "question": "Indica la respuesta correcta.",
+      "section": "red",
+      "topic": 4
+    },
+    {
+      "question": "En una red de datagramas…",
       "section": "vc",
       "topic": 4
     },
     {
-      "question": "Un destino coincide con rutas /21 y /24. Se selecciona…",
+      "question": "Sobre los circuitos virtuales, marca TODAS las afirmaciones correctas.",
+      "section": "vc",
+      "topic": 4
+    },
+    {
+      "question": "En una tabla aparecen rutas 200.23.16.0/20 y 200.23.18.0/23. Para el destino 200.23.18.9…",
       "section": "prefijo",
       "topic": 4
     },
     {
-      "question": "El bloqueo HOL ocurre cuando…",
+      "question": "En un router, el bloqueo HOL implica que…",
       "section": "router",
       "topic": 4
     },
     {
-      "question": "En el ejercicio de fragmentación, el segundo fragmento empieza en el byte 1480. Su offset es…",
+      "question": "Indica la afirmación correcta sobre las colas del router.",
+      "section": "router",
+      "topic": 4
+    },
+    {
+      "question": "Para dimensionar el buffer de un router, indica la correcta según el tema.",
+      "section": "router",
+      "topic": 4
+    },
+    {
+      "question": "¿Cuáles son componentes de la arquitectura del router del tema? Marca TODAS las correctas.",
+      "section": "router",
+      "topic": 4
+    },
+    {
+      "question": "Indica la afirmación correcta sobre IPv4.",
+      "section": "ipv4",
+      "topic": 4
+    },
+    {
+      "question": "El campo protocolo de la cabecera IP…",
+      "section": "ipv4",
+      "topic": 4
+    },
+    {
+      "question": "El indicador «más fragmentos» de un datagrama IPv4 vale cero. Se puede concluir que…",
       "section": "fragmentacion",
       "topic": 4
     },
     {
-      "question": "Los fragmentos del datagrama del ejemplo se reensamblan…",
+      "question": "Al fragmentar el datagrama de 4.000 bytes del ejemplo sobre MTU 1.500, con cabeceras de 20 bytes…",
       "section": "fragmentacion",
       "topic": 4
     },
     {
-      "question": "La dirección de red se obtiene poniendo los bits de host…",
+      "question": "En la fragmentación IPv4 del material, marca TODAS las afirmaciones correctas.",
+      "section": "fragmentacion",
+      "topic": 4
+    },
+    {
+      "question": "Indica la respuesta correcta sobre el direccionamiento IPv4.",
       "section": "direccionamiento",
       "topic": 4
     },
     {
-      "question": "Un bloque /23 tiene, en el cálculo ordinario del tema, ¿cuántos hosts asignables?",
+      "question": "¿Cuál de las siguientes direcciones pertenece a un rango privado introducido por el profesor?",
+      "section": "direccionamiento",
+      "topic": 4
+    },
+    {
+      "question": "Señala la asociación INCORRECTA en el modelo ordinario de subred del curso.",
+      "section": "direccionamiento",
+      "topic": 4
+    },
+    {
+      "question": "En una subred /22, ¿cuántas direcciones quedan para interfaces de host con el cálculo del tema que reserva red y broadcast?",
       "section": "cidr",
       "topic": 4
     },
     {
-      "question": "¿Cuál es el orden de las cuatro fases DHCP del esquema?",
+      "question": "¿Cuál de estas direcciones NO pertenece al bloque 200.23.16.0/23?",
+      "section": "cidr",
+      "topic": 4
+    },
+    {
+      "question": "¿A cuáles de estos bloques pertenece 200.23.18.9? Marca TODOS los correctos.",
+      "section": "cidr",
+      "topic": 4
+    },
+    {
+      "question": "La agregación de rutas mediante CIDR…",
+      "section": "cidr",
+      "topic": 4
+    },
+    {
+      "question": "Indica la afirmación FALSA sobre DHCP.",
       "section": "dhcp",
       "topic": 4
     },
     {
-      "question": "En PAT, el router de salida cambia normalmente…",
+      "question": "En la negociación DHCP presentada en el tema…",
+      "section": "dhcp",
+      "topic": 4
+    },
+    {
+      "question": "Un router con PAT habilitado, en el caso central de las diapositivas…",
       "section": "nat",
       "topic": 4
     },
     {
-      "question": "En el traceroute UDP del PDF, la señal de llegada al destino es…",
+      "question": "Con UPnP, según el mecanismo explicado…",
+      "section": "nat-transversal",
+      "topic": 4
+    },
+    {
+      "question": "Señala la afirmación VERDADERA sobre ICMP.",
       "section": "icmp",
       "topic": 4
     },
     {
-      "question": "¿Qué se hace al tunelizar IPv6 sobre IPv4?",
+      "question": "En la variante traceroute UDP del PDF…",
+      "section": "icmp",
+      "topic": 4
+    },
+    {
+      "question": "Señala la afirmación FALSA respecto a la introducción a IPv6 del curso.",
       "section": "ipv6",
       "topic": 4
     },
     {
-      "question": "En Dijkstra, p(v) representa…",
+      "question": "Sobre la convivencia IPv4/IPv6, marca TODAS las afirmaciones correctas.",
+      "section": "ipv6",
+      "topic": 4
+    },
+    {
+      "question": "Indica la respuesta correcta sobre Dijkstra.",
       "section": "dijkstra",
       "topic": 4
     },
     {
-      "question": "La ecuación de Bellman–Ford combina…",
+      "question": "En vector de distancias, un nodo calcula su coste a un destino…",
       "section": "vector",
       "topic": 4
     },
     {
-      "question": "La inversa envenenada del tema…",
+      "question": "La inversa envenenada se utiliza para…",
       "section": "vector",
       "topic": 4
     },
     {
-      "question": "En RIP, el valor que representa infinito en el tema es…",
+      "question": "El enrutamiento jerárquico…",
+      "section": "jerarquico",
+      "topic": 4
+    },
+    {
+      "question": "En RIP, indica la asociación INCORRECTA según las cifras del tema.",
       "section": "rip",
       "topic": 4
     },
     {
-      "question": "¿Qué correspondencia de transporte de mensajes es correcta?",
+      "question": "Indica la afirmación correcta sobre RIP.",
+      "section": "rip",
+      "topic": 4
+    },
+    {
+      "question": "Señala la afirmación VERDADERA sobre OSPF.",
       "section": "ospf",
       "topic": 4
     },
     {
-      "question": "¿Qué se compara primero en el orden de selección BGP de las diapositivas?",
+      "question": "¿Qué asociaciones son correctas? Marca TODAS las correctas.",
+      "section": "politicas",
+      "topic": 4
+    },
+    {
+      "question": "Indica la respuesta correcta sobre BGP.",
       "section": "bgp",
       "topic": 4
     },
     {
-      "question": "Una sesión iBGP sirve para…",
+      "question": "Señala la asociación INCORRECTA sobre BGP.",
       "section": "bgp",
       "topic": 4
     },
     {
-      "question": "RPF reenvía un paquete de multidifusión cuando…",
-      "section": "multidifusion",
-      "topic": 4
-    },
-    {
-      "question": "¿Qué enfoque corresponde a PIM disperso en el PDF?",
+      "question": "En difusión y multidifusión, indica la afirmación FALSA.",
       "section": "pim",
       "topic": 4
     }
@@ -1014,5 +1214,10 @@
     }
   ],
   "selection": "Serie con títulos descriptivos correspondientes a los temas 3 y 4. Las versiones antiguas numeradas Vídeo 1…14 no se han usado como fuentes adicionales.",
-  "external_educational_sources_used": false
+  "external_theory_sources_used": false,
+  "practice_style_references": [
+    "https://www.daypo.com/redes-t3.html",
+    "https://www.daypo.com/redes-t4.html"
+  ],
+  "practice_style_policy": "Preguntas originales de estilo similar: verdadera/falsa, distractores próximos, ninguna de las otras y selección múltiple. Soluciones justificadas con PDF y vídeos del curso, no con respuestas importadas de Daypo."
 }

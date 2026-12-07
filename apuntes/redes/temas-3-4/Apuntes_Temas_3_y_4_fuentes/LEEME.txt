@@ -9,6 +9,7 @@ En el canal también aparecen versiones antiguas con títulos numerados Vídeo 1
 
 Todas las referencias de página del HTML son páginas reales del archivo PDF (primera página = 1), no el número de diapositiva impreso, que a veces es distinto.
 La autoevaluación, conversiones numéricas y organización de los apuntes son elaboración didáctica basada en las fuentes; no son preguntas de examen oficiales ni predicciones de examen.
-Las afirmaciones históricas, las versiones de TCP y las simplificaciones corresponden al curso. No se han añadido actualizaciones de Internet ni material de otros autores.
+El banco de 80 preguntas sigue el estilo de los Daypo aportados por el usuario (https://www.daypo.com/redes-t3.html y https://www.daypo.com/redes-t4.html). Son preguntas originales de formato similar, no una copia literal ni una importación de sus soluciones. Las respuestas se justifican con el material del curso. Las preguntas de selección múltiple exigen el conjunto exacto, sin puntuación parcial.
+Las afirmaciones históricas, las versiones de TCP y las simplificaciones corresponden al curso. No se han añadido actualizaciones de Internet ni contenido teórico externo.
 
 El HTML incluye estilos, JavaScript, imágenes de las diapositivas seleccionadas y subtítulos: puede estudiarse sin Internet. Los enlaces a YouTube necesitan Internet; los enlaces a los PDF funcionan si el HTML se mantiene en su carpeta original.
