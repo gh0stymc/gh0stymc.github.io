@@ -1,0 +1,707 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 4.22
+  },
+  {
+    "text": "y yo",
+    "start": 2.12,
+    "duration": 4.96
+  },
+  {
+    "text": "vamos ya por fin a ver el protocolo de",
+    "start": 4.62,
+    "duration": 5.69
+  },
+  {
+    "text": "transporte orientado a conexión tcp",
+    "start": 7.08,
+    "duration": 5.24
+  },
+  {
+    "text": "tcp es un protocolo de la capa de",
+    "start": 10.31,
+    "duration": 4.44
+  },
+  {
+    "text": "transporte en internet fiable y",
+    "start": 12.32,
+    "duration": 4.17
+  },
+  {
+    "text": "orientado a conexión en el que",
+    "start": 14.75,
+    "duration": 4.8
+  },
+  {
+    "text": "participan un emisor y un receptor que",
+    "start": 16.49,
+    "duration": 6.09
+  },
+  {
+    "text": "tras establecer la conexión con un",
+    "start": 19.55,
+    "duration": 6.21
+  },
+  {
+    "text": "acuerdo en tres fases se envían datos de",
+    "start": 22.58,
+    "duration": 6.41
+  },
+  {
+    "text": "forma bidireccional o full duplex",
+    "start": 25.76,
+    "duration": 6.17
+  },
+  {
+    "text": "por esa misma conexión es un protocolo",
+    "start": 28.99,
+    "duration": 5.79
+  },
+  {
+    "text": "de procesamiento en cadena",
+    "start": 31.93,
+    "duration": 4.89
+  },
+  {
+    "text": "en el que tendremos una ventana de",
+    "start": 34.78,
+    "duration": 4.02
+  },
+  {
+    "text": "misión que podremos controlar para",
+    "start": 36.82,
+    "duration": 4.82
+  },
+  {
+    "text": "minimizar tanto la congestión de la red",
+    "start": 38.8,
+    "duration": 6.87
+  },
+  {
+    "text": "como controlar el flujo y no saturar al",
+    "start": 41.64,
+    "duration": 7.57
+  },
+  {
+    "text": "receptor además tendremos woofers tanto",
+    "start": 45.67,
+    "duration": 7.279
+  },
+  {
+    "text": "en la misión como en recepción",
+    "start": 49.21,
+    "duration": 3.739
+  },
+  {
+    "text": "esta es la estructura de un segmento tcp",
+    "start": 53.42,
+    "duration": 5.54
+  },
+  {
+    "text": "tienen los siguientes campos de cabecera",
+    "start": 55.899,
+    "duration": 6.82
+  },
+  {
+    "text": "como tendrá los 16 bits del puerto de",
+    "start": 58.96,
+    "duration": 6.909
+  },
+  {
+    "text": "origen y del puerto destino además del",
+    "start": 62.719,
+    "duration": 5.491
+  },
+  {
+    "text": "sexo",
+    "start": 65.869,
+    "duration": 5.101
+  },
+  {
+    "text": "también tiene un campo longitud como el",
+    "start": 68.21,
+    "duration": 5.43
+  },
+  {
+    "text": "vp pero en este caso es solo de la",
+    "start": 70.97,
+    "duration": 5.009
+  },
+  {
+    "text": "cabecera indicando el número de palabras",
+    "start": 73.64,
+    "duration": 4.979
+  },
+  {
+    "text": "de 32 bits que tiene la cabecera y que",
+    "start": 75.979,
+    "duration": 5.18
+  },
+  {
+    "text": "ocupa únicamente 4 bits",
+    "start": 78.619,
+    "duration": 4.551
+  },
+  {
+    "text": "se debe indicar esta longitud de la",
+    "start": 81.159,
+    "duration": 3.96
+  },
+  {
+    "text": "cabecera porque tiene un campo de",
+    "start": 83.17,
+    "duration": 5.43
+  },
+  {
+    "text": "opciones que vemos aquí",
+    "start": 85.119,
+    "duration": 5.521
+  },
+  {
+    "text": "que tiene una longitud variable es",
+    "start": 88.6,
+    "duration": 4.199
+  },
+  {
+    "text": "opcional y por tanto el tamaño de la",
+    "start": 90.64,
+    "duration": 4.589
+  },
+  {
+    "text": "cabecera es variable aunque normalmente",
+    "start": 92.799,
+    "duration": 5.791
+  },
+  {
+    "text": "será de unos 20 bytes este campo de",
+    "start": 95.229,
+    "duration": 6.991
+  },
+  {
+    "text": "opciones se suele utilizar para por",
+    "start": 98.59,
+    "duration": 6.029
+  },
+  {
+    "text": "ejemplo negociar el tamaño máximo de",
+    "start": 102.22,
+    "duration": 9.689
+  },
+  {
+    "text": "segmento o m s s maxim serment size otro",
+    "start": 104.619,
+    "duration": 10.021
+  },
+  {
+    "text": "de los nuevos campos son los números de",
+    "start": 111.909,
+    "duration": 5.911
+  },
+  {
+    "text": "secuencia que tenemos aquí y de",
+    "start": 114.64,
+    "duration": 7.14
+  },
+  {
+    "text": "reconocimiento de 32 bits cada uno que",
+    "start": 117.82,
+    "duration": 6.359
+  },
+  {
+    "text": "hacen referencia a bytes en la secuencia",
+    "start": 121.78,
+    "duration": 4.71
+  },
+  {
+    "text": "de datos no son números de segmentos",
+    "start": 124.179,
+    "duration": 5.171
+  },
+  {
+    "text": "aunque ya lo veremos más adelante",
+    "start": 126.49,
+    "duration": 5.14
+  },
+  {
+    "text": "también tenemos el campo ventana de",
+    "start": 129.35,
+    "duration": 4.88
+  },
+  {
+    "text": "recepción",
+    "start": 131.63,
+    "duration": 2.6
+  },
+  {
+    "text": "utilizaremos para el control de flujo",
+    "start": 134.46,
+    "duration": 4.09
+  },
+  {
+    "text": "con el número de bytes que está",
+    "start": 136.75,
+    "duration": 4.83
+  },
+  {
+    "text": "dispuesto a aceptar el host que ha",
+    "start": 138.55,
+    "duration": 5.01
+  },
+  {
+    "text": "enviado este segmento",
+    "start": 141.58,
+    "duration": 4.53
+  },
+  {
+    "text": "hay también un campo de puntero de datos",
+    "start": 143.56,
+    "duration": 5.29
+  },
+  {
+    "text": "urgente que está en desuso",
+    "start": 146.11,
+    "duration": 6.19
+  },
+  {
+    "text": "por último tenemos un grupo de bits este",
+    "start": 148.85,
+    "duration": 5.54
+  },
+  {
+    "text": "de aquí",
+    "start": 152.3,
+    "duration": 5.72
+  },
+  {
+    "text": "para indicar si son datos urgentes por",
+    "start": 154.39,
+    "duration": 7.26
+  },
+  {
+    "text": "ejemplo o si era ceca es válido este",
+    "start": 158.02,
+    "duration": 5.37
+  },
+  {
+    "text": "número que ponemos aquí el número de",
+    "start": 161.65,
+    "duration": 5.79
+  },
+  {
+    "text": "reconocimiento o si el receptor debe",
+    "start": 163.39,
+    "duration": 5.97
+  },
+  {
+    "text": "pasar los datos inmediatamente a la capa",
+    "start": 167.44,
+    "duration": 5.25
+  },
+  {
+    "text": "superior o si se trata de un segmento de",
+    "start": 169.36,
+    "duration": 6.9
+  },
+  {
+    "text": "establecimiento o cierre de la conexión",
+    "start": 172.69,
+    "duration": 6.749
+  },
+  {
+    "text": "y luego finalmente tras la cabecera que",
+    "start": 176.26,
+    "duration": 7.88
+  },
+  {
+    "text": "es todo esto de aquí vienen los datos",
+    "start": 179.439,
+    "duration": 6.681
+  },
+  {
+    "text": "esos datos son los datos de la capa de",
+    "start": 184.14,
+    "duration": 3.84
+  },
+  {
+    "text": "aplicación que lleva el segmento en su",
+    "start": 186.12,
+    "duration": 3.67
+  },
+  {
+    "text": "interior",
+    "start": 187.98,
+    "duration": 4.63
+  },
+  {
+    "text": "veamos a continuación cómo hace tcp para",
+    "start": 189.79,
+    "duration": 5.54
+  },
+  {
+    "text": "garantizar la entrega de los datos",
+    "start": 192.61,
+    "duration": 4.76
+  },
+  {
+    "text": "tcp debe garantizar la transferencia",
+    "start": 195.33,
+    "duration": 4.47
+  },
+  {
+    "text": "fiable de los datos sobre un servicio",
+    "start": 197.37,
+    "duration": 6.72
+  },
+  {
+    "text": "como ip que no es fiable para ello va a",
+    "start": 199.8,
+    "duration": 8.16
+  },
+  {
+    "text": "emplear hace cash acumulativos para",
+    "start": 204.09,
+    "duration": 6.42
+  },
+  {
+    "text": "reconocer los paquetes recibidos y un",
+    "start": 207.96,
+    "duration": 5.4
+  },
+  {
+    "text": "temporizador para responder a las",
+    "start": 210.51,
+    "duration": 5.97
+  },
+  {
+    "text": "pérdidas de paquetes tendrá también una",
+    "start": 213.36,
+    "duration": 5.55
+  },
+  {
+    "text": "ventana de misión que determinará el",
+    "start": 216.48,
+    "duration": 6.0
+  },
+  {
+    "text": "número de segmentos a enviar en cadena",
+    "start": 218.91,
+    "duration": 6.78
+  },
+  {
+    "text": "posteriormente veremos que decidiremos",
+    "start": 222.48,
+    "duration": 5.92
+  },
+  {
+    "text": "retransmitir segmentos cuando el emisor",
+    "start": 225.69,
+    "duration": 5.83
+  },
+  {
+    "text": "reciba a secas duplicados aparte de",
+    "start": 228.4,
+    "duration": 5.4
+  },
+  {
+    "text": "cuando hay un fin de temporizador pero",
+    "start": 231.52,
+    "duration": 3.84
+  },
+  {
+    "text": "de un momento vamos a considerar el",
+    "start": 233.8,
+    "duration": 3.78
+  },
+  {
+    "text": "escenario simplificado en el que vamos a",
+    "start": 235.36,
+    "duration": 5.73
+  },
+  {
+    "text": "ignorar estos acercas duplicados y que",
+    "start": 237.58,
+    "duration": 6.72
+  },
+  {
+    "text": "además vamos a ignorar tanto el control",
+    "start": 241.09,
+    "duration": 5.7
+  },
+  {
+    "text": "de flujo como el control de congestión",
+    "start": 244.3,
+    "duration": 5.41
+  },
+  {
+    "text": "que veremos más adelante",
+    "start": 246.79,
+    "duration": 4.71
+  },
+  {
+    "text": "como la comunicación es bidireccional",
+    "start": 249.71,
+    "duration": 4.26
+  },
+  {
+    "text": "cada segmento llevará en su campo el",
+    "start": 251.5,
+    "duration": 5.17
+  },
+  {
+    "text": "número de secuencia el número del primer",
+    "start": 253.97,
+    "duration": 5.16
+  },
+  {
+    "text": "byte en la secuencia de datos que está",
+    "start": 256.67,
+    "duration": 4.98
+  },
+  {
+    "text": "enviando en este ejemplo en el que el",
+    "start": 259.13,
+    "duration": 5.98
+  },
+  {
+    "text": "host envía la letra c",
+    "start": 261.65,
+    "duration": 6.359
+  },
+  {
+    "text": "al host de",
+    "start": 265.11,
+    "duration": 2.899
+  },
+  {
+    "text": "y ve le envía de vuelta la letra c",
+    "start": 268.43,
+    "duration": 5.0
+  },
+  {
+    "text": "como un eco ambas letras ocupan un byte",
+    "start": 273.61,
+    "duration": 6.839
+  },
+  {
+    "text": "vemos que el número de secuencia del",
+    "start": 277.919,
+    "duration": 5.831
+  },
+  {
+    "text": "primer segmento de ave este de aquí el",
+    "start": 280.449,
+    "duration": 6.84
+  },
+  {
+    "text": "número de secuencia es 42 como envía un",
+    "start": 283.75,
+    "duration": 5.49
+  },
+  {
+    "text": "byte el siguiente número de secuencia",
+    "start": 287.289,
+    "duration": 4.12
+  },
+  {
+    "text": "que envíe a ave",
+    "start": 289.24,
+    "duration": 7.12
+  },
+  {
+    "text": "el este de aquí será el 43",
+    "start": 291.409,
+    "duration": 8.511
+  },
+  {
+    "text": "si enviara 10 bytes en vez de 1",
+    "start": 296.36,
+    "duration": 4.97
+  },
+  {
+    "text": "el siguiente número de secuencias",
+    "start": 299.92,
+    "duration": 4.11
+  },
+  {
+    "text": "hubiese sido en vez del 43",
+    "start": 301.33,
+    "duration": 4.5
+  },
+  {
+    "text": "el 52",
+    "start": 304.03,
+    "duration": 5.659
+  },
+  {
+    "text": "a su vez me envía un byte a",
+    "start": 305.83,
+    "duration": 7.959
+  },
+  {
+    "text": "este de aquí con la letra",
+    "start": 309.689,
+    "duration": 4.1
+  },
+  {
+    "text": "en el primer segmento y tiene el número",
+    "start": 314.009,
+    "duration": 3.15
+  },
+  {
+    "text": "de secuencia",
+    "start": 316.169,
+    "duration": 5.43
+  },
+  {
+    "text": "79 el siguiente segmento que envié a que",
+    "start": 317.159,
+    "duration": 7.44
+  },
+  {
+    "text": "podría venir por aquí tendría el número",
+    "start": 321.599,
+    "duration": 5.69
+  },
+  {
+    "text": "de secuencia",
+    "start": 324.599,
+    "duration": 2.69
+  },
+  {
+    "text": "80",
+    "start": 329.27,
+    "duration": 2.78
+  },
+  {
+    "text": "en cuanto al número de reconocimiento",
+    "start": 333.47,
+    "duration": 4.38
+  },
+  {
+    "text": "cada extremo de la comunicación indicará",
+    "start": 335.45,
+    "duration": 6.29
+  },
+  {
+    "text": "cuál es el siguiente número",
+    "start": 337.85,
+    "duration": 6.98
+  },
+  {
+    "text": "de secuencia que espera recibir y",
+    "start": 341.74,
+    "duration": 5.34
+  },
+  {
+    "text": "recordemos que son aztecas acumulativos",
+    "start": 344.83,
+    "duration": 6.63
+  },
+  {
+    "text": "en el ejemplo a le indica a ve que el",
+    "start": 347.08,
+    "duration": 7.58
+  },
+  {
+    "text": "número de secuencia que espera es el 79",
+    "start": 351.46,
+    "duration": 5.81
+  },
+  {
+    "text": "o lo que es lo mismo",
+    "start": 354.66,
+    "duration": 4.92
+  },
+  {
+    "text": "y ha recibido todos los bytes hasta el",
+    "start": 357.27,
+    "duration": 6.09
+  },
+  {
+    "text": "78 correctamente y el 79 es precisamente",
+    "start": 359.58,
+    "duration": 8.85
+  },
+  {
+    "text": "el que me envía a diciéndole a su vez",
+    "start": 363.36,
+    "duration": 8.14
+  },
+  {
+    "text": "que él está esperando",
+    "start": 368.43,
+    "duration": 9.87
+  },
+  {
+    "text": "el 43 lógico pues acaba de recibir el 42",
+    "start": 371.5,
+    "duration": 6.8
+  },
+  {
+    "text": "como ve le ha enviado un byte a el 79 a",
+    "start": 378.36,
+    "duration": 6.179
+  },
+  {
+    "text": "le dice a b que el siguiente segmento",
+    "start": 382.77,
+    "duration": 5.62
+  },
+  {
+    "text": "que espera es el 80",
+    "start": 384.539,
+    "duration": 6.611
+  },
+  {
+    "text": "y así sucesivamente",
+    "start": 388.39,
+    "duration": 4.65
+  },
+  {
+    "text": "y qué hace el receptor cuando llega un",
+    "start": 391.15,
+    "duration": 4.59
+  },
+  {
+    "text": "segmento fuera de orden lo descarta como",
+    "start": 393.04,
+    "duration": 4.86
+  },
+  {
+    "text": "en go back n o lo almacena como en",
+    "start": 395.74,
+    "duration": 4.38
+  },
+  {
+    "text": "repetición selectiva pues en la",
+    "start": 397.9,
+    "duration": 4.4
+  },
+  {
+    "text": "especificación de tcp no se dice nada",
+    "start": 400.12,
+    "duration": 4.59
+  },
+  {
+    "text": "dependerá por tanto de la implementación",
+    "start": 402.3,
+    "duration": 4.54
+  },
+  {
+    "text": "del protocolo en cada caso",
+    "start": 404.71,
+    "duration": 4.08
+  },
+  {
+    "text": "normalmente se almacena para su",
+    "start": 406.84,
+    "duration": 4.85
+  },
+  {
+    "text": "posterior entrega",
+    "start": 408.79,
+    "duration": 2.9
+  }
+]

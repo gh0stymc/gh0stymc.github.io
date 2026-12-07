@@ -1,0 +1,657 @@
+[
+  {
+    "text": "Por último, veamos el protocolo RDT 3.0,",
+    "start": 4.4,
+    "duration": 5.56
+  },
+  {
+    "text": "en el que suponemos que el canal, además",
+    "start": 7.88,
+    "duration": 4.16
+  },
+  {
+    "text": "de introducir errores en los paquetes,",
+    "start": 9.96,
+    "duration": 4.4
+  },
+  {
+    "text": "puede que los pierda, tanto los de datos",
+    "start": 12.04,
+    "duration": 4.32
+  },
+  {
+    "text": "como los de reconocimiento.",
+    "start": 14.36,
+    "duration": 4.68
+  },
+  {
+    "text": "Para detectar esas pérdidas de paquetes,",
+    "start": 16.36,
+    "duration": 5.48
+  },
+  {
+    "text": "lo que hará el emisor es esperar el ACK",
+    "start": 19.04,
+    "duration": 5.04
+  },
+  {
+    "text": "durante un tiempo razonable.",
+    "start": 21.84,
+    "duration": 4.64
+  },
+  {
+    "text": "Y en caso de no recibirlo, suponer que",
+    "start": 24.08,
+    "duration": 5.92
+  },
+  {
+    "text": "se ha perdido y retransmitirlo.",
+    "start": 26.48,
+    "duration": 6.279
+  },
+  {
+    "text": "Si el paquete de datos o ACK simplemente",
+    "start": 30.0,
+    "duration": 4.76
+  },
+  {
+    "text": "se ha",
+    "start": 32.759,
+    "duration": 4.241
+  },
+  {
+    "text": "pero no se ha perdido, tendremos un",
+    "start": 34.76,
+    "duration": 4.64
+  },
+  {
+    "text": "duplicado que habrá que gestionar con",
+    "start": 37.0,
+    "duration": 6.04
+  },
+  {
+    "text": "números de secuencia como antes.",
+    "start": 39.4,
+    "duration": 3.64
+  },
+  {
+    "text": "Por tanto, en la máquina de estados",
+    "start": 43.28,
+    "duration": 3.12
+  },
+  {
+    "text": "tendremos que introducir el",
+    "start": 45.04,
+    "duration": 3.6
+  },
+  {
+    "text": "temporizador, que me ayuda a detectar",
+    "start": 46.4,
+    "duration": 4.72
+  },
+  {
+    "text": "las posibles pérdidas de paquetes.",
+    "start": 48.64,
+    "duration": 5.32
+  },
+  {
+    "text": "Cada vez que envíe un paquete, pongo en",
+    "start": 51.12,
+    "duration": 5.6
+  },
+  {
+    "text": "marcha el temporizador. Aquí,",
+    "start": 53.96,
+    "duration": 3.88
+  },
+  {
+    "text": "aquí,",
+    "start": 56.72,
+    "duration": 3.32
+  },
+  {
+    "text": "aquí.",
+    "start": 57.84,
+    "duration": 3.6
+  },
+  {
+    "text": "Aquí.",
+    "start": 60.04,
+    "duration": 4.68
+  },
+  {
+    "text": "Y lo paro cada vez que recibo un ACK",
+    "start": 61.44,
+    "duration": 4.6
+  },
+  {
+    "text": "correcto.",
+    "start": 64.72,
+    "duration": 5.04
+  },
+  {
+    "text": "Por ejemplo, aquí o aquí.",
+    "start": 66.04,
+    "duration": 3.72
+  },
+  {
+    "text": "Aquí podemos ver algunos casos de uso",
+    "start": 70.0,
+    "duration": 4.56
+  },
+  {
+    "text": "del RDT 3.0.",
+    "start": 72.24,
+    "duration": 4.84
+  },
+  {
+    "text": "Este primero sería una comunicación sin",
+    "start": 74.56,
+    "duration": 3.84
+  },
+  {
+    "text": "pérdidas,",
+    "start": 77.08,
+    "duration": 3.76
+  },
+  {
+    "text": "en la que el emisor envía el paquete con",
+    "start": 78.4,
+    "duration": 4.4
+  },
+  {
+    "text": "número de secuencia cero",
+    "start": 80.84,
+    "duration": 4.4
+  },
+  {
+    "text": "y recibe el ACK cero del receptor,",
+    "start": 82.8,
+    "duration": 3.64
+  },
+  {
+    "text": "indicando que lo ha recibido",
+    "start": 85.24,
+    "duration": 2.76
+  },
+  {
+    "text": "correctamente.",
+    "start": 86.44,
+    "duration": 3.76
+  },
+  {
+    "text": "Envía entonces el paquete uno y recibe",
+    "start": 88.0,
+    "duration": 3.72
+  },
+  {
+    "text": "recibirá el ACK uno,",
+    "start": 90.2,
+    "duration": 2.8
+  },
+  {
+    "text": "por lo que puede enviar el siguiente",
+    "start": 91.72,
+    "duration": 3.24
+  },
+  {
+    "text": "paquete, que volverá a tener el número",
+    "start": 93.0,
+    "duration": 3.6
+  },
+  {
+    "text": "de secuencia cero.",
+    "start": 94.96,
+    "duration": 5.8
+  },
+  {
+    "text": "En este otro caso, podemos ver",
+    "start": 96.6,
+    "duration": 4.16
+  },
+  {
+    "text": "qué sucede si se pierde un paquete.",
+    "start": 101.16,
+    "duration": 3.88
+  },
+  {
+    "text": "Por ejemplo, el segundo que se envía",
+    "start": 105.44,
+    "duration": 5.16
+  },
+  {
+    "text": "se pierde.",
+    "start": 108.84,
+    "duration": 4.04
+  },
+  {
+    "text": "Entonces, el temporizador que se puso en",
+    "start": 110.6,
+    "duration": 4.8
+  },
+  {
+    "text": "marcha a la espera de recibir el la",
+    "start": 112.88,
+    "duration": 5.24
+  },
+  {
+    "text": "correspondiente, llegó a su fin y el",
+    "start": 115.4,
+    "duration": 4.84
+  },
+  {
+    "text": "emisor da por supuesto que el paquete 1",
+    "start": 118.12,
+    "duration": 6.04
+  },
+  {
+    "text": "se perdió y lo retransmite.",
+    "start": 120.24,
+    "duration": 5.36
+  },
+  {
+    "text": "Continuando con la comunicación",
+    "start": 124.16,
+    "duration": 4.92
+  },
+  {
+    "text": "normalmente a partir de ahí.",
+    "start": 125.6,
+    "duration": 3.48
+  },
+  {
+    "text": "¿Pero qué sucede si lo que se pierde es",
+    "start": 131.24,
+    "duration": 3.88
+  },
+  {
+    "text": "una ACK",
+    "start": 133.44,
+    "duration": 3.56
+  },
+  {
+    "text": "y no un paquete de datos?",
+    "start": 135.12,
+    "duration": 4.28
+  },
+  {
+    "text": "En el lado del emisor pasa lo mismo, ya",
+    "start": 137.0,
+    "duration": 4.24
+  },
+  {
+    "text": "que él está esperando el ACK del paquete",
+    "start": 139.4,
+    "duration": 4.68
+  },
+  {
+    "text": "1, que es el que se ha perdido,",
+    "start": 141.24,
+    "duration": 4.96
+  },
+  {
+    "text": "y se le acaba el temporizador,",
+    "start": 144.08,
+    "duration": 4.2
+  },
+  {
+    "text": "por lo que vuelve a transmitir el",
+    "start": 146.2,
+    "duration": 3.6
+  },
+  {
+    "text": "paquete 1.",
+    "start": 148.28,
+    "duration": 4.0
+  },
+  {
+    "text": "En el receptor, en cambio, el paquete sí",
+    "start": 149.8,
+    "duration": 4.92
+  },
+  {
+    "text": "que lo recibió",
+    "start": 152.28,
+    "duration": 5.12
+  },
+  {
+    "text": "correctamente, pero el ACK que envió",
+    "start": 154.72,
+    "duration": 4.56
+  },
+  {
+    "text": "para indicarlo se perdió.",
+    "start": 157.4,
+    "duration": 4.28
+  },
+  {
+    "text": "Por tanto, vuelve a recibir el paquete",
+    "start": 159.28,
+    "duration": 3.36
+  },
+  {
+    "text": "1,",
+    "start": 161.68,
+    "duration": 3.04
+  },
+  {
+    "text": "que como ya lo tiene, es un duplicado y",
+    "start": 162.64,
+    "duration": 4.96
+  },
+  {
+    "text": "lo descarta.",
+    "start": 164.72,
+    "duration": 2.88
+  },
+  {
+    "text": "En el último caso, vemos qué sucede si,",
+    "start": 170.08,
+    "duration": 7.68
+  },
+  {
+    "text": "por ejemplo, se retrasa una ACK",
+    "start": 173.52,
+    "duration": 4.24
+  },
+  {
+    "text": "o ponemos un temporizador, por ejemplo,",
+    "start": 177.959,
+    "duration": 3.681
+  },
+  {
+    "text": "muy corto.",
+    "start": 179.959,
+    "duration": 4.481
+  },
+  {
+    "text": "Aquí, además de gestionar el duplicado",
+    "start": 181.64,
+    "duration": 4.319
+  },
+  {
+    "text": "del paquete,",
+    "start": 184.44,
+    "duration": 5.2
+  },
+  {
+    "text": "que vamos a recibir aquí dos veces,",
+    "start": 185.959,
+    "duration": 5.601
+  },
+  {
+    "text": "tendremos que gestionar el duplicado del",
+    "start": 189.64,
+    "duration": 4.28
+  },
+  {
+    "text": "ACK",
+    "start": 191.56,
+    "duration": 5.12
+  },
+  {
+    "text": "en el emisor.",
+    "start": 193.92,
+    "duration": 2.76
+  },
+  {
+    "text": "Piensa tú, además, algún caso en el que",
+    "start": 196.84,
+    "duration": 6.119
+  },
+  {
+    "text": "esto pueda dar problemas.",
+    "start": 198.72,
+    "duration": 4.239
+  },
+  {
+    "text": "Este protocolo RDT 3.0 funciona bastante",
+    "start": 203.08,
+    "duration": 6.48
+  },
+  {
+    "text": "bien, pero a costa del rendimiento,",
+    "start": 206.56,
+    "duration": 4.959
+  },
+  {
+    "text": "pues únicamente soporta un paquete en",
+    "start": 209.56,
+    "duration": 3.64
+  },
+  {
+    "text": "vuelo, teniendo que esperar que el",
+    "start": 211.519,
+    "duration": 3.72
+  },
+  {
+    "text": "receptor nos diga que ha llegado para",
+    "start": 213.2,
+    "duration": 4.08
+  },
+  {
+    "text": "enviar el siguiente paquete.",
+    "start": 215.239,
+    "duration": 4.041
+  },
+  {
+    "text": "Si el enlace es rápido, como pudiera",
+    "start": 217.28,
+    "duration": 3.92
+  },
+  {
+    "text": "ser, por ejemplo, 1 GB,",
+    "start": 219.28,
+    "duration": 3.92
+  },
+  {
+    "text": "pero muy largo, por ejemplo, un RTT de",
+    "start": 221.2,
+    "duration": 3.92
+  },
+  {
+    "text": "30 ms,",
+    "start": 223.2,
+    "duration": 4.72
+  },
+  {
+    "text": "lo que tarde en transmitir el paquete",
+    "start": 225.12,
+    "duration": 4.76
+  },
+  {
+    "text": "por el enlace es ridículo frente al",
+    "start": 227.92,
+    "duration": 4.24
+  },
+  {
+    "text": "tiempo de ida y vuelta. Si yo tardo 8",
+    "start": 229.88,
+    "duration": 4.6
+  },
+  {
+    "text": "microsegundos",
+    "start": 232.16,
+    "duration": 3.76
+  },
+  {
+    "text": "y el tiempo de ida y vuelta es 30",
+    "start": 234.48,
+    "duration": 3.52
+  },
+  {
+    "text": "milisegundos,",
+    "start": 235.92,
+    "duration": 5.04
+  },
+  {
+    "text": "no puedo transmitir más paquetes hasta",
+    "start": 238.0,
+    "duration": 4.68
+  },
+  {
+    "text": "que no me llegue",
+    "start": 240.96,
+    "duration": 4.24
+  },
+  {
+    "text": "el mensaje de vuelta.",
+    "start": 242.68,
+    "duration": 4.84
+  },
+  {
+    "text": "Esto hace que la utilización del enlace",
+    "start": 245.2,
+    "duration": 4.04
+  },
+  {
+    "text": "en los protocolos de parada y espera sea",
+    "start": 247.52,
+    "duration": 3.72
+  },
+  {
+    "text": "muy baja. Por ejemplo, en este caso",
+    "start": 249.24,
+    "duration": 4.68
+  },
+  {
+    "text": "vemos cómo de los poco más de 30",
+    "start": 251.24,
+    "duration": 5.6
+  },
+  {
+    "text": "milisegundos",
+    "start": 253.92,
+    "duration": 2.92
+  },
+  {
+    "text": "que ha tardado en enviar un paquete",
+    "start": 257.359,
+    "duration": 5.841
+  },
+  {
+    "text": "y en recibir la respuesta, que es esto,",
+    "start": 259.68,
+    "duration": 6.04
+  },
+  {
+    "text": "el tiempo real que el emisor ha estado",
+    "start": 263.2,
+    "duration": 4.52
+  },
+  {
+    "text": "ocupado enviando",
+    "start": 265.72,
+    "duration": 5.0
+  },
+  {
+    "text": "ha sido de L entre R, es decir, 8",
+    "start": 267.72,
+    "duration": 6.0
+  },
+  {
+    "text": "microsegundos.",
+    "start": 270.72,
+    "duration": 3.0
+  },
+  {
+    "text": "Una solución es emplear protocolos de",
+    "start": 275.44,
+    "duration": 4.4
+  },
+  {
+    "text": "procesamiento en cadena, que utilizan el",
+    "start": 277.72,
+    "duration": 4.32
+  },
+  {
+    "text": "pipelining, mismo concepto que vimos en",
+    "start": 279.84,
+    "duration": 3.64
+  },
+  {
+    "text": "HTTP.",
+    "start": 282.04,
+    "duration": 3.56
+  },
+  {
+    "text": "En este caso, el emisor puede enviar",
+    "start": 283.48,
+    "duration": 4.64
+  },
+  {
+    "text": "varios paquetes sin esperar a los",
+    "start": 285.6,
+    "duration": 4.84
+  },
+  {
+    "text": "mensajes de reconocimiento.",
+    "start": 288.12,
+    "duration": 4.84
+  },
+  {
+    "text": "Cuantos más paquetes haya en vuelo",
+    "start": 290.44,
+    "duration": 5.52
+  },
+  {
+    "text": "sin reconocer, más riesgo se corre en el",
+    "start": 292.96,
+    "duration": 5.24
+  },
+  {
+    "text": "momento que haya algún fallo.",
+    "start": 295.96,
+    "duration": 3.88
+  },
+  {
+    "text": "Esto supone que hay que aumentar el",
+    "start": 298.2,
+    "duration": 4.24
+  },
+  {
+    "text": "rango de los números de secuencia y que",
+    "start": 299.84,
+    "duration": 5.0
+  },
+  {
+    "text": "hay que añadir buffers en emisor y",
+    "start": 302.44,
+    "duration": 4.72
+  },
+  {
+    "text": "receptor.",
+    "start": 304.84,
+    "duration": 4.36
+  },
+  {
+    "text": "De esta forma, si por ejemplo permito al",
+    "start": 307.16,
+    "duration": 5.28
+  },
+  {
+    "text": "emisor enviar hasta tres paquetes",
+    "start": 309.2,
+    "duration": 5.32
+  },
+  {
+    "text": "sin esperar contestación, estaré",
+    "start": 312.44,
+    "duration": 4.84
+  },
+  {
+    "text": "multiplicando por tres la utilización",
+    "start": 314.52,
+    "duration": 4.44
+  },
+  {
+    "text": "del enlace respecto al protocolo de",
+    "start": 317.28,
+    "duration": 4.52
+  },
+  {
+    "text": "parada y espera.",
+    "start": 318.96,
+    "duration": 2.84
+  }
+]

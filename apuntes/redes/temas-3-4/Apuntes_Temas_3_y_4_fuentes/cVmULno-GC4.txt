@@ -1,0 +1,123 @@
+Topic 4 - Inside a router
+https://www.youtube.com/watch?v=cVmULno-GC4
+Idioma: es; automáticos: True
+[00:04] En este vídeo se muestra cómo funciona
+[00:06] un router por dentro.
+[00:08] Un router nos va a permitir realizar dos
+[00:10] funciones clave de la capa de red, el
+[00:13] enrutamiento y el reenvío.
+[00:15] Para enrutar, el router ejecutará los
+[00:18] algoritmos y protocolos de enrutamiento
+[00:20] necesarios, como RIP, OSPF o BGP.
+[00:23] Y también reenviará los datagramas que
+[00:26] le lleguen por los puertos de entrada a
+[00:28] sus puertos de salida.
+[00:30] Tendrá, por tanto, cuatro componentes,
+[00:32] los puertos de entrada, los puertos de
+[00:34] salida,
+[00:35] el entramado de conmutación que los
+[00:37] comunica
+[00:38] y el procesador de enrutamiento.
+[00:41] Un puerto de entrada tendrá a su vez
+[00:43] tres componentes diferenciados. Primero
+[00:45] estará la terminación de línea, que es
+[00:47] donde se reciben los bits en la capa
+[00:49] física y se pasan al siguiente elemento
+[00:51] que procesa la información del enlace
+[00:54] leyendo las cabeceras de enlace y
+[00:55] desencapsulando el datagrama.
+[00:57] Por último, se coloca el datagrama en el
+[01:00] buffer de entrada mientras se busca al
+[01:02] puerto de salida mirando el destino del
+[01:04] datagrama y comparando con la tabla de
+[01:06] reenvío que tiene en memoria el puerto
+[01:08] de entrada.
+[01:09] Lo ideal es realizar todo este proceso a
+[01:12] igual o mayor velocidad de la que me
+[01:14] llegan los paquetes por la entrada, la
+[01:15] denominada velocidad de línea, para no
+[01:18] tener que encolar datagramas en el
+[01:19] buffer.
+[01:20] Para agilizar el proceso de búsqueda en
+[01:22] la tabla de reenvío se emplean las
+[01:24] denominadas memorias direccionables por
+[01:26] contenido o CAM.
+[01:30] Una vez el puerto de entrada decide por
+[01:32] dónde tiene que salir el datagrama, este
+[01:34] se introduce en el entramado de conexión
+[01:37] para llevarlo a su puerto de salida. Los
+[01:39] entramados han ido mejorando con el
+[01:40] tiempo, desde los iniciales por memoria,
+[01:43] en los que se almacenaba el datagrama en
+[01:44] memoria y requerían, por tanto, de
+[01:46] acceder dos veces al bus, una para
+[01:48] escribir
+[01:49] y otra para leer, pasando por los
+[01:51] entramados por bus que utilizaban un bus
+[01:54] compartido,
+[01:56] como el Cisco 5600 con un bus de 32 Gbps
+[01:59] por
+[02:00] a los más modernos entramados por
+[02:02] conmutación de malla,
+[02:04] que fragmentan los datagramas en celdas
+[02:06] de tamaño fijo y se conmutan a las
+[02:08] salidas alcanzando mayores velocidades,
+[02:12] como el Cisco 12000 que conmuta a 60
+[02:14] gigabits por segundo.
+[02:17] Según llegan los datagramas al puerto de
+[02:19] salida se van encolando en el buffer por
+[02:21] si llegan más rápidos que la tasa de
+[02:23] transmisión de este enlace.
+[02:25] Después se encapsulan en la trama de
+[02:27] enlace con las correspondientes
+[02:28] cabeceras y se meten por la terminación
+[02:30] de línea al enlace.
+[02:32] Hay una función de puerto de salida que
+[02:34] será la de elegir
+[02:37] qué datagramas, entre los que tenemos
+[02:40] almacenados en el buffer, voy a
+[02:41] transmitir primero utilizando una
+[02:43] planificación de paquetes.
+[02:47] Tanto en los puertos de entrada como en
+[02:48] los de salida, por tanto, se pueden
+[02:50] producir encolado de paquetes. En el
+[02:52] caso de los puertos de entrada, si el
+[02:54] entramado no transmite rápidamente los
+[02:56] datagramas, se irá llenando el buffer,
+[02:58] pudiendo producirse retardos o pérdidas
+[03:01] de paquetes.
+[03:02] Además, se puede dar el denominado
+[03:04] bloqueo
+[03:06] o
+[03:08] En el que un datagrama que no puede
+[03:09] acceder a su puerto de salida porque
+[03:11] está ocupado bloquea a otro que tiene
+[03:13] detrás que sí que podía acceder a su
+[03:15] puerto de salida.
+[03:17] Se ve en la figura como el paquete rojo
+[03:19] de abajo
+[03:21] que intenta acceder a su puerto de
+[03:22] salida no puede porque está siendo
+[03:24] utilizado por otro paquete.
+[03:27] Y este paquete bloquea a este verde que
+[03:30] sí que tenía su puerto de salida libre.
+[03:34] En el puerto de salida también se
+[03:35] producen encolados si llegan datagramas
+[03:37] más rápidos que la velocidad de línea de
+[03:40] salida, produciendo retardos y pérdidas.
+[03:44] Para elegir el tamaño adecuado en el
+[03:45] buffer de un router se utilizaba una
+[03:47] regla de multiplicar el RTT típico
+[03:52] por la capacidad del enlace,
+[03:54] lo que resultaba en unas cantidades
+[03:55] inmensas de bits.
+[03:58] Ahora se ha visto que no hacen falta
+[03:59] buffers tan grandes, pues si se aumentan
+[04:01] el número de flujos que atraviesan el
+[04:04] router, se pueden reducir en raíz
+[04:07] de ese número de flujos.
+[04:09] Tened en cuenta que, si bien es cierto
+[04:10] que con un buffer grande no perderemos
+[04:12] tantos paquetes, lo que sí haremos será
+[04:14] incrementar mucho los retardos de cola y
+[04:16] se ralentizará mucho la red.

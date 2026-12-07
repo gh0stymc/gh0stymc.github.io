@@ -1,0 +1,14 @@
+FUENTES DE LOS APUNTES · TEMAS 3 Y 4
+
+Los únicos materiales docentes utilizados son los dos PDF proporcionados y los vídeos del canal URJC_RedesComputadores identificados en manifest.json.
+Se han obtenido y leído subtítulos en español de 29 vídeos con títulos descriptivos. Se conserva un TXT con tiempos y un JSON con los fragmentos de cada vídeo.
+Los subtítulos son automáticos: contienen errores de reconocimiento y no deben confundirse con una transcripción revisada. Los apuntes normalizan términos contrastándolos con los PDF; no reproducen esos errores literalmente.
+
+El vídeo adicional o4lVKWD75mk (Tema 3 - Protocolos RDT 2) tiene los subtítulos desactivados y NO se ha usado como explicación oral. Se han usado los otros vídeos disponibles de RDT.
+En el canal también aparecen versiones antiguas con títulos numerados Vídeo 1…14. Se ha escogido la serie de títulos descriptivos; no se ha supuesto haber visto ni transcrito esas otras versiones.
+
+Todas las referencias de página del HTML son páginas reales del archivo PDF (primera página = 1), no el número de diapositiva impreso, que a veces es distinto.
+La autoevaluación, conversiones numéricas y organización de los apuntes son elaboración didáctica basada en las fuentes; no son preguntas de examen oficiales ni predicciones de examen.
+Las afirmaciones históricas, las versiones de TCP y las simplificaciones corresponden al curso. No se han añadido actualizaciones de Internet ni material de otros autores.
+
+El HTML incluye estilos, JavaScript, imágenes de las diapositivas seleccionadas y subtítulos: puede estudiarse sin Internet. Los enlaces a YouTube necesitan Internet; los enlaces a los PDF funcionan si el HTML se mantiene en su carpeta original.

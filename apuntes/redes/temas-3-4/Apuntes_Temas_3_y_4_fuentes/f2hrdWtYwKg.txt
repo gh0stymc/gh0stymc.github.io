@@ -1,0 +1,104 @@
+Topic 4 - IP Protocol: Datagrams
+https://www.youtube.com/watch?v=f2hrdWtYwKg
+Idioma: es; automáticos: True
+[00:05] Ahora vamos a presentar el protocolo IP,
+[00:07] que es el protocolo de red en internet.
+[00:10] En la capa de red de internet tenemos
+[00:12] tres componentes principales. Los
+[00:14] protocolos de enrutamiento para elegir
+[00:16] las mejores rutas y rellenar conforme a
+[00:18] las mismas las tablas de reenvío de los
+[00:20] routers. El protocolo ICMP, que nos va a
+[00:24] servir para enviar señales de control y
+[00:26] errores por la red, y el protocolo IP.
+[00:29] que determina el formato de los
+[00:31] datagramas, las direcciones de los host
+[00:33] y cómo se transmiten por la red.
+[00:37] Vamos a ver ahora el formato de un
+[00:38] datagrama definido por el protocolo IP.
+[00:43] Este sería el formato de un datagrama
+[00:44] según la versión 4 del protocolo IP, que
+[00:47] es la empleada hoy en día
+[00:47] mayoritariamente en internet y que
+[00:49] vendrá indicada en el primer campo del
+[00:51] cabecera IP.
+[00:53] Como esta cabecera es de longitud
+[00:54] variable, tendremos que indicar su
+[00:56] longitud en bytes en el siguiente campo
+[00:58] y en otro más adelante la longitud total
+[01:00] del datagrama. También hay un campo para
+[01:03] decir el tipo de datos o servicio que se
+[01:04] transporta. Después hay tres campos que
+[01:07] se emplean para la fragmentación de
+[01:08] datagramas que veremos después. un
+[01:10] identificador de 16 bits, un indicador
+[01:13] de fragmentación o un indicador de
+[01:15] desplazamiento.
+[01:17] Un campo de tiempo de vida TTL va a
+[01:20] llevar el número de pasos por router
+[01:21] máximo del datagrama
+[01:24] y un campo con el protocolo de la capa
+[01:26] superior que lleva en su interior el
+[01:28] datagrama para su desencapsulación en
+[01:30] destino.
+[01:32] Hay un campo de checksum para la
+[01:34] comprobación de errores como en TCP o
+[01:36] UDP. Y por último, los dos campos con
+[01:39] las direcciones IP de origen y destino,
+[01:43] que en IPV4 son de 32 bits cada una.
+[01:46] También se pueden añadir unos campos
+[01:48] opcionales,
+[01:50] por eso es variable la longitud de
+[01:51] cabecera en IPv4, pero no se suelen
+[01:53] emplear, por lo que la cabecera típica
+[01:55] en IP
+[01:56] bytes, igual que en TCP.
+[02:00] Tras la cabecera vienen los datos
+[02:03] que serán probablemente un segmento TCP
+[02:07] o UDP.
+[02:09] Los datagramas IP se encapsularán en
+[02:11] tramas de la capa de enlace, pero estas
+[02:14] tienen un tamaño máximo o MTU que
+[02:16] depende del enlace que se trate. Por
+[02:19] ejemplo, en Ethernet el MTU es de 1500
+[02:22] bytes. Esto hace que a veces el router
+[02:25] tenga que dividir el datagrama en varias
+[02:26] tramas. Por ejemplo, aquí lo divide en
+[02:29] tres
+[02:32] para que entre por el enlace. A este
+[02:35] proceso se le denomina fragmentación y
+[02:37] el datagrama viajará fragmentado
+[02:40] por la red hasta el destino donde se
+[02:42] reensambla
+[02:45] mirando determinados bits de cabecera.
+[02:49] Por ejemplo, si tengo un datagrama de
+[02:51] 4000 bytes, que son 3,980 de datos, si
+[02:54] quitamos los 20 de cabecera y la MTU del
+[02:57] enlace es de 1500 bytes, tendré que
+[02:59] fragmentar esos 3980 bytes de datos en
+[03:03] tres datagramas.
+[03:06] En el primero del byte 0
+[03:10] al 1479.
+[03:13] En el segundo del 1480
+[03:18] al 2959
+[03:21] y en el tercero del 2960
+[03:25] al 3000
+[03:28] 900
+[03:31] 79.
+[03:34] Estos datagramas tendrán el mismo
+[03:36] identificador
+[03:38] que tenía el datagrama original sin
+[03:40] fragmentar. Ese no lo cambiamos en la
+[03:44] cabecera. Y en el campo de
+[03:46] desplazamiento o offset se indicará el
+[03:49] primer byte que lleva cada uno dividido
+[03:51] por 8. En el primer caso 0, en el
+[03:55] segundo caso 185 que es
+[03:59] entre 8 y en el tercer caso 370 que es
+[04:03] 2960 / 8.
+[04:07] Finalmente, el indicador de
+[04:08] fragmentación que está aquí
+[04:12] dirá si hay más fragmentos tras él, por
+[04:15] lo que en el primero estará uno, en el
+[04:17] segundo estará uno y en el último estará
+[04:21] cero. No.

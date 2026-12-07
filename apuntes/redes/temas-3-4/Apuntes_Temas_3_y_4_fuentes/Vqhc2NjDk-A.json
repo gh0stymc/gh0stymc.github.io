@@ -1,0 +1,482 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 5.87
+  },
+  {
+    "text": "vamos a ver el servicio de transporte",
+    "start": 3.95,
+    "duration": 5.56
+  },
+  {
+    "text": "sin conexión con el protocolo de p",
+    "start": 6.27,
+    "duration": 5.4
+  },
+  {
+    "text": "el isr está está gran protocolo es un",
+    "start": 9.51,
+    "duration": 4.11
+  },
+  {
+    "text": "protocolo de transporte sencillo y",
+    "start": 11.67,
+    "duration": 3.87
+  },
+  {
+    "text": "ligero que pretende comunicar dos",
+    "start": 13.62,
+    "duration": 4.14
+  },
+  {
+    "text": "procesos de forma ágil por lo que no",
+    "start": 15.54,
+    "duration": 4.05
+  },
+  {
+    "text": "implementa mecanismos para garantizar",
+    "start": 17.76,
+    "duration": 4.56
+  },
+  {
+    "text": "que los segmentos lleguen ni que lleguen",
+    "start": 19.59,
+    "duration": 6.06
+  },
+  {
+    "text": "en orden a esto se le denomina protocolo",
+    "start": 22.32,
+    "duration": 6.0
+  },
+  {
+    "text": "de mejor esfuerzo o best effort es un",
+    "start": 25.65,
+    "duration": 6.299
+  },
+  {
+    "text": "protocolo sin conexión por lo que no hay",
+    "start": 28.32,
+    "duration": 5.25
+  },
+  {
+    "text": "una fase previa de negociación entre",
+    "start": 31.949,
+    "duration": 3.36
+  },
+  {
+    "text": "emisor y receptor para establecer la",
+    "start": 33.57,
+    "duration": 3.84
+  },
+  {
+    "text": "comunicación sino que directamente se",
+    "start": 35.309,
+    "duration": 4.171
+  },
+  {
+    "text": "pone la ip y puerto destino al segmento",
+    "start": 37.41,
+    "duration": 4.079
+  },
+  {
+    "text": "y se envía de forma inmediata e",
+    "start": 39.48,
+    "duration": 4.849
+  },
+  {
+    "text": "independiente al resto de segmentos",
+    "start": 41.489,
+    "duration": 4.82
+  },
+  {
+    "text": "pues vaya a protocolo este de peque no",
+    "start": 44.329,
+    "duration": 3.48
+  },
+  {
+    "text": "me garantiza que el segmento llegue a",
+    "start": 46.309,
+    "duration": 3.93
+  },
+  {
+    "text": "destino ni en orden porque vamos a",
+    "start": 47.809,
+    "duration": 4.41
+  },
+  {
+    "text": "utilizarlo si tenemos tcp que si lo hace",
+    "start": 50.239,
+    "duration": 3.931
+  },
+  {
+    "text": "pues principalmente por los siguientes",
+    "start": 52.219,
+    "duration": 4.381
+  },
+  {
+    "text": "motivos muy de peso ofrece un mayor",
+    "start": 54.17,
+    "duration": 4.349
+  },
+  {
+    "text": "control a la capa de aplicación sobre",
+    "start": 56.6,
+    "duration": 5.07
+  },
+  {
+    "text": "qué se envía y cuando en cuanto le llega",
+    "start": 58.519,
+    "duration": 5.161
+  },
+  {
+    "text": "un mensaje de la capa de aplicación o de",
+    "start": 61.67,
+    "duration": 4.199
+  },
+  {
+    "text": "pelo encapsula en un segmento y lo pasa",
+    "start": 63.68,
+    "duration": 4.469
+  },
+  {
+    "text": "a la capa de red tcp en cambio tiene",
+    "start": 65.869,
+    "duration": 4.051
+  },
+  {
+    "text": "mecanismos como el control de congestión",
+    "start": 68.149,
+    "duration": 3.811
+  },
+  {
+    "text": "que regula el flujo de envío o el",
+    "start": 69.92,
+    "duration": 3.809
+  },
+  {
+    "text": "reenvío de segmentos perdidos que",
+    "start": 71.96,
+    "duration": 5.549
+  },
+  {
+    "text": "ralentizan la emisión otro motivo es que",
+    "start": 73.729,
+    "duration": 6.701
+  },
+  {
+    "text": "no hay un retardo inicial",
+    "start": 77.509,
+    "duration": 4.961
+  },
+  {
+    "text": "de establecimiento de la conexión como",
+    "start": 80.43,
+    "duration": 4.5
+  },
+  {
+    "text": "en tcp 9 directamente se comienza a",
+    "start": 82.47,
+    "duration": 4.57
+  },
+  {
+    "text": "transmitir",
+    "start": 84.93,
+    "duration": 5.17
+  },
+  {
+    "text": "otra ventaja es que al no tener que",
+    "start": 87.04,
+    "duration": 5.04
+  },
+  {
+    "text": "mantener la memoria de estado de las",
+    "start": 90.1,
+    "duration": 3.75
+  },
+  {
+    "text": "conexiones los servidores son más",
+    "start": 92.08,
+    "duration": 4.26
+  },
+  {
+    "text": "ligeros y soportan más clientes activos",
+    "start": 93.85,
+    "duration": 5.04
+  },
+  {
+    "text": "entonces tenemos que mantener parámetros",
+    "start": 96.34,
+    "duration": 4.23
+  },
+  {
+    "text": "de control de congestión números de",
+    "start": 98.89,
+    "duration": 4.54
+  },
+  {
+    "text": "secuencia de reconocimiento etcétera",
+    "start": 100.57,
+    "duration": 4.8
+  },
+  {
+    "text": "por último como veremos a continuación",
+    "start": 103.43,
+    "duration": 4.5
+  },
+  {
+    "text": "las cabeceras de los paquetes en un ep",
+    "start": 105.37,
+    "duration": 5.17
+  },
+  {
+    "text": "son muy pequeñas de 8 bytes frente a los",
+    "start": 107.93,
+    "duration": 5.82
+  },
+  {
+    "text": "20 bytes típicos de una cabecera tgp lo",
+    "start": 110.54,
+    "duration": 5.16
+  },
+  {
+    "text": "que introduce en menor sobrecarga en la",
+    "start": 113.75,
+    "duration": 3.78
+  },
+  {
+    "text": "red",
+    "start": 115.7,
+    "duration": 4.06
+  },
+  {
+    "text": "se suele por tanto emplear en",
+    "start": 117.53,
+    "duration": 4.42
+  },
+  {
+    "text": "aplicaciones multimedia de streaming en",
+    "start": 119.76,
+    "duration": 3.9
+  },
+  {
+    "text": "las que las pérdidas de algún paquete no",
+    "start": 121.95,
+    "duration": 3.69
+  },
+  {
+    "text": "son muy importantes pero si son",
+    "start": 123.66,
+    "duration": 4.65
+  },
+  {
+    "text": "sensibles a la temporización también se",
+    "start": 125.64,
+    "duration": 4.86
+  },
+  {
+    "text": "utiliza en el protocolo de ns que ya",
+    "start": 128.31,
+    "duration": 5.04
+  },
+  {
+    "text": "hemos visto en el protocolo snmp para",
+    "start": 130.5,
+    "duration": 4.5
+  },
+  {
+    "text": "tareas de administración de red que ya",
+    "start": 133.35,
+    "duration": 3.9
+  },
+  {
+    "text": "veremos con el protocolo rip para el",
+    "start": 135.0,
+    "duration": 5.04
+  },
+  {
+    "text": "enrutamiento en caso necesario se puede",
+    "start": 137.25,
+    "duration": 5.22
+  },
+  {
+    "text": "incluso implementar una transferencia",
+    "start": 140.04,
+    "duration": 5.73
+  },
+  {
+    "text": "fiable sobre vp añadiendo funciones a la",
+    "start": 142.47,
+    "duration": 5.91
+  },
+  {
+    "text": "capa de aplicación aquí podemos ver el",
+    "start": 145.77,
+    "duration": 4.86
+  },
+  {
+    "text": "formato de un segmento de p donde",
+    "start": 148.38,
+    "duration": 4.17
+  },
+  {
+    "text": "únicamente se añade el mensaje de la",
+    "start": 150.63,
+    "duration": 4.89
+  },
+  {
+    "text": "aplicación una simple cabecera de 8",
+    "start": 152.55,
+    "duration": 5.09
+  },
+  {
+    "text": "bytes con los números de puerto origen",
+    "start": 155.52,
+    "duration": 6.0
+  },
+  {
+    "text": "puerto destino la longitud en bytes de",
+    "start": 157.64,
+    "duration": 7.03
+  },
+  {
+    "text": "todo el segmento incluida la cabecera y",
+    "start": 161.52,
+    "duration": 6.02
+  },
+  {
+    "text": "un campo check sum",
+    "start": 164.67,
+    "duration": 2.87
+  },
+  {
+    "text": "este campo es un suma de comprobación",
+    "start": 167.67,
+    "duration": 4.59
+  },
+  {
+    "text": "tiene como objetivo el detectar errores",
+    "start": 170.099,
+    "duration": 4.86
+  },
+  {
+    "text": "en la transmisión del segmento para",
+    "start": 172.26,
+    "duration": 5.729
+  },
+  {
+    "text": "calcular el cjex un el emisor suma todas",
+    "start": 174.959,
+    "duration": 6.36
+  },
+  {
+    "text": "las palabras de 16 bits del segmento y",
+    "start": 177.989,
+    "duration": 5.661
+  },
+  {
+    "text": "calcula el complemento a uno de esa suma",
+    "start": 181.319,
+    "duration": 4.89
+  },
+  {
+    "text": "el receptor cuando recibe el segmento",
+    "start": 183.65,
+    "duration": 5.559
+  },
+  {
+    "text": "calcula a su vez el check sum y compara",
+    "start": 186.209,
+    "duration": 5.791
+  },
+  {
+    "text": "el recibido con el que él calcula si no",
+    "start": 189.209,
+    "duration": 4.251
+  },
+  {
+    "text": "coinciden",
+    "start": 192.0,
+    "duration": 5.36
+  },
+  {
+    "text": "es que hay un error y si coinciden da",
+    "start": 193.46,
+    "duration": 5.91
+  },
+  {
+    "text": "por supuesto que no lo hay aunque si",
+    "start": 197.36,
+    "duration": 4.41
+  },
+  {
+    "text": "podría haberlo para comprobar si",
+    "start": 199.37,
+    "duration": 5.64
+  },
+  {
+    "text": "coinciden o no el receptor puede sumarlo",
+    "start": 201.77,
+    "duration": 5.52
+  },
+  {
+    "text": "todo con el sexo y si no hay errores",
+    "start": 205.01,
+    "duration": 4.51
+  },
+  {
+    "text": "debe dar todo unos",
+    "start": 207.29,
+    "duration": 4.9
+  },
+  {
+    "text": "vp no hace nada para recuperarse del",
+    "start": 209.52,
+    "duration": 5.13
+  },
+  {
+    "text": "error o lo descarta o se lo dice la",
+    "start": 212.19,
+    "duration": 5.42
+  },
+  {
+    "text": "aplicación para que ella decida",
+    "start": 214.65,
+    "duration": 5.72
+  },
+  {
+    "text": "simplemente recordad que para sumar dos",
+    "start": 217.61,
+    "duration": 5.28
+  },
+  {
+    "text": "enteros de 16 bits lo haremos con un",
+    "start": 220.37,
+    "duration": 4.62
+  },
+  {
+    "text": "desbordamiento por lo que al final",
+    "start": 222.89,
+    "duration": 5.1
+  },
+  {
+    "text": "siempre obtendremos un número de 16 bits",
+    "start": 224.99,
+    "duration": 6.45
+  },
+  {
+    "text": "como resultado y aquí tenemos como se ha",
+    "start": 227.99,
+    "duration": 5.58
+  },
+  {
+    "text": "calculado el complemento a uno de esa",
+    "start": 231.44,
+    "duration": 5.78
+  },
+  {
+    "text": "suma para dar el sexo",
+    "start": 233.57,
+    "duration": 3.65
+  }
+]

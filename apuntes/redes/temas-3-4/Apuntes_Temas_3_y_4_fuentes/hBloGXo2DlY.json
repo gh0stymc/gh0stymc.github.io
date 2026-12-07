@@ -1,0 +1,747 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 7.64
+  },
+  {
+    "text": "o network address translation es el",
+    "start": 4.58,
+    "duration": 5.019
+  },
+  {
+    "text": "mecanismo por el que traducimos",
+    "start": 8.04,
+    "duration": 4.139
+  },
+  {
+    "text": "direcciones privadas de red en públicas",
+    "start": 9.599,
+    "duration": 5.071
+  },
+  {
+    "text": "y viceversa de esta forma yo puedo tener",
+    "start": 12.179,
+    "duration": 4.711
+  },
+  {
+    "text": "un direccionamiento privado en mi",
+    "start": 14.67,
+    "duration": 4.47
+  },
+  {
+    "text": "empresa o casa con multitud de equipos",
+    "start": 16.89,
+    "duration": 5.76
+  },
+  {
+    "text": "conectados y para salir a internet puede",
+    "start": 19.14,
+    "duration": 6.93
+  },
+  {
+    "text": "utilizar una única dirección ip para",
+    "start": 22.65,
+    "duration": 5.85
+  },
+  {
+    "text": "todos que es la que me proporciona mi",
+    "start": 26.07,
+    "duration": 5.91
+  },
+  {
+    "text": "esp este sería un tipo de nat denominado",
+    "start": 28.5,
+    "duration": 6.57
+  },
+  {
+    "text": "traducción de puertos o pad",
+    "start": 31.98,
+    "duration": 6.54
+  },
+  {
+    "text": "también nat con sobrecarga pero también",
+    "start": 35.07,
+    "duration": 5.82
+  },
+  {
+    "text": "hay una testa tico que asocia una única",
+    "start": 38.52,
+    "duration": 5.25
+  },
+  {
+    "text": "ip privada con una ip pública o una",
+    "start": 40.89,
+    "duration": 6.2
+  },
+  {
+    "text": "dinámico en el que asociamos la ip",
+    "start": 43.77,
+    "duration": 6.63
+  },
+  {
+    "text": "privada que necesitamos sacar fuera a la",
+    "start": 47.09,
+    "duration": 5.77
+  },
+  {
+    "text": "pública que tengamos libre en esta",
+    "start": 50.4,
+    "duration": 3.24
+  },
+  {
+    "text": "figura",
+    "start": 52.86,
+    "duration": 3.3
+  },
+  {
+    "text": "vemos el típico path en una red",
+    "start": 53.64,
+    "duration": 4.08
+  },
+  {
+    "text": "doméstica en la que tengo un",
+    "start": 56.16,
+    "duration": 4.109
+  },
+  {
+    "text": "direccionamiento privado comenzando por",
+    "start": 57.72,
+    "duration": 4.13
+  },
+  {
+    "text": "10",
+    "start": 60.269,
+    "duration": 3.831
+  },
+  {
+    "text": "y tengo tres equipos cada uno con su",
+    "start": 61.85,
+    "duration": 7.05
+  },
+  {
+    "text": "dirección ip privada 2 el 3 y el 4 que",
+    "start": 64.1,
+    "duration": 6.51
+  },
+  {
+    "text": "puede haberle dado por ejemplo el router",
+    "start": 68.9,
+    "duration": 5.62
+  },
+  {
+    "text": "que tenemos aquí con la dirección",
+    "start": 70.61,
+    "duration": 6.219
+  },
+  {
+    "text": "cualquier equipo de la red saldrá por el",
+    "start": 74.52,
+    "duration": 4.5
+  },
+  {
+    "text": "router a internet con la misma ip origen",
+    "start": 76.829,
+    "duration": 5.671
+  },
+  {
+    "text": "pues me ii-sp solo me da una en este",
+    "start": 79.02,
+    "duration": 8.12
+  },
+  {
+    "text": "caso la 138 76 29 7",
+    "start": 82.5,
+    "duration": 7.28
+  },
+  {
+    "text": "mientras que entre ellos utilizarán sus",
+    "start": 87.14,
+    "duration": 5.48
+  },
+  {
+    "text": "direcciones privadas",
+    "start": 89.78,
+    "duration": 2.84
+  },
+  {
+    "text": "nada ha sido fundamental para retrasar",
+    "start": 93.26,
+    "duration": 4.56
+  },
+  {
+    "text": "el agotamiento de direcciones ip aunque",
+    "start": 95.6,
+    "duration": 4.26
+  },
+  {
+    "text": "ya no queda ni una de los posibles 4000",
+    "start": 97.82,
+    "duration": 5.04
+  },
+  {
+    "text": "millones de direcciones de 32 bits de",
+    "start": 99.86,
+    "duration": 5.79
+  },
+  {
+    "text": "esta forma los ii-sp podían dar una",
+    "start": 102.86,
+    "duration": 4.56
+  },
+  {
+    "text": "única dirección pública y por tanto",
+    "start": 105.65,
+    "duration": 4.08
+  },
+  {
+    "text": "única en el mundo e internamente",
+    "start": 107.42,
+    "duration": 4.86
+  },
+  {
+    "text": "nosotros dar todas las direcciones ips",
+    "start": 109.73,
+    "duration": 5.61
+  },
+  {
+    "text": "privadas que queramos además así se",
+    "start": 112.28,
+    "duration": 5.01
+  },
+  {
+    "text": "pueden cambiar las direcciones de la red",
+    "start": 115.34,
+    "duration": 5.16
+  },
+  {
+    "text": "local sin tener que avisar a los demás o",
+    "start": 117.29,
+    "duration": 5.07
+  },
+  {
+    "text": "cambiar de ii-sp sin cambiar las",
+    "start": 120.5,
+    "duration": 4.62
+  },
+  {
+    "text": "direcciones de dentro de la red otra",
+    "start": 122.36,
+    "duration": 4.83
+  },
+  {
+    "text": "ventaja es que los equipos no son",
+    "start": 125.12,
+    "duration": 4.23
+  },
+  {
+    "text": "visibles pues no son direccionables",
+    "start": 127.19,
+    "duration": 3.75
+  },
+  {
+    "text": "directamente desde fuera de mi red",
+    "start": 129.35,
+    "duration": 4.17
+  },
+  {
+    "text": "aunque esto se ve como un extra de",
+    "start": 130.94,
+    "duration": 6.39
+  },
+  {
+    "text": "seguridad lo pongo entre comillas porque",
+    "start": 133.52,
+    "duration": 5.82
+  },
+  {
+    "text": "realmente la seguridad de la red no debe",
+    "start": 137.33,
+    "duration": 4.52
+  },
+  {
+    "text": "recibir ahí",
+    "start": 139.34,
+    "duration": 2.51
+  },
+  {
+    "text": "si ponemos un router que hace nada y un",
+    "start": 142.01,
+    "duration": 6.479
+  },
+  {
+    "text": "host de la red local por ejemplo el de",
+    "start": 145.58,
+    "duration": 7.26
+  },
+  {
+    "text": "ip 1000 2 y quiere enviar desde el",
+    "start": 148.489,
+    "duration": 9.211
+  },
+  {
+    "text": "proceso en su puerto 33 45 un data grama",
+    "start": 152.84,
+    "duration": 7.319
+  },
+  {
+    "text": "a un servidor web fuera de la red",
+    "start": 157.7,
+    "duration": 7.08
+  },
+  {
+    "text": "por ejemplo el 128",
+    "start": 160.159,
+    "duration": 9.121
+  },
+  {
+    "text": "119 40 186 el router cambiará la",
+    "start": 164.78,
+    "duration": 6.72
+  },
+  {
+    "text": "dirección ip de origen por la única",
+    "start": 169.28,
+    "duration": 5.21
+  },
+  {
+    "text": "dirección ip pública que tiene que es la",
+    "start": 171.5,
+    "duration": 7.29
+  },
+  {
+    "text": "138 76 29 7",
+    "start": 174.49,
+    "duration": 8.22
+  },
+  {
+    "text": "y un nuevo puerto por ejemplo el 5000 1",
+    "start": 178.79,
+    "duration": 7.2
+  },
+  {
+    "text": "esta conversión la almacena",
+    "start": 182.71,
+    "duration": 6.19
+  },
+  {
+    "text": "en una tabla de traducciones que se",
+    "start": 185.99,
+    "duration": 4.8
+  },
+  {
+    "text": "utilizará cuando llegue la respuesta del",
+    "start": 188.9,
+    "duration": 4.65
+  },
+  {
+    "text": "servidor para poder volver a poner la",
+    "start": 190.79,
+    "duration": 7.64
+  },
+  {
+    "text": "dirección privada correcta convirtiendo",
+    "start": 193.55,
+    "duration": 4.88
+  },
+  {
+    "text": "de la 138 76 29 7 puerto 5000 uno a las",
+    "start": 198.5,
+    "duration": 7.23
+  },
+  {
+    "text": "1000 2 puerto",
+    "start": 203.63,
+    "duration": 7.51
+  },
+  {
+    "text": "33 45 que es el que tenía de origen",
+    "start": 205.73,
+    "duration": 8.05
+  },
+  {
+    "text": "gracias a nat tendremos entonces más de",
+    "start": 211.14,
+    "duration": 4.55
+  },
+  {
+    "text": "60.000 posibles conexiones simultáneas",
+    "start": 213.78,
+    "duration": 5.37
+  },
+  {
+    "text": "con una única ip pues daríamos el número",
+    "start": 215.69,
+    "duration": 6.55
+  },
+  {
+    "text": "de puerto que tiene 16 bits sin embargo",
+    "start": 219.15,
+    "duration": 5.64
+  },
+  {
+    "text": "nada es un parche que ha servido para",
+    "start": 222.24,
+    "duration": 4.53
+  },
+  {
+    "text": "retrasar el agotamiento de ips en ipv4",
+    "start": 224.79,
+    "duration": 4.23
+  },
+  {
+    "text": "algo que se debería resolver con la",
+    "start": 226.77,
+    "duration": 4.95
+  },
+  {
+    "text": "llegada de ipv6 y que vio el enfoque",
+    "start": 229.02,
+    "duration": 4.52
+  },
+  {
+    "text": "terminal a terminal",
+    "start": 231.72,
+    "duration": 4.189
+  },
+  {
+    "text": "pues los nodos de la red no deberían",
+    "start": 233.54,
+    "duration": 4.529
+  },
+  {
+    "text": "modificar los data gr más un router",
+    "start": 235.909,
+    "duration": 4.14
+  },
+  {
+    "text": "debería llegar a la capa de red y no",
+    "start": 238.069,
+    "duration": 4.191
+  },
+  {
+    "text": "alterar su contenido",
+    "start": 240.049,
+    "duration": 3.981
+  },
+  {
+    "text": "la tabla de enap se puede ir rellenando",
+    "start": 242.26,
+    "duration": 4.05
+  },
+  {
+    "text": "de forma automática siempre que el que",
+    "start": 244.03,
+    "duration": 4.379
+  },
+  {
+    "text": "inicie la comunicación sea el equipo de",
+    "start": 246.31,
+    "duration": 4.62
+  },
+  {
+    "text": "la red local pero el problema con la 'q'",
+    "start": 248.409,
+    "duration": 4.741
+  },
+  {
+    "text": "surge cuando queremos hacer público un",
+    "start": 250.93,
+    "duration": 4.139
+  },
+  {
+    "text": "servicio para que la gente se pueda",
+    "start": 253.15,
+    "duration": 4.32
+  },
+  {
+    "text": "conectar por ejemplo cuando queremos",
+    "start": 255.069,
+    "duration": 4.531
+  },
+  {
+    "text": "utilizar una aplicación peer to peer y",
+    "start": 257.47,
+    "duration": 4.38
+  },
+  {
+    "text": "que se conecte en otros a mi equipo ya",
+    "start": 259.6,
+    "duration": 4.68
+  },
+  {
+    "text": "que al tener direccionamiento privado mi",
+    "start": 261.85,
+    "duration": 4.349
+  },
+  {
+    "text": "equipo no puede ser direccionado desde",
+    "start": 264.28,
+    "duration": 5.669
+  },
+  {
+    "text": "fuera una una solución snap transversal",
+    "start": 266.199,
+    "duration": 6.661
+  },
+  {
+    "text": "que son diversas técnicas por las que",
+    "start": 269.949,
+    "duration": 5.731
+  },
+  {
+    "text": "conseguir descubrir la ip y puerto",
+    "start": 272.86,
+    "duration": 5.51
+  },
+  {
+    "text": "privados donde se publica un servicio",
+    "start": 275.68,
+    "duration": 5.22
+  },
+  {
+    "text": "típicamente en la transversal emplea",
+    "start": 278.37,
+    "duration": 5.56
+  },
+  {
+    "text": "rileys o retransmisores que están fuera",
+    "start": 280.9,
+    "duration": 5.67
+  },
+  {
+    "text": "de la red y por tanto del mnac para que",
+    "start": 283.93,
+    "duration": 4.32
+  },
+  {
+    "text": "hagan de enlace y publiquen los",
+    "start": 286.57,
+    "duration": 4.04
+  },
+  {
+    "text": "servicios por mí",
+    "start": 288.25,
+    "duration": 5.0
+  },
+  {
+    "text": "un claro ejemplo de la transversal son",
+    "start": 290.61,
+    "duration": 5.149
+  },
+  {
+    "text": "aplicaciones de voz sobre ip como skype",
+    "start": 293.25,
+    "duration": 5.03
+  },
+  {
+    "text": "donde si estamos detrás de un app",
+    "start": 295.759,
+    "duration": 4.72
+  },
+  {
+    "text": "tendremos que establecer una conexión",
+    "start": 298.28,
+    "duration": 4.07
+  },
+  {
+    "text": "con un riley",
+    "start": 300.479,
+    "duration": 4.691
+  },
+  {
+    "text": "para que nos puedan llamar cuando",
+    "start": 302.35,
+    "duration": 5.16
+  },
+  {
+    "text": "alguien quiera llamarnos se conectará a",
+    "start": 305.17,
+    "duration": 4.8
+  },
+  {
+    "text": "ese riley que tiene una ip pública que",
+    "start": 307.51,
+    "duration": 6.17
+  },
+  {
+    "text": "hará de puente de la comunicación",
+    "start": 309.97,
+    "duration": 3.71
+  },
+  {
+    "text": "universal plug-and-play es un protocolo",
+    "start": 315.139,
+    "duration": 4.231
+  },
+  {
+    "text": "que surgió para hacer la transversal de",
+    "start": 317.449,
+    "duration": 4.5
+  },
+  {
+    "text": "forma sencilla en redes domésticas ya",
+    "start": 319.37,
+    "duration": 4.71
+  },
+  {
+    "text": "que permite descubrir y configurar el",
+    "start": 321.949,
+    "duration": 4.921
+  },
+  {
+    "text": "traductor nat de forma automática si el",
+    "start": 324.08,
+    "duration": 4.32
+  },
+  {
+    "text": "traductor y el equipo soportan este",
+    "start": 326.87,
+    "duration": 4.65
+  },
+  {
+    "text": "protocolo con un pnp una aplicación",
+    "start": 328.4,
+    "duration": 5.579
+  },
+  {
+    "text": "puede solicitar al traductor nada la",
+    "start": 331.52,
+    "duration": 4.709
+  },
+  {
+    "text": "correspondencia entre su ip puerto",
+    "start": 333.979,
+    "duration": 5.071
+  },
+  {
+    "text": "privados y la ip puerto públicos que les",
+    "start": 336.229,
+    "duration": 5.16
+  },
+  {
+    "text": "asigna el nap de forma que al conocer",
+    "start": 339.05,
+    "duration": 4.199
+  },
+  {
+    "text": "sus direcciones públicas pueda",
+    "start": 341.389,
+    "duration": 4.08
+  },
+  {
+    "text": "anunciarse y todo esto de forma",
+    "start": 343.249,
+    "duration": 5.141
+  },
+  {
+    "text": "transparente al usuario",
+    "start": 345.469,
+    "duration": 4.781
+  },
+  {
+    "text": "veamos el siguiente ejemplo con",
+    "start": 348.39,
+    "duration": 4.97
+  },
+  {
+    "text": "bittorrent si mi equipo con ip privada",
+    "start": 350.25,
+    "duration": 8.26
+  },
+  {
+    "text": "10 004 está detrás de un router now",
+    "start": 353.36,
+    "duration": 10.1
+  },
+  {
+    "text": "con ip pública y 138 76 29 7 que es",
+    "start": 358.51,
+    "duration": 7.71
+  },
+  {
+    "text": "compatible con un pnp y tengo ejecutando",
+    "start": 363.46,
+    "duration": 7.16
+  },
+  {
+    "text": "bittorrent en el puerto 33 45",
+    "start": 366.22,
+    "duration": 6.86
+  },
+  {
+    "text": "quiero poder aceptar conexiones tcp",
+    "start": 370.62,
+    "duration": 6.29
+  },
+  {
+    "text": "entrantes a ese puerto",
+    "start": 373.08,
+    "duration": 3.83
+  },
+  {
+    "text": "con un pmp mi equipo pedirá al router",
+    "start": 377.51,
+    "duration": 6.72
+  },
+  {
+    "text": "now que creé un túnel entre mi ip y",
+    "start": 380.51,
+    "duration": 9.72
+  },
+  {
+    "text": "puerto privados en 1000 433 45 y la ip",
+    "start": 384.23,
+    "duration": 10.41
+  },
+  {
+    "text": "pública 138 216 29 7 y un puerto público",
+    "start": 390.23,
+    "duration": 7.86
+  },
+  {
+    "text": "que elijo el 5000 1 por ejemplo de esta",
+    "start": 394.64,
+    "duration": 5.52
+  },
+  {
+    "text": "forma mi cliente de bittorrent puede",
+    "start": 398.09,
+    "duration": 4.14
+  },
+  {
+    "text": "anunciar al tracker que está disponible",
+    "start": 400.16,
+    "duration": 6.99
+  },
+  {
+    "text": "en la 138 76 29 7 puerto 5001 así",
+    "start": 402.23,
+    "duration": 7.65
+  },
+  {
+    "text": "cualquier host que se quiera conectar",
+    "start": 407.15,
+    "duration": 4.53
+  },
+  {
+    "text": "conmigo ya puede hacerlo a través del",
+    "start": 409.88,
+    "duration": 5.07
+  },
+  {
+    "text": "nada porque éste hará la conversión de",
+    "start": 411.68,
+    "duration": 5.79
+  },
+  {
+    "text": "las direcciones ip y puerto públicas y",
+    "start": 414.95,
+    "duration": 5.84
+  },
+  {
+    "text": "privadas de las cabeceras",
+    "start": 417.47,
+    "duration": 3.32
+  }
+]

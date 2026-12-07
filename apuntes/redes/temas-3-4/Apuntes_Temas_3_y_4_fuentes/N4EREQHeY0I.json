@@ -1,0 +1,1077 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 5.84
+  },
+  {
+    "text": "como último apartado del tema tres de la",
+    "start": 4.279,
+    "duration": 3.881
+  },
+  {
+    "text": "capa de transporte vamos a ver el",
+    "start": 6.24,
+    "duration": 4.2
+  },
+  {
+    "text": "mecanismo de control de congestión de",
+    "start": 8.16,
+    "duration": 4.8
+  },
+  {
+    "text": "tcp El objetivo en el control de la",
+    "start": 10.44,
+    "duration": 5.279
+  },
+  {
+    "text": "congestión es intentar transmitir a la",
+    "start": 12.96,
+    "duration": 4.84
+  },
+  {
+    "text": "máxima velocidad posible sin",
+    "start": 15.719,
+    "duration": 4.601
+  },
+  {
+    "text": "congestionar la red para perder el menor",
+    "start": 17.8,
+    "duration": 4.6
+  },
+  {
+    "text": "número de paquetes posible y que no haya",
+    "start": 20.32,
+    "duration": 4.44
+  },
+  {
+    "text": "que retransmitir hay que encontrar la",
+    "start": 22.4,
+    "duration": 4.56
+  },
+  {
+    "text": "tasa justo por debajo del nivel de",
+    "start": 24.76,
+    "duration": 4.679
+  },
+  {
+    "text": "congestión además esto Hay que hacerlo",
+    "start": 26.96,
+    "duration": 4.88
+  },
+  {
+    "text": "de forma de centralizada cada emisor",
+    "start": 29.439,
+    "duration": 4.561
+  },
+  {
+    "text": "tomará las decisiones basándose en la",
+    "start": 31.84,
+    "duration": 5.32
+  },
+  {
+    "text": "información que recibe con los si recibo",
+    "start": 34.0,
+    "duration": 5.12
+  },
+  {
+    "text": "AC es que todo va bien y puedo aumentar",
+    "start": 37.16,
+    "duration": 4.12
+  },
+  {
+    "text": "la velocidad o con los segmentos",
+    "start": 39.12,
+    "duration": 4.56
+  },
+  {
+    "text": "perdidos disminuiremos la",
+    "start": 41.28,
+    "duration": 5.0
+  },
+  {
+    "text": "velocidad lo que iremos haciendo es ir",
+    "start": 43.68,
+    "duration": 4.12
+  },
+  {
+    "text": "probando el ancho de banda que tenemos",
+    "start": 46.28,
+    "duration": 4.799
+  },
+  {
+    "text": "disponible aumentando la velocidad hasta",
+    "start": 47.8,
+    "duration": 5.48
+  },
+  {
+    "text": "perder paquetes momento en el que",
+    "start": 51.079,
+    "duration": 4.081
+  },
+  {
+    "text": "disminuiremos la",
+    "start": 53.28,
+    "duration": 4.32
+  },
+  {
+    "text": "velocidad esto hará que tengamos unas",
+    "start": 55.16,
+    "duration": 5.8
+  },
+  {
+    "text": "velocidades eniente de sierra",
+    "start": 57.6,
+    "duration": 6.04
+  },
+  {
+    "text": "características de tcp de hecho se dice",
+    "start": 60.96,
+    "duration": 5.68
+  },
+  {
+    "text": "que tcp es autot temporizado porque si",
+    "start": 63.64,
+    "duration": 5.44
+  },
+  {
+    "text": "llegan los a rápido es decir no hay",
+    "start": 66.64,
+    "duration": 4.68
+  },
+  {
+    "text": "congestión aumenta rápido su velocidad",
+    "start": 69.08,
+    "duration": 4.48
+  },
+  {
+    "text": "de transmisión pero si llegan lentamente",
+    "start": 71.32,
+    "duration": 4.32
+  },
+  {
+    "text": "cuando hay más congestión pues lo hará",
+    "start": 73.56,
+    "duration": 5.32
+  },
+  {
+    "text": "de forma lenta Pero cómo variamos esa",
+    "start": 75.64,
+    "duration": 4.88
+  },
+  {
+    "text": "velocidad de",
+    "start": 78.88,
+    "duration": 4.599
+  },
+  {
+    "text": "transmisión el emisor podrá aumentar o",
+    "start": 80.52,
+    "duration": 5.2
+  },
+  {
+    "text": "disminuir su velocidad de emisión",
+    "start": 83.479,
+    "duration": 4.561
+  },
+  {
+    "text": "mediante la ventana de emisión que ahora",
+    "start": 85.72,
+    "duration": 4.88
+  },
+  {
+    "text": "vamos a denominar de congest",
+    "start": 88.04,
+    "duration": 4.88
+  },
+  {
+    "text": "es decir si aumentamos el número de",
+    "start": 90.6,
+    "duration": 4.32
+  },
+  {
+    "text": "paquetes que enviamos sin esperar su",
+    "start": 92.92,
+    "duration": 4.479
+  },
+  {
+    "text": "reconocimiento aumentaremos la",
+    "start": 94.92,
+    "duration": 5.239
+  },
+  {
+    "text": "velocidad cuidado con confundir la",
+    "start": 97.399,
+    "duration": 5.321
+  },
+  {
+    "text": "ventana de congestión con la ventana de",
+    "start": 100.159,
+    "duration": 5.161
+  },
+  {
+    "text": "recepción la ventana de recepción era la",
+    "start": 102.72,
+    "duration": 4.16
+  },
+  {
+    "text": "que teníamos en cuenta para el control",
+    "start": 105.32,
+    "duration": 4.24
+  },
+  {
+    "text": "de flujo el emisor tendrá que mirar",
+    "start": 106.88,
+    "duration": 5.96
+  },
+  {
+    "text": "ambas ventanas y vendrá limitado por la",
+    "start": 109.56,
+    "duration": 5.04
+  },
+  {
+    "text": "menor de",
+    "start": 112.84,
+    "duration": 4.279
+  },
+  {
+    "text": "ellas como estamos hablando ahora de",
+    "start": 114.6,
+    "duration": 4.64
+  },
+  {
+    "text": "control de congestión vamos a suponer",
+    "start": 117.119,
+    "duration": 4.28
+  },
+  {
+    "text": "que la ventana de recepción no es el",
+    "start": 119.24,
+    "duration": 5.199
+  },
+  {
+    "text": "factor limitante ahora por tanto la",
+    "start": 121.399,
+    "duration": 5.32
+  },
+  {
+    "text": "ventana del emisor vendrá determinada",
+    "start": 124.439,
+    "duration": 4.8
+  },
+  {
+    "text": "por los paquetes que puedo emitir la",
+    "start": 126.719,
+    "duration": 6.561
+  },
+  {
+    "text": "ventana de congestión por cada",
+    "start": 129.239,
+    "duration": 4.041
+  },
+  {
+    "text": "rtt Si vemos en esta gráfica Cómo era",
+    "start": 133.68,
+    "duration": 4.44
+  },
+  {
+    "text": "tcp cuando no tenía control de",
+    "start": 136.519,
+    "duration": 4.241
+  },
+  {
+    "text": "congestión podemos observar la línea",
+    "start": 138.12,
+    "duration": 5.759
+  },
+  {
+    "text": "recta que marca la capacidad del Canal y",
+    "start": 140.76,
+    "duration": 6.64
+  },
+  {
+    "text": "como rápidamente La superamos enviando",
+    "start": 143.879,
+    "duration": 6.241
+  },
+  {
+    "text": "muchos paquetes en poco tiempo esto hará",
+    "start": 147.4,
+    "duration": 5.6
+  },
+  {
+    "text": "que se pierdan algunos y Tendremos que",
+    "start": 150.12,
+    "duration": 4.88
+  },
+  {
+    "text": "retransmitir losos qué es lo que sucede",
+    "start": 153.0,
+    "duration": 3.2
+  },
+  {
+    "text": "cuando vemos que hay que volver a",
+    "start": 155.0,
+    "duration": 5.56
+  },
+  {
+    "text": "transmitir este paquete y este otro",
+    "start": 156.2,
+    "duration": 6.72
+  },
+  {
+    "text": "volviendo a enviar paquetes",
+    "start": 160.56,
+    "duration": 5.36
+  },
+  {
+    "text": "rápidamente y volviendo a perderlos",
+    "start": 162.92,
+    "duration": 6.0
+  },
+  {
+    "text": "tengo que volver a transmitir este este",
+    "start": 165.92,
+    "duration": 7.36
+  },
+  {
+    "text": "etcétera así continuamente transmito",
+    "start": 168.92,
+    "duration": 6.28
+  },
+  {
+    "text": "vuelvo a transmitir paquetes antiguos",
+    "start": 173.28,
+    "duration": 4.12
+  },
+  {
+    "text": "vuelvo a transmitir paquetes antiguos",
+    "start": 175.2,
+    "duration": 5.28
+  },
+  {
+    "text": "vemos que cada vez nos alejamos más",
+    "start": 177.4,
+    "duration": 5.16
+  },
+  {
+    "text": "de la recta ideal a la que deberíamos",
+    "start": 180.48,
+    "duration": 5.2
+  },
+  {
+    "text": "tender y que perdemos mucho tiempo",
+    "start": 182.56,
+    "duration": 6.039
+  },
+  {
+    "text": "retransmitiendo paquetes que se",
+    "start": 185.68,
+    "duration": 5.559
+  },
+  {
+    "text": "pierden lo que se hace al introducir el",
+    "start": 188.599,
+    "duration": 5.36
+  },
+  {
+    "text": "control de congestión en tcp es reducir",
+    "start": 191.239,
+    "duration": 4.64
+  },
+  {
+    "text": "la velocidad cuando detectamos una",
+    "start": 193.959,
+    "duration": 4.56
+  },
+  {
+    "text": "pérdida de paquetes bien sea porque se",
+    "start": 195.879,
+    "duration": 4.801
+  },
+  {
+    "text": "acabe el temporizador o bien porque",
+    "start": 198.519,
+    "duration": 6.28
+  },
+  {
+    "text": "recibamos tres AC duplicados y aumentar",
+    "start": 200.68,
+    "duration": 6.88
+  },
+  {
+    "text": "la velocidad cuando recibamos AC",
+    "start": 204.799,
+    "duration": 5.72
+  },
+  {
+    "text": "indicando que todo va bien Cuándo se",
+    "start": 207.56,
+    "duration": 5.36
+  },
+  {
+    "text": "Cuánto se reduce Y cuánto se aumenta esa",
+    "start": 210.519,
+    "duration": 4.401
+  },
+  {
+    "text": "velocidad dependerá de las distintas",
+    "start": 212.92,
+    "duration": 5.519
+  },
+  {
+    "text": "versiones de tcp empecemos viendo cómo",
+    "start": 214.92,
+    "duration": 6.12
+  },
+  {
+    "text": "se aumenta la velocidad en este caso",
+    "start": 218.439,
+    "duration": 5.44
+  },
+  {
+    "text": "tenemos dos fases la fase de arranque",
+    "start": 221.04,
+    "duration": 5.68
+  },
+  {
+    "text": "lento y la fase de evitación de la",
+    "start": 223.879,
+    "duration": 5.44
+  },
+  {
+    "text": "congestión en la fase de arranque lento",
+    "start": 226.72,
+    "duration": 4.239
+  },
+  {
+    "text": "lo que vamos a intentar es aumentar la",
+    "start": 229.319,
+    "duration": 4.2
+  },
+  {
+    "text": "velocidad muy rápidamente al contrario",
+    "start": 230.959,
+    "duration": 4.761
+  },
+  {
+    "text": "de lo que su nombre puede indicar para",
+    "start": 233.519,
+    "duration": 3.92
+  },
+  {
+    "text": "poder Encontrar el punto de saturación",
+    "start": 235.72,
+    "duration": 4.879
+  },
+  {
+    "text": "de la red lo antes posible de esta forma",
+    "start": 237.439,
+    "duration": 5.961
+  },
+  {
+    "text": "vamos a aumentar de forma exponencial la",
+    "start": 240.599,
+    "duration": 5.241
+  },
+  {
+    "text": "velocidad incrementando en un segmento",
+    "start": 243.4,
+    "duration": 4.64
+  },
+  {
+    "text": "la ventana de congestión por cada HK",
+    "start": 245.84,
+    "duration": 4.84
+  },
+  {
+    "text": "recibido correctamente como se puede ver",
+    "start": 248.04,
+    "duration": 4.6
+  },
+  {
+    "text": "en la Gráfica empezamos con una ventana",
+    "start": 250.68,
+    "duration": 6.119
+  },
+  {
+    "text": "de un segmento y cuando recibimos su AC",
+    "start": 252.64,
+    "duration": 7.999
+  },
+  {
+    "text": "la aumentamos en uno más enviando dos",
+    "start": 256.799,
+    "duration": 7.68
+  },
+  {
+    "text": "segmentos en cuanto recibimos cada a de",
+    "start": 260.639,
+    "duration": 6.28
+  },
+  {
+    "text": "estos dos segmentos aumentamos la",
+    "start": 264.479,
+    "duration": 5.641
+  },
+  {
+    "text": "ventana en uno más por cada AC es decir",
+    "start": 266.919,
+    "duration": 7.28
+  },
+  {
+    "text": "decir dos por esta y dos por esta otra",
+    "start": 270.12,
+    "duration": 6.799
+  },
+  {
+    "text": "en total enviamos cuatro cuatro",
+    "start": 274.199,
+    "duration": 5.081
+  },
+  {
+    "text": "segmentos con una ventana de cuatro la",
+    "start": 276.919,
+    "duration": 5.321
+  },
+  {
+    "text": "siguiente será de ocho la siguiente de",
+    "start": 279.28,
+    "duration": 5.479
+  },
+  {
+    "text": "16 de 32 y así",
+    "start": 282.24,
+    "duration": 4.64
+  },
+  {
+    "text": "sucesivamente de esta forma llegamos",
+    "start": 284.759,
+    "duration": 4.401
+  },
+  {
+    "text": "rápidamente a velocidades muy altas que",
+    "start": 286.88,
+    "duration": 4.44
+  },
+  {
+    "text": "probablemente saturen la red y comience",
+    "start": 289.16,
+    "duration": 4.0
+  },
+  {
+    "text": "a perder",
+    "start": 291.32,
+    "duration": 4.439
+  },
+  {
+    "text": "paquetes cuando detecte una pérdida de",
+    "start": 293.16,
+    "duration": 4.8
+  },
+  {
+    "text": "paquetes Bien por fin de temporización",
+    "start": 295.759,
+    "duration": 4.321
+  },
+  {
+    "text": "bien por triple AC duplicado",
+    "start": 297.96,
+    "duration": 5.239
+  },
+  {
+    "text": "estableceremos un valor de umbral a la",
+    "start": 300.08,
+    "duration": 6.48
+  },
+  {
+    "text": "mitad de la ventana de congestión para",
+    "start": 303.199,
+    "duration": 5.401
+  },
+  {
+    "text": "evitar Así que al llegar a esa velocidad",
+    "start": 306.56,
+    "duration": 4.68
+  },
+  {
+    "text": "vuelva a saturar la red Pues en arranque",
+    "start": 308.6,
+    "duration": 5.439
+  },
+  {
+    "text": "lento multiplicaré por dos ese valor de",
+    "start": 311.24,
+    "duration": 5.0
+  },
+  {
+    "text": "esta forma mientras estemos en arranque",
+    "start": 314.039,
+    "duration": 4.16
+  },
+  {
+    "text": "lento iré aumentando la velocidad de",
+    "start": 316.24,
+    "duration": 5.0
+  },
+  {
+    "text": "forma exponencial hasta alcanzar este",
+    "start": 318.199,
+    "duration": 5.921
+  },
+  {
+    "text": "umbral y ahí en lugar de volver a",
+    "start": 321.24,
+    "duration": 5.079
+  },
+  {
+    "text": "multiplicar por dos la velocidad que es",
+    "start": 324.12,
+    "duration": 3.72
+  },
+  {
+    "text": "muy probable que lleve a la congestión",
+    "start": 326.319,
+    "duration": 3.6
+  },
+  {
+    "text": "de la red que es lo que pasó antes",
+    "start": 327.84,
+    "duration": 6.32
+  },
+  {
+    "text": "pasaré a la fase de evitación de la",
+    "start": 329.919,
+    "duration": 4.241
+  },
+  {
+    "text": "congestión donde aumentaremos la",
+    "start": 334.4,
+    "duration": 5.56
+  },
+  {
+    "text": "velocidad de forma lineal para",
+    "start": 336.68,
+    "duration": 5.32
+  },
+  {
+    "text": "acercarnos al límite de forma más",
+    "start": 339.96,
+    "duration": 4.679
+  },
+  {
+    "text": "gradual en cualquier caso en cuanto",
+    "start": 342.0,
+    "duration": 4.199
+  },
+  {
+    "text": "detecte pérdida de",
+    "start": 344.639,
+    "duration": 4.56
+  },
+  {
+    "text": "paquetes volvemos a la fase de arranque",
+    "start": 346.199,
+    "duration": 5.801
+  },
+  {
+    "text": "lento da igual donde esté vuelvo a la",
+    "start": 349.199,
+    "duration": 4.481
+  },
+  {
+    "text": "fase de arranque lento y disminuyo la",
+    "start": 352.0,
+    "duration": 3.639
+  },
+  {
+    "text": "velocidad al",
+    "start": 353.68,
+    "duration": 4.48
+  },
+  {
+    "text": "mínimo esta nueva fase de evitación de",
+    "start": 355.639,
+    "duration": 4.4
+  },
+  {
+    "text": "la congestión lo que int ent es",
+    "start": 358.16,
+    "duration": 3.56
+  },
+  {
+    "text": "acercarse a la congestión de una forma",
+    "start": 360.039,
+    "duration": 3.88
+  },
+  {
+    "text": "más lenta que en arranque lento",
+    "start": 361.72,
+    "duration": 4.4
+  },
+  {
+    "text": "aumentando la ventana de congestión en",
+    "start": 363.919,
+    "duration": 6.0
+  },
+  {
+    "text": "un segmento en total por ventana esto se",
+    "start": 366.12,
+    "duration": 6.919
+  },
+  {
+    "text": "implementa aumentando por cada acek",
+    "start": 369.919,
+    "duration": 6.28
+  },
+  {
+    "text": "recibido uno entre la velocidad de la",
+    "start": 373.039,
+    "duration": 6.28
+  },
+  {
+    "text": "congestión es decir si teníamos una",
+    "start": 376.199,
+    "duration": 5.84
+  },
+  {
+    "text": "ventana de cuatro segmentos cada HK que",
+    "start": 379.319,
+    "duration": 4.681
+  },
+  {
+    "text": "reciba de estos segmentos me aumentarán",
+    "start": 382.039,
+    "duration": 5.16
+  },
+  {
+    "text": "la ventana un cuar de forma que cuando",
+    "start": 384.0,
+    "duration": 5.199
+  },
+  {
+    "text": "reciba los cuatro habré aumentado la",
+    "start": 387.199,
+    "duration": 5.521
+  },
+  {
+    "text": "ventana en un segmento estos algoritmos",
+    "start": 389.199,
+    "duration": 6.601
+  },
+  {
+    "text": "se denominan aimd additive increase",
+    "start": 392.72,
+    "duration": 5.84
+  },
+  {
+    "text": "multiplicative decrease porque aumentan",
+    "start": 395.8,
+    "duration": 5.959
+  },
+  {
+    "text": "lentamente sumando cada a recibido pero",
+    "start": 398.56,
+    "duration": 4.96
+  },
+  {
+    "text": "disminuyen de forma drástica",
+    "start": 401.759,
+    "duration": 4.0
+  },
+  {
+    "text": "multiplicando o en este caso dividiendo",
+    "start": 403.52,
+    "duration": 5.519
+  },
+  {
+    "text": "por dos la velocidad o bajándola al",
+    "start": 405.759,
+    "duration": 5.681
+  },
+  {
+    "text": "mínimo podemos ver en esta figura de la",
+    "start": 409.039,
+    "duration": 4.521
+  },
+  {
+    "text": "Universidad de Stanford como la versión",
+    "start": 411.44,
+    "duration": 4.8
+  },
+  {
+    "text": "tcp t iniciamos la transmisión en",
+    "start": 413.56,
+    "duration": 4.88
+  },
+  {
+    "text": "arranque lento aumentando",
+    "start": 416.24,
+    "duration": 4.72
+  },
+  {
+    "text": "exponencialmente la velocidad y cuando",
+    "start": 418.44,
+    "duration": 4.319
+  },
+  {
+    "text": "perdemos paquetes por ejemplo por un fin",
+    "start": 420.96,
+    "duration": 4.519
+  },
+  {
+    "text": "de temporizador situamos el umbral a la",
+    "start": 422.759,
+    "duration": 6.041
+  },
+  {
+    "text": "mitad reducimos la velocidad al mínimo y",
+    "start": 425.479,
+    "duration": 6.761
+  },
+  {
+    "text": "comenzamos de nuevo en arranque lento",
+    "start": 428.8,
+    "duration": 6.2
+  },
+  {
+    "text": "hasta el umbral en que pasamos a la fase",
+    "start": 432.24,
+    "duration": 5.639
+  },
+  {
+    "text": "de evitación de la congestión aumentando",
+    "start": 435.0,
+    "duration": 5.68
+  },
+  {
+    "text": "linealmente la velocidad si detectamos",
+    "start": 437.879,
+    "duration": 4.32
+  },
+  {
+    "text": "de nuevo una pérdida de paquetes por",
+    "start": 440.68,
+    "duration": 4.16
+  },
+  {
+    "text": "ejemplo por un triple AC duplicado pues",
+    "start": 442.199,
+    "duration": 5.921
+  },
+  {
+    "text": "volvemos nuevamente a situar el umbral y",
+    "start": 444.84,
+    "duration": 5.28
+  },
+  {
+    "text": "reducimos la velocidad al mín mínimo y",
+    "start": 448.12,
+    "duration": 5.0
+  },
+  {
+    "text": "comenzamos nuevamente en arranque lento",
+    "start": 450.12,
+    "duration": 6.28
+  },
+  {
+    "text": "y así continuamente Pero tcp ha ido",
+    "start": 453.12,
+    "duration": 5.28
+  },
+  {
+    "text": "mejorando en sucesivas versiones y por",
+    "start": 456.4,
+    "duration": 5.04
+  },
+  {
+    "text": "ejemplo la versión rino introdujo una",
+    "start": 458.4,
+    "duration": 5.88
+  },
+  {
+    "text": "nueva fase la de recuperación rápida",
+    "start": 461.44,
+    "duration": 4.719
+  },
+  {
+    "text": "para diferenciar la pérdida de paquetes",
+    "start": 464.28,
+    "duration": 3.879
+  },
+  {
+    "text": "por fin de temporización que indica que",
+    "start": 466.159,
+    "duration": 3.961
+  },
+  {
+    "text": "la red está muy mal y que en ese caso",
+    "start": 468.159,
+    "duration": 3.961
+  },
+  {
+    "text": "siempre pasaremos a arranque lento si",
+    "start": 470.12,
+    "duration": 4.32
+  },
+  {
+    "text": "estoy en evitación de la congestión O si",
+    "start": 472.12,
+    "duration": 4.32
+  },
+  {
+    "text": "estoy en recuperación rápida o si sigo",
+    "start": 474.44,
+    "duration": 3.68
+  },
+  {
+    "text": "en arranque lento paso siempre a",
+    "start": 476.44,
+    "duration": 4.319
+  },
+  {
+    "text": "arranque lento disminuyendo la velocidad",
+    "start": 478.12,
+    "duration": 5.84
+  },
+  {
+    "text": "al mínimo y esto se diferencia de la",
+    "start": 480.759,
+    "duration": 6.241
+  },
+  {
+    "text": "pérdida por triple a duplicado que la",
+    "start": 483.96,
+    "duration": 5.12
+  },
+  {
+    "text": "red no está tan mal porque llegan a ck y",
+    "start": 487.0,
+    "duration": 4.24
+  },
+  {
+    "text": "por tanto podemos disminuir la velocidad",
+    "start": 489.08,
+    "duration": 4.88
+  },
+  {
+    "text": "menos en concreto a la mitad es lo que",
+    "start": 491.24,
+    "duration": 4.44
+  },
+  {
+    "text": "implica esta nueva fase de recuperación",
+    "start": 493.96,
+    "duration": 3.959
+  },
+  {
+    "text": "rápida si estamos en evitación de la",
+    "start": 495.68,
+    "duration": 4.56
+  },
+  {
+    "text": "congestión detecto triple h duplicado o",
+    "start": 497.919,
+    "duration": 3.801
+  },
+  {
+    "text": "si estoy en arranque lento y detecto",
+    "start": 500.24,
+    "duration": 3.48
+  },
+  {
+    "text": "triple H duplicado paso a la fase de",
+    "start": 501.72,
+    "duration": 4.12
+  },
+  {
+    "text": "recuperación rápida disminuy la",
+    "start": 503.72,
+    "duration": 4.599
+  },
+  {
+    "text": "velocidad la mitad y en cuanto recibamos",
+    "start": 505.84,
+    "duration": 6.079
+  },
+  {
+    "text": "una ck nuevo pasamos nuevamente a",
+    "start": 508.319,
+    "duration": 6.28
+  },
+  {
+    "text": "evitación de la congestión aumentando",
+    "start": 511.919,
+    "duration": 5.201
+  },
+  {
+    "text": "linealmente la",
+    "start": 514.599,
+    "duration": 4.721
+  },
+  {
+    "text": "velocidad aquí tenéis la máquina de",
+    "start": 517.12,
+    "duration": 4.08
+  },
+  {
+    "text": "Estados finitos al",
+    "start": 519.32,
+    "duration": 5.199
+  },
+  {
+    "text": "detalle de esta forma vemos como tcp",
+    "start": 521.2,
+    "duration": 6.28
+  },
+  {
+    "text": "rino se recupera antes que taho de la",
+    "start": 524.519,
+    "duration": 5.081
+  },
+  {
+    "text": "pérdida de paquetes si esta se ha",
+    "start": 527.48,
+    "duration": 4.84
+  },
+  {
+    "text": "detectado por un triple a duplicado taho",
+    "start": 529.6,
+    "duration": 5.799
+  },
+  {
+    "text": "bajábamos al mínimo y en rino bajamos la",
+    "start": 532.32,
+    "duration": 5.84
+  },
+  {
+    "text": "velocidad a la mitad yendo a evitación",
+    "start": 535.399,
+    "duration": 4.761
+  },
+  {
+    "text": "de la congestión",
+    "start": 538.16,
+    "duration": 3.96
+  },
+  {
+    "text": "seguidamente hay muchas versiones",
+    "start": 540.16,
+    "duration": 3.96
+  },
+  {
+    "text": "posteriores de tcp que han ido mejorando",
+    "start": 542.12,
+    "duration": 3.92
+  },
+  {
+    "text": "estas aproximaciones a las máximas",
+    "start": 544.12,
+    "duration": 5.52
+  },
+  {
+    "text": "velocidades de transmisión",
+    "start": 546.04,
+    "duration": 3.6
+  }
+]

@@ -1,0 +1,218 @@
+Tema 3 - TCP Control de congestión
+https://www.youtube.com/watch?v=N4EREQHeY0I
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:04] como último apartado del tema tres de la
+[00:06] capa de transporte vamos a ver el
+[00:08] mecanismo de control de congestión de
+[00:10] tcp El objetivo en el control de la
+[00:12] congestión es intentar transmitir a la
+[00:15] máxima velocidad posible sin
+[00:17] congestionar la red para perder el menor
+[00:20] número de paquetes posible y que no haya
+[00:22] que retransmitir hay que encontrar la
+[00:24] tasa justo por debajo del nivel de
+[00:26] congestión además esto Hay que hacerlo
+[00:29] de forma de centralizada cada emisor
+[00:31] tomará las decisiones basándose en la
+[00:34] información que recibe con los si recibo
+[00:37] AC es que todo va bien y puedo aumentar
+[00:39] la velocidad o con los segmentos
+[00:41] perdidos disminuiremos la
+[00:43] velocidad lo que iremos haciendo es ir
+[00:46] probando el ancho de banda que tenemos
+[00:47] disponible aumentando la velocidad hasta
+[00:51] perder paquetes momento en el que
+[00:53] disminuiremos la
+[00:55] velocidad esto hará que tengamos unas
+[00:57] velocidades eniente de sierra
+[01:00] características de tcp de hecho se dice
+[01:03] que tcp es autot temporizado porque si
+[01:06] llegan los a rápido es decir no hay
+[01:09] congestión aumenta rápido su velocidad
+[01:11] de transmisión pero si llegan lentamente
+[01:13] cuando hay más congestión pues lo hará
+[01:15] de forma lenta Pero cómo variamos esa
+[01:18] velocidad de
+[01:20] transmisión el emisor podrá aumentar o
+[01:23] disminuir su velocidad de emisión
+[01:25] mediante la ventana de emisión que ahora
+[01:28] vamos a denominar de congest
+[01:30] es decir si aumentamos el número de
+[01:32] paquetes que enviamos sin esperar su
+[01:34] reconocimiento aumentaremos la
+[01:37] velocidad cuidado con confundir la
+[01:40] ventana de congestión con la ventana de
+[01:42] recepción la ventana de recepción era la
+[01:45] que teníamos en cuenta para el control
+[01:46] de flujo el emisor tendrá que mirar
+[01:49] ambas ventanas y vendrá limitado por la
+[01:52] menor de
+[01:54] ellas como estamos hablando ahora de
+[01:57] control de congestión vamos a suponer
+[01:59] que la ventana de recepción no es el
+[02:01] factor limitante ahora por tanto la
+[02:04] ventana del emisor vendrá determinada
+[02:06] por los paquetes que puedo emitir la
+[02:09] ventana de congestión por cada
+[02:13] rtt Si vemos en esta gráfica Cómo era
+[02:16] tcp cuando no tenía control de
+[02:18] congestión podemos observar la línea
+[02:20] recta que marca la capacidad del Canal y
+[02:23] como rápidamente La superamos enviando
+[02:27] muchos paquetes en poco tiempo esto hará
+[02:30] que se pierdan algunos y Tendremos que
+[02:33] retransmitir losos qué es lo que sucede
+[02:35] cuando vemos que hay que volver a
+[02:36] transmitir este paquete y este otro
+[02:40] volviendo a enviar paquetes
+[02:42] rápidamente y volviendo a perderlos
+[02:45] tengo que volver a transmitir este este
+[02:48] etcétera así continuamente transmito
+[02:53] vuelvo a transmitir paquetes antiguos
+[02:55] vuelvo a transmitir paquetes antiguos
+[02:57] vemos que cada vez nos alejamos más
+[03:00] de la recta ideal a la que deberíamos
+[03:02] tender y que perdemos mucho tiempo
+[03:05] retransmitiendo paquetes que se
+[03:08] pierden lo que se hace al introducir el
+[03:11] control de congestión en tcp es reducir
+[03:13] la velocidad cuando detectamos una
+[03:15] pérdida de paquetes bien sea porque se
+[03:18] acabe el temporizador o bien porque
+[03:20] recibamos tres AC duplicados y aumentar
+[03:24] la velocidad cuando recibamos AC
+[03:27] indicando que todo va bien Cuándo se
+[03:30] Cuánto se reduce Y cuánto se aumenta esa
+[03:32] velocidad dependerá de las distintas
+[03:34] versiones de tcp empecemos viendo cómo
+[03:38] se aumenta la velocidad en este caso
+[03:41] tenemos dos fases la fase de arranque
+[03:43] lento y la fase de evitación de la
+[03:46] congestión en la fase de arranque lento
+[03:49] lo que vamos a intentar es aumentar la
+[03:50] velocidad muy rápidamente al contrario
+[03:53] de lo que su nombre puede indicar para
+[03:55] poder Encontrar el punto de saturación
+[03:57] de la red lo antes posible de esta forma
+[04:00] vamos a aumentar de forma exponencial la
+[04:03] velocidad incrementando en un segmento
+[04:05] la ventana de congestión por cada HK
+[04:08] recibido correctamente como se puede ver
+[04:10] en la Gráfica empezamos con una ventana
+[04:12] de un segmento y cuando recibimos su AC
+[04:16] la aumentamos en uno más enviando dos
+[04:20] segmentos en cuanto recibimos cada a de
+[04:24] estos dos segmentos aumentamos la
+[04:26] ventana en uno más por cada AC es decir
+[04:30] decir dos por esta y dos por esta otra
+[04:34] en total enviamos cuatro cuatro
+[04:36] segmentos con una ventana de cuatro la
+[04:39] siguiente será de ocho la siguiente de
+[04:42] 16 de 32 y así
+[04:44] sucesivamente de esta forma llegamos
+[04:46] rápidamente a velocidades muy altas que
+[04:49] probablemente saturen la red y comience
+[04:51] a perder
+[04:53] paquetes cuando detecte una pérdida de
+[04:55] paquetes Bien por fin de temporización
+[04:57] bien por triple AC duplicado
+[05:00] estableceremos un valor de umbral a la
+[05:03] mitad de la ventana de congestión para
+[05:06] evitar Así que al llegar a esa velocidad
+[05:08] vuelva a saturar la red Pues en arranque
+[05:11] lento multiplicaré por dos ese valor de
+[05:14] esta forma mientras estemos en arranque
+[05:16] lento iré aumentando la velocidad de
+[05:18] forma exponencial hasta alcanzar este
+[05:21] umbral y ahí en lugar de volver a
+[05:24] multiplicar por dos la velocidad que es
+[05:26] muy probable que lleve a la congestión
+[05:27] de la red que es lo que pasó antes
+[05:29] pasaré a la fase de evitación de la
+[05:34] congestión donde aumentaremos la
+[05:36] velocidad de forma lineal para
+[05:39] acercarnos al límite de forma más
+[05:42] gradual en cualquier caso en cuanto
+[05:44] detecte pérdida de
+[05:46] paquetes volvemos a la fase de arranque
+[05:49] lento da igual donde esté vuelvo a la
+[05:52] fase de arranque lento y disminuyo la
+[05:53] velocidad al
+[05:55] mínimo esta nueva fase de evitación de
+[05:58] la congestión lo que int ent es
+[06:00] acercarse a la congestión de una forma
+[06:01] más lenta que en arranque lento
+[06:03] aumentando la ventana de congestión en
+[06:06] un segmento en total por ventana esto se
+[06:09] implementa aumentando por cada acek
+[06:13] recibido uno entre la velocidad de la
+[06:16] congestión es decir si teníamos una
+[06:19] ventana de cuatro segmentos cada HK que
+[06:22] reciba de estos segmentos me aumentarán
+[06:24] la ventana un cuar de forma que cuando
+[06:27] reciba los cuatro habré aumentado la
+[06:29] ventana en un segmento estos algoritmos
+[06:32] se denominan aimd additive increase
+[06:35] multiplicative decrease porque aumentan
+[06:38] lentamente sumando cada a recibido pero
+[06:41] disminuyen de forma drástica
+[06:43] multiplicando o en este caso dividiendo
+[06:45] por dos la velocidad o bajándola al
+[06:49] mínimo podemos ver en esta figura de la
+[06:51] Universidad de Stanford como la versión
+[06:53] tcp t iniciamos la transmisión en
+[06:56] arranque lento aumentando
+[06:58] exponencialmente la velocidad y cuando
+[07:00] perdemos paquetes por ejemplo por un fin
+[07:02] de temporizador situamos el umbral a la
+[07:05] mitad reducimos la velocidad al mínimo y
+[07:08] comenzamos de nuevo en arranque lento
+[07:12] hasta el umbral en que pasamos a la fase
+[07:15] de evitación de la congestión aumentando
+[07:17] linealmente la velocidad si detectamos
+[07:20] de nuevo una pérdida de paquetes por
+[07:22] ejemplo por un triple AC duplicado pues
+[07:24] volvemos nuevamente a situar el umbral y
+[07:28] reducimos la velocidad al mín mínimo y
+[07:30] comenzamos nuevamente en arranque lento
+[07:33] y así continuamente Pero tcp ha ido
+[07:36] mejorando en sucesivas versiones y por
+[07:38] ejemplo la versión rino introdujo una
+[07:41] nueva fase la de recuperación rápida
+[07:44] para diferenciar la pérdida de paquetes
+[07:46] por fin de temporización que indica que
+[07:48] la red está muy mal y que en ese caso
+[07:50] siempre pasaremos a arranque lento si
+[07:52] estoy en evitación de la congestión O si
+[07:54] estoy en recuperación rápida o si sigo
+[07:56] en arranque lento paso siempre a
+[07:58] arranque lento disminuyendo la velocidad
+[08:00] al mínimo y esto se diferencia de la
+[08:03] pérdida por triple a duplicado que la
+[08:07] red no está tan mal porque llegan a ck y
+[08:09] por tanto podemos disminuir la velocidad
+[08:11] menos en concreto a la mitad es lo que
+[08:13] implica esta nueva fase de recuperación
+[08:15] rápida si estamos en evitación de la
+[08:17] congestión detecto triple h duplicado o
+[08:20] si estoy en arranque lento y detecto
+[08:21] triple H duplicado paso a la fase de
+[08:23] recuperación rápida disminuy la
+[08:25] velocidad la mitad y en cuanto recibamos
+[08:28] una ck nuevo pasamos nuevamente a
+[08:31] evitación de la congestión aumentando
+[08:34] linealmente la
+[08:37] velocidad aquí tenéis la máquina de
+[08:39] Estados finitos al
+[08:41] detalle de esta forma vemos como tcp
+[08:44] rino se recupera antes que taho de la
+[08:47] pérdida de paquetes si esta se ha
+[08:49] detectado por un triple a duplicado taho
+[08:52] bajábamos al mínimo y en rino bajamos la
+[08:55] velocidad a la mitad yendo a evitación
+[08:58] de la congestión
+[09:00] seguidamente hay muchas versiones
+[09:02] posteriores de tcp que han ido mejorando
+[09:04] estas aproximaciones a las máximas
+[09:06] velocidades de transmisión

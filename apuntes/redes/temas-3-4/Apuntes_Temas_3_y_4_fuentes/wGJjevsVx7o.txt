@@ -1,0 +1,159 @@
+Topic 4 - IP Addressing
+https://www.youtube.com/watch?v=wGJjevsVx7o
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] vamos a ver ahora el direccionamiento en
+[00:06] ipv4
+[00:08] una interfaz de red es la conexión entre
+[00:10] la máquina host o router y el enlace
+[00:13] físico por lo que los routers tendrán
+[00:15] varias como este que tiene 3 1 2 y 3 y
+[00:20] los hosts suelen tener una como este por
+[00:22] ejemplo para identificar cada interfaz
+[00:25] de red de un host o un router
+[00:26] emplearemos las direcciones ip que en su
+[00:29] versión 4 tienen 32 bits que agruparemos
+[00:33] en cuatro bloques de 8 bits
+[00:37] y utilizaremos la anotación decimal por
+[00:40] ejemplo esta dirección ip de 32 bits
+[00:43] quedaría como la 223 111
+[00:49] de los cuatro mil millones de posibles
+[00:51] direcciones ip inicialmente se
+[00:53] dividieron en cinco clases de la
+[00:55] siguiente forma
+[00:56] primero la clase a la que se fijó el
+[00:59] primer bit a cero y se dejaba tocar los
+[01:02] siete mil restantes de ese objeto
+[01:03] pudiendo ir del cero al 127 teniendo así
+[01:07] 128 redes de esta clase cada una de esas
+[01:10] redes podría tener dentro casi 17
+[01:13] millones de hosts porque quedaban los 24
+[01:15] bits restantes la máscara de red nos
+[01:18] indica con unos los bits que no podemos
+[01:21] modificar de una red en este caso los
+[01:23] ocho primeros por eso es 255 000 de cada
+[01:28] red tendremos dos direcciones especiales
+[01:30] la dirección de red
+[01:33] que emplearemos para nombrar esa red y
+[01:36] que será poner a cero todos los bits de
+[01:38] host por ejemplo la red de clase a 7000
+[01:43] es una dirección de red y la dirección
+[01:47] de broadcast que será para enviar
+[01:50] paquetes a todos los host de esa red
+[01:51] será poner a unos todos los bits de host
+[01:55] por ejemplo la dirección de broadcast de
+[01:57] la red anterior sería las 72 55 255 255
+[02:07] de la otra mitad de direcciones ip que
+[02:09] quedan que comienzan por el primer bit a
+[02:11] uno las dividiremos en cuatro clases las
+[02:15] de clase b que ponen el segundo bit a
+[02:19] cero y podremos utilizar el resto de los
+[02:21] dos primeros objetos 10 bits para
+[02:24] determinar la red por lo que tendremos
+[02:26] más de 16.000 redes de clase b cada una
+[02:30] de ellas con 16 bits para los hosts es
+[02:33] decir 2 a las 16 65.536 si le quitamos
+[02:38] las dos direcciones la de red y
+[02:40] broadcast que no podemos utilizar quedan
+[02:42] 65 mil 534 posibles host
+[02:46] una red de clase b podría ser la 145
+[02:53] 2800
+[02:55] y su dirección de broadcast sería a las
+[02:57] 145 28 25 52 55 en las direcciones de
+[03:02] red de clase c se fija el segundo bit
+[03:05] también a 1
+[03:08] y el tercero a cero pudiendo fijar los
+[03:12] otros 21 bits más de 2 millones de redes
+[03:16] para nombrar la red y solo nos dejan el
+[03:20] último objeto para los hosts es decir
+[03:23] 254 posibles host
+[03:26] un ejemplo de su red sería la 200
+[03:31] 3 10
+[03:34] con dirección de brocas 203 12 55
+[03:39] la clase de se reservó para direcciones
+[03:42] multicast poniendo los tres primeros
+[03:44] bits a uno y el cuarto a cero desde el
+[03:46] 224 a 239 y las de clase para
+[03:50] investigación con los cuatro primeros
+[03:53] bits a uno de los 240 a los 255
+[03:58] además de todas esas direcciones se
+[04:00] reservaron en algunas como la de todos
+[04:03] los bits o ceros para identificación
+[04:04] local o designar algo inalcanzable o la
+[04:07] de todos a uno como dirección global de
+[04:10] brocas las direcciones en comienzan por
+[04:12] 127 se reservan para designar la propia
+[04:15] máquina y se denomina dirección de bucle
+[04:18] local o lupa como la típica 127 001
+[04:24] por último para poder hacer
+[04:26] direccionamiento privado en las empresas
+[04:28] instituciones universidades y hogares se
+[04:31] reservó una clase a la que comienza por
+[04:34] 10 16 clases que comienzan por 172 de
+[04:39] las 16 a la 31 y 256 clases c de la 192
+[04:47] 168 00 a las 192 168 255 255
+[04:55] las clases eran demasiado rígidas y
+[04:58] según fue creciendo internet no
+[05:00] soportaban las necesidades reales de los
+[05:01] usuarios que veían que tenían que elegir
+[05:03] entre una red con 254 host de clase c1
+[05:07] con 65.000 la de clase b sin nada entre
+[05:11] medias en 1993 se propuso el
+[05:14] direccionamiento shader sin clases en el
+[05:18] que se especifica que bits de la
+[05:20] dirección son de red y cuáles son de
+[05:22] host el formato es poner atrás la
+[05:25] dirección de red una barra
+[05:29] y el número de bits que se corresponden
+[05:31] a la red y que se denomina máscara de
+[05:34] subred en este ejemplo con una máscara
+[05:36] 23 los primeros 23 bits corresponden a
+[05:41] la red y no podremos modificarlos
+[05:44] quedando 9 bits para poder direccionar
+[05:47] 510 host
+[05:50] una subred es la parte de la red que
+[05:53] está conectada sin necesidad de router
+[05:54] que tiene direcciones con una parte en
+[05:57] común en este ejemplo podemos ver tres
+[05:59] sus redes 24 la 22 311 las 22 312 y la 2
+[06:07] 23 13
+[06:10] para saber cuántas subredes hay hasta
+[06:13] entonces quitar los routers
+[06:17] y ver qué enlaces nos quedan en este
+[06:20] caso vemos 6 subredes 24
+[06:30] entonces como obtiene por ejemplo un y
+[06:32] s&p un bloque de direcciones para sus
+[06:34] clientes pues se lo tienen que comprar
+[06:36] alicante el internet corporation for
+[06:39] assigned names and numbers esta
+[06:42] organización sin ánimo de lucro además
+[06:43] de asignar direcciones también gestiona
+[06:45] los dominios o los dns
+[06:48] si mi sp compra por ejemplo un barra 20
+[06:51] este de aquí puede repartir con los 12
+[06:54] bits que puede tocar por ejemplo fijando
+[06:57] los siguientes 3 bits
+[07:01] puede hacer 8 sus redes las 0 0 0 0 0 1
+[07:05] 0 1 0 así hasta la 1 1 1
+[07:10] y cada una de esas subredes dársela a
+[07:12] una organización y le está dando un 23 a
+[07:17] cada una de ellas es decir que puede
+[07:20] cada una de esas organizaciones tener
+[07:22] 510 host
+[07:25] si se hace este direccionamiento de
+[07:27] forma correcta nos permite anunciar la
+[07:29] información para el enrutamiento de
+[07:31] forma eficiente por ejemplo si tenemos
+[07:33] que estas ocho organizaciones las tiene
+[07:37] el y s&p a este puede decir que él puede
+[07:40] direccionar todos los paquetes que
+[07:43] comiencen por 223 16 0 20
+[07:49] si una de estas organizaciones se cambia
+[07:52] al spv éste tendría que anunciar esa
+[07:56] subred
+[07:58] que como tendrá un prefijo mayor que el
+[08:01] anunciado por él y s&p a esther om barra
+[08:04] 20 y aquí está su red anunciará 23 el
+[08:07] tráfico llegará correctamente a esta
+[08:10] organización por la regla del prefijo
+[08:13] más largo

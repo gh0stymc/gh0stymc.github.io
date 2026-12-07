@@ -1,0 +1,207 @@
+Tema 4 - BGP
+https://www.youtube.com/watch?v=g_JcIxDpJzA
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] por último veamos el protocolo de
+[00:05] enrutamiento integra ese que existe en
+[00:08] internet
+[00:08] dgp
+[00:11] dgp o border gateway protocol es el
+[00:15] protocolo de enrutamiento integra ese
+[00:17] que existe en internet y que deben
+[00:19] hablar unos sistemas autónomos con otros
+[00:21] para comunicarse bgp proporciona a cada
+[00:25] sistema autónomo mecanismos para saber
+[00:28] que sus redes se alcanzan por los
+[00:31] sistemas autónomos vecinos propagar esa
+[00:34] información de alcanza habilidad por los
+[00:36] routers internos del sistema autónomo y
+[00:39] determinar las rutas buenas a las
+[00:42] subredes basándose tanto en esa
+[00:43] información de alcanza habilidad como en
+[00:45] las políticas
+[00:47] este protocolo en definitiva va a
+[00:49] permitir a las subredes en internet
+[00:52] anunciar su existencia y decir dónde se
+[00:55] encuentran
+[00:57] los routers gateway de los sistemas
+[00:59] autónomos estarán en parejas o pares de
+[01:01] gp
+[01:03] que van a intercambiar su información de
+[01:05] enrutamiento mediante conexiones de cp
+[01:07] sep y permanentes denominadas sesiones
+[01:11] de gp ojo porque estas sesiones no
+[01:14] tienen por qué corresponderse con
+[01:15] enlaces físicos
+[01:17] estas sesiones / reuters de distintos a
+[01:19] s se denominan sesiones externas por
+[01:22] ejemplo está aquí
+[01:27] y el bgp a diferencia de las que se
+[01:30] crean dentro del sistema autónomo estas
+[01:33] que hay aquí que son sesiones internas
+[01:36] vejete o vgp entonces cuando el sistema
+[01:40] autónomo 2 le envié al 1
+[01:44] el 2 envía al 1
+[01:47] el prefijo de una subred le estaba
+[01:50] indicando que a ese 2 podrá enviar data
+[01:53] gramas a ese prefijo
+[01:57] entonces utilizando una sesión de gp
+[02:00] entre el router 3a
+[02:03] y el router 1c esta sesión y bgp el
+[02:08] sistema autónomo 3 envía al 1 el prefijo
+[02:11] de las subredes alcanzables desde ese 3
+[02:15] el router 1c puede entonces usar las
+[02:19] sesiones y bgp
+[02:22] para distribuir esa información del
+[02:24] nuevo prefijo que le ha indicado el
+[02:26] sistema autónomo 3 a todos los routers
+[02:29] del sistema autónomo
+[02:31] además uno ve
+[02:34] puede renunciar esa nueva información a
+[02:38] ese 2 mediante una sesión de gp entre 1
+[02:42] y 2
+[02:44] cada vez que el router aprende un nuevo
+[02:46] prefijo crea una entrada para él en su
+[02:48] tabla de reenvío
+[02:51] una ruta bgp estará compuesta por los
+[02:53] prefijos que se anuncien por una serie
+[02:55] de atributos los atributos más conocidos
+[02:58] son el a s paz que contiene los sistemas
+[03:02] autónomos por lo que se ha ido pasando
+[03:03] el anuncio
+[03:05] estos sistemas autónomos tienen un
+[03:06] número único el a ese n
+[03:11] que lo da like an igual que las
+[03:13] direcciones ip de forma que un a s paz
+[03:16] podría ser por ejemplo el s 67 y en la s
+[03:21] 17
+[03:22] el otro tributo es el nexo o router del
+[03:25] siguiente salto que enlaza el protocolo
+[03:27] de enrutamiento interno con el externo
+[03:29] si un router ve que su sistema autónomo
+[03:32] ya está en la lista de rutas rechazará
+[03:35] el anuncio para evitar bucles de
+[03:36] anuncios y además tiene que mirar su
+[03:40] política de importación para aceptarlo o
+[03:42] declinar lo
+[03:44] un router puede aprender más de una ruta
+[03:46] a cualquier prefijo por lo que debe
+[03:48] poder elegir entre varias y esto lo hace
+[03:51] mediante las siguientes reglas primero
+[03:53] se eligen las rutas con los valores de
+[03:55] preferencia local más altos
+[03:57] estos son decididos por el administrador
+[04:00] de red
+[04:01] después se seleccionan las rutas con el
+[04:04] camino de sistemas autónomos más cortos
+[04:06] la s paz
+[04:08] y a continuación las rutas que tengan el
+[04:11] router de siguiente salto nexo más
+[04:13] cercano
+[04:15] se pueden añadir además criterios
+[04:17] adicionales que se estimen oportunos
+[04:19] como os he dicho antes los mensajes bgp
+[04:22] van sobre conexiones de fp y pueden ser
+[04:25] de este tipo open mensaje open que abre
+[04:28] la conexión y auténtica el emisor un
+[04:30] mensaje al ceip para anunciar una nueva
+[04:33] ruta o retirar una antigua mensaje y
+[04:35] para live para mantener la conexión
+[04:38] abierta o un notification para informar
+[04:40] de errores etcétera
+[04:43] aquí podemos ver como desde el sistema
+[04:45] autónomo 3
+[04:47] se está anunciando por sus 2 reuters
+[04:50] gateway el 3 y el 3 ve que desde aquí
+[04:54] desde sistema autónomo se alcanza la
+[04:56] subred t el prefijo ce indicando en cada
+[05:00] caso cuál sería el router al que se debe
+[05:01] conectar se envían estos mensajes
+[05:06] dgp al sistema autónomo vecino el
+[05:12] sistema autónomo 2 hace lo mismo con sus
+[05:15] dos routers gateway añadiéndose a la s
+[05:18] paz
+[05:21] e indicando los nuevos routers el
+[05:23] siguiente salto que sería en este caso y
+[05:26] el 2 b en este otro
+[05:29] y por último el sistema autónomo 1
+[05:32] que tiene ya directamente la sobremesa y
+[05:36] ve dentro de él
+[05:39] tendrá que informar a las mismas de las
+[05:43] pruebas rutas anunciadas y el router de
+[05:45] primer salto en cada caso en este caso
+[05:48] el 1 en este caso el 1 b
+[05:51] en este ejemplo se puede ver cómo se
+[05:53] enviarían los mensajes bgp entre estos
+[05:56] cuatro sistemas autónomos primero nos
+[05:58] fijamos en el tráfico y vemos que hay
+[06:00] tráfico de a
+[06:03] hace
+[06:04] de a
+[06:07] ave y dc
+[06:09] ave
+[06:11] entonces los mensajes bgp van siempre al
+[06:14] contrario del tráfico anunciando los
+[06:16] sistemas alcanzables de manera inversa
+[06:18] así como el tráfico de ave
+[06:23] el sistema autónomo 3 que es este de
+[06:25] aquí
+[06:27] tiene
+[06:28] tiene ave enviará mensajes bgp al
+[06:33] sistema autónomo 2 que es el que tiene a
+[06:37] para decirle que tendrá que pasar por
+[06:39] hora 3 para enviarle ese tráfico ave
+[06:42] también vemos cómo el sistema autónomo 1
+[06:44] se emplea como sistema de tránsito y los
+[06:48] otros serán clientes del mismo
+[06:51] y viene con indicado castañar
+[06:56] para poder comunicarse entre ellos
+[07:01] para realizar las políticas de
+[07:02] enfrentamiento que se pueden aplicar con
+[07:04] bgp veamos este ejemplo con tres redes
+[07:06] de proveedor a b y c y tres redes de
+[07:10] clientes x y y w
+[07:13] donde x vemos que está conectada con dos
+[07:17] proveedores
+[07:19] lo que no quiere x es convertirse en una
+[07:21] red de tránsito y reenviar el tráfico
+[07:23] entre b y c
+[07:27] porque x es una red de cliente y
+[07:30] entonces no anunciará ninguna ruta que
+[07:32] no tenga por destino a ella misma
+[07:36] si seguimos con el ejemplo a anunciar a
+[07:40] ave la ruta a w y ve anunciará a x la
+[07:47] ruta de a w
+[07:51] la pregunta es debería ver anunciar
+[07:53] también esa ruta hace la respuesta es un
+[07:56] no rotundo ya que ve lo que quiere es
+[07:59] enrutar únicamente desde y hacia sus
+[08:01] clientes y no hacerle el trabajo hace
+[08:03] que si quieren retar a w que lo haga a
+[08:07] través de a
+[08:09] de no tiene ingresos por enrutar
+[08:13] w ya que me hice
+[08:18] ni w son clientes de b
+[08:23] por último vemos las diferencias entre
+[08:25] los enrutamientos entra a ese e inter a
+[08:28] ese en cuanto a políticas en los inter a
+[08:32] ese es el administrador el que quiere
+[08:34] controlar cómo se enruta el tráfico y
+[08:36] definen las políticas mientras que nos
+[08:38] entra a ese soy un administrador por lo
+[08:41] que no son necesarias las decisiones
+[08:43] políticas
+[08:45] en cuanto a escalabilidad el
+[08:47] enrutamiento jerárquico ahorra espacio
+[08:49] en la tabla y reduce la actualización
+[08:51] del tráfico
+[08:53] y si nos fijamos en el rendimiento en
+[08:56] los protocolos de enrutamiento internos
+[08:58] nos podemos centrar en el rendimiento
+[09:00] mientras que en los internos a ese la
+[09:03] política podría ser más importante que
+[09:05] el rendimiento por ejemplo podríamos
+[09:08] decidir que el tráfico no atraviese
+[09:10] determinados a ese porque pertenecen a
+[09:12] un país del que no me fío aunque vaya en
+[09:15] detrimento del rating del rendimiento

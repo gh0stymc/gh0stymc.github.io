@@ -1,0 +1,747 @@
+[
+  {
+    "text": "Antes de ver el protocolo TCP, vamos a",
+    "start": 4.28,
+    "duration": 3.56
+  },
+  {
+    "text": "ver los principios de un servicio de",
+    "start": 6.32,
+    "duration": 4.88
+  },
+  {
+    "text": "transferencia de datos fiable.",
+    "start": 7.84,
+    "duration": 5.0
+  },
+  {
+    "text": "Si queremos ofrecer a la capa de",
+    "start": 11.2,
+    "duration": 3.4
+  },
+  {
+    "text": "aplicación",
+    "start": 12.84,
+    "duration": 3.48
+  },
+  {
+    "text": "un servicio de transporte de datos",
+    "start": 14.6,
+    "duration": 3.32
+  },
+  {
+    "text": "fiable,",
+    "start": 16.32,
+    "duration": 3.8
+  },
+  {
+    "text": "que sería este, teniendo en cuenta que",
+    "start": 17.92,
+    "duration": 4.08
+  },
+  {
+    "text": "por debajo",
+    "start": 20.12,
+    "duration": 4.0
+  },
+  {
+    "text": "en la capa de red tenemos el protocolo",
+    "start": 22.0,
+    "duration": 3.2
+  },
+  {
+    "text": "IP,",
+    "start": 24.12,
+    "duration": 3.48
+  },
+  {
+    "text": "que nos ofrece un canal no fiable,",
+    "start": 25.2,
+    "duration": 4.08
+  },
+  {
+    "text": "debemos implementar un protocolo que",
+    "start": 27.6,
+    "duration": 4.88
+  },
+  {
+    "text": "cuando desde la capa de aplicación",
+    "start": 29.28,
+    "duration": 5.04
+  },
+  {
+    "text": "se solicite enviar los datos de forma",
+    "start": 32.48,
+    "duration": 3.2
+  },
+  {
+    "text": "fiable,",
+    "start": 34.32,
+    "duration": 4.16
+  },
+  {
+    "text": "reliable data transfer o RDT,",
+    "start": 35.68,
+    "duration": 5.4
+  },
+  {
+    "text": "la capa de transporte los envíe",
+    "start": 38.48,
+    "duration": 5.24
+  },
+  {
+    "text": "de forma no fiable, unreliable data",
+    "start": 41.08,
+    "duration": 4.6
+  },
+  {
+    "text": "transfer o UDT,",
+    "start": 43.72,
+    "duration": 4.12
+  },
+  {
+    "text": "y en recepción se puedan recibir los",
+    "start": 45.68,
+    "duration": 4.2
+  },
+  {
+    "text": "datos de manera fiable",
+    "start": 47.84,
+    "duration": 5.0
+  },
+  {
+    "text": "y entregarlos a la capa de aplicación",
+    "start": 49.88,
+    "duration": 5.52
+  },
+  {
+    "text": "en orden, sin errores ni pérdidas de",
+    "start": 52.84,
+    "duration": 5.12
+  },
+  {
+    "text": "información.",
+    "start": 55.4,
+    "duration": 4.56
+  },
+  {
+    "text": "Aquí vemos en mayor detalle estas",
+    "start": 57.96,
+    "duration": 3.64
+  },
+  {
+    "text": "funciones genéricas de la capa de",
+    "start": 59.96,
+    "duration": 4.4
+  },
+  {
+    "text": "transporte.",
+    "start": 61.6,
+    "duration": 2.76
+  },
+  {
+    "text": "Para aprender los principios de la",
+    "start": 65.0,
+    "duration": 3.76
+  },
+  {
+    "text": "transferencia de datos fiable, Kurose",
+    "start": 66.6,
+    "duration": 4.32
+  },
+  {
+    "text": "propone en su libro seguir un desarrollo",
+    "start": 68.76,
+    "duration": 6.0
+  },
+  {
+    "text": "incremental de un protocolo genérico RDT",
+    "start": 70.92,
+    "duration": 5.92
+  },
+  {
+    "text": "considerando únicamente la transferencia",
+    "start": 74.76,
+    "duration": 4.72
+  },
+  {
+    "text": "desde el emisor al receptor y utilizando",
+    "start": 76.84,
+    "duration": 4.56
+  },
+  {
+    "text": "máquinas de estados finitos para",
+    "start": 79.48,
+    "duration": 3.44
+  },
+  {
+    "text": "representar los estados en que se",
+    "start": 81.4,
+    "duration": 3.8
+  },
+  {
+    "text": "encuentran en cada momento tanto el",
+    "start": 82.92,
+    "duration": 4.24
+  },
+  {
+    "text": "emisor como el receptor y las",
+    "start": 85.2,
+    "duration": 3.8
+  },
+  {
+    "text": "transiciones entre los mismos",
+    "start": 87.16,
+    "duration": 4.4
+  },
+  {
+    "text": "dependiendo del evento que ocurra.",
+    "start": 89.0,
+    "duration": 4.12
+  },
+  {
+    "text": "Representaremos los eventos en las",
+    "start": 91.56,
+    "duration": 5.2
+  },
+  {
+    "text": "transiciones arriba",
+    "start": 93.12,
+    "duration": 6.56
+  },
+  {
+    "text": "y debajo las acciones realizadas",
+    "start": 96.76,
+    "duration": 4.84
+  },
+  {
+    "text": "al ir de un lado a otro.",
+    "start": 99.68,
+    "duration": 3.92
+  },
+  {
+    "text": "El evento o acción vacía lo",
+    "start": 101.6,
+    "duration": 5.84
+  },
+  {
+    "text": "representaremos con lambda.",
+    "start": 103.6,
+    "duration": 3.84
+  },
+  {
+    "text": "El caso más sencillo que denominaremos",
+    "start": 108.6,
+    "duration": 5.24
+  },
+  {
+    "text": "RDT 1.0 asume que el canal subyacente es",
+    "start": 110.52,
+    "duration": 5.2
+  },
+  {
+    "text": "totalmente fiable,",
+    "start": 113.84,
+    "duration": 3.68
+  },
+  {
+    "text": "por lo que no tendremos ni errores de",
+    "start": 115.72,
+    "duration": 2.64
+  },
+  {
+    "text": "bit",
+    "start": 117.52,
+    "duration": 2.68
+  },
+  {
+    "text": "ni pérdidas de paquetes.",
+    "start": 118.36,
+    "duration": 5.119
+  },
+  {
+    "text": "En este caso, el emisor está esperando",
+    "start": 120.2,
+    "duration": 5.56
+  },
+  {
+    "text": "la llamada de la capa de aplicación con",
+    "start": 123.479,
+    "duration": 4.0
+  },
+  {
+    "text": "datos para enviar.",
+    "start": 125.76,
+    "duration": 3.639
+  },
+  {
+    "text": "Cuando le pasan los datos, llama a la",
+    "start": 127.479,
+    "duration": 4.681
+  },
+  {
+    "text": "función RDT enviar",
+    "start": 129.399,
+    "duration": 6.201
+  },
+  {
+    "text": "y crea un paquete con esos datos",
+    "start": 132.16,
+    "duration": 5.24
+  },
+  {
+    "text": "y le pasa",
+    "start": 135.6,
+    "duration": 5.68
+  },
+  {
+    "text": "el paquete a la función UDT enviar",
+    "start": 137.4,
+    "duration": 7.559
+  },
+  {
+    "text": "poniéndose de nuevo a la espera.",
+    "start": 141.28,
+    "duration": 5.88
+  },
+  {
+    "text": "El receptor, a su vez, está esperando un",
+    "start": 144.959,
+    "duration": 4.401
+  },
+  {
+    "text": "paquete",
+    "start": 147.16,
+    "duration": 5.72
+  },
+  {
+    "text": "de la capa de red. En cuanto lo recibe,",
+    "start": 149.36,
+    "duration": 7.52
+  },
+  {
+    "text": "llama a la función RDT recibir,",
+    "start": 152.88,
+    "duration": 7.36
+  },
+  {
+    "text": "extrae los datos del paquete",
+    "start": 156.88,
+    "duration": 6.72
+  },
+  {
+    "text": "y los entrega a la capa de aplicación.",
+    "start": 160.24,
+    "duration": 4.76
+  },
+  {
+    "text": "Como el canal de la capa de red lo",
+    "start": 163.6,
+    "duration": 3.8
+  },
+  {
+    "text": "estamos suponiendo fiable, no tenemos",
+    "start": 165.0,
+    "duration": 4.959
+  },
+  {
+    "text": "que hacer nada más.",
+    "start": 167.4,
+    "duration": 4.76
+  },
+  {
+    "text": "Pero veamos ahora el caso en el que el",
+    "start": 169.959,
+    "duration": 4.441
+  },
+  {
+    "text": "canal pueda corromper los bits de un",
+    "start": 172.16,
+    "duration": 5.0
+  },
+  {
+    "text": "paquete introduciendo errores, aunque",
+    "start": 174.4,
+    "duration": 4.839
+  },
+  {
+    "text": "aún es lo suficientemente fiable como",
+    "start": 177.16,
+    "duration": 4.24
+  },
+  {
+    "text": "para no perder paquetes.",
+    "start": 179.239,
+    "duration": 5.961
+  },
+  {
+    "text": "Este caso será el del protocolo RDT 2.0,",
+    "start": 181.4,
+    "duration": 5.44
+  },
+  {
+    "text": "en el que el canal puede tener errores",
+    "start": 185.2,
+    "duration": 2.92
+  },
+  {
+    "text": "de bit.",
+    "start": 186.84,
+    "duration": 3.52
+  },
+  {
+    "text": "Por un lado, necesitaremos detectar que",
+    "start": 188.12,
+    "duration": 3.76
+  },
+  {
+    "text": "ha habido un error, para lo que",
+    "start": 190.36,
+    "duration": 3.599
+  },
+  {
+    "text": "utilizaremos un checksum, como el que",
+    "start": 191.88,
+    "duration": 3.6
+  },
+  {
+    "text": "vimos en UDP.",
+    "start": 193.959,
+    "duration": 3.081
+  },
+  {
+    "text": "Pero ahora, además, debemos implementar",
+    "start": 195.48,
+    "duration": 4.16
+  },
+  {
+    "text": "un mecanismo para recuperarnos de esos",
+    "start": 197.04,
+    "duration": 3.84
+  },
+  {
+    "text": "errores.",
+    "start": 199.64,
+    "duration": 3.319
+  },
+  {
+    "text": "Para ello, podemos hacerlo mediante un",
+    "start": 200.88,
+    "duration": 4.32
+  },
+  {
+    "text": "reconocimiento positivo,",
+    "start": 202.959,
+    "duration": 4.441
+  },
+  {
+    "text": "acknowledgement o ACK,",
+    "start": 205.2,
+    "duration": 3.84
+  },
+  {
+    "text": "en los que el receptor le indica al",
+    "start": 207.4,
+    "duration": 3.36
+  },
+  {
+    "text": "emisor que ha recibido el paquete",
+    "start": 209.04,
+    "duration": 4.68
+  },
+  {
+    "text": "correctamente, o con reconocimientos",
+    "start": 210.76,
+    "duration": 4.36
+  },
+  {
+    "text": "negativos,",
+    "start": 213.72,
+    "duration": 3.16
+  },
+  {
+    "text": "o NACKs,",
+    "start": 215.12,
+    "duration": 3.399
+  },
+  {
+    "text": "en los que el receptor le indica al",
+    "start": 216.88,
+    "duration": 3.639
+  },
+  {
+    "text": "emisor que no ha recibido correctamente",
+    "start": 218.519,
+    "duration": 4.161
+  },
+  {
+    "text": "el paquete y, por tanto, el emisor debe",
+    "start": 220.519,
+    "duration": 3.881
+  },
+  {
+    "text": "retransmitirlo.",
+    "start": 222.68,
+    "duration": 3.32
+  },
+  {
+    "text": "Los protocolos de transferencia de datos",
+    "start": 224.4,
+    "duration": 4.44
+  },
+  {
+    "text": "fiables, basados en retransmisiones, se",
+    "start": 226.0,
+    "duration": 6.68
+  },
+  {
+    "text": "conocen como protocolos ARQ,",
+    "start": 228.84,
+    "duration": 7.8
+  },
+  {
+    "text": "o automatic repeat request.",
+    "start": 232.68,
+    "duration": 3.96
+  },
+  {
+    "text": "Por lo tanto, ahora en RDT 2.0 frente al",
+    "start": 242.88,
+    "duration": 6.079
+  },
+  {
+    "text": "1.0, el receptor tendrá que detectar los",
+    "start": 246.12,
+    "duration": 5.6
+  },
+  {
+    "text": "errores, decírselo al emisor y en caso",
+    "start": 248.959,
+    "duration": 4.321
+  },
+  {
+    "text": "de haberlos, este tendrá que",
+    "start": 251.72,
+    "duration": 3.96
+  },
+  {
+    "text": "retransmitir el paquete.",
+    "start": 253.28,
+    "duration": 5.079
+  },
+  {
+    "text": "Veamos la máquina de estados del emisor.",
+    "start": 255.68,
+    "duration": 5.04
+  },
+  {
+    "text": "Primero, estará esperando los datos de",
+    "start": 258.359,
+    "duration": 4.841
+  },
+  {
+    "text": "la capa de aplicación, como antes. En",
+    "start": 260.72,
+    "duration": 5.64
+  },
+  {
+    "text": "cuanto lo recibe, llama a la función RDT",
+    "start": 263.2,
+    "duration": 6.24
+  },
+  {
+    "text": "enviar, crea el paquete con esos datos,",
+    "start": 266.36,
+    "duration": 5.4
+  },
+  {
+    "text": "añadiendo esta vez el checksum de los",
+    "start": 269.44,
+    "duration": 4.36
+  },
+  {
+    "text": "datos para que el receptor pueda",
+    "start": 271.76,
+    "duration": 3.36
+  },
+  {
+    "text": "comprobar si ha habido errores en la",
+    "start": 273.8,
+    "duration": 2.84
+  },
+  {
+    "text": "comunicación.",
+    "start": 275.12,
+    "duration": 3.96
+  },
+  {
+    "text": "Envía por el canal ese paquete y pasa al",
+    "start": 276.64,
+    "duration": 5.4
+  },
+  {
+    "text": "estado de esperar el reconocimiento",
+    "start": 279.08,
+    "duration": 5.8
+  },
+  {
+    "text": "positivo o negativo del receptor.",
+    "start": 282.04,
+    "duration": 4.8
+  },
+  {
+    "text": "Supongamos que todo va bien y que el",
+    "start": 284.88,
+    "duration": 4.4
+  },
+  {
+    "text": "paquete llega bien al receptor.",
+    "start": 286.84,
+    "duration": 4.4
+  },
+  {
+    "text": "En este caso, el receptor que estaba",
+    "start": 289.28,
+    "duration": 4.16
+  },
+  {
+    "text": "esperando",
+    "start": 291.24,
+    "duration": 4.4
+  },
+  {
+    "text": "el paquete, comprueba que no está",
+    "start": 293.44,
+    "duration": 4.84
+  },
+  {
+    "text": "corrupto",
+    "start": 295.64,
+    "duration": 2.64
+  },
+  {
+    "text": "y extrae los datos del mismo para",
+    "start": 298.36,
+    "duration": 5.32
+  },
+  {
+    "text": "entregarlos, a continuación, a la capa",
+    "start": 301.04,
+    "duration": 4.24
+  },
+  {
+    "text": "de aplicación.",
+    "start": 303.68,
+    "duration": 5.04
+  },
+  {
+    "text": "Entonces, envía un ACK reconociendo al",
+    "start": 305.28,
+    "duration": 5.48
+  },
+  {
+    "text": "emisor que el paquete ha llegado",
+    "start": 308.72,
+    "duration": 4.12
+  },
+  {
+    "text": "correctamente.",
+    "start": 310.76,
+    "duration": 4.4
+  },
+  {
+    "text": "Cuando el emisor recibe un paquete,",
+    "start": 312.84,
+    "duration": 3.56
+  },
+  {
+    "text": "comprueba",
+    "start": 315.16,
+    "duration": 3.64
+  },
+  {
+    "text": "si es un ACK.",
+    "start": 316.4,
+    "duration": 4.64
+  },
+  {
+    "text": "En ese caso,",
+    "start": 318.8,
+    "duration": 4.8
+  },
+  {
+    "text": "no hace nada,",
+    "start": 321.04,
+    "duration": 5.28
+  },
+  {
+    "text": "salvo volver al estado",
+    "start": 323.6,
+    "duration": 4.52
+  },
+  {
+    "text": "de esperar nuevos datos de la capa de",
+    "start": 326.32,
+    "duration": 4.36
+  },
+  {
+    "text": "aplicación para enviar.",
+    "start": 328.12,
+    "duration": 4.4
+  },
+  {
+    "text": "En el caso de que hubiese habido algún",
+    "start": 330.68,
+    "duration": 4.48
+  },
+  {
+    "text": "error en la comunicación y el paquete",
+    "start": 332.52,
+    "duration": 6.76
+  },
+  {
+    "text": "llegara corrupto al receptor,",
+    "start": 335.16,
+    "duration": 4.12
+  },
+  {
+    "text": "este enviará un NAK",
+    "start": 339.56,
+    "duration": 4.32
+  },
+  {
+    "text": "al emisor,",
+    "start": 342.24,
+    "duration": 3.8
+  },
+  {
+    "text": "que cuando lo reciba,",
+    "start": 343.88,
+    "duration": 4.56
+  },
+  {
+    "text": "simplemente",
+    "start": 346.04,
+    "duration": 4.64
+  },
+  {
+    "text": "recibe un NAC, simplemente volverá a",
+    "start": 348.44,
+    "duration": 3.96
+  },
+  {
+    "text": "enviar el paquete",
+    "start": 350.68,
+    "duration": 3.76
+  },
+  {
+    "text": "y se quedará de nuevo a la espera de",
+    "start": 352.4,
+    "duration": 5.56
+  },
+  {
+    "text": "recibir el reconocimiento.",
+    "start": 354.44,
+    "duration": 3.52
+  }
+]

@@ -1,0 +1,682 @@
+[
+  {
+    "text": "Vamos a ver ahora cómo hace TCP el",
+    "start": 4.56,
+    "duration": 4.04
+  },
+  {
+    "text": "control de flujo.",
+    "start": 6.36,
+    "duration": 3.88
+  },
+  {
+    "text": "El control de flujo se emplea para",
+    "start": 8.6,
+    "duration": 4.32
+  },
+  {
+    "text": "evitar desbordar el buffer",
+    "start": 10.24,
+    "duration": 5.08
+  },
+  {
+    "text": "del receptor cuando transmitimos muy",
+    "start": 12.92,
+    "duration": 4.64
+  },
+  {
+    "text": "rápido demasiados datos.",
+    "start": 15.32,
+    "duration": 4.6
+  },
+  {
+    "text": "Ese buffer se irá llenando,",
+    "start": 17.56,
+    "duration": 5.88
+  },
+  {
+    "text": "si este es el buffer, se irá llenando",
+    "start": 19.92,
+    "duration": 5.04
+  },
+  {
+    "text": "con los datos que van llegando por la",
+    "start": 23.44,
+    "duration": 4.76
+  },
+  {
+    "text": "red y si la aplicación no va vaciando",
+    "start": 24.96,
+    "duration": 7.319
+  },
+  {
+    "text": "con frecuencia, puede llegar a llenarse.",
+    "start": 28.2,
+    "duration": 8.16
+  },
+  {
+    "text": "Lo que hará TCP es adaptar la velocidad",
+    "start": 32.279,
+    "duration": 6.241
+  },
+  {
+    "text": "de envío del emisor para no llenar el",
+    "start": 36.36,
+    "duration": 5.32
+  },
+  {
+    "text": "buffer y perder así paquetes.",
+    "start": 38.52,
+    "duration": 5.2
+  },
+  {
+    "text": "Para ello, el receptor irá informando al",
+    "start": 41.68,
+    "duration": 4.6
+  },
+  {
+    "text": "emisor en cada segmento que le envíe de",
+    "start": 43.72,
+    "duration": 4.44
+  },
+  {
+    "text": "cuánto espacio",
+    "start": 46.28,
+    "duration": 4.16
+  },
+  {
+    "text": "le queda libre en el buffer. Esto lo",
+    "start": 48.16,
+    "duration": 4.92
+  },
+  {
+    "text": "denominaremos ventana de recepción.",
+    "start": 50.44,
+    "duration": 5.12
+  },
+  {
+    "text": "Entonces, el emisor limitará el número",
+    "start": 53.08,
+    "duration": 3.72
+  },
+  {
+    "text": "de bytes",
+    "start": 55.56,
+    "duration": 3.72
+  },
+  {
+    "text": "no reconocidos, su ventana de emisión,",
+    "start": 56.8,
+    "duration": 4.76
+  },
+  {
+    "text": "al tamaño de esa ventana de recepción",
+    "start": 59.28,
+    "duration": 4.12
+  },
+  {
+    "text": "que le indica.",
+    "start": 61.56,
+    "duration": 3.84
+  },
+  {
+    "text": "¿Y si se llena el buffer? Entonces, el",
+    "start": 63.4,
+    "duration": 3.28
+  },
+  {
+    "text": "receptor",
+    "start": 65.4,
+    "duration": 3.48
+  },
+  {
+    "text": "dirá que su ventana de recepción es",
+    "start": 66.68,
+    "duration": 3.64
+  },
+  {
+    "text": "cero.",
+    "start": 68.88,
+    "duration": 2.88
+  },
+  {
+    "text": "Y el emisor no podrá enviar más",
+    "start": 70.32,
+    "duration": 2.64
+  },
+  {
+    "text": "segmentos.",
+    "start": 71.76,
+    "duration": 2.76
+  },
+  {
+    "text": "Pero entonces, cuando la aplicación",
+    "start": 72.96,
+    "duration": 3.08
+  },
+  {
+    "text": "vacíe el buffer, ¿cómo se entera el",
+    "start": 74.52,
+    "duration": 3.2
+  },
+  {
+    "text": "emisor de que el buffer ya tiene espacio",
+    "start": 76.04,
+    "duration": 3.8
+  },
+  {
+    "text": "para recibir nuevos datos?",
+    "start": 77.72,
+    "duration": 4.24
+  },
+  {
+    "text": "El emisor va a ir enviando segmentos de",
+    "start": 79.84,
+    "duration": 3.84
+  },
+  {
+    "text": "prueba,",
+    "start": 81.96,
+    "duration": 4.28
+  },
+  {
+    "text": "de sin datos o con un byte de prueba,",
+    "start": 83.68,
+    "duration": 4.4
+  },
+  {
+    "text": "para detectar cuándo hay espacio en el",
+    "start": 86.24,
+    "duration": 4.72
+  },
+  {
+    "text": "buffer del receptor.",
+    "start": 88.08,
+    "duration": 4.84
+  },
+  {
+    "text": "Pasamos ahora a ver cómo se gestiona la",
+    "start": 90.96,
+    "duration": 4.6
+  },
+  {
+    "text": "conexión en TCP.",
+    "start": 92.92,
+    "duration": 4.08
+  },
+  {
+    "text": "Primero recordamos que TCP es un",
+    "start": 95.56,
+    "duration": 3.64
+  },
+  {
+    "text": "protocolo orientado a conexión y que,",
+    "start": 97.0,
+    "duration": 4.28
+  },
+  {
+    "text": "por tanto, emisor y receptor deben",
+    "start": 99.2,
+    "duration": 4.36
+  },
+  {
+    "text": "establecer una conexión bidireccional",
+    "start": 101.28,
+    "duration": 4.36
+  },
+  {
+    "text": "antes de enviar cualquier dato.",
+    "start": 103.56,
+    "duration": 3.88
+  },
+  {
+    "text": "En este establecimiento de la conexión,",
+    "start": 105.64,
+    "duration": 3.84
+  },
+  {
+    "text": "ambos inicializarán las variables con",
+    "start": 107.44,
+    "duration": 4.64
+  },
+  {
+    "text": "sus números de secuencia, sus buffers,",
+    "start": 109.48,
+    "duration": 4.08
+  },
+  {
+    "text": "la información de sus ventanas de",
+    "start": 112.08,
+    "duration": 3.64
+  },
+  {
+    "text": "recepción, etcétera.",
+    "start": 113.56,
+    "duration": 3.56
+  },
+  {
+    "text": "Será el cliente el que inicie la",
+    "start": 115.72,
+    "duration": 4.2
+  },
+  {
+    "text": "conexión, creando un socket, mientras el",
+    "start": 117.12,
+    "duration": 5.68
+  },
+  {
+    "text": "servidor recibirá esa conexión en su",
+    "start": 119.92,
+    "duration": 4.64
+  },
+  {
+    "text": "socket de acogida, creando un socket",
+    "start": 122.8,
+    "duration": 3.8
+  },
+  {
+    "text": "específico para recibir y enviar el",
+    "start": 124.56,
+    "duration": 3.68
+  },
+  {
+    "text": "tráfico hacia ese proceso de ese",
+    "start": 126.6,
+    "duration": 3.72
+  },
+  {
+    "text": "cliente.",
+    "start": 128.24,
+    "duration": 4.16
+  },
+  {
+    "text": "El establecimiento de la conexión en TCP",
+    "start": 130.32,
+    "duration": 4.44
+  },
+  {
+    "text": "se denomina acuerdo en tres fases o",
+    "start": 132.4,
+    "duration": 4.12
+  },
+  {
+    "text": "triple handshake,",
+    "start": 134.76,
+    "duration": 3.72
+  },
+  {
+    "text": "pues se hará en tres pasos.",
+    "start": 136.52,
+    "duration": 4.72
+  },
+  {
+    "text": "En el primero, el cliente envía un",
+    "start": 138.48,
+    "duration": 5.32
+  },
+  {
+    "text": "segmento especial sin datos en el que se",
+    "start": 141.24,
+    "duration": 5.32
+  },
+  {
+    "text": "pone el indicador sin de la cabecera a",
+    "start": 143.8,
+    "duration": 5.0
+  },
+  {
+    "text": "uno.",
+    "start": 146.56,
+    "duration": 4.96
+  },
+  {
+    "text": "Además, este segmento indicará al",
+    "start": 148.8,
+    "duration": 5.32
+  },
+  {
+    "text": "servidor qué número de secuencia ha",
+    "start": 151.52,
+    "duration": 4.32
+  },
+  {
+    "text": "elegido de forma aleatoria el cliente",
+    "start": 154.12,
+    "duration": 4.4
+  },
+  {
+    "text": "para iniciar su comunicación.",
+    "start": 155.84,
+    "duration": 5.32
+  },
+  {
+    "text": "En el segundo paso, el servidor, cuando",
+    "start": 158.52,
+    "duration": 5.28
+  },
+  {
+    "text": "recibe ese segmento sin, contesta con un",
+    "start": 161.16,
+    "duration": 6.32
+  },
+  {
+    "text": "segmento sin ACK, también sin datos,",
+    "start": 163.8,
+    "duration": 6.88
+  },
+  {
+    "text": "y ambos indicadores sin y ACK estarán a",
+    "start": 167.48,
+    "duration": 5.56
+  },
+  {
+    "text": "uno.",
+    "start": 170.68,
+    "duration": 2.36
+  },
+  {
+    "text": "También incluye el número de secuencia",
+    "start": 173.56,
+    "duration": 4.64
+  },
+  {
+    "text": "que haya elegido, de forma aleatoria,",
+    "start": 175.6,
+    "duration": 4.8
+  },
+  {
+    "text": "igual que el cliente, el servidor a su",
+    "start": 178.2,
+    "duration": 4.8
+  },
+  {
+    "text": "vez para sus comunicaciones.",
+    "start": 180.4,
+    "duration": 4.44
+  },
+  {
+    "text": "Además, como este segmento es un ACK del",
+    "start": 183.0,
+    "duration": 4.08
+  },
+  {
+    "text": "sin que ha recibido el cliente, pondrá",
+    "start": 184.84,
+    "duration": 4.0
+  },
+  {
+    "text": "que está esperando el siguiente número",
+    "start": 187.08,
+    "duration": 3.52
+  },
+  {
+    "text": "de secuencia",
+    "start": 188.84,
+    "duration": 4.2
+  },
+  {
+    "text": "del que envió el cliente.",
+    "start": 190.6,
+    "duration": 4.16
+  },
+  {
+    "text": "También se comunican en estos segmentos",
+    "start": 193.04,
+    "duration": 3.8
+  },
+  {
+    "text": "iniciales las ventanas de recepción",
+    "start": 194.76,
+    "duration": 3.92
+  },
+  {
+    "text": "respectivas de cada uno para que el otro",
+    "start": 196.84,
+    "duration": 4.76
+  },
+  {
+    "text": "pueda hacer su control de flujo.",
+    "start": 198.68,
+    "duration": 4.88
+  },
+  {
+    "text": "Por último, en el tercer paso,",
+    "start": 201.6,
+    "duration": 4.24
+  },
+  {
+    "text": "el cliente envía un ACK indicando que ha",
+    "start": 203.56,
+    "duration": 4.8
+  },
+  {
+    "text": "recibido el sin ACK",
+    "start": 205.84,
+    "duration": 3.88
+  },
+  {
+    "text": "del servidor,",
+    "start": 208.36,
+    "duration": 3.72
+  },
+  {
+    "text": "y quedando la conexión establecida.",
+    "start": 209.72,
+    "duration": 4.239
+  },
+  {
+    "text": "En este segmento tendrá, por tanto, el",
+    "start": 212.08,
+    "duration": 4.56
+  },
+  {
+    "text": "bit sin a cero",
+    "start": 213.959,
+    "duration": 4.961
+  },
+  {
+    "text": "y el bit ACK a uno,",
+    "start": 216.64,
+    "duration": 4.52
+  },
+  {
+    "text": "poniendo su campo ACK",
+    "start": 218.92,
+    "duration": 3.599
+  },
+  {
+    "text": "el siguiente número de secuencia al que",
+    "start": 221.16,
+    "duration": 3.12
+  },
+  {
+    "text": "envió el servidor.",
+    "start": 222.519,
+    "duration": 3.561
+  },
+  {
+    "text": "Es importante destacar que en el",
+    "start": 224.28,
+    "duration": 3.679
+  },
+  {
+    "text": "establecimiento de la conexión es el",
+    "start": 226.08,
+    "duration": 4.24
+  },
+  {
+    "text": "único momento de toda la comunicación en",
+    "start": 227.959,
+    "duration": 4.081
+  },
+  {
+    "text": "que se incrementan los números de",
+    "start": 230.32,
+    "duration": 4.08
+  },
+  {
+    "text": "secuencia",
+    "start": 232.04,
+    "duration": 4.24
+  },
+  {
+    "text": "si os fijáis aquí",
+    "start": 234.4,
+    "duration": 3.16
+  },
+  {
+    "text": "en uno",
+    "start": 236.28,
+    "duration": 3.0
+  },
+  {
+    "text": "y de ACK también",
+    "start": 237.56,
+    "duration": 4.48
+  },
+  {
+    "text": "aunque no se envíen datos. También es",
+    "start": 239.28,
+    "duration": 4.8
+  },
+  {
+    "text": "cierto que en este último mensaje de ACK",
+    "start": 242.04,
+    "duration": 4.52
+  },
+  {
+    "text": "del cliente al servidor, este de aquí,",
+    "start": 244.08,
+    "duration": 4.2
+  },
+  {
+    "text": "el cliente ya podría aprovechar para",
+    "start": 246.56,
+    "duration": 4.92
+  },
+  {
+    "text": "enviar datos al servidor.",
+    "start": 248.28,
+    "duration": 3.2
+  },
+  {
+    "text": "Para cerrar la conexión TCP establecida",
+    "start": 251.84,
+    "duration": 4.48
+  },
+  {
+    "text": "y liberar así los recursos empleados, el",
+    "start": 254.12,
+    "duration": 5.56
+  },
+  {
+    "text": "cliente al cerrar el socket",
+    "start": 256.32,
+    "duration": 5.199
+  },
+  {
+    "text": "lo que provoca es que le envía al",
+    "start": 259.68,
+    "duration": 3.92
+  },
+  {
+    "text": "servidor un segmento de control con el",
+    "start": 261.519,
+    "duration": 4.441
+  },
+  {
+    "text": "bit FIN a uno.",
+    "start": 263.6,
+    "duration": 4.319
+  },
+  {
+    "text": "El servidor, cuando recibe ese segmento",
+    "start": 265.96,
+    "duration": 4.4
+  },
+  {
+    "text": "FIN, responde con un ACK.",
+    "start": 267.919,
+    "duration": 4.121
+  },
+  {
+    "text": "Y cuando termine de enviar, si es que",
+    "start": 270.36,
+    "duration": 4.08
+  },
+  {
+    "text": "tiene que enviar más cosas el servidor,",
+    "start": 272.04,
+    "duration": 4.92
+  },
+  {
+    "text": "también cerrará su socket enviando a su",
+    "start": 274.44,
+    "duration": 6.04
+  },
+  {
+    "text": "vez un segmento FIN al cliente.",
+    "start": 276.96,
+    "duration": 5.84
+  },
+  {
+    "text": "El servidor esperará cierto tiempo hasta",
+    "start": 280.48,
+    "duration": 4.72
+  },
+  {
+    "text": "cerrar definitivamente la conexión.",
+    "start": 282.8,
+    "duration": 4.32
+  },
+  {
+    "text": "Cuando el cliente reciba el FIN del",
+    "start": 285.2,
+    "duration": 4.88
+  },
+  {
+    "text": "servidor, también responde con un ACK",
+    "start": 287.12,
+    "duration": 5.04
+  },
+  {
+    "text": "y espera un tiempo, a su vez, para",
+    "start": 290.08,
+    "duration": 5.08
+  },
+  {
+    "text": "cerrar la conexión.",
+    "start": 292.16,
+    "duration": 4.759
+  },
+  {
+    "text": "Aquí tenemos los diagramas de estados",
+    "start": 295.16,
+    "duration": 4.96
+  },
+  {
+    "text": "por los que pasan cliente y servidor",
+    "start": 296.919,
+    "duration": 6.201
+  },
+  {
+    "text": "al establecer",
+    "start": 300.12,
+    "duration": 3.0
+  },
+  {
+    "text": "por aquí y por aquí",
+    "start": 303.24,
+    "duration": 4.28
+  },
+  {
+    "text": "y al cerrar",
+    "start": 306.04,
+    "duration": 6.12
+  },
+  {
+    "text": "por aquí y por aquí la conexión.",
+    "start": 307.52,
+    "duration": 4.64
+  }
+]

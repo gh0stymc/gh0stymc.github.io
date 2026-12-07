@@ -1,0 +1,208 @@
+Topic 3 - RDT Protocols 1
+https://www.youtube.com/watch?v=-bE1imFJTQQ
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] una vez visto el protocolo udp que no
+[00:06] garantiza la entrega correcta de los
+[00:07] datos vamos a ver el protocolo tcp donde
+[00:10] si buscaremos una transmisión fiable de
+[00:12] los datos pero antes vamos a introducir
+[00:15] algunos principios básicos y conceptos
+[00:17] necesarios para comprender este servicio
+[00:19] de transferencia fiable de datos
+[00:23] los protocolos rd3 horrela yable data
+[00:27] transfer nos proporcionan un servicio en
+[00:30] la capa de transporte que garantiza tres
+[00:32] cosas primero que los paquetes llegan
+[00:35] sin errores a destino que ninguno de sus
+[00:38] beats está corrompido
+[00:40] que no se pierden o mejor dicho que si
+[00:43] se pierden se vuelven a enviar hasta que
+[00:45] lleguen
+[00:46] y que se entregan en el orden en el que
+[00:49] fueron enviados
+[00:52] y todo ello a pesar de tener por debajo
+[00:55] canales no fiables es decir
+[00:59] aquí vamos a suponer que tenemos la capa
+[01:03] de transporte va a hacer como que tiene
+[01:05] un canal fiable para la capa de
+[01:07] aplicación pero aquí debajo hay un canal
+[01:12] no fiable
+[01:20] por ejemplo tcp es un protocolo de
+[01:22] transferencia de datos fiable y se
+[01:24] implementa normalmente sobre ip que es
+[01:26] no fiable
+[01:29] por tanto en una comunicación entre
+[01:31] emisor y receptor tendremos varias
+[01:33] posibilidades que el envío de un paquete
+[01:36] se envíe y reciba correctamente o que
+[01:39] llegue al destino con errores en sus
+[01:40] bits y el emisor tendrá que enviarlo de
+[01:42] nuevo o que llegue duplicado pues el
+[01:45] emisor lo ha tenido que enviar de nuevo
+[01:47] pensando que no había llegado o que
+[01:50] había llegado mal y no fue así
+[01:53] también el paquete puede perderse
+[01:57] o retrasarse y que llegue desordenado al
+[02:00] destino para gestionar todos estos
+[02:03] escenarios veremos una serie de
+[02:05] conceptos clave por ejemplo para
+[02:07] gestionar los errores emplearemos las
+[02:09] sumas de comprobación o check sum y los
+[02:11] paquetes de reconocimiento a ceca unacc
+[02:15] para descartar los duplicados
+[02:17] utilizaremos los números de secuencia en
+[02:19] los paquetes y en las pérdidas o
+[02:21] retrasos añadiremos a todo lo anterior
+[02:23] un temporizador en el emisor
+[02:29] esto nos deja con los siguientes
+[02:30] escenarios posibles un primer escenario
+[02:32] en el que el canal es fiable
+[02:35] y que no hay errores ni perdidas en
+[02:38] ninguno de los sentidos
+[02:40] de la comunicación
+[02:42] no tendremos que hacer nada por tanto
+[02:44] para garantizar la fiabilidad de la
+[02:46] transmisión un segundo escenario en
+[02:49] tendremos un canal introducirá errores
+[02:52] desde el emisor al receptor pero no a la
+[02:56] inversa es decir errores ahí pero no a
+[02:59] la inversa ni habrá perdidas
+[03:03] y veremos también cómo manejar un
+[03:05] escenario donde los errores se pueden
+[03:06] producir en ambos sentidos tanto del
+[03:09] emisor al receptor
+[03:12] como del receptor al emisor pero de
+[03:16] nuevo sin pérdidas y por último el
+[03:19] escenario más complejo donde los
+[03:21] paquetes podrán sufrir errores o
+[03:24] perdidas
+[03:26] en ambos sentidos
+[03:28] tanto a la ida como a la vuelta
+[03:32] hemos visto que el canal puede
+[03:34] introducir errores en los bits por lo
+[03:36] que un paquete puede llegar corrupto a
+[03:37] destino por eso habrá que hacer dos
+[03:39] cosas detectar los errores tanto en
+[03:43] recepción como la emisión y retransmitir
+[03:46] el paquete si ha habido error
+[03:49] para detectar los errores el emisor
+[03:51] generará un check son una suma de
+[03:53] comprobación
+[03:56] que enviará con el paquete y que el
+[03:57] receptor comprobará si no detecta error
+[04:00] el receptor enviará un paquete de
+[04:03] reconocimiento a la ceca
+[04:05] pero al emisor pero si detecta error
+[04:08] enviará un paquete de no reconocimiento
+[04:11] o nac
+[04:13] y el emisor tendrá que retransmitir el
+[04:15] paquete a estos protocolos de
+[04:18] transferencia de datos fiables basados
+[04:19] en retransmisiones se les conoce como
+[04:21] protocolos a erc
+[04:26] o automatic repeat free quest
+[04:30] como acabamos de ver en este escenario
+[04:32] donde se pueden introducir errores entre
+[04:34] el emisor y el receptor el receptor
+[04:36] tendrá que enviar paquetes de
+[04:37] reconocimiento al emisor para indicarles
+[04:39] si ha llegado bien un paquete con un
+[04:41] reconocimiento positivo
+[04:44] no lo hace acá
+[04:47] o indicarle que no ha llegado
+[04:49] correctamente con un reconocimiento
+[04:52] negativo
+[04:56] en este caso el emisor tendrá que
+[04:58] retransmitir el paquete
+[05:00] en una conversación entre personas se
+[05:02] gestiona de manera similar normalmente
+[05:05] cuando hablas a alguien esperas que esa
+[05:06] persona te vaya indicando con gestos de
+[05:08] asentimiento sonidos
+[05:11] con monosílabos sí claro que está
+[05:14] recibiendo correctamente la información
+[05:16] que le envías lo que serían los aztecas
+[05:20] para decirte que algo no lo ha recibido
+[05:21] podría por ejemplo pedirte que repitas
+[05:24] lo último porque no te ha escuchado bien
+[05:26] lo que sería una
+[05:28] además el receptor podría indicar que no
+[05:32] ha recibido correctamente algo usando
+[05:34] una seca y no una que lo que se pregunta
+[05:37] aquí
+[05:40] como puede hacer esto pues diciendo al
+[05:42] emisor lo último que ha recibido
+[05:44] correctamente en una conversación podría
+[05:47] ser algo así como repetir la última
+[05:49] frase en modo interrogativo en otro día
+[05:52] tuviste que ir a
+[05:54] de esta forma el emisor entiende que no
+[05:56] ha entendido lo último que ha dicho
+[06:00] en el siguiente escenario vamos a
+[06:01] suponer que en el viaje de vuelta
+[06:07] del receptor al emisor es decir un
+[06:10] paquete
+[06:11] en el viaje de vuelta a que el receptor
+[06:14] le hace
+[06:16] una cerca al emisor
+[06:20] también se pueden introducir errores por
+[06:24] lo que el emisor puede recibir una seca
+[06:26] e interpretarlo como en este caso como
+[06:32] si fuese una
+[06:33] activando la retransmisión por tanto de
+[06:37] este paquete que este paquete y este
+[06:39] paquete son el mismo
+[06:42] y por tanto generando un duplicado en el
+[06:45] receptor
+[06:46] para poder distinguir
+[06:51] para que te del otro y descartar estos
+[06:55] duplicados el emisor no introducir un
+[06:57] número de secuencia en cada paquete por
+[07:00] ejemplo este es el mismo paquete que
+[07:02] este les pone el mismo número de
+[07:04] secuencia de esta forma el receptor va a
+[07:07] descartar este paquete duplicado
+[07:13] y enviar nuevamente en la ceca
+[07:18] para que el emisor se entere que parece
+[07:20] que no se había enterado
+[07:23] si tenemos un protocolo simple de parada
+[07:26] espera o stop and white el emisor no
+[07:28] envía un paquete hasta que recibe el
+[07:31] reconocimiento del anterior es decir
+[07:36] si yo envió el paquete cero cuando me
+[07:40] hace en la ceca hasta que no reciba este
+[07:43] acerca no envió el paquete 1
+[07:46] recibo la ceca
+[07:50] y aquí envío otra vez el paquete 0
+[07:53] decimos la cerca
+[07:56] etc pero aquí nos bastará como veis con
+[07:59] dos números de secuencia el 1 y el 0 es
+[08:02] decir un bit
+[08:03] de esta forma manda un paquete le pone
+[08:05] el número de secuencia 0
+[08:10] recibe su hace acá
+[08:13] y en ese instante y solo en ese momento
+[08:16] envía el siguiente paquete que le pone
+[08:18] el número de secuencia
+[08:20] 1 cuando recibe en la ceca de este
+[08:25] aquí
+[08:28] podrá enviar el número de secuencia pero
+[08:31] que puede reutilizarlo pues no se va a
+[08:33] confundir con el anterior
+[08:37] qué sucede en el siguiente escenario
+[08:39] donde además de introducir errores los
+[08:41] paquetes se pueden perder en el canal
+[08:43] tanto si se pierde un paquete como si se
+[08:46] pierde la cerca del mismo el emisor se
+[08:48] quedará bloqueado esperando eternamente
+[08:50] el reconocimiento de ese paquete lo que
+[08:53] hace es poner un temporizador en el
+[08:56] emisor para esperar un tiempo razonable
+[08:58] por ese afecta en caso de no recibir el
+[09:02] áfrica en ese tiempo se retransmite si
+[09:06] el paquete no se había perdido sino que
+[09:07] se había pues habrá que
+[09:09] gestionar el duplicado con los números
+[09:11] de secuencia como habíamos explicado
+[09:12] antes

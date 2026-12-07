@@ -1,0 +1,187 @@
+Tema 4 - Algoritmos de enrutamiento: Estado de enlaces
+https://www.youtube.com/watch?v=FTLfOUZuurU
+Idioma: es; automáticos: True
+[00:04] Vamos a ver ahora los algoritmos de
+[00:06] enrutamiento.
+[00:07] Primero recordamos que los algoritmos de
+[00:09] enrutamiento son los responsables de
+[00:11] rellenar las tablas de reenvío de los
+[00:13] routers para que estos puedan decidir
+[00:16] mirando el destino de un paquete por qué
+[00:18] salida enviarlo.
+[00:21] Vamos a utilizar un modelo de grafos con
+[00:23] los routers como nodos y el coste de los
+[00:25] enlaces puesto sobre los mismos.
+[00:28] El algoritmo de enrutamiento será el que
+[00:30] encuentre la ruta de menor coste entre
+[00:32] todos los routers.
+[00:34] Los algoritmos de enrutamiento se pueden
+[00:36] clasificar en dos tipos según la
+[00:37] información que manejan.
+[00:39] Globales, como el algoritmo de estado de
+[00:41] enlaces, en los que todos los routers
+[00:43] conocen la topología y coste de todos
+[00:44] los enlaces
+[00:46] o descentralizados, como es el caso del
+[00:48] algoritmo de vector de distancias, en
+[00:50] los que cada router conoce a sus nodos
+[00:52] vecinos y el coste a ellos, por lo que
+[00:54] intercambiará información con ellos para
+[00:56] ir calculando los costes de todas sus
+[00:58] rutas.
+[00:59] También se puede hablar de algoritmos
+[01:01] estáticos
+[01:03] si las rutas no cambian mucho
+[01:05] o dinámicos
+[01:07] si eh cambian bastante la topología o el
+[01:10] coste de los enlaces y el algoritmo
+[01:12] tiene que adaptarse rápidamente a dichos
+[01:13] cambios.
+[01:16] Veamos el algoritmo de estado de
+[01:17] enlaces.
+[01:19] El más conocido es el algoritmo de
+[01:20] Dijkstra, que es un algoritmo global en
+[01:23] el que todos los nodos conocen la
+[01:25] topología de la red y el coste de todos
+[01:26] los enlaces, por lo que se va calculando
+[01:29] la ruta de coste mínimo desde un nodo al
+[01:31] resto y así para cada nodo de la red.
+[01:34] Si denominamos C de X a Y al coste del
+[01:39] enlace entre el nodo X y el nodo Y,
+[01:41] podremos ver cuál es el coste de la ruta
+[01:44] desde el nodo origen a uno destino V
+[01:48] y lo denominaremos D de V, siendo P de V
+[01:52] el nodo que precede a V en esa ruta.
+[01:55] Iremos metiendo los nodos que ya hemos
+[01:57] calculado en un conjunto N prima.
+[02:01] Este sería el algoritmo de Dijkstra en
+[02:03] seudocódigo, pero veámoslo mejor en un
+[02:05] ejemplo.
+[02:07] Si tenemos esta sencilla red y queremos
+[02:09] hallar las rutas de mínimo coste desde
+[02:10] el nodo U,
+[02:12] lo que haremos será poner el resto de
+[02:14] nodos,
+[02:15] V, W, X, Y y Z,
+[02:19] en una tabla e ir calculando los costes
+[02:21] a los mismos,
+[02:23] el D del nodo y poniendo el predecesor,
+[02:26] el P del nodo.
+[02:28] En el paso cero
+[02:30] únicamente tenemos el nodo U,
+[02:33] por lo que solo podemos ir a los nodos a
+[02:35] los que U está directamente conectado,
+[02:37] es decir, a V en dos,
+[02:40] a W
+[02:41] en cinco
+[02:43] y a X
+[02:45] en uno.
+[02:46] Al resto la distancia es infinita, a Y y
+[02:50] a Z.
+[02:51] Y el predecesor en todos los casos
+[02:54] es el nodo U,
+[02:55] que es el único que tenemos.
+[02:58] De esos costes se coge el menor de
+[03:00] ellos,
+[03:01] que es el nodo X, y se incorpora
+[03:04] a el conjunto de nodos N prima.
+[03:07] Ahora, desde U hasta V
+[03:11] mi ruta mínima
+[03:13] sigue siendo desde U directamente,
+[03:16] porque aunque puedo ir también por X,
+[03:18] por aquí,
+[03:19] esta me cuesta tres
+[03:21] y directamente me cuesta dos. Por lo
+[03:24] tanto, dos es menor y mantengo
+[03:27] que a V voy por
+[03:30] U y me cuesta dos.
+[03:33] Sin embargo, sí que mejoro la distancia
+[03:35] a W yendo por X, porque antes me costaba
+[03:37] cinco directamente
+[03:39] y ahora cuesta cuatro yendo por X, uno y
+[03:44] tres, cuatro.
+[03:47] También ahora puedo llegar a Y, que
+[03:48] antes no llegaba,
+[03:51] y me cuesta dos.
+[03:54] Y lo pongo aquí y el predecesor en este
+[03:56] caso es X.
+[03:57] Y aquí igual, es X.
+[03:59] A a sigo sin
+[04:03] Vuelvo a elegir entre los nodos el de
+[04:05] menor coste y, en este caso, hay empate
+[04:07] entre V e I.
+[04:10] Así que elijo al azar y pongo, por
+[04:12] ejemplo, Y.
+[04:14] Como se ve,
+[04:16] vuelvo a mejorar mi distancia con W
+[04:18] porque si voy por
+[04:20] X e Y a W, ahora tardo tres.
+[04:25] Por lo tanto,
+[04:26] ahora
+[04:27] la distancia W será tres por Y
+[04:31] como predecesor.
+[04:33] Y además por fin puedo llegar a Z en
+[04:35] cuatro.
+[04:37] ¿Vale? Por aquí.
+[04:40] Por lo tanto, lo pongo ahí.
+[04:43] Vuelvo a elegir el menor, que en este
+[04:44] caso es el nodo
+[04:47] V,
+[04:49] vuelvo a calcular, en este caso no
+[04:50] cambia nada,
+[04:52] elijo ahora el nodo W
+[04:54] y, finalmente, el nodo Z.
+[04:59] Por lo que veo en los valores finales
+[05:01] que me han quedado en cada columna de la
+[05:02] tabla,
+[05:04] de U a X
+[05:07] y a V voy directamente, mientras que
+[05:10] para ir a W,
+[05:12] Z o Y tengo que ir por X.
+[05:17] Puedo entonces dibujar el árbol de rutas
+[05:19] mínimas desde el nodo U, así como la
+[05:21] tabla de reenvío
+[05:23] de este router U,
+[05:25] en la que vemos como enviaré por el
+[05:27] enlace que tiene con V
+[05:30] lo que tenga destino V,
+[05:32] pero todo lo demás lo enviaré por el
+[05:35] enlace que tiene el nodo U con X.
+[05:39] Por aquí.
+[05:42] Este algoritmo tiene dos problemas. Uno
+[05:44] es la complejidad, ya que en cada
+[05:46] iteración tenemos que comprobar todos
+[05:48] los nodos que quedan. Aunque si
+[05:49] mejoramos la implementación podemos
+[05:51] llegar a una complejidad de N logaritmo
+[05:53] de N.
+[05:54] El otro problema son las oscilaciones
+[05:56] por congestión, en el caso de que el
+[05:58] coste de los enlaces dependa de la
+[06:00] misma, algo bastante habitual,
+[06:02] ya que al tener todos la misma
+[06:03] información todos querrán ir por la ruta
+[06:05] más barata y la congestionarán, dejando
+[06:08] otra más libre, que pasa a ser la más
+[06:10] barata, la eligen todos en la siguiente
+[06:12] iteración y la congestionan de nuevo.
+[06:15] Y así sucesivamente.
+[06:17] Como vemos en este ejemplo, aquí la ruta
+[06:20] más barata para C, por ejemplo, enviar
+[06:23] aquí a A es por aquí.
+[06:26] Sin embargo, cuando todos envían por
+[06:28] aquí y para B también es por aquí,
+[06:31] cuando todos envían por aquí
+[06:32] congestionan esta ruta y queda esta más
+[06:35] libre, por lo tanto vuelven a calcular y
+[06:37] todos van por ahí,
+[06:39] la congestionan también y esta queda más
+[06:41] libre.
+[06:42] Entonces van todos por aquí,
+[06:44] congestionan esta ruta y esta de aquí
+[06:45] queda más libre, etcétera.
+[06:48] La solución a este problema es que se
+[06:49] ejecuten los algoritmos en los routers
+[06:51] en distintos momentos aleatorios, porque
+[06:53] si no se sincronizan y volvemos a tener
+[06:55] el problema de oscilación.

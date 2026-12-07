@@ -1,0 +1,134 @@
+Topic 3 - RDT 3
+https://www.youtube.com/watch?v=dgY37MNBipk
+Idioma: es; automáticos: True
+[00:04] Por último, veamos el protocolo RDT 3.0,
+[00:07] en el que suponemos que el canal, además
+[00:09] de introducir errores en los paquetes,
+[00:12] puede que los pierda, tanto los de datos
+[00:14] como los de reconocimiento.
+[00:16] Para detectar esas pérdidas de paquetes,
+[00:19] lo que hará el emisor es esperar el ACK
+[00:21] durante un tiempo razonable.
+[00:24] Y en caso de no recibirlo, suponer que
+[00:26] se ha perdido y retransmitirlo.
+[00:30] Si el paquete de datos o ACK simplemente
+[00:32] se ha
+[00:34] pero no se ha perdido, tendremos un
+[00:37] duplicado que habrá que gestionar con
+[00:39] números de secuencia como antes.
+[00:43] Por tanto, en la máquina de estados
+[00:45] tendremos que introducir el
+[00:46] temporizador, que me ayuda a detectar
+[00:48] las posibles pérdidas de paquetes.
+[00:51] Cada vez que envíe un paquete, pongo en
+[00:53] marcha el temporizador. Aquí,
+[00:56] aquí,
+[00:57] aquí.
+[01:00] Aquí.
+[01:01] Y lo paro cada vez que recibo un ACK
+[01:04] correcto.
+[01:06] Por ejemplo, aquí o aquí.
+[01:10] Aquí podemos ver algunos casos de uso
+[01:12] del RDT 3.0.
+[01:14] Este primero sería una comunicación sin
+[01:17] pérdidas,
+[01:18] en la que el emisor envía el paquete con
+[01:20] número de secuencia cero
+[01:22] y recibe el ACK cero del receptor,
+[01:25] indicando que lo ha recibido
+[01:26] correctamente.
+[01:28] Envía entonces el paquete uno y recibe
+[01:30] recibirá el ACK uno,
+[01:31] por lo que puede enviar el siguiente
+[01:33] paquete, que volverá a tener el número
+[01:34] de secuencia cero.
+[01:36] En este otro caso, podemos ver
+[01:41] qué sucede si se pierde un paquete.
+[01:45] Por ejemplo, el segundo que se envía
+[01:48] se pierde.
+[01:50] Entonces, el temporizador que se puso en
+[01:52] marcha a la espera de recibir el la
+[01:55] correspondiente, llegó a su fin y el
+[01:58] emisor da por supuesto que el paquete 1
+[02:00] se perdió y lo retransmite.
+[02:04] Continuando con la comunicación
+[02:05] normalmente a partir de ahí.
+[02:11] ¿Pero qué sucede si lo que se pierde es
+[02:13] una ACK
+[02:15] y no un paquete de datos?
+[02:17] En el lado del emisor pasa lo mismo, ya
+[02:19] que él está esperando el ACK del paquete
+[02:21] 1, que es el que se ha perdido,
+[02:24] y se le acaba el temporizador,
+[02:26] por lo que vuelve a transmitir el
+[02:28] paquete 1.
+[02:29] En el receptor, en cambio, el paquete sí
+[02:32] que lo recibió
+[02:34] correctamente, pero el ACK que envió
+[02:37] para indicarlo se perdió.
+[02:39] Por tanto, vuelve a recibir el paquete
+[02:41] 1,
+[02:42] que como ya lo tiene, es un duplicado y
+[02:44] lo descarta.
+[02:50] En el último caso, vemos qué sucede si,
+[02:53] por ejemplo, se retrasa una ACK
+[02:57] o ponemos un temporizador, por ejemplo,
+[02:59] muy corto.
+[03:01] Aquí, además de gestionar el duplicado
+[03:04] del paquete,
+[03:05] que vamos a recibir aquí dos veces,
+[03:09] tendremos que gestionar el duplicado del
+[03:11] ACK
+[03:13] en el emisor.
+[03:16] Piensa tú, además, algún caso en el que
+[03:18] esto pueda dar problemas.
+[03:23] Este protocolo RDT 3.0 funciona bastante
+[03:26] bien, pero a costa del rendimiento,
+[03:29] pues únicamente soporta un paquete en
+[03:31] vuelo, teniendo que esperar que el
+[03:33] receptor nos diga que ha llegado para
+[03:35] enviar el siguiente paquete.
+[03:37] Si el enlace es rápido, como pudiera
+[03:39] ser, por ejemplo, 1 GB,
+[03:41] pero muy largo, por ejemplo, un RTT de
+[03:43] 30 ms,
+[03:45] lo que tarde en transmitir el paquete
+[03:47] por el enlace es ridículo frente al
+[03:49] tiempo de ida y vuelta. Si yo tardo 8
+[03:52] microsegundos
+[03:54] y el tiempo de ida y vuelta es 30
+[03:55] milisegundos,
+[03:58] no puedo transmitir más paquetes hasta
+[04:00] que no me llegue
+[04:02] el mensaje de vuelta.
+[04:05] Esto hace que la utilización del enlace
+[04:07] en los protocolos de parada y espera sea
+[04:09] muy baja. Por ejemplo, en este caso
+[04:11] vemos cómo de los poco más de 30
+[04:13] milisegundos
+[04:17] que ha tardado en enviar un paquete
+[04:19] y en recibir la respuesta, que es esto,
+[04:23] el tiempo real que el emisor ha estado
+[04:25] ocupado enviando
+[04:27] ha sido de L entre R, es decir, 8
+[04:30] microsegundos.
+[04:35] Una solución es emplear protocolos de
+[04:37] procesamiento en cadena, que utilizan el
+[04:39] pipelining, mismo concepto que vimos en
+[04:42] HTTP.
+[04:43] En este caso, el emisor puede enviar
+[04:45] varios paquetes sin esperar a los
+[04:48] mensajes de reconocimiento.
+[04:50] Cuantos más paquetes haya en vuelo
+[04:52] sin reconocer, más riesgo se corre en el
+[04:55] momento que haya algún fallo.
+[04:58] Esto supone que hay que aumentar el
+[04:59] rango de los números de secuencia y que
+[05:02] hay que añadir buffers en emisor y
+[05:04] receptor.
+[05:07] De esta forma, si por ejemplo permito al
+[05:09] emisor enviar hasta tres paquetes
+[05:12] sin esperar contestación, estaré
+[05:14] multiplicando por tres la utilización
+[05:17] del enlace respecto al protocolo de
+[05:18] parada y espera.

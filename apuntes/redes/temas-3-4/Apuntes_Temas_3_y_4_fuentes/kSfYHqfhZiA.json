@@ -1,0 +1,842 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 6.68
+  },
+  {
+    "text": "comenzamos el tema cuatro de la capa de",
+    "start": 4.64,
+    "duration": 4.959
+  },
+  {
+    "text": "red Este es el índice del tema que",
+    "start": 7.08,
+    "duration": 5.04
+  },
+  {
+    "text": "comenzaremos ahora con una breve",
+    "start": 9.599,
+    "duration": 5.08
+  },
+  {
+    "text": "introducción la capa de red se centra en",
+    "start": 12.12,
+    "duration": 4.079
+  },
+  {
+    "text": "la transmisión de los segmentos de la",
+    "start": 14.679,
+    "duration": 3.801
+  },
+  {
+    "text": "capa de transporte entre un Host emisor",
+    "start": 16.199,
+    "duration": 4.761
+  },
+  {
+    "text": "y un receptor estos segmentos los",
+    "start": 18.48,
+    "duration": 4.959
+  },
+  {
+    "text": "encapsular el emisor en datagramas que",
+    "start": 20.96,
+    "duration": 5.04
+  },
+  {
+    "text": "tendrá que",
+    "start": 23.439,
+    "duration": 2.561
+  },
+  {
+    "text": "desencapsulamiento transporte que",
+    "start": 28.96,
+    "duration": 3.759
+  },
+  {
+    "text": "comunicaba procesos ahora comunicaremos",
+    "start": 30.599,
+    "duration": 5.041
+  },
+  {
+    "text": "sistemas terminales y el núcleo de red",
+    "start": 32.719,
+    "duration": 5.281
+  },
+  {
+    "text": "participa en dicha comunicación porque",
+    "start": 35.64,
+    "duration": 4.239
+  },
+  {
+    "text": "será el encargado de que el datagrama",
+    "start": 38.0,
+    "duration": 3.96
+  },
+  {
+    "text": "viaje correctamente de un Host emisor a",
+    "start": 39.879,
+    "duration": 4.601
+  },
+  {
+    "text": "uno receptor por tanto Los rutes del",
+    "start": 41.96,
+    "duration": 4.68
+  },
+  {
+    "text": "Camino deberán examinar los campos de",
+    "start": 44.48,
+    "duration": 4.0
+  },
+  {
+    "text": "cabecera de red del datagrama que le",
+    "start": 46.64,
+    "duration": 4.919
+  },
+  {
+    "text": "llegue para reenviarlo por el camino",
+    "start": 48.48,
+    "duration": 5.759
+  },
+  {
+    "text": "adecuado las funciones clave por tanto",
+    "start": 51.559,
+    "duration": 5.64
+  },
+  {
+    "text": "en la capa de red serán por un lado ese",
+    "start": 54.239,
+    "duration": 5.361
+  },
+  {
+    "text": "reenvío o forwarding de paquetes en los",
+    "start": 57.199,
+    "duration": 5.16
+  },
+  {
+    "text": "rutter desde sus entradas a sus salidas",
+    "start": 59.6,
+    "duration": 5.279
+  },
+  {
+    "text": "y por otro lado el enrutamiento o",
+    "start": 62.359,
+    "duration": 4.681
+  },
+  {
+    "text": "routing donde se decide la ruta que",
+    "start": 64.879,
+    "duration": 4.161
+  },
+  {
+    "text": "deben seguir los paquetes mediante unos",
+    "start": 67.04,
+    "duration": 4.719
+  },
+  {
+    "text": "algoritmos que determinarán cómo",
+    "start": 69.04,
+    "duration": 5.399
+  },
+  {
+    "text": "Posteriormente se hará ese reenvío en",
+    "start": 71.759,
+    "duration": 5.441
+  },
+  {
+    "text": "los routers es decir el enrutamiento",
+    "start": 74.439,
+    "duration": 5.481
+  },
+  {
+    "text": "será como la planificación del viaje de",
+    "start": 77.2,
+    "duration": 5.4
+  },
+  {
+    "text": "origen a destino y el reenvío es el",
+    "start": 79.92,
+    "duration": 4.879
+  },
+  {
+    "text": "proceso de pasar por cada uno de esos",
+    "start": 82.6,
+    "duration": 4.32
+  },
+  {
+    "text": "cruces de",
+    "start": 84.799,
+    "duration": 4.441
+  },
+  {
+    "text": "carreteras por lo tanto primero los",
+    "start": 86.92,
+    "duration": 4.32
+  },
+  {
+    "text": "algoritmos de de enrutamiento",
+    "start": 89.24,
+    "duration": 5.28
+  },
+  {
+    "text": "rellenarán las tablas de reenvío que hay",
+    "start": 91.24,
+    "duration": 6.159
+  },
+  {
+    "text": "en los routers diciendo por qué enlace",
+    "start": 94.52,
+    "duration": 5.08
+  },
+  {
+    "text": "de salida debe salir un paquete",
+    "start": 97.399,
+    "duration": 4.161
+  },
+  {
+    "text": "dependiendo de determinado valor de su",
+    "start": 99.6,
+    "duration": 4.28
+  },
+  {
+    "text": "cabecera Como por ejemplo la dirección",
+    "start": 101.56,
+    "duration": 5.239
+  },
+  {
+    "text": "IP del Host destino de esta forma cuando",
+    "start": 103.88,
+    "duration": 7.279
+  },
+  {
+    "text": "le llegue un paquete a un router podrá",
+    "start": 106.799,
+    "duration": 7.401
+  },
+  {
+    "text": "reenviarlo correctamente por el enlace",
+    "start": 111.159,
+    "duration": 6.361
+  },
+  {
+    "text": "de salida que le corresponda",
+    "start": 114.2,
+    "duration": 7.64
+  },
+  {
+    "text": "según el valor de esta tabla",
+    "start": 117.52,
+    "duration": 4.32
+  },
+  {
+    "text": "veamos ahora los dos principales tipos",
+    "start": 122.079,
+    "duration": 4.201
+  },
+  {
+    "text": "de redes las de circuitos virtuales y",
+    "start": 123.96,
+    "duration": 3.439
+  },
+  {
+    "text": "las de",
+    "start": 126.28,
+    "duration": 3.679
+  },
+  {
+    "text": "datagramas la red de datagramas nos",
+    "start": 127.399,
+    "duration": 5.521
+  },
+  {
+    "text": "proporcionará un servicio sin conexión",
+    "start": 129.959,
+    "duration": 4.64
+  },
+  {
+    "text": "mientras que la de circuitos virtuales",
+    "start": 132.92,
+    "duration": 4.48
+  },
+  {
+    "text": "nos ofrecerá una conexión terminal a",
+    "start": 134.599,
+    "duration": 5.72
+  },
+  {
+    "text": "terminal es como en tcp y udp en la capa",
+    "start": 137.4,
+    "duration": 5.28
+  },
+  {
+    "text": "de transporte pero en este caso como",
+    "start": 140.319,
+    "duration": 5.401
+  },
+  {
+    "text": "digo terminal a terminal y además no se",
+    "start": 142.68,
+    "duration": 6.0
+  },
+  {
+    "text": "puede elegir entre uno y otro en una red",
+    "start": 145.72,
+    "duration": 5.32
+  },
+  {
+    "text": "ya que nos vendrá determin por esa red",
+    "start": 148.68,
+    "duration": 5.04
+  },
+  {
+    "text": "que es la que implementa este servicio",
+    "start": 151.04,
+    "duration": 4.4
+  },
+  {
+    "text": "en su",
+    "start": 153.72,
+    "duration": 4.72
+  },
+  {
+    "text": "núcleo en una red de circuitos virtuales",
+    "start": 155.44,
+    "duration": 5.36
+  },
+  {
+    "text": "se establece una conexión entre origen y",
+    "start": 158.44,
+    "duration": 5.32
+  },
+  {
+    "text": "destino antes de enviar los datos como",
+    "start": 160.8,
+    "duration": 4.56
+  },
+  {
+    "text": "en las redes de conmutación de circuitos",
+    "start": 163.76,
+    "duration": 3.479
+  },
+  {
+    "text": "que vimos en el tema un como por ejemplo",
+    "start": 165.36,
+    "duration": 4.68
+  },
+  {
+    "text": "la red telefónica básica en este caso lo",
+    "start": 167.239,
+    "duration": 4.36
+  },
+  {
+    "text": "que circula son",
+    "start": 170.04,
+    "duration": 3.919
+  },
+  {
+    "text": "paquetes por lo que le pondremos un",
+    "start": 171.599,
+    "duration": 4.241
+  },
+  {
+    "text": "identificador a cada uno de estos",
+    "start": 173.959,
+    "duration": 3.841
+  },
+  {
+    "text": "paquetes con el número de circuito",
+    "start": 175.84,
+    "duration": 4.16
+  },
+  {
+    "text": "virtual al que pertenece en ese momento",
+    "start": 177.8,
+    "duration": 5.84
+  },
+  {
+    "text": "momento cada router tendrá una tabla de",
+    "start": 180.0,
+    "duration": 6.159
+  },
+  {
+    "text": "reenvío que le indica los paquetes que",
+    "start": 183.64,
+    "duration": 4.28
+  },
+  {
+    "text": "entran con un determinado identificador",
+    "start": 186.159,
+    "duration": 4.08
+  },
+  {
+    "text": "de circuito virtual por una entrada Qué",
+    "start": 187.92,
+    "duration": 4.399
+  },
+  {
+    "text": "salida y qué nuevo identificador de",
+    "start": 190.239,
+    "duration": 3.521
+  },
+  {
+    "text": "circuito les",
+    "start": 192.319,
+    "duration": 3.961
+  },
+  {
+    "text": "corresponde es como ponerse una pegatina",
+    "start": 193.76,
+    "duration": 5.0
+  },
+  {
+    "text": "de un color según donde vayas y en cada",
+    "start": 196.28,
+    "duration": 4.36
+  },
+  {
+    "text": "cruce te miren la pegatina y te dirijan",
+    "start": 198.76,
+    "duration": 3.8
+  },
+  {
+    "text": "la dirección adecuada y te pongan una",
+    "start": 200.64,
+    "duration": 2.8
+  },
+  {
+    "text": "nueva",
+    "start": 202.56,
+    "duration": 3.44
+  },
+  {
+    "text": "pegatina la ventaja de establecer",
+    "start": 203.44,
+    "duration": 4.719
+  },
+  {
+    "text": "circuitos virtuales es que se pueden",
+    "start": 206.0,
+    "duration": 6.12
+  },
+  {
+    "text": "asignar recursos eh de routers y enlaces",
+    "start": 208.159,
+    "duration": 7.121
+  },
+  {
+    "text": "para cada circuito de forma",
+    "start": 212.12,
+    "duration": 5.88
+  },
+  {
+    "text": "diferenciada en este ejemplo vemos la",
+    "start": 215.28,
+    "duration": 4.8
+  },
+  {
+    "text": "tabla de reenvío del router de arriba a",
+    "start": 218.0,
+    "duration": 4.76
+  },
+  {
+    "text": "la izquierda y como los paquetes que le",
+    "start": 220.08,
+    "duration": 5.4
+  },
+  {
+    "text": "lleguen por su entrada",
+    "start": 222.76,
+    "duration": 5.52
+  },
+  {
+    "text": "uno con el identificador de circuito",
+    "start": 225.48,
+    "duration": 5.56
+  },
+  {
+    "text": "virtual 12 tiene que sacarlos por su",
+    "start": 228.28,
+    "duration": 4.76
+  },
+  {
+    "text": "salida tres poniéndole el nuevo",
+    "start": 231.04,
+    "duration": 4.399
+  },
+  {
+    "text": "identificador de circuito número",
+    "start": 233.04,
+    "duration": 5.119
+  },
+  {
+    "text": "22 la información que mantienen los",
+    "start": 235.439,
+    "duration": 5.88
+  },
+  {
+    "text": "routers es que cada vez que se establece",
+    "start": 238.159,
+    "duration": 5.041
+  },
+  {
+    "text": "una conexión nueva que pasa por el",
+    "start": 241.319,
+    "duration": 5.601
+  },
+  {
+    "text": "router tiene que añadirse una nueva",
+    "start": 243.2,
+    "duration": 6.0
+  },
+  {
+    "text": "entrada en la tabla de reenvío del",
+    "start": 246.92,
+    "duration": 5.36
+  },
+  {
+    "text": "router y cuando se libere esa conexión",
+    "start": 249.2,
+    "duration": 5.56
+  },
+  {
+    "text": "se tiene que",
+    "start": 252.28,
+    "duration": 4.76
+  },
+  {
+    "text": "borrar en una red de datagramas En",
+    "start": 254.76,
+    "duration": 5.479
+  },
+  {
+    "text": "cambio no se establece la conexión en la",
+    "start": 257.04,
+    "duration": 5.48
+  },
+  {
+    "text": "capa de red por lo que los routers no",
+    "start": 260.239,
+    "duration": 4.481
+  },
+  {
+    "text": "necesitan mantener el estado de esa",
+    "start": 262.52,
+    "duration": 5.44
+  },
+  {
+    "text": "conexión los paquetes se van a reenviar",
+    "start": 264.72,
+    "duration": 5.84
+  },
+  {
+    "text": "utilizando la dirección del",
+    "start": 267.96,
+    "duration": 5.2
+  },
+  {
+    "text": "destino por lo que dependiendo del",
+    "start": 270.56,
+    "duration": 4.52
+  },
+  {
+    "text": "momento los paquetes entre un origen y",
+    "start": 273.16,
+    "duration": 4.12
+  },
+  {
+    "text": "un destino podrán tomar diferentes Rutas",
+    "start": 275.08,
+    "duration": 5.6
+  },
+  {
+    "text": "para llegar por ejemplo por aquí o por",
+    "start": 277.28,
+    "duration": 7.4
+  },
+  {
+    "text": "aquí o por aquí",
+    "start": 280.68,
+    "duration": 4.0
+  },
+  {
+    "text": "etcétera En este caso la información que",
+    "start": 284.72,
+    "duration": 4.28
+  },
+  {
+    "text": "tendrá el router en su tabla de reenvío",
+    "start": 287.039,
+    "duration": 3.681
+  },
+  {
+    "text": "será únicamente dependiente de la",
+    "start": 289.0,
+    "duration": 4.4
+  },
+  {
+    "text": "dirección destino y no dependerá para",
+    "start": 290.72,
+    "duration": 5.0
+  },
+  {
+    "text": "nada de dónde venga estas direcciones de",
+    "start": 293.4,
+    "duration": 4.68
+  },
+  {
+    "text": "Host son las direcciones IP que en su",
+    "start": 295.72,
+    "duration": 5.6
+  },
+  {
+    "text": "versión ipv4 tienen 32 bits por lo que",
+    "start": 298.08,
+    "duration": 5.36
+  },
+  {
+    "text": "en el router podremos decir que si nos",
+    "start": 301.32,
+    "duration": 5.2
+  },
+  {
+    "text": "llega un paquete con destino entre esta",
+    "start": 303.44,
+    "duration": 5.68
+  },
+  {
+    "text": "y esta dirección que lo saque por su",
+    "start": 306.52,
+    "duration": 6.36
+  },
+  {
+    "text": "interfaz de salida cer0 o si llega entre",
+    "start": 309.12,
+    "duration": 6.079
+  },
+  {
+    "text": "esta y esta que lo saque por su interfaz",
+    "start": 312.88,
+    "duration": 6.12
+  },
+  {
+    "text": "de salida uno o entre estas por la dos o",
+    "start": 315.199,
+    "duration": 7.72
+  },
+  {
+    "text": "en cualquier otro caso por la",
+    "start": 319.0,
+    "duration": 3.919
+  },
+  {
+    "text": "tres para indicar esos rangos de forma",
+    "start": 323.0,
+    "duration": 4.68
+  },
+  {
+    "text": "más sencilla se emplea la regla de la",
+    "start": 325.639,
+    "duration": 4.801
+  },
+  {
+    "text": "coincidencia con el prefijo más largo",
+    "start": 327.68,
+    "duration": 4.88
+  },
+  {
+    "text": "de forma que únicamente se indica el",
+    "start": 330.44,
+    "duration": 4.599
+  },
+  {
+    "text": "prefijo de la dirección y en caso de",
+    "start": 332.56,
+    "duration": 3.919
+  },
+  {
+    "text": "coincidir con varios se toma la",
+    "start": 335.039,
+    "duration": 3.961
+  },
+  {
+    "text": "coincidencia con el más largo de ellos",
+    "start": 336.479,
+    "duration": 5.321
+  },
+  {
+    "text": "por ejemplo en la destination address de",
+    "start": 339.0,
+    "duration": 7.36
+  },
+  {
+    "text": "aquí arriba vemos que coincide con la",
+    "start": 341.8,
+    "duration": 4.56
+  },
+  {
+    "text": "entrada de arriba y saldrá por tanto por",
+    "start": 346.759,
+    "duration": 5.841
+  },
+  {
+    "text": "la interfaz cero sin embargo la",
+    "start": 349.919,
+    "duration": 4.201
+  },
+  {
+    "text": "dirección de",
+    "start": 352.6,
+    "duration": 4.36
+  },
+  {
+    "text": "abajo coincide con la",
+    "start": 354.12,
+    "duration": 4.519
+  },
+  {
+    "text": "segunda",
+    "start": 356.96,
+    "duration": 4.76
+  },
+  {
+    "text": "entrada porque coincide hasta aquí y con",
+    "start": 358.639,
+    "duration": 5.521
+  },
+  {
+    "text": "tercera porque coincide hasta aquí pero",
+    "start": 361.72,
+    "duration": 4.479
+  },
+  {
+    "text": "como es",
+    "start": 364.16,
+    "duration": 6.56
+  },
+  {
+    "text": "lga saldrá elete poraz",
+    "start": 366.199,
+    "duration": 8.641
+  },
+  {
+    "text": "un entonces utilizamos una otra internet",
+    "start": 370.72,
+    "duration": 7.039
+  },
+  {
+    "text": "es bsicamente una red de datagramas dce",
+    "start": 374.84,
+    "duration": 6.639
+  },
+  {
+    "text": "un servicio els en intelcia reside funde",
+    "start": 377.759,
+    "duration": 6.041
+  },
+  {
+    "text": "en los sistemas terminales que son los",
+    "start": 381.479,
+    "duration": 4.361
+  },
+  {
+    "text": "que se adaptan controlan se recuperan de",
+    "start": 383.8,
+    "duration": 4.959
+  },
+  {
+    "text": "errores Mientras que el núcle deed pere",
+    "start": 385.84,
+    "duration": 6.199
+  },
+  {
+    "text": "simple además hay muchos tipos de",
+    "start": 388.759,
+    "duration": 6.801
+  },
+  {
+    "text": "enlace distintos por lo que ofrecer un",
+    "start": 392.039,
+    "duration": 5.681
+  },
+  {
+    "text": "servicio uniforme es",
+    "start": 395.56,
+    "duration": 4.52
+  },
+  {
+    "text": "complicado sin embargo las redes de",
+    "start": 397.72,
+    "duration": 4.28
+  },
+  {
+    "text": "circuitos virtuales como ATM que han",
+    "start": 400.08,
+    "duration": 3.76
+  },
+  {
+    "text": "evolucionado desde la telefonía y que",
+    "start": 402.0,
+    "duration": 4.0
+  },
+  {
+    "text": "tenían unas necesidades de reservar y",
+    "start": 403.84,
+    "duration": 4.639
+  },
+  {
+    "text": "garantizar recursos empleando sistemas",
+    "start": 406.0,
+    "duration": 5.36
+  },
+  {
+    "text": "terminales tontos como los teléfonos y",
+    "start": 408.479,
+    "duration": 5.201
+  },
+  {
+    "text": "poniendo la inteligencia en la",
+    "start": 411.36,
+    "duration": 6.0
+  },
+  {
+    "text": "red tienen también su cabida hoy en día",
+    "start": 413.68,
+    "duration": 6.4
+  },
+  {
+    "text": "de hecho muchos operadores e isp",
+    "start": 417.36,
+    "duration": 4.64
+  },
+  {
+    "text": "emplean redes de circuitos virtuales",
+    "start": 420.08,
+    "duration": 4.6
+  },
+  {
+    "text": "internamente para controlar más Cómo Y",
+    "start": 422.0,
+    "duration": 4.599
+  },
+  {
+    "text": "por dónde envían el tráfico ya que",
+    "start": 424.68,
+    "duration": 4.56
+  },
+  {
+    "text": "conocen su infraestructura y además su",
+    "start": 426.599,
+    "duration": 4.961
+  },
+  {
+    "text": "calidad de servicio por ejemplo con el",
+    "start": 429.24,
+    "duration": 5.92
+  },
+  {
+    "text": "protocolo mpls",
+    "start": 431.56,
+    "duration": 3.6
+  }
+]

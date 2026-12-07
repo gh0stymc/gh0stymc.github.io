@@ -1,0 +1,131 @@
+Topic 3 - Principles of Congestion
+https://www.youtube.com/watch?v=Y0amVWTl2a0
+Idioma: es; automáticos: True
+[00:04] Pasemos a ver ahora los principios que
+[00:06] rigen el control de congestión que
+[00:08] emplearemos en TCP para evitar saturar
+[00:10] la red.
+[00:12] Entendemos por congestión cuando tenemos
+[00:14] demasiadas fuentes enviando muy rápido
+[00:17] demasiado tráfico
+[00:20] para ser manejado por la red.
+[00:22] Es importante diferenciarlo del control
+[00:24] de flujo, donde intentamos no saturar el
+[00:26] buffer del receptor.
+[00:28] Aquí intentamos no saturar los buffers
+[00:31] de los routers
+[00:33] que hay por el camino.
+[00:35] Si hay mucho tráfico, este se acumula en
+[00:37] los routers y se pueden producir grandes
+[00:40] colas
+[00:42] que implican grandes retardos,
+[00:45] incluso si se llenan estos buffers,
+[00:47] podremos perder esos paquetes, por lo
+[00:50] que la congestión se ha convertido en
+[00:51] uno de los principales problemas en las
+[00:53] redes.
+[00:56] Vamos a ver varios escenarios. En este
+[00:59] primero tenemos dos emisores y dos
+[01:02] receptores
+[01:04] que comparten un router que suponemos
+[01:07] tiene los buffers infinitos,
+[01:10] por lo que no se perderán paquetes nunca
+[01:11] y no tendremos que retransmitir.
+[01:14] Lo que vamos a intentar es asignar ancho
+[01:15] de banda a cada comunicación
+[01:19] de forma eficiente, o lo que es lo
+[01:20] mismo, utilizando el máximo ancho de
+[01:22] banda sin llegar a congestionar. Y
+[01:24] además de una manera justa, por la que
+[01:26] cada uno de ellos pueda obtener R medios
+[01:29] si R es la capacidad del canal.
+[01:33] Por lo tanto, si me llegan lambda in
+[01:35] datos a transmitir en cada host, llegará
+[01:38] a destino un máximo de R medios.
+[01:42] Si me llegan datos a transmitir a una
+[01:44] velocidad mayor que ese R medios,
+[01:47] lambda out, que es la velocidad a la que
+[01:49] llegan los datos a destino, seguirá
+[01:51] siendo R medios si
+[01:53] lambda in aumenta más que R medios,
+[01:56] lambda out saturará
+[01:58] en R medios para poder compartir el
+[02:01] canal con el otro host.
+[02:03] Además, según nos vayamos acercando a
+[02:05] lambda a R medios, lambda in a R medios,
+[02:08] el retardo de cola en el router se irá
+[02:10] haciendo cada vez mayor, como ya vimos
+[02:12] en el tema 1.
+[02:15] En este segundo escenario, suponemos el
+[02:18] buffer del router finito, por lo que se
+[02:21] podrán perder paquetes y los emisores
+[02:23] tendrán que retransmitirlos.
+[02:26] Esto hace que tengamos ahora dos
+[02:27] velocidades en el emisor,
+[02:29] una, lambda in,
+[02:32] a la que la aplicación envía los datos
+[02:34] al socket,
+[02:36] y otra, lambda
+[02:38] in prima,
+[02:40] que es la velocidad a la que la capa de
+[02:42] transporte envía los segmentos que
+[02:44] incluirá los datos originales y los
+[02:46] retransmitidos.
+[02:48] Esta última también se llama carga
+[02:49] ofrecida a la red.
+[02:53] En este escenario podemos tener tres
+[02:54] opciones.
+[02:55] La primera, en la que suponemos que no
+[02:57] perdemos ningún paquete, enviamos todo
+[02:59] lo que recibimos de la aplicación, por
+[03:01] lo que lambda in será igual a lambda in
+[03:03] prima e igual a lambda out.
+[03:06] A esta velocidad de transferencia de
+[03:07] datos originales se le suele denominar
+[03:09] goodput.
+[03:11] En la gráfica podemos ver cómo las
+[03:12] velocidades son iguales hasta alcanzar
+[03:15] el máximo en R medios.
+[03:18] En la segunda opción, tenemos el caso de
+[03:20] la retransmisión perfecta,
+[03:23] es decir,
+[03:24] que solo vamos a retransmitir los
+[03:26] paquetes que realmente se han perdido.
+[03:28] Y estas retransmisiones quitarán sitio
+[03:31] al tráfico original, y esto hará que se
+[03:33] reduzca la velocidad que podemos
+[03:35] alcanzar en destino.
+[03:37] Por último, si consideramos que también
+[03:39] retransmitimos los paquetes retrasados,
+[03:43] además de los perdidos, esto hará
+[03:45] aumentar el lambda in prima, por lo que
+[03:48] hacemos retransmisiones innecesarias que
+[03:50] llegaron a destino, pero pensamos que se
+[03:52] habían perdido.
+[03:54] En la gráfica C
+[03:55] podemos ver cómo se transmiten,
+[03:58] cómo se retransmiten los paquetes dos
+[04:00] veces como media, por eso llega a la
+[04:03] mitad de velocidad de la que sale.
+[04:08] Una vez visto el problema que puede
+[04:09] causar la congestión en la red, tenemos
+[04:11] dos opciones para intentar controlarla.
+[04:14] Una sería aquella en la que la red no
+[04:16] proporciona ninguna ayuda y todo lo
+[04:18] tienen que hacer los sistemas
+[04:19] terminales, origen y destino, por lo que
+[04:22] tendremos que determinar la congestión
+[04:24] observando los paquetes que se pierden o
+[04:27] se retrasan.
+[04:29] Esa es la aproximación que normalmente
+[04:31] se aplica en TCP.
+[04:33] La otra opción es que los routers de la
+[04:35] red nos ayuden
+[04:38] y proporcionen información a los
+[04:40] terminales, por ejemplo, mediante un bit
+[04:43] que pueda activar
+[04:44] si hay congestión o mediante paquetes de
+[04:47] congestión,
+[04:48] chop packets,
+[04:50] que pueden enviar o informando a través
+[04:52] del receptor.

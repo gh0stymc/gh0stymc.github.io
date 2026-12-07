@@ -1,0 +1,1022 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 2.15
+  },
+  {
+    "text": "por último veamos el protocolo de",
+    "start": 3.5,
+    "duration": 4.87
+  },
+  {
+    "text": "enrutamiento integra ese que existe en",
+    "start": 5.85,
+    "duration": 3.06
+  },
+  {
+    "text": "internet",
+    "start": 8.37,
+    "duration": 2.73
+  },
+  {
+    "text": "dgp",
+    "start": 8.91,
+    "duration": 6.51
+  },
+  {
+    "text": "dgp o border gateway protocol es el",
+    "start": 11.1,
+    "duration": 6.42
+  },
+  {
+    "text": "protocolo de enrutamiento integra ese",
+    "start": 15.42,
+    "duration": 4.44
+  },
+  {
+    "text": "que existe en internet y que deben",
+    "start": 17.52,
+    "duration": 4.17
+  },
+  {
+    "text": "hablar unos sistemas autónomos con otros",
+    "start": 19.86,
+    "duration": 5.22
+  },
+  {
+    "text": "para comunicarse bgp proporciona a cada",
+    "start": 21.69,
+    "duration": 6.63
+  },
+  {
+    "text": "sistema autónomo mecanismos para saber",
+    "start": 25.08,
+    "duration": 6.09
+  },
+  {
+    "text": "que sus redes se alcanzan por los",
+    "start": 28.32,
+    "duration": 5.97
+  },
+  {
+    "text": "sistemas autónomos vecinos propagar esa",
+    "start": 31.17,
+    "duration": 5.37
+  },
+  {
+    "text": "información de alcanza habilidad por los",
+    "start": 34.29,
+    "duration": 4.98
+  },
+  {
+    "text": "routers internos del sistema autónomo y",
+    "start": 36.54,
+    "duration": 5.49
+  },
+  {
+    "text": "determinar las rutas buenas a las",
+    "start": 39.27,
+    "duration": 4.56
+  },
+  {
+    "text": "subredes basándose tanto en esa",
+    "start": 42.03,
+    "duration": 3.93
+  },
+  {
+    "text": "información de alcanza habilidad como en",
+    "start": 43.83,
+    "duration": 3.99
+  },
+  {
+    "text": "las políticas",
+    "start": 45.96,
+    "duration": 3.72
+  },
+  {
+    "text": "este protocolo en definitiva va a",
+    "start": 47.82,
+    "duration": 4.2
+  },
+  {
+    "text": "permitir a las subredes en internet",
+    "start": 49.68,
+    "duration": 5.49
+  },
+  {
+    "text": "anunciar su existencia y decir dónde se",
+    "start": 52.02,
+    "duration": 4.98
+  },
+  {
+    "text": "encuentran",
+    "start": 55.17,
+    "duration": 3.87
+  },
+  {
+    "text": "los routers gateway de los sistemas",
+    "start": 57.0,
+    "duration": 4.83
+  },
+  {
+    "text": "autónomos estarán en parejas o pares de",
+    "start": 59.04,
+    "duration": 4.68
+  },
+  {
+    "text": "gp",
+    "start": 61.83,
+    "duration": 3.9
+  },
+  {
+    "text": "que van a intercambiar su información de",
+    "start": 63.72,
+    "duration": 4.2
+  },
+  {
+    "text": "enrutamiento mediante conexiones de cp",
+    "start": 65.73,
+    "duration": 5.55
+  },
+  {
+    "text": "sep y permanentes denominadas sesiones",
+    "start": 67.92,
+    "duration": 6.45
+  },
+  {
+    "text": "de gp ojo porque estas sesiones no",
+    "start": 71.28,
+    "duration": 4.32
+  },
+  {
+    "text": "tienen por qué corresponderse con",
+    "start": 74.37,
+    "duration": 3.03
+  },
+  {
+    "text": "enlaces físicos",
+    "start": 75.6,
+    "duration": 4.2
+  },
+  {
+    "text": "estas sesiones / reuters de distintos a",
+    "start": 77.4,
+    "duration": 5.55
+  },
+  {
+    "text": "s se denominan sesiones externas por",
+    "start": 79.8,
+    "duration": 7.22
+  },
+  {
+    "text": "ejemplo está aquí",
+    "start": 82.95,
+    "duration": 4.07
+  },
+  {
+    "text": "y el bgp a diferencia de las que se",
+    "start": 87.52,
+    "duration": 6.029
+  },
+  {
+    "text": "crean dentro del sistema autónomo estas",
+    "start": 90.759,
+    "duration": 5.731
+  },
+  {
+    "text": "que hay aquí que son sesiones internas",
+    "start": 93.549,
+    "duration": 7.051
+  },
+  {
+    "text": "vejete o vgp entonces cuando el sistema",
+    "start": 96.49,
+    "duration": 8.34
+  },
+  {
+    "text": "autónomo 2 le envié al 1",
+    "start": 100.6,
+    "duration": 7.36
+  },
+  {
+    "text": "el 2 envía al 1",
+    "start": 104.83,
+    "duration": 6.039
+  },
+  {
+    "text": "el prefijo de una subred le estaba",
+    "start": 107.96,
+    "duration": 5.88
+  },
+  {
+    "text": "indicando que a ese 2 podrá enviar data",
+    "start": 110.869,
+    "duration": 6.411
+  },
+  {
+    "text": "gramas a ese prefijo",
+    "start": 113.84,
+    "duration": 3.44
+  },
+  {
+    "text": "entonces utilizando una sesión de gp",
+    "start": 117.77,
+    "duration": 5.33
+  },
+  {
+    "text": "entre el router 3a",
+    "start": 120.5,
+    "duration": 7.55
+  },
+  {
+    "text": "y el router 1c esta sesión y bgp el",
+    "start": 123.1,
+    "duration": 8.7
+  },
+  {
+    "text": "sistema autónomo 3 envía al 1 el prefijo",
+    "start": 128.05,
+    "duration": 7.36
+  },
+  {
+    "text": "de las subredes alcanzables desde ese 3",
+    "start": 131.8,
+    "duration": 7.33
+  },
+  {
+    "text": "el router 1c puede entonces usar las",
+    "start": 135.41,
+    "duration": 6.61
+  },
+  {
+    "text": "sesiones y bgp",
+    "start": 139.13,
+    "duration": 5.5
+  },
+  {
+    "text": "para distribuir esa información del",
+    "start": 142.02,
+    "duration": 4.74
+  },
+  {
+    "text": "nuevo prefijo que le ha indicado el",
+    "start": 144.63,
+    "duration": 4.38
+  },
+  {
+    "text": "sistema autónomo 3 a todos los routers",
+    "start": 146.76,
+    "duration": 4.67
+  },
+  {
+    "text": "del sistema autónomo",
+    "start": 149.01,
+    "duration": 5.95
+  },
+  {
+    "text": "además uno ve",
+    "start": 151.43,
+    "duration": 7.1
+  },
+  {
+    "text": "puede renunciar esa nueva información a",
+    "start": 154.96,
+    "duration": 7.83
+  },
+  {
+    "text": "ese 2 mediante una sesión de gp entre 1",
+    "start": 158.53,
+    "duration": 6.14
+  },
+  {
+    "text": "y 2",
+    "start": 162.79,
+    "duration": 3.59
+  },
+  {
+    "text": "cada vez que el router aprende un nuevo",
+    "start": 164.67,
+    "duration": 3.99
+  },
+  {
+    "text": "prefijo crea una entrada para él en su",
+    "start": 166.38,
+    "duration": 4.64
+  },
+  {
+    "text": "tabla de reenvío",
+    "start": 168.66,
+    "duration": 5.12
+  },
+  {
+    "text": "una ruta bgp estará compuesta por los",
+    "start": 171.02,
+    "duration": 4.89
+  },
+  {
+    "text": "prefijos que se anuncien por una serie",
+    "start": 173.78,
+    "duration": 4.44
+  },
+  {
+    "text": "de atributos los atributos más conocidos",
+    "start": 175.91,
+    "duration": 6.12
+  },
+  {
+    "text": "son el a s paz que contiene los sistemas",
+    "start": 178.22,
+    "duration": 5.34
+  },
+  {
+    "text": "autónomos por lo que se ha ido pasando",
+    "start": 182.03,
+    "duration": 3.27
+  },
+  {
+    "text": "el anuncio",
+    "start": 183.56,
+    "duration": 3.21
+  },
+  {
+    "text": "estos sistemas autónomos tienen un",
+    "start": 185.3,
+    "duration": 5.92
+  },
+  {
+    "text": "número único el a ese n",
+    "start": 186.77,
+    "duration": 6.4
+  },
+  {
+    "text": "que lo da like an igual que las",
+    "start": 191.22,
+    "duration": 5.58
+  },
+  {
+    "text": "direcciones ip de forma que un a s paz",
+    "start": 193.17,
+    "duration": 7.92
+  },
+  {
+    "text": "podría ser por ejemplo el s 67 y en la s",
+    "start": 196.8,
+    "duration": 6.03
+  },
+  {
+    "text": "17",
+    "start": 201.09,
+    "duration": 4.65
+  },
+  {
+    "text": "el otro tributo es el nexo o router del",
+    "start": 202.83,
+    "duration": 4.95
+  },
+  {
+    "text": "siguiente salto que enlaza el protocolo",
+    "start": 205.74,
+    "duration": 3.71
+  },
+  {
+    "text": "de enrutamiento interno con el externo",
+    "start": 207.78,
+    "duration": 4.95
+  },
+  {
+    "text": "si un router ve que su sistema autónomo",
+    "start": 209.45,
+    "duration": 5.92
+  },
+  {
+    "text": "ya está en la lista de rutas rechazará",
+    "start": 212.73,
+    "duration": 4.23
+  },
+  {
+    "text": "el anuncio para evitar bucles de",
+    "start": 215.37,
+    "duration": 4.83
+  },
+  {
+    "text": "anuncios y además tiene que mirar su",
+    "start": 216.96,
+    "duration": 5.31
+  },
+  {
+    "text": "política de importación para aceptarlo o",
+    "start": 220.2,
+    "duration": 4.43
+  },
+  {
+    "text": "declinar lo",
+    "start": 222.27,
+    "duration": 4.7
+  },
+  {
+    "text": "un router puede aprender más de una ruta",
+    "start": 224.63,
+    "duration": 4.08
+  },
+  {
+    "text": "a cualquier prefijo por lo que debe",
+    "start": 226.97,
+    "duration": 4.05
+  },
+  {
+    "text": "poder elegir entre varias y esto lo hace",
+    "start": 228.71,
+    "duration": 4.95
+  },
+  {
+    "text": "mediante las siguientes reglas primero",
+    "start": 231.02,
+    "duration": 4.59
+  },
+  {
+    "text": "se eligen las rutas con los valores de",
+    "start": 233.66,
+    "duration": 4.29
+  },
+  {
+    "text": "preferencia local más altos",
+    "start": 235.61,
+    "duration": 5.16
+  },
+  {
+    "text": "estos son decididos por el administrador",
+    "start": 237.95,
+    "duration": 3.97
+  },
+  {
+    "text": "de red",
+    "start": 240.77,
+    "duration": 3.579
+  },
+  {
+    "text": "después se seleccionan las rutas con el",
+    "start": 241.92,
+    "duration": 4.62
+  },
+  {
+    "text": "camino de sistemas autónomos más cortos",
+    "start": 244.349,
+    "duration": 4.521
+  },
+  {
+    "text": "la s paz",
+    "start": 246.54,
+    "duration": 4.61
+  },
+  {
+    "text": "y a continuación las rutas que tengan el",
+    "start": 248.87,
+    "duration": 4.949
+  },
+  {
+    "text": "router de siguiente salto nexo más",
+    "start": 251.15,
+    "duration": 4.45
+  },
+  {
+    "text": "cercano",
+    "start": 253.819,
+    "duration": 3.851
+  },
+  {
+    "text": "se pueden añadir además criterios",
+    "start": 255.6,
+    "duration": 4.22
+  },
+  {
+    "text": "adicionales que se estimen oportunos",
+    "start": 257.67,
+    "duration": 4.86
+  },
+  {
+    "text": "como os he dicho antes los mensajes bgp",
+    "start": 259.82,
+    "duration": 5.56
+  },
+  {
+    "text": "van sobre conexiones de fp y pueden ser",
+    "start": 262.53,
+    "duration": 6.18
+  },
+  {
+    "text": "de este tipo open mensaje open que abre",
+    "start": 265.38,
+    "duration": 5.52
+  },
+  {
+    "text": "la conexión y auténtica el emisor un",
+    "start": 268.71,
+    "duration": 4.47
+  },
+  {
+    "text": "mensaje al ceip para anunciar una nueva",
+    "start": 270.9,
+    "duration": 4.98
+  },
+  {
+    "text": "ruta o retirar una antigua mensaje y",
+    "start": 273.18,
+    "duration": 4.89
+  },
+  {
+    "text": "para live para mantener la conexión",
+    "start": 275.88,
+    "duration": 5.1
+  },
+  {
+    "text": "abierta o un notification para informar",
+    "start": 278.07,
+    "duration": 5.16
+  },
+  {
+    "text": "de errores etcétera",
+    "start": 280.98,
+    "duration": 4.53
+  },
+  {
+    "text": "aquí podemos ver como desde el sistema",
+    "start": 283.23,
+    "duration": 4.61
+  },
+  {
+    "text": "autónomo 3",
+    "start": 285.51,
+    "duration": 4.97
+  },
+  {
+    "text": "se está anunciando por sus 2 reuters",
+    "start": 287.84,
+    "duration": 6.81
+  },
+  {
+    "text": "gateway el 3 y el 3 ve que desde aquí",
+    "start": 290.48,
+    "duration": 5.939
+  },
+  {
+    "text": "desde sistema autónomo se alcanza la",
+    "start": 294.65,
+    "duration": 5.579
+  },
+  {
+    "text": "subred t el prefijo ce indicando en cada",
+    "start": 296.419,
+    "duration": 5.521
+  },
+  {
+    "text": "caso cuál sería el router al que se debe",
+    "start": 300.229,
+    "duration": 6.571
+  },
+  {
+    "text": "conectar se envían estos mensajes",
+    "start": 301.94,
+    "duration": 10.77
+  },
+  {
+    "text": "dgp al sistema autónomo vecino el",
+    "start": 306.8,
+    "duration": 8.97
+  },
+  {
+    "text": "sistema autónomo 2 hace lo mismo con sus",
+    "start": 312.71,
+    "duration": 5.489
+  },
+  {
+    "text": "dos routers gateway añadiéndose a la s",
+    "start": 315.77,
+    "duration": 4.609
+  },
+  {
+    "text": "paz",
+    "start": 318.199,
+    "duration": 2.18
+  },
+  {
+    "text": "e indicando los nuevos routers el",
+    "start": 321.75,
+    "duration": 5.16
+  },
+  {
+    "text": "siguiente salto que sería en este caso y",
+    "start": 323.64,
+    "duration": 5.52
+  },
+  {
+    "text": "el 2 b en este otro",
+    "start": 326.91,
+    "duration": 6.0
+  },
+  {
+    "text": "y por último el sistema autónomo 1",
+    "start": 329.16,
+    "duration": 7.5
+  },
+  {
+    "text": "que tiene ya directamente la sobremesa y",
+    "start": 332.91,
+    "duration": 6.88
+  },
+  {
+    "text": "ve dentro de él",
+    "start": 336.66,
+    "duration": 6.4
+  },
+  {
+    "text": "tendrá que informar a las mismas de las",
+    "start": 339.79,
+    "duration": 5.43
+  },
+  {
+    "text": "pruebas rutas anunciadas y el router de",
+    "start": 343.06,
+    "duration": 4.98
+  },
+  {
+    "text": "primer salto en cada caso en este caso",
+    "start": 345.22,
+    "duration": 6.41
+  },
+  {
+    "text": "el 1 en este caso el 1 b",
+    "start": 348.04,
+    "duration": 3.59
+  },
+  {
+    "text": "en este ejemplo se puede ver cómo se",
+    "start": 351.969,
+    "duration": 4.17
+  },
+  {
+    "text": "enviarían los mensajes bgp entre estos",
+    "start": 353.799,
+    "duration": 5.01
+  },
+  {
+    "text": "cuatro sistemas autónomos primero nos",
+    "start": 356.139,
+    "duration": 4.77
+  },
+  {
+    "text": "fijamos en el tráfico y vemos que hay",
+    "start": 358.809,
+    "duration": 4.541
+  },
+  {
+    "text": "tráfico de a",
+    "start": 360.909,
+    "duration": 4.001
+  },
+  {
+    "text": "hace",
+    "start": 363.35,
+    "duration": 3.68
+  },
+  {
+    "text": "de a",
+    "start": 364.91,
+    "duration": 5.02
+  },
+  {
+    "text": "ave y dc",
+    "start": 367.03,
+    "duration": 4.51
+  },
+  {
+    "text": "ave",
+    "start": 369.93,
+    "duration": 4.37
+  },
+  {
+    "text": "entonces los mensajes bgp van siempre al",
+    "start": 371.54,
+    "duration": 5.25
+  },
+  {
+    "text": "contrario del tráfico anunciando los",
+    "start": 374.3,
+    "duration": 4.55
+  },
+  {
+    "text": "sistemas alcanzables de manera inversa",
+    "start": 376.79,
+    "duration": 6.29
+  },
+  {
+    "text": "así como el tráfico de ave",
+    "start": 378.85,
+    "duration": 4.23
+  },
+  {
+    "text": "el sistema autónomo 3 que es este de",
+    "start": 383.28,
+    "duration": 4.06
+  },
+  {
+    "text": "aquí",
+    "start": 385.83,
+    "duration": 3.13
+  },
+  {
+    "text": "tiene",
+    "start": 387.34,
+    "duration": 6.03
+  },
+  {
+    "text": "tiene ave enviará mensajes bgp al",
+    "start": 388.96,
+    "duration": 8.06
+  },
+  {
+    "text": "sistema autónomo 2 que es el que tiene a",
+    "start": 393.37,
+    "duration": 5.94
+  },
+  {
+    "text": "para decirle que tendrá que pasar por",
+    "start": 397.02,
+    "duration": 5.07
+  },
+  {
+    "text": "hora 3 para enviarle ese tráfico ave",
+    "start": 399.31,
+    "duration": 5.06
+  },
+  {
+    "text": "también vemos cómo el sistema autónomo 1",
+    "start": 402.09,
+    "duration": 6.48
+  },
+  {
+    "text": "se emplea como sistema de tránsito y los",
+    "start": 404.37,
+    "duration": 7.18
+  },
+  {
+    "text": "otros serán clientes del mismo",
+    "start": 408.57,
+    "duration": 7.11
+  },
+  {
+    "text": "y viene con indicado castañar",
+    "start": 411.55,
+    "duration": 4.13
+  },
+  {
+    "text": "para poder comunicarse entre ellos",
+    "start": 416.19,
+    "duration": 4.34
+  },
+  {
+    "text": "para realizar las políticas de",
+    "start": 421.22,
+    "duration": 3.36
+  },
+  {
+    "text": "enfrentamiento que se pueden aplicar con",
+    "start": 422.9,
+    "duration": 4.02
+  },
+  {
+    "text": "bgp veamos este ejemplo con tres redes",
+    "start": 424.58,
+    "duration": 6.18
+  },
+  {
+    "text": "de proveedor a b y c y tres redes de",
+    "start": 426.92,
+    "duration": 6.94
+  },
+  {
+    "text": "clientes x y y w",
+    "start": 430.76,
+    "duration": 6.969
+  },
+  {
+    "text": "donde x vemos que está conectada con dos",
+    "start": 433.86,
+    "duration": 5.45
+  },
+  {
+    "text": "proveedores",
+    "start": 437.729,
+    "duration": 4.221
+  },
+  {
+    "text": "lo que no quiere x es convertirse en una",
+    "start": 439.31,
+    "duration": 4.68
+  },
+  {
+    "text": "red de tránsito y reenviar el tráfico",
+    "start": 441.95,
+    "duration": 4.94
+  },
+  {
+    "text": "entre b y c",
+    "start": 443.99,
+    "duration": 2.9
+  },
+  {
+    "text": "porque x es una red de cliente y",
+    "start": 447.33,
+    "duration": 5.519
+  },
+  {
+    "text": "entonces no anunciará ninguna ruta que",
+    "start": 450.18,
+    "duration": 6.38
+  },
+  {
+    "text": "no tenga por destino a ella misma",
+    "start": 452.849,
+    "duration": 3.711
+  },
+  {
+    "text": "si seguimos con el ejemplo a anunciar a",
+    "start": 456.82,
+    "duration": 10.5
+  },
+  {
+    "text": "ave la ruta a w y ve anunciará a x la",
+    "start": 460.15,
+    "duration": 10.86
+  },
+  {
+    "text": "ruta de a w",
+    "start": 467.32,
+    "duration": 6.0
+  },
+  {
+    "text": "la pregunta es debería ver anunciar",
+    "start": 471.01,
+    "duration": 5.76
+  },
+  {
+    "text": "también esa ruta hace la respuesta es un",
+    "start": 473.32,
+    "duration": 6.12
+  },
+  {
+    "text": "no rotundo ya que ve lo que quiere es",
+    "start": 476.77,
+    "duration": 4.74
+  },
+  {
+    "text": "enrutar únicamente desde y hacia sus",
+    "start": 479.44,
+    "duration": 4.38
+  },
+  {
+    "text": "clientes y no hacerle el trabajo hace",
+    "start": 481.51,
+    "duration": 5.97
+  },
+  {
+    "text": "que si quieren retar a w que lo haga a",
+    "start": 483.82,
+    "duration": 5.869
+  },
+  {
+    "text": "través de a",
+    "start": 487.48,
+    "duration": 6.369
+  },
+  {
+    "text": "de no tiene ingresos por enrutar",
+    "start": 489.689,
+    "duration": 4.16
+  },
+  {
+    "text": "w ya que me hice",
+    "start": 493.87,
+    "duration": 8.94
+  },
+  {
+    "text": "ni w son clientes de b",
+    "start": 498.23,
+    "duration": 4.58
+  },
+  {
+    "text": "por último vemos las diferencias entre",
+    "start": 503.35,
+    "duration": 4.95
+  },
+  {
+    "text": "los enrutamientos entra a ese e inter a",
+    "start": 505.39,
+    "duration": 6.69
+  },
+  {
+    "text": "ese en cuanto a políticas en los inter a",
+    "start": 508.3,
+    "duration": 5.73
+  },
+  {
+    "text": "ese es el administrador el que quiere",
+    "start": 512.08,
+    "duration": 4.11
+  },
+  {
+    "text": "controlar cómo se enruta el tráfico y",
+    "start": 514.03,
+    "duration": 4.949
+  },
+  {
+    "text": "definen las políticas mientras que nos",
+    "start": 516.19,
+    "duration": 5.58
+  },
+  {
+    "text": "entra a ese soy un administrador por lo",
+    "start": 518.979,
+    "duration": 4.531
+  },
+  {
+    "text": "que no son necesarias las decisiones",
+    "start": 521.77,
+    "duration": 3.27
+  },
+  {
+    "text": "políticas",
+    "start": 523.51,
+    "duration": 3.689
+  },
+  {
+    "text": "en cuanto a escalabilidad el",
+    "start": 525.04,
+    "duration": 4.5
+  },
+  {
+    "text": "enrutamiento jerárquico ahorra espacio",
+    "start": 527.199,
+    "duration": 4.111
+  },
+  {
+    "text": "en la tabla y reduce la actualización",
+    "start": 529.54,
+    "duration": 3.75
+  },
+  {
+    "text": "del tráfico",
+    "start": 531.31,
+    "duration": 5.279
+  },
+  {
+    "text": "y si nos fijamos en el rendimiento en",
+    "start": 533.29,
+    "duration": 5.13
+  },
+  {
+    "text": "los protocolos de enrutamiento internos",
+    "start": 536.589,
+    "duration": 3.981
+  },
+  {
+    "text": "nos podemos centrar en el rendimiento",
+    "start": 538.42,
+    "duration": 5.339
+  },
+  {
+    "text": "mientras que en los internos a ese la",
+    "start": 540.57,
+    "duration": 5.139
+  },
+  {
+    "text": "política podría ser más importante que",
+    "start": 543.759,
+    "duration": 4.561
+  },
+  {
+    "text": "el rendimiento por ejemplo podríamos",
+    "start": 545.709,
+    "duration": 4.771
+  },
+  {
+    "text": "decidir que el tráfico no atraviese",
+    "start": 548.32,
+    "duration": 4.05
+  },
+  {
+    "text": "determinados a ese porque pertenecen a",
+    "start": 550.48,
+    "duration": 4.529
+  },
+  {
+    "text": "un país del que no me fío aunque vaya en",
+    "start": 552.37,
+    "duration": 6.589
+  },
+  {
+    "text": "detrimento del rating del rendimiento",
+    "start": 555.009,
+    "duration": 3.95
+  }
+]

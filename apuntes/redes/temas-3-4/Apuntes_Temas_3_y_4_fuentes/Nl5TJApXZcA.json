@@ -1,0 +1,1127 @@
+[
+  {
+    "text": "TCP y UDP amplían, por tanto, el",
+    "start": 4.5,
+    "duration": 4.3
+  },
+  {
+    "text": "servicio de entrega que ofrece IP entre",
+    "start": 6.3,
+    "duration": 4.5
+  },
+  {
+    "text": "dos terminales a un servicio de entrega",
+    "start": 8.8,
+    "duration": 4.9
+  },
+  {
+    "text": "entre dos procesos de esos terminales.",
+    "start": 10.8,
+    "duration": 4.9
+  },
+  {
+    "text": "Para ello emplean la multiplexación y",
+    "start": 13.7,
+    "duration": 3.6
+  },
+  {
+    "text": "demultiplexación que veremos a",
+    "start": 15.7,
+    "duration": 3.9
+  },
+  {
+    "text": "continuación.",
+    "start": 17.3,
+    "duration": 4.1
+  },
+  {
+    "text": "Por multiplexación entenderemos el",
+    "start": 19.6,
+    "duration": 3.6
+  },
+  {
+    "text": "proceso por el que el emisor recopila",
+    "start": 21.4,
+    "duration": 4.0
+  },
+  {
+    "text": "datos de diferentes sockets, les añade",
+    "start": 23.2,
+    "duration": 4.5
+  },
+  {
+    "text": "una cabecera y crea los segmentos que",
+    "start": 25.4,
+    "duration": 4.7
+  },
+  {
+    "text": "pasa a la capa de red para su envío.",
+    "start": 27.7,
+    "duration": 4.399
+  },
+  {
+    "text": "Pero el proceso más interesante es el de",
+    "start": 30.1,
+    "duration": 3.7
+  },
+  {
+    "text": "demultiplexación,",
+    "start": 32.099,
+    "duration": 3.501
+  },
+  {
+    "text": "ya que es en destino donde la capa de",
+    "start": 33.8,
+    "duration": 3.8
+  },
+  {
+    "text": "transporte que recibe todos los datos de",
+    "start": 35.6,
+    "duration": 4.2
+  },
+  {
+    "text": "la capa de red debe decidir por qué",
+    "start": 37.6,
+    "duration": 4.5
+  },
+  {
+    "text": "socket entrega cada segmento.",
+    "start": 39.8,
+    "duration": 4.3
+  },
+  {
+    "text": "Por ejemplo, imaginemos que en el host",
+    "start": 42.1,
+    "duration": 4.9
+  },
+  {
+    "text": "uno estamos ejecutando un navegador, el",
+    "start": 44.1,
+    "duration": 4.1
+  },
+  {
+    "text": "proceso uno,",
+    "start": 47.0,
+    "duration": 3.0
+  },
+  {
+    "text": "que solicita una página web que se",
+    "start": 48.2,
+    "duration": 4.7
+  },
+  {
+    "text": "encuentra en el host dos.",
+    "start": 50.0,
+    "duration": 5.3
+  },
+  {
+    "text": "Esta máquina tendrá un servidor web,",
+    "start": 52.9,
+    "duration": 4.7
+  },
+  {
+    "text": "proceso dos, ejecutándose y esperando",
+    "start": 55.3,
+    "duration": 5.0
+  },
+  {
+    "text": "conexiones por su puerto 80.",
+    "start": 57.6,
+    "duration": 4.2
+  },
+  {
+    "text": "Cuando la capa de transporte del host",
+    "start": 60.3,
+    "duration": 4.399
+  },
+  {
+    "text": "dos recibe una solicitud",
+    "start": 61.8,
+    "duration": 6.5
+  },
+  {
+    "text": "HTTP del host uno,",
+    "start": 64.699,
+    "duration": 3.601
+  },
+  {
+    "text": "este mensaje es entregado al socket",
+    "start": 68.4,
+    "duration": 4.9
+  },
+  {
+    "text": "abierto por el proceso dos.",
+    "start": 70.2,
+    "duration": 5.6
+  },
+  {
+    "text": "Si además tenemos en este mismo host dos",
+    "start": 73.3,
+    "duration": 5.9
+  },
+  {
+    "text": "un servidor FTP, que es el proceso tres,",
+    "start": 75.8,
+    "duration": 4.8
+  },
+  {
+    "text": "que está esperando conexiones por su",
+    "start": 79.2,
+    "duration": 4.0
+  },
+  {
+    "text": "puerto 20, cuando un proceso en otra",
+    "start": 80.6,
+    "duration": 4.6
+  },
+  {
+    "text": "máquina quiera comunicarse con este",
+    "start": 83.2,
+    "duration": 4.2
+  },
+  {
+    "text": "servidor,",
+    "start": 85.2,
+    "duration": 5.0
+  },
+  {
+    "text": "por ejemplo por aquí,",
+    "start": 87.4,
+    "duration": 2.8
+  },
+  {
+    "text": "la capa de transporte del host dos",
+    "start": 91.0,
+    "duration": 3.0
+  },
+  {
+    "text": "enviará estos mensajes al socket que",
+    "start": 92.3,
+    "duration": 5.0
+  },
+  {
+    "text": "abrió el proceso tres.",
+    "start": 94.0,
+    "duration": 5.1
+  },
+  {
+    "text": "Simplemente recordad que el número de",
+    "start": 97.3,
+    "duration": 3.8
+  },
+  {
+    "text": "puerto es un número de 16 bits, por lo",
+    "start": 99.1,
+    "duration": 3.6
+  },
+  {
+    "text": "que podrá tener valores entre 0 y",
+    "start": 101.1,
+    "duration": 3.8
+  },
+  {
+    "text": "65.535,",
+    "start": 102.7,
+    "duration": 4.3
+  },
+  {
+    "text": "aunque los primeros 1024 puertos están",
+    "start": 104.9,
+    "duration": 4.5
+  },
+  {
+    "text": "reservados. Aquí veis algunos de los más",
+    "start": 107.0,
+    "duration": 6.2
+  },
+  {
+    "text": "empleados, como el 25 de SMTP, el 53 de",
+    "start": 109.4,
+    "duration": 7.7
+  },
+  {
+    "text": "DNS, el 80 de la web, el 443 de la web",
+    "start": 113.2,
+    "duration": 5.0
+  },
+  {
+    "text": "segura.",
+    "start": 117.1,
+    "duration": 2.9
+  },
+  {
+    "text": "Tenéis un listado completo de estos well",
+    "start": 118.2,
+    "duration": 5.692
+  },
+  {
+    "text": "known ports en la web de IANA.",
+    "start": 120.0,
+    "duration": 3.892
+  },
+  {
+    "text": "Veamos ahora en más detalle cómo",
+    "start": 124.992,
+    "duration": 4.5
+  },
+  {
+    "text": "funciona la desmultiplexación, es decir,",
+    "start": 126.992,
+    "duration": 4.5
+  },
+  {
+    "text": "cómo decide la capa de transporte a qué",
+    "start": 129.492,
+    "duration": 4.5
+  },
+  {
+    "text": "socket envía cada segmento que recibe.",
+    "start": 131.492,
+    "duration": 4.2
+  },
+  {
+    "text": "En el host destino la capa de transporte",
+    "start": 133.992,
+    "duration": 4.1
+  },
+  {
+    "text": "recibe de la red un datagrama IP.",
+    "start": 135.692,
+    "duration": 4.9
+  },
+  {
+    "text": "Este datagrama tendrá en su cabecera los",
+    "start": 138.092,
+    "duration": 4.8
+  },
+  {
+    "text": "datos de dirección IP origen, la del",
+    "start": 140.592,
+    "duration": 4.6
+  },
+  {
+    "text": "host emisor, y de dirección IP destino,",
+    "start": 142.892,
+    "duration": 3.9
+  },
+  {
+    "text": "la del host destino.",
+    "start": 145.192,
+    "duration": 3.3
+  },
+  {
+    "text": "Dentro de ese datagrama va el segmento",
+    "start": 146.792,
+    "duration": 3.6
+  },
+  {
+    "text": "de transporte que hemos de entregar al",
+    "start": 148.492,
+    "duration": 2.8
+  },
+  {
+    "text": "socket.",
+    "start": 150.392,
+    "duration": 2.5
+  },
+  {
+    "text": "Aquí vemos un ejemplo de segmento de",
+    "start": 151.292,
+    "duration": 3.9
+  },
+  {
+    "text": "transporte con la información de los",
+    "start": 152.892,
+    "duration": 4.9
+  },
+  {
+    "text": "números de puerto origen y destino en su",
+    "start": 155.192,
+    "duration": 6.7
+  },
+  {
+    "text": "cabecera y con el mensaje de aplicación",
+    "start": 157.792,
+    "duration": 5.7
+  },
+  {
+    "text": "dentro del mismo.",
+    "start": 161.892,
+    "duration": 3.6
+  },
+  {
+    "text": "El host va a emplear para identificar el",
+    "start": 163.492,
+    "duration": 4.7
+  },
+  {
+    "text": "socket adecuado las direcciones IP y los",
+    "start": 165.492,
+    "duration": 4.1
+  },
+  {
+    "text": "números de puerto dependiendo del",
+    "start": 168.192,
+    "duration": 4.6
+  },
+  {
+    "text": "protocolo de transporte empleado.",
+    "start": 169.592,
+    "duration": 5.0
+  },
+  {
+    "text": "Veamos, por ejemplo, cómo se identifica",
+    "start": 172.792,
+    "duration": 3.8
+  },
+  {
+    "text": "un socket en una comunicación que emplea",
+    "start": 174.592,
+    "duration": 4.0
+  },
+  {
+    "text": "UDP como protocolo de transporte, es",
+    "start": 176.592,
+    "duration": 4.9
+  },
+  {
+    "text": "decir, sin conexión.",
+    "start": 178.592,
+    "duration": 5.1
+  },
+  {
+    "text": "Ese socket UDP vendrá identificado",
+    "start": 181.492,
+    "duration": 4.4
+  },
+  {
+    "text": "únicamente por la dirección IP del host",
+    "start": 183.692,
+    "duration": 4.8
+  },
+  {
+    "text": "destino y con el número de puerto del",
+    "start": 185.892,
+    "duration": 5.1
+  },
+  {
+    "text": "proceso destino. Por lo tanto, cuando un",
+    "start": 188.492,
+    "duration": 4.9
+  },
+  {
+    "text": "host recibe un segmento UDP porque la IP",
+    "start": 190.992,
+    "duration": 4.5
+  },
+  {
+    "text": "destino se corresponde con la del host,",
+    "start": 193.392,
+    "duration": 4.1
+  },
+  {
+    "text": "mirará el número de puerto destino en el",
+    "start": 195.492,
+    "duration": 5.1
+  },
+  {
+    "text": "segmento y enviará el mismo al socket",
+    "start": 197.492,
+    "duration": 5.7
+  },
+  {
+    "text": "correspondiente a ese número de puerto.",
+    "start": 200.592,
+    "duration": 4.2
+  },
+  {
+    "text": "Esto significa que el origen de los",
+    "start": 203.192,
+    "duration": 4.9
+  },
+  {
+    "text": "datagramas, IP y puerto, no importa, ya",
+    "start": 204.792,
+    "duration": 5.0
+  },
+  {
+    "text": "que todos irán al mismo socket de la",
+    "start": 208.092,
+    "duration": 3.6
+  },
+  {
+    "text": "máquina destino si el puerto de destino",
+    "start": 209.792,
+    "duration": 3.3
+  },
+  {
+    "text": "es el mismo.",
+    "start": 211.692,
+    "duration": 3.3
+  },
+  {
+    "text": "La IP y puerto origen se utilizan",
+    "start": 213.092,
+    "duration": 3.9
+  },
+  {
+    "text": "únicamente para poner la dirección de",
+    "start": 214.992,
+    "duration": 4.2
+  },
+  {
+    "text": "retorno, pero no para identificar al",
+    "start": 216.992,
+    "duration": 4.2
+  },
+  {
+    "text": "socket.",
+    "start": 219.192,
+    "duration": 3.4
+  },
+  {
+    "text": "Aquí tenemos un ejemplo de cómo un",
+    "start": 221.192,
+    "duration": 3.8
+  },
+  {
+    "text": "cliente consulta un servidor DNS.",
+    "start": 222.592,
+    "duration": 4.8
+  },
+  {
+    "text": "Cada máquina tiene su dirección IP",
+    "start": 224.992,
+    "duration": 4.8
+  },
+  {
+    "text": "que empleará la capa de red para enviar",
+    "start": 227.392,
+    "duration": 4.3
+  },
+  {
+    "text": "la información entre ellas.",
+    "start": 229.792,
+    "duration": 4.4
+  },
+  {
+    "text": "Lo primero es que el proceso dos, en el",
+    "start": 231.692,
+    "duration": 4.4
+  },
+  {
+    "text": "servidor C,",
+    "start": 234.192,
+    "duration": 5.3
+  },
+  {
+    "text": "crea un socket UDP",
+    "start": 236.092,
+    "duration": 3.4
+  },
+  {
+    "text": "que se queda a la escucha en el puerto",
+    "start": 240.392,
+    "duration": 5.102
+  },
+  {
+    "text": "53, que es el puerto reservado para DNS.",
+    "start": 241.794,
+    "duration": 5.9
+  },
+  {
+    "text": "Todos los mensajes DNS que lleguen a",
+    "start": 245.494,
+    "duration": 4.5
+  },
+  {
+    "text": "esta máquina C se recibirán por este",
+    "start": 247.694,
+    "duration": 4.7
+  },
+  {
+    "text": "socket.",
+    "start": 249.994,
+    "duration": 4.7
+  },
+  {
+    "text": "El proceso 1 del cliente A",
+    "start": 252.394,
+    "duration": 6.1
+  },
+  {
+    "text": "crea entonces un socket",
+    "start": 254.694,
+    "duration": 3.8
+  },
+  {
+    "text": "en un puerto aleatorio por encima de",
+    "start": 260.694,
+    "duration": 6.7
+  },
+  {
+    "text": "1023 y envía una solicitud DNS",
+    "start": 262.194,
+    "duration": 5.2
+  },
+  {
+    "text": "al puerto 53 del servidor C.",
+    "start": 270.594,
+    "duration": 5.4
+  },
+  {
+    "text": "La desmultiplexación en C, es decir,",
+    "start": 273.394,
+    "duration": 4.6
+  },
+  {
+    "text": "decidir a qué socket envío ese segmento",
+    "start": 275.994,
+    "duration": 3.7
+  },
+  {
+    "text": "que me acaba de llegar, al ser sin",
+    "start": 277.994,
+    "duration": 3.8
+  },
+  {
+    "text": "conexiones muy sencilla. Simplemente me",
+    "start": 279.694,
+    "duration": 4.1
+  },
+  {
+    "text": "fijo en el puerto destino y envío el",
+    "start": 281.794,
+    "duration": 3.5
+  },
+  {
+    "text": "segmento al socket que está en ese",
+    "start": 283.794,
+    "duration": 2.9
+  },
+  {
+    "text": "puerto escuchando.",
+    "start": 285.294,
+    "duration": 3.3
+  },
+  {
+    "text": "La respuesta del servidor tendrá",
+    "start": 286.694,
+    "duration": 4.9
+  },
+  {
+    "text": "entonces como puerto origen el 53",
+    "start": 288.594,
+    "duration": 5.9
+  },
+  {
+    "text": "y como destino",
+    "start": 291.594,
+    "duration": 2.9
+  },
+  {
+    "text": "el puerto origen de la solicitud, así",
+    "start": 295.794,
+    "duration": 4.9
+  },
+  {
+    "text": "como su IP,",
+    "start": 298.094,
+    "duration": 4.2
+  },
+  {
+    "text": "para que de esta forma llegue la",
+    "start": 300.694,
+    "duration": 3.7
+  },
+  {
+    "text": "respuesta al mismo proceso de la misma",
+    "start": 302.294,
+    "duration": 4.8
+  },
+  {
+    "text": "máquina que hizo la solicitud.",
+    "start": 304.394,
+    "duration": 4.5
+  },
+  {
+    "text": "Por lo tanto, la IP y el puerto origen",
+    "start": 307.094,
+    "duration": 3.4
+  },
+  {
+    "text": "únicamente se emplean para crear la",
+    "start": 308.894,
+    "duration": 3.6
+  },
+  {
+    "text": "dirección de retorno de los segmentos,",
+    "start": 310.494,
+    "duration": 4.3
+  },
+  {
+    "text": "no para decidir a qué socket se entrega",
+    "start": 312.494,
+    "duration": 5.1
+  },
+  {
+    "text": "en destino al desmultiplexar.",
+    "start": 314.794,
+    "duration": 4.8
+  },
+  {
+    "text": "Si tuviésemos un segundo cliente que",
+    "start": 317.594,
+    "duration": 4.0
+  },
+  {
+    "text": "quiere realizar una nueva petición a",
+    "start": 319.594,
+    "duration": 4.3
+  },
+  {
+    "text": "nuestro servidor DNS,",
+    "start": 321.594,
+    "duration": 5.3
+  },
+  {
+    "text": "como puede ser este de aquí,",
+    "start": 323.894,
+    "duration": 3.0
+  },
+  {
+    "text": "ese cliente creará también un socket en",
+    "start": 328.094,
+    "duration": 3.2
+  },
+  {
+    "text": "un puerto aleatorio y hará una solicitud",
+    "start": 329.694,
+    "duration": 4.6
+  },
+  {
+    "text": "al puerto 53",
+    "start": 331.294,
+    "duration": 3.0
+  },
+  {
+    "text": "de nuestro servidor C. Esa solicitud",
+    "start": 335.194,
+    "duration": 4.0
+  },
+  {
+    "text": "entrará, por tanto, por el mismo socket",
+    "start": 337.194,
+    "duration": 4.5
+  },
+  {
+    "text": "que está en el puerto 53 del servidor.",
+    "start": 339.194,
+    "duration": 4.3
+  },
+  {
+    "text": "Como solo tenemos un socket escuchando",
+    "start": 341.694,
+    "duration": 3.6
+  },
+  {
+    "text": "en ese puerto, tendremos que atender a",
+    "start": 343.494,
+    "duration": 4.0
+  },
+  {
+    "text": "muchas solicitudes, se pone en dicho",
+    "start": 345.294,
+    "duration": 4.0
+  },
+  {
+    "text": "puerto una cola",
+    "start": 347.494,
+    "duration": 3.7
+  },
+  {
+    "text": "o buffer UDP",
+    "start": 349.294,
+    "duration": 3.6
+  },
+  {
+    "text": "para ir recibiendo las peticiones y que",
+    "start": 351.194,
+    "duration": 3.8
+  },
+  {
+    "text": "el proceso 2 las vaya atendiendo en",
+    "start": 352.894,
+    "duration": 4.3
+  },
+  {
+    "text": "orden.",
+    "start": 354.994,
+    "duration": 2.2
+  },
+  {
+    "text": "Si queréis ver los comandos que se",
+    "start": 357.794,
+    "duration": 3.2
+  },
+  {
+    "text": "emplean en las llamadas en UDP, los",
+    "start": 358.994,
+    "duration": 3.9
+  },
+  {
+    "text": "podéis ver en esta gráfica temporal.",
+    "start": 360.994,
+    "duration": 3.8
+  },
+  {
+    "text": "Primero el servidor se prepara para",
+    "start": 362.894,
+    "duration": 4.101
+  },
+  {
+    "text": "recibir peticiones creando un socket,",
+    "start": 364.794,
+    "duration": 4.001
+  },
+  {
+    "text": "vinculándolo a un puerto,",
+    "start": 366.995,
+    "duration": 3.1
+  },
+  {
+    "text": "y quedando a la espera de recibir",
+    "start": 368.795,
+    "duration": 2.5
+  },
+  {
+    "text": "solicitudes.",
+    "start": 370.095,
+    "duration": 3.3
+  },
+  {
+    "text": "El cliente abre un socket en un puerto",
+    "start": 371.295,
+    "duration": 4.6
+  },
+  {
+    "text": "aleatorio y envía la solicitud quedando",
+    "start": 373.395,
+    "duration": 4.9
+  },
+  {
+    "text": "a la espera de recibir respuesta.",
+    "start": 375.895,
+    "duration": 3.8
+  },
+  {
+    "text": "En cuanto el servidor recibe la",
+    "start": 378.295,
+    "duration": 3.9
+  },
+  {
+    "text": "solicitud,",
+    "start": 379.695,
+    "duration": 5.1
+  },
+  {
+    "text": "envía la respuesta y cierra el socket o",
+    "start": 382.195,
+    "duration": 3.8
+  },
+  {
+    "text": "lo deja abierto si es lo que nos",
+    "start": 384.795,
+    "duration": 3.1
+  },
+  {
+    "text": "interesa. Finalmente, en cuanto el",
+    "start": 385.995,
+    "duration": 3.5
+  },
+  {
+    "text": "cliente recibe la respuesta del",
+    "start": 387.895,
+    "duration": 2.8
+  },
+  {
+    "text": "servidor,",
+    "start": 389.495,
+    "duration": 3.9
+  },
+  {
+    "text": "cierra el socket.",
+    "start": 390.695,
+    "duration": 2.7
+  },
+  {
+    "text": "Pasemos ahora a la te multiplexación",
+    "start": 394.095,
+    "duration": 3.5
+  },
+  {
+    "text": "cuando tenemos una comunicación",
+    "start": 395.895,
+    "duration": 3.6
+  },
+  {
+    "text": "orientada a conexión, como cuando",
+    "start": 397.595,
+    "duration": 4.8
+  },
+  {
+    "text": "utilizamos TCP en lugar de UDP.",
+    "start": 399.495,
+    "duration": 4.7
+  },
+  {
+    "text": "En estos casos el socket TCP vendrá",
+    "start": 402.395,
+    "duration": 5.4
+  },
+  {
+    "text": "identificado no solo por la IP y puerto",
+    "start": 404.195,
+    "duration": 4.9
+  },
+  {
+    "text": "destino",
+    "start": 407.795,
+    "duration": 3.4
+  },
+  {
+    "text": "como antes, sino también por la IP y",
+    "start": 409.095,
+    "duration": 4.4
+  },
+  {
+    "text": "puerto de origen, de forma que en un",
+    "start": 411.195,
+    "duration": 4.5
+  },
+  {
+    "text": "servidor se podrán tener varios sockets",
+    "start": 413.495,
+    "duration": 4.7
+  },
+  {
+    "text": "en el mismo puerto, tantos como procesos",
+    "start": 415.695,
+    "duration": 4.0
+  },
+  {
+    "text": "cliente de otras máquinas estén",
+    "start": 418.195,
+    "duration": 3.7
+  },
+  {
+    "text": "conectadas a ese puerto.",
+    "start": 419.695,
+    "duration": 4.9
+  },
+  {
+    "text": "Es decir, al contrario que en UDP, dos",
+    "start": 421.895,
+    "duration": 5.2
+  },
+  {
+    "text": "segmentos entrantes con distinta IP de",
+    "start": 424.595,
+    "duration": 5.4
+  },
+  {
+    "text": "origen se dirigirán a sockets diferentes",
+    "start": 427.095,
+    "duration": 4.4
+  },
+  {
+    "text": "que podrían estar escuchando en el mismo",
+    "start": 429.995,
+    "duration": 2.6
+  },
+  {
+    "text": "puerto.",
+    "start": 431.495,
+    "duration": 3.1
+  },
+  {
+    "text": "Por tanto, los servidores web tendrán",
+    "start": 432.595,
+    "duration": 3.9
+  },
+  {
+    "text": "diferentes sockets para cada cliente que",
+    "start": 434.595,
+    "duration": 4.6
+  },
+  {
+    "text": "se conecte a ellos. Si consideramos HTTP",
+    "start": 436.495,
+    "duration": 4.8
+  },
+  {
+    "text": "no persistente, en ese caso el servidor",
+    "start": 439.195,
+    "duration": 4.5
+  },
+  {
+    "text": "utilizaría un socket para cada petición",
+    "start": 441.295,
+    "duration": 6.6
+  },
+  {
+    "text": "y lo cerraría al finalizar la misma.",
+    "start": 443.695,
+    "duration": 6.6
+  },
+  {
+    "text": "En este ejemplo, el host B inicia dos",
+    "start": 447.895,
+    "duration": 5.2
+  },
+  {
+    "text": "sesiones HTTP con el servidor C y el",
+    "start": 450.295,
+    "duration": 5.3
+  },
+  {
+    "text": "host A inicia una sesión HTTP también",
+    "start": 453.095,
+    "duration": 3.7
+  },
+  {
+    "text": "con C.",
+    "start": 455.595,
+    "duration": 3.2
+  },
+  {
+    "text": "El host B asigna dos números de puerto",
+    "start": 456.795,
+    "duration": 5.1
+  },
+  {
+    "text": "distintos a sus dos conexiones HTTP,",
+    "start": 458.795,
+    "duration": 5.4
+  },
+  {
+    "text": "el 5775",
+    "start": 461.895,
+    "duration": 5.3
+  },
+  {
+    "text": "y el 9157, por ejemplo. Puede dar la",
+    "start": 464.195,
+    "duration": 4.8
+  },
+  {
+    "text": "casualidad de que el host A asigne a su",
+    "start": 467.195,
+    "duration": 5.1
+  },
+  {
+    "text": "conexión HTTP el mismo puerto que B, el",
+    "start": 468.995,
+    "duration": 6.4
+  },
+  {
+    "text": "9157, por casualidad, pero el servidor",
+    "start": 472.295,
+    "duration": 4.9
+  },
+  {
+    "text": "no tendrá problema en de multiplexar",
+    "start": 475.395,
+    "duration": 4.2
+  },
+  {
+    "text": "correctamente las dos conexiones usando",
+    "start": 477.195,
+    "duration": 4.6
+  },
+  {
+    "text": "la dirección IP de los host",
+    "start": 479.595,
+    "duration": 3.3
+  },
+  {
+    "text": "A",
+    "start": 481.795,
+    "duration": 2.3
+  },
+  {
+    "text": "y B",
+    "start": 482.895,
+    "duration": 2.4
+  },
+  {
+    "text": "de origen",
+    "start": 484.095,
+    "duration": 4.1
+  },
+  {
+    "text": "respectivamente.",
+    "start": 485.295,
+    "duration": 4.902
+  },
+  {
+    "text": "Los servidores web actuales normalmente",
+    "start": 488.195,
+    "duration": 4.702
+  },
+  {
+    "text": "utilizan solamente un proceso",
+    "start": 490.197,
+    "duration": 5.4
+  },
+  {
+    "text": "y crean un nuevo hilo o hebra para cada",
+    "start": 492.897,
+    "duration": 4.1
+  },
+  {
+    "text": "socket.",
+    "start": 495.597,
+    "duration": 3.1
+  },
+  {
+    "text": "En un servidor así, en un momento dado",
+    "start": 496.997,
+    "duration": 3.1
+  },
+  {
+    "text": "pueden existir muchos sockets de",
+    "start": 498.697,
+    "duration": 4.1
+  },
+  {
+    "text": "conexión con distintos IDs asociados al",
+    "start": 500.097,
+    "duration": 4.6
+  },
+  {
+    "text": "mismo proceso. En conexiones",
+    "start": 502.797,
+    "duration": 4.6
+  },
+  {
+    "text": "persistentes se utiliza el mismo socket",
+    "start": 504.697,
+    "duration": 4.6
+  },
+  {
+    "text": "durante el intercambio de información y",
+    "start": 507.397,
+    "duration": 4.0
+  },
+  {
+    "text": "en conexiones no persistentes se crea un",
+    "start": 509.297,
+    "duration": 5.9
+  },
+  {
+    "text": "socket para cada solicitud-respuesta.",
+    "start": 511.397,
+    "duration": 3.8
+  }
+]

@@ -1,0 +1,857 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 2.15
+  },
+  {
+    "text": "el otro tipo de algoritmos de",
+    "start": 3.47,
+    "duration": 3.73
+  },
+  {
+    "text": "enrutamiento que vamos a ver es el de",
+    "start": 5.58,
+    "duration": 4.53
+  },
+  {
+    "text": "vector distancias este algoritmo se basa",
+    "start": 7.2,
+    "duration": 4.92
+  },
+  {
+    "text": "en la ecuación de belman fort que define",
+    "start": 10.11,
+    "duration": 4.5
+  },
+  {
+    "text": "el coste de la ruta de coste mínimo de x",
+    "start": 12.12,
+    "duration": 5.7
+  },
+  {
+    "text": "y calculando todas las rutas y",
+    "start": 14.61,
+    "duration": 6.63
+  },
+  {
+    "text": "quedándose con la mínima para ello y",
+    "start": 17.82,
+    "duration": 5.219
+  },
+  {
+    "text": "tendrá que sumar lo que le cuesta llegar",
+    "start": 21.24,
+    "duration": 5.97
+  },
+  {
+    "text": "a cada vecino v que lo sabe con lo que",
+    "start": 23.039,
+    "duration": 6.66
+  },
+  {
+    "text": "éste le diga que le cuesta llegar al",
+    "start": 27.21,
+    "duration": 5.42
+  },
+  {
+    "text": "destino x",
+    "start": 29.699,
+    "duration": 4.971
+  },
+  {
+    "text": "si vemos el ejemplo de antes la",
+    "start": 32.63,
+    "duration": 6.27
+  },
+  {
+    "text": "distancia de eeuu a z será el mínimo de",
+    "start": 34.67,
+    "duration": 6.42
+  },
+  {
+    "text": "las tres posibles rutas si va por su",
+    "start": 38.9,
+    "duration": 5.67
+  },
+  {
+    "text": "vecino v que le cuesta 2 este además le",
+    "start": 41.09,
+    "duration": 8.55
+  },
+  {
+    "text": "dice que a él le cuesta llegar 5 por lo",
+    "start": 44.57,
+    "duration": 11.49
+  },
+  {
+    "text": "tanto dos más 57 le costaría ir por v si",
+    "start": 49.64,
+    "duration": 8.61
+  },
+  {
+    "text": "va por su vecino x que le cuesta llegar",
+    "start": 56.06,
+    "duration": 6.57
+  },
+  {
+    "text": "1 éste llega z en 3 así que el total de",
+    "start": 58.25,
+    "duration": 8.4
+  },
+  {
+    "text": "esta ruta sería 4 y si elige ir por su",
+    "start": 62.63,
+    "duration": 7.92
+  },
+  {
+    "text": "vecino w que le cuesta 5 llegar a él",
+    "start": 66.65,
+    "duration": 7.38
+  },
+  {
+    "text": "sumados a los 3 que le cuesta w llegar a",
+    "start": 70.55,
+    "duration": 7.2
+  },
+  {
+    "text": "z sale una ruta de 8 por lo tanto la",
+    "start": 74.03,
+    "duration": 6.5
+  },
+  {
+    "text": "ruta mínima será ir por equis",
+    "start": 77.75,
+    "duration": 6.27
+  },
+  {
+    "text": "te le cuesta 4",
+    "start": 80.53,
+    "duration": 5.56
+  },
+  {
+    "text": "para incrementar el algoritmo cada nodo",
+    "start": 84.02,
+    "duration": 4.83
+  },
+  {
+    "text": "mantendrá un vector distancias con las",
+    "start": 86.09,
+    "duration": 5.61
+  },
+  {
+    "text": "estimaciones del coste de sus vecinos y",
+    "start": 88.85,
+    "duration": 4.769
+  },
+  {
+    "text": "guardará también los vectores distancias",
+    "start": 91.7,
+    "duration": 3.9
+  },
+  {
+    "text": "que le envíen sus vecinos para poder",
+    "start": 93.619,
+    "duration": 4.361
+  },
+  {
+    "text": "calcular las rutas",
+    "start": 95.6,
+    "duration": 4.78
+  },
+  {
+    "text": "de esta forma de manera asíncrona de vez",
+    "start": 97.98,
+    "duration": 4.65
+  },
+  {
+    "text": "en cuando cada nodo envía su estimación",
+    "start": 100.38,
+    "duration": 3.93
+  },
+  {
+    "text": "de vector distancias a los vecinos",
+    "start": 102.63,
+    "duration": 3.51
+  },
+  {
+    "text": "cuando un nodo recibe una nueva",
+    "start": 104.31,
+    "duration": 3.75
+  },
+  {
+    "text": "estimación de un vecino actualizar su",
+    "start": 106.14,
+    "duration": 4.28
+  },
+  {
+    "text": "propio vector de distancias",
+    "start": 108.06,
+    "duration": 4.129
+  },
+  {
+    "text": "esto hace que este algoritmo sea",
+    "start": 110.42,
+    "duration": 4.53
+  },
+  {
+    "text": "distribuido y cada nodo notifique a sus",
+    "start": 112.189,
+    "duration": 4.591
+  },
+  {
+    "text": "vecinos solo cuando cambie su vector de",
+    "start": 114.95,
+    "duration": 4.05
+  },
+  {
+    "text": "distancias bien porque un vecino suyo",
+    "start": 116.78,
+    "duration": 4.47
+  },
+  {
+    "text": "haya cambiado el suyo bien porque haya",
+    "start": 119.0,
+    "duration": 5.1
+  },
+  {
+    "text": "cambiado el coste de algún enlace",
+    "start": 121.25,
+    "duration": 5.04
+  },
+  {
+    "text": "veamos un ejemplo con esta sencilla red",
+    "start": 124.1,
+    "duration": 4.92
+  },
+  {
+    "text": "de 3 reuters en la que todos son vecinos",
+    "start": 126.29,
+    "duration": 5.49
+  },
+  {
+    "text": "al principio cada nodo tiene su tabla",
+    "start": 129.02,
+    "duration": 5.04
+  },
+  {
+    "text": "con su propio vector de distancias a sus",
+    "start": 131.78,
+    "duration": 5.34
+  },
+  {
+    "text": "vecinos x tiene su vector de distancias",
+    "start": 134.06,
+    "duration": 5.67
+  },
+  {
+    "text": "y su vector de distancias y z su vector",
+    "start": 137.12,
+    "duration": 4.15
+  },
+  {
+    "text": "de distancias",
+    "start": 139.73,
+    "duration": 4.08
+  },
+  {
+    "text": "este vector se lo envía a sus vecinos",
+    "start": 141.27,
+    "duration": 8.37
+  },
+  {
+    "text": "por ejemplo x recibe de iu y dz este",
+    "start": 143.81,
+    "duration": 7.95
+  },
+  {
+    "text": "vector",
+    "start": 149.64,
+    "duration": 2.12
+  },
+  {
+    "text": "cuando lo reciben por ejemplo en el caso",
+    "start": 153.27,
+    "duration": 4.5
+  },
+  {
+    "text": "de este nuevo x recalcula sus distancias",
+    "start": 155.46,
+    "duration": 3.81
+  },
+  {
+    "text": "a los nudos teniendo en cuenta esta",
+    "start": 157.77,
+    "duration": 2.76
+  },
+  {
+    "text": "información que le han proporcionado a",
+    "start": 159.27,
+    "duration": 3.27
+  },
+  {
+    "text": "sus vecinos y la ecuación de bell manfor",
+    "start": 160.53,
+    "duration": 6.12
+  },
+  {
+    "text": "de esta forma xb que para ir a y le",
+    "start": 162.54,
+    "duration": 7.98
+  },
+  {
+    "text": "sigue costando 2 yendo directamente pero",
+    "start": 166.65,
+    "duration": 7.93
+  },
+  {
+    "text": "que para ir a z y conoce un camino",
+    "start": 170.52,
+    "duration": 8.72
+  },
+  {
+    "text": "que llega en 1 y como a x le cuesta 2",
+    "start": 174.58,
+    "duration": 8.17
+  },
+  {
+    "text": "y en total serían 3 mucho menos que 7",
+    "start": 179.24,
+    "duration": 7.31
+  },
+  {
+    "text": "que le costaba llegar antes directamente",
+    "start": 182.75,
+    "duration": 3.8
+  },
+  {
+    "text": "también z tiene que actualizar su vector",
+    "start": 187.3,
+    "duration": 5.3
+  },
+  {
+    "text": "de distancias con la nueva información",
+    "start": 190.27,
+    "duration": 5.97
+  },
+  {
+    "text": "como x iceta han cambiado sus vectores",
+    "start": 192.6,
+    "duration": 6.64
+  },
+  {
+    "text": "de distancias se los vuelven a enviar a",
+    "start": 196.24,
+    "duration": 5.72
+  },
+  {
+    "text": "sus vecinos",
+    "start": 199.24,
+    "duration": 2.72
+  },
+  {
+    "text": "y se vuelve a calcular parece que ya",
+    "start": 202.42,
+    "duration": 4.02
+  },
+  {
+    "text": "hemos llegado a una situación estable en",
+    "start": 204.7,
+    "duration": 3.69
+  },
+  {
+    "text": "la que no se cambia ningún vector por lo",
+    "start": 206.44,
+    "duration": 4.55
+  },
+  {
+    "text": "que ya habríamos terminado",
+    "start": 208.39,
+    "duration": 4.55
+  },
+  {
+    "text": "pero qué sucede si cambia el coste de",
+    "start": 210.99,
+    "duration": 3.87
+  },
+  {
+    "text": "algún enlace pues el nodo tiene que",
+    "start": 212.94,
+    "duration": 3.45
+  },
+  {
+    "text": "actualizar su vector distancias y",
+    "start": 214.86,
+    "duration": 3.81
+  },
+  {
+    "text": "decírselo a sus vecinos si el cambio",
+    "start": 216.39,
+    "duration": 4.38
+  },
+  {
+    "text": "está mejor todo suele estabilizarse",
+    "start": 218.67,
+    "duration": 4.77
+  },
+  {
+    "text": "rápido como vemos en este ejemplo dónde",
+    "start": 220.77,
+    "duration": 8.07
+  },
+  {
+    "text": "y detecta que su enlace x le costaba 4 y",
+    "start": 223.44,
+    "duration": 7.53
+  },
+  {
+    "text": "ahora pasa a costar solo 1",
+    "start": 228.84,
+    "duration": 4.53
+  },
+  {
+    "text": "actualiza su vector distancias que dice",
+    "start": 230.97,
+    "duration": 5.43
+  },
+  {
+    "text": "que a equis le cuesta uno y acepta le",
+    "start": 233.37,
+    "duration": 5.72
+  },
+  {
+    "text": "cuesta a uno",
+    "start": 236.4,
+    "duration": 2.69
+  },
+  {
+    "text": "y se lo envía a sus vecinos tanto a x",
+    "start": 239.77,
+    "duration": 5.1
+  },
+  {
+    "text": "como a zeta",
+    "start": 243.01,
+    "duration": 4.399
+  },
+  {
+    "text": "cuando z recibe la actualización de y",
+    "start": 244.87,
+    "duration": 5.07
+  },
+  {
+    "text": "actualizar su vector distancias y ahora",
+    "start": 247.409,
+    "duration": 9.161
+  },
+  {
+    "text": "z le cuesta 2 en lugar de cinco ir a x y",
+    "start": 249.94,
+    "duration": 9.269
+  },
+  {
+    "text": "x hace lo mismo estos se envían",
+    "start": 256.57,
+    "duration": 5.67
+  },
+  {
+    "text": "nuevamente sus vectores y que es su",
+    "start": 259.209,
+    "duration": 4.291
+  },
+  {
+    "text": "vecino",
+    "start": 262.24,
+    "duration": 3.33
+  },
+  {
+    "text": "pero al no mejorar más la cosa pues se",
+    "start": 263.5,
+    "duration": 3.48
+  },
+  {
+    "text": "llega a la estabilidad y el algoritmo",
+    "start": 265.57,
+    "duration": 4.26
+  },
+  {
+    "text": "entra en reposo como vemos las buenas",
+    "start": 266.98,
+    "duration": 6.41
+  },
+  {
+    "text": "noticias viajan rápido",
+    "start": 269.83,
+    "duration": 3.56
+  },
+  {
+    "text": "pero qué sucede si en lugar de bajar el",
+    "start": 273.55,
+    "duration": 5.0
+  },
+  {
+    "text": "coste de un enlace sube por ejemplo de 4",
+    "start": 275.62,
+    "duration": 6.75
+  },
+  {
+    "text": "a 60 pues que tenemos un problema",
+    "start": 278.55,
+    "duration": 6.31
+  },
+  {
+    "text": "denominado de cuentas de infinito que",
+    "start": 282.37,
+    "duration": 4.17
+  },
+  {
+    "text": "nos hace tirar numerosas veces hasta",
+    "start": 284.86,
+    "duration": 4.02
+  },
+  {
+    "text": "llegar a la estabilidad de nuevo esto se",
+    "start": 286.54,
+    "duration": 4.26
+  },
+  {
+    "text": "puede comprobar en el ejemplo pues",
+    "start": 288.88,
+    "duration": 5.28
+  },
+  {
+    "text": "cuando y detecta el cambio calcula su",
+    "start": 290.8,
+    "duration": 5.13
+  },
+  {
+    "text": "nueva ruta de forma errónea porque",
+    "start": 294.16,
+    "duration": 3.75
+  },
+  {
+    "text": "emplea información que tienen otros y",
+    "start": 295.93,
+    "duration": 4.35
+  },
+  {
+    "text": "que se ha quedado obsoleta de esta forma",
+    "start": 297.91,
+    "duration": 6.06
+  },
+  {
+    "text": "y calculará por ejemplo su distancia a x",
+    "start": 300.28,
+    "duration": 6.93
+  },
+  {
+    "text": "con el vector distancias de z que decía",
+    "start": 303.97,
+    "duration": 7.19
+  },
+  {
+    "text": "que podía llegar a x en 5",
+    "start": 307.21,
+    "duration": 3.95
+  },
+  {
+    "text": "a través de y que antes era verdad por",
+    "start": 311.43,
+    "duration": 7.17
+  },
+  {
+    "text": "lo que si z puede llegar a x en 5 y",
+    "start": 314.37,
+    "duration": 8.73
+  },
+  {
+    "text": "puede llegar a z en 1 pues y x puede",
+    "start": 318.6,
+    "duration": 9.24
+  },
+  {
+    "text": "llegar en 6 lo calcula así se crea de",
+    "start": 323.1,
+    "duration": 6.44
+  },
+  {
+    "text": "esta forma un bucle de enrutamiento",
+    "start": 327.84,
+    "duration": 5.13
+  },
+  {
+    "text": "porque para llegar a x y en ruta por z",
+    "start": 329.54,
+    "duration": 6.7
+  },
+  {
+    "text": "iceta en duda pool y esto se hace de",
+    "start": 332.97,
+    "duration": 4.59
+  },
+  {
+    "text": "forma errónea",
+    "start": 336.24,
+    "duration": 2.82
+  },
+  {
+    "text": "el paquete va rebotando de un nudo a",
+    "start": 337.56,
+    "duration": 3.12
+  },
+  {
+    "text": "otro mientras se van actualizando las",
+    "start": 339.06,
+    "duration": 4.62
+  },
+  {
+    "text": "tablas lentamente lo veremos así como y",
+    "start": 340.68,
+    "duration": 5.52
+  },
+  {
+    "text": "ha calculado un nuevo al coste mínimo x",
+    "start": 343.68,
+    "duration": 5.61
+  },
+  {
+    "text": "de 6 informa a z de este vector",
+    "start": 346.2,
+    "duration": 6.27
+  },
+  {
+    "text": "distancias y z calcula su nuevo vector",
+    "start": 349.29,
+    "duration": 6.54
+  },
+  {
+    "text": "distancias que tendrá una distancia de x",
+    "start": 352.47,
+    "duration": 7.95
+  },
+  {
+    "text": "de 7 porque si y le cuesta 6 que se lo",
+    "start": 355.83,
+    "duration": 7.41
+  },
+  {
+    "text": "acaba de decir a z y acepta le cuesta 1",
+    "start": 360.42,
+    "duration": 5.97
+  },
+  {
+    "text": "llegará y pues uno más 6 7 y así",
+    "start": 363.24,
+    "duration": 4.729
+  },
+  {
+    "text": "sucesivamente",
+    "start": 366.39,
+    "duration": 4.189
+  },
+  {
+    "text": "se está comunica este cambio y se vuelve",
+    "start": 367.969,
+    "duration": 4.56
+  },
+  {
+    "text": "a actualizar y así va aumentando de uno",
+    "start": 370.579,
+    "duration": 5.04
+  },
+  {
+    "text": "en uno hasta llegar a 50 en el que z se",
+    "start": 372.529,
+    "duration": 4.44
+  },
+  {
+    "text": "va a dar cuenta de que ahora le cuesta",
+    "start": 375.619,
+    "duration": 4.061
+  },
+  {
+    "text": "menos llegar directamente",
+    "start": 376.969,
+    "duration": 7.781
+  },
+  {
+    "text": "a equis que le cuesta 50 que por y iii y",
+    "start": 379.68,
+    "duration": 6.93
+  },
+  {
+    "text": "se va a dar cuenta de que le cuesta",
+    "start": 384.75,
+    "duration": 5.1
+  },
+  {
+    "text": "menos llegar a x por z que le va a",
+    "start": 386.61,
+    "duration": 5.559
+  },
+  {
+    "text": "costar 51",
+    "start": 389.85,
+    "duration": 5.55
+  },
+  {
+    "text": "que directamente que ahora le cuesta 60",
+    "start": 392.169,
+    "duration": 4.97
+  },
+  {
+    "text": "para solucionar este problema hay una",
+    "start": 395.4,
+    "duration": 4.109
+  },
+  {
+    "text": "técnica que se denomina la inversa",
+    "start": 397.139,
+    "duration": 6.141
+  },
+  {
+    "text": "envenenada y qué consiste",
+    "start": 399.509,
+    "duration": 3.771
+  },
+  {
+    "text": "que si la ruta de x de z a x pasa x y z",
+    "start": 404.92,
+    "duration": 7.89
+  },
+  {
+    "text": "le dirá y que su distancia x es infinito",
+    "start": 409.54,
+    "duration": 7.47
+  },
+  {
+    "text": "por lo que y no querrá enrutar a x por z",
+    "start": 412.81,
+    "duration": 6.66
+  },
+  {
+    "text": "sin embargo la inversa envenenada no",
+    "start": 417.01,
+    "duration": 4.92
+  },
+  {
+    "text": "resuelve el problema de cuenta hasta el",
+    "start": 419.47,
+    "duration": 4.08
+  },
+  {
+    "text": "infinito si hay tres o más nodos",
+    "start": 421.93,
+    "duration": 4.39
+  },
+  {
+    "text": "implicados en el bucle",
+    "start": 423.55,
+    "duration": 4.87
+  },
+  {
+    "text": "si comparamos los algoritmos de estado",
+    "start": 426.32,
+    "duration": 3.66
+  },
+  {
+    "text": "de enlaces y de vector de distancias",
+    "start": 428.42,
+    "duration": 2.46
+  },
+  {
+    "text": "vistos",
+    "start": 429.98,
+    "duration": 3.45
+  },
+  {
+    "text": "vemos que en complejidad por envío de",
+    "start": 430.88,
+    "duration": 4.35
+  },
+  {
+    "text": "mensajes entrenados el de vector",
+    "start": 433.43,
+    "duration": 4.17
+  },
+  {
+    "text": "distancias es mejor pues se envían",
+    "start": 435.23,
+    "duration": 4.38
+  },
+  {
+    "text": "mensajes solo entre vecinos aunque",
+    "start": 437.6,
+    "duration": 3.72
+  },
+  {
+    "text": "también variará dependiendo de la",
+    "start": 439.61,
+    "duration": 3.87
+  },
+  {
+    "text": "convergencia de hecho la velocidad de",
+    "start": 441.32,
+    "duration": 4.02
+  },
+  {
+    "text": "convergencia de ambos algoritmos es",
+    "start": 443.48,
+    "duration": 3.72
+  },
+  {
+    "text": "variable porque mientras en estado",
+    "start": 445.34,
+    "duration": 4.8
+  },
+  {
+    "text": "enlaces puede haber oscilaciones en",
+    "start": 447.2,
+    "duration": 5.16
+  },
+  {
+    "text": "vector distancias pueden producirse",
+    "start": 450.14,
+    "duration": 4.84
+  },
+  {
+    "text": "bucles de enrutamiento",
+    "start": 452.36,
+    "duration": 5.36
+  },
+  {
+    "text": "por último en cuanto a robustez",
+    "start": 454.98,
+    "duration": 5.47
+  },
+  {
+    "text": "en el caso de que un router falle el",
+    "start": 457.72,
+    "duration": 4.92
+  },
+  {
+    "text": "estado de enlace es el error no se",
+    "start": 460.45,
+    "duration": 4.17
+  },
+  {
+    "text": "propaga por la red porque se calcula",
+    "start": 462.64,
+    "duration": 5.1
+  },
+  {
+    "text": "cada nodo su propia tabla sin embargo en",
+    "start": 464.62,
+    "duration": 5.85
+  },
+  {
+    "text": "vector distancias el error se puede",
+    "start": 467.74,
+    "duration": 6.47
+  },
+  {
+    "text": "propagar por toda la red",
+    "start": 470.47,
+    "duration": 3.74
+  }
+]

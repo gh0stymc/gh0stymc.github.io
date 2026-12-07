@@ -1,0 +1,532 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 5.56
+  },
+  {
+    "text": "vamos a ver algunos algoritmos de",
+    "start": 4.359,
+    "duration": 4.041
+  },
+  {
+    "text": "enrutamiento empleados en internet en",
+    "start": 5.96,
+    "duration": 5.48
+  },
+  {
+    "text": "concreto dos protocolos intra as como",
+    "start": 8.4,
+    "duration": 7.119
+  },
+  {
+    "text": "son RIP y ospf y el protocolo interas de",
+    "start": 11.44,
+    "duration": 6.36
+  },
+  {
+    "text": "internet que es",
+    "start": 15.519,
+    "duration": 5.76
+  },
+  {
+    "text": "bgp los protocolos intra as también se",
+    "start": 17.8,
+    "duration": 6.28
+  },
+  {
+    "text": "denominan protocolos igp o interior",
+    "start": 21.279,
+    "duration": 5.0
+  },
+  {
+    "text": "Gateway protocols o protocolos de",
+    "start": 24.08,
+    "duration": 4.76
+  },
+  {
+    "text": "enrutamiento interno los más conocidos",
+    "start": 26.279,
+    "duration": 4.281
+  },
+  {
+    "text": "son el protocolo de ación de",
+    "start": 28.84,
+    "duration": 5.36
+  },
+  {
+    "text": "enrutamiento o RIP el de primer camino",
+    "start": 30.56,
+    "duration": 6.92
+  },
+  {
+    "text": "más corto o spf o el protocolo de",
+    "start": 34.2,
+    "duration": 6.24
+  },
+  {
+    "text": "enrutamiento de pasar al interior y grp",
+    "start": 37.48,
+    "duration": 4.8
+  },
+  {
+    "text": "que es propiedad de",
+    "start": 40.44,
+    "duration": 4.799
+  },
+  {
+    "text": "Cisco veamos como ejemplo el protocolo",
+    "start": 42.28,
+    "duration": 5.68
+  },
+  {
+    "text": "RIP RIP Es un protocolo de enrutamiento",
+    "start": 45.239,
+    "duration": 5.401
+  },
+  {
+    "text": "intra as que emplea el algoritmo de",
+    "start": 47.96,
+    "duration": 5.32
+  },
+  {
+    "text": "vector de distancias visto anteriormente",
+    "start": 50.64,
+    "duration": 4.28
+  },
+  {
+    "text": "este protocolo es muy antiguo y ya se",
+    "start": 53.28,
+    "duration": 5.64
+  },
+  {
+    "text": "incluyó en 1982 en unix la métrica que",
+    "start": 54.92,
+    "duration": 6.479
+  },
+  {
+    "text": "emplea para las distancias es el número",
+    "start": 58.92,
+    "duration": 7.16
+  },
+  {
+    "text": "de saltos con un máximo de 15 saltos",
+    "start": 61.399,
+    "duration": 6.921
+  },
+  {
+    "text": "este límite implica que este protocolo",
+    "start": 66.08,
+    "duration": 3.719
+  },
+  {
+    "text": "no se puede emplear en un sistema",
+    "start": 68.32,
+    "duration": 4.0
+  },
+  {
+    "text": "autónomo que tenga un diámetro mayor a",
+    "start": 69.799,
+    "duration": 5.561
+  },
+  {
+    "text": "15 por ejemplo en la red que tenemos",
+    "start": 72.32,
+    "duration": 7.6
+  },
+  {
+    "text": "aquí podemos ver como del router a a la",
+    "start": 75.36,
+    "duration": 6.799
+  },
+  {
+    "text": "subred",
+    "start": 79.92,
+    "duration": 5.92
+  },
+  {
+    "text": "u llegamos en un",
+    "start": 82.159,
+    "duration": 6.681
+  },
+  {
+    "text": "salto lo tenemos",
+    "start": 85.84,
+    "duration": 4.639
+  },
+  {
+    "text": "aquí",
+    "start": 88.84,
+    "duration": 4.0
+  },
+  {
+    "text": "ojo que contamos el último salto El",
+    "start": 90.479,
+    "duration": 4.92
+  },
+  {
+    "text": "Salto al llegar a la subred a la subred",
+    "start": 92.84,
+    "duration": 6.8
+  },
+  {
+    "text": "v por ejemplo llego por el router B en",
+    "start": 95.399,
+    "duration": 10.121
+  },
+  {
+    "text": "dos saltos igual que la W un y dos por",
+    "start": 99.64,
+    "duration": 9.479
+  },
+  {
+    "text": "ejemplo a la subred y me costaría tres",
+    "start": 105.52,
+    "duration": 10.959
+  },
+  {
+    "text": "saltos 1 dos y TR bien por aquí o 1 dos",
+    "start": 109.119,
+    "duration": 12.36
+  },
+  {
+    "text": "y 3 también por aquí en este caso",
+    "start": 116.479,
+    "duration": 7.441
+  },
+  {
+    "text": "podemos decir tres",
+    "start": 121.479,
+    "duration": 4.96
+  },
+  {
+    "text": "saltos para poder ejecutar el algoritmo",
+    "start": 123.92,
+    "duration": 4.36
+  },
+  {
+    "text": "de vector de distancias en mi sistema",
+    "start": 126.439,
+    "duration": 3.641
+  },
+  {
+    "text": "autónomo tenemos que intercambiar los",
+    "start": 128.28,
+    "duration": 3.84
+  },
+  {
+    "text": "vectores de distancia entre los vecinos",
+    "start": 130.08,
+    "duration": 4.439
+  },
+  {
+    "text": "y esto RIP lo hace mediante mensajes de",
+    "start": 132.12,
+    "duration": 5.199
+  },
+  {
+    "text": "respuesta RIP cada 30 segundos estos",
+    "start": 134.519,
+    "duration": 5.681
+  },
+  {
+    "text": "mensajes de respuesta se denominan",
+    "start": 137.319,
+    "duration": 6.121
+  },
+  {
+    "text": "anuncios RIP llevan una lista de hasta",
+    "start": 140.2,
+    "duration": 7.08
+  },
+  {
+    "text": "25 subredes de destino pertenecientes al",
+    "start": 143.44,
+    "duration": 6.4
+  },
+  {
+    "text": "sistema autónomo junto con la distancia",
+    "start": 147.28,
+    "duration": 5.12
+  },
+  {
+    "text": "del emisor a cada una de esas subredes",
+    "start": 149.84,
+    "duration": 5.119
+  },
+  {
+    "text": "además cada router tendrá una tabla de",
+    "start": 152.4,
+    "duration": 6.32
+  },
+  {
+    "text": "enrutamiento RIP que incluye su vector",
+    "start": 154.959,
+    "duration": 6.481
+  },
+  {
+    "text": "de distancias y su tabla de",
+    "start": 158.72,
+    "duration": 5.519
+  },
+  {
+    "text": "reenvío Por ejemplo si en esta red nos",
+    "start": 161.44,
+    "duration": 5.439
+  },
+  {
+    "text": "fijamos en el router d la tabla de",
+    "start": 164.239,
+    "duration": 5.161
+  },
+  {
+    "text": "reenvío que tenemos aquí debería",
+    "start": 166.879,
+    "duration": 4.121
+  },
+  {
+    "text": "decirnos por cuál de los enlaces de",
+    "start": 169.4,
+    "duration": 3.839
+  },
+  {
+    "text": "salida del router envío el tráfico",
+    "start": 171.0,
+    "duration": 3.8
+  },
+  {
+    "text": "dependiendo del destino de estos",
+    "start": 173.239,
+    "duration": 4.401
+  },
+  {
+    "text": "paquetes por ejemplo si se quiere ir a",
+    "start": 174.8,
+    "duration": 6.4
+  },
+  {
+    "text": "la subred W lo hará desde su interfaz",
+    "start": 177.64,
+    "duration": 8.239
+  },
+  {
+    "text": "que conecta con a en dos saltos Si",
+    "start": 181.2,
+    "duration": 8.64
+  },
+  {
+    "text": "queremos llegar a w vamos por a en uno y",
+    "start": 185.879,
+    "duration": 8.321
+  },
+  {
+    "text": "dos saltos pero si quiero ir a la subred",
+    "start": 189.84,
+    "duration": 7.16
+  },
+  {
+    "text": "x que está directamente conectada al",
+    "start": 194.2,
+    "duration": 4.52
+  },
+  {
+    "text": "router d pues simplemente habrá que",
+    "start": 197.0,
+    "duration": 6.48
+  },
+  {
+    "text": "indicar que llego a la misma en un salto",
+    "start": 198.72,
+    "duration": 4.76
+  },
+  {
+    "text": "directamente pero imaginemos ahora que d",
+    "start": 204.76,
+    "duration": 5.64
+  },
+  {
+    "text": "recibe del router a que está aquí al",
+    "start": 207.319,
+    "duration": 5.161
+  },
+  {
+    "text": "lado es un vecino un mensaje de",
+    "start": 210.4,
+    "duration": 4.479
+  },
+  {
+    "text": "respuesta",
+    "start": 212.48,
+    "duration": 5.44
+  },
+  {
+    "text": "RIP indicando que a es capaz de llegar a",
+    "start": 214.879,
+    "duration": 4.28
+  },
+  {
+    "text": "la subred",
+    "start": 217.92,
+    "duration": 6.48
+  },
+  {
+    "text": "z por c en cuatro saltos es decir que a",
+    "start": 219.159,
+    "duration": 11.64
+  },
+  {
+    "text": "en un 2 3 y cu llega a",
+    "start": 224.4,
+    "duration": 10.36
+  },
+  {
+    "text": "Z d podrá actualizar su tabla de reenvío",
+    "start": 230.799,
+    "duration": 6.401
+  },
+  {
+    "text": "con esta nueva información y decidir",
+    "start": 234.76,
+    "duration": 6.839
+  },
+  {
+    "text": "enviar el tráfico que va a Z por a en",
+    "start": 237.2,
+    "duration": 6.679
+  },
+  {
+    "text": "lugar de por B que había antes que",
+    "start": 241.599,
+    "duration": 5.241
+  },
+  {
+    "text": "llegaba en si por a ahora va a llegar en",
+    "start": 243.879,
+    "duration": 8.2
+  },
+  {
+    "text": "cco Porque si él llega a",
+    "start": 246.84,
+    "duration": 11.28
+  },
+  {
+    "text": "c Perdón llega a a en un salto y a llega",
+    "start": 252.079,
+    "duration": 13.201
+  },
+  {
+    "text": "a Z en cuat Pues de D a Z se llegará en",
+    "start": 258.12,
+    "duration": 10.04
+  },
+  {
+    "text": "cinco y qué sucede si hay un fallo en el",
+    "start": 265.28,
+    "duration": 5.44
+  },
+  {
+    "text": "enlace o en el router si no se escucha",
+    "start": 268.16,
+    "duration": 6.8
+  },
+  {
+    "text": "un anuncio después de 180 segundos se",
+    "start": 270.72,
+    "duration": 7.6
+  },
+  {
+    "text": "declara este enlace muerto y el vecino",
+    "start": 274.96,
+    "duration": 7.04
+  },
+  {
+    "text": "también invalidando las rutas que van",
+    "start": 278.32,
+    "duration": 6.599
+  },
+  {
+    "text": "por ese vecino y enviando nuevos",
+    "start": 282.0,
+    "duration": 6.479
+  },
+  {
+    "text": "anuncios a los vecinos que estos a su",
+    "start": 284.919,
+    "duration": 6.241
+  },
+  {
+    "text": "vez enviarán a sus vecinos nuevos",
+    "start": 288.479,
+    "duration": 4.961
+  },
+  {
+    "text": "anuncios provocando una reacción en",
+    "start": 291.16,
+    "duration": 5.0
+  },
+  {
+    "text": "cadena para prevenir los bucles de",
+    "start": 293.44,
+    "duration": 4.479
+  },
+  {
+    "text": "enrutamiento se emplea la inversa",
+    "start": 296.16,
+    "duration": 4.16
+  },
+  {
+    "text": "envenenada que vimos poniendo como",
+    "start": 297.919,
+    "duration": 6.881
+  },
+  {
+    "text": "distancia infinita 16",
+    "start": 300.32,
+    "duration": 7.28
+  },
+  {
+    "text": "saltos Aunque RIP es un protocolo de la",
+    "start": 304.8,
+    "duration": 5.52
+  },
+  {
+    "text": "capa de red se implementa como un",
+    "start": 307.6,
+    "duration": 6.08
+  },
+  {
+    "text": "protocolo en la capa de aplicación sobre",
+    "start": 310.32,
+    "duration": 6.92
+  },
+  {
+    "text": "udp en el puerto",
+    "start": 313.68,
+    "duration": 5.92
+  },
+  {
+    "text": "520 el proceso que controla este",
+    "start": 317.24,
+    "duration": 5.2
+  },
+  {
+    "text": "protocolo se denomina rooted los",
+    "start": 319.6,
+    "duration": 6.039
+  },
+  {
+    "text": "anuncios RIP Irán en esos datagramas",
+    "start": 322.44,
+    "duration": 7.08
+  },
+  {
+    "text": "udp hasta el destino que será un vecino",
+    "start": 325.639,
+    "duration": 6.68
+  },
+  {
+    "text": "l",
+    "start": 329.52,
+    "duration": 2.799
+  }
+]

@@ -1,0 +1,152 @@
+Topic 4 - NAT
+https://www.youtube.com/watch?v=hBloGXo2DlY
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:04] o network address translation es el
+[00:08] mecanismo por el que traducimos
+[00:09] direcciones privadas de red en públicas
+[00:12] y viceversa de esta forma yo puedo tener
+[00:14] un direccionamiento privado en mi
+[00:16] empresa o casa con multitud de equipos
+[00:19] conectados y para salir a internet puede
+[00:22] utilizar una única dirección ip para
+[00:26] todos que es la que me proporciona mi
+[00:28] esp este sería un tipo de nat denominado
+[00:31] traducción de puertos o pad
+[00:35] también nat con sobrecarga pero también
+[00:38] hay una testa tico que asocia una única
+[00:40] ip privada con una ip pública o una
+[00:43] dinámico en el que asociamos la ip
+[00:47] privada que necesitamos sacar fuera a la
+[00:50] pública que tengamos libre en esta
+[00:52] figura
+[00:53] vemos el típico path en una red
+[00:56] doméstica en la que tengo un
+[00:57] direccionamiento privado comenzando por
+[01:00] 10
+[01:01] y tengo tres equipos cada uno con su
+[01:04] dirección ip privada 2 el 3 y el 4 que
+[01:08] puede haberle dado por ejemplo el router
+[01:10] que tenemos aquí con la dirección
+[01:14] cualquier equipo de la red saldrá por el
+[01:16] router a internet con la misma ip origen
+[01:19] pues me ii-sp solo me da una en este
+[01:22] caso la 138 76 29 7
+[01:27] mientras que entre ellos utilizarán sus
+[01:29] direcciones privadas
+[01:33] nada ha sido fundamental para retrasar
+[01:35] el agotamiento de direcciones ip aunque
+[01:37] ya no queda ni una de los posibles 4000
+[01:39] millones de direcciones de 32 bits de
+[01:42] esta forma los ii-sp podían dar una
+[01:45] única dirección pública y por tanto
+[01:47] única en el mundo e internamente
+[01:49] nosotros dar todas las direcciones ips
+[01:52] privadas que queramos además así se
+[01:55] pueden cambiar las direcciones de la red
+[01:57] local sin tener que avisar a los demás o
+[02:00] cambiar de ii-sp sin cambiar las
+[02:02] direcciones de dentro de la red otra
+[02:05] ventaja es que los equipos no son
+[02:07] visibles pues no son direccionables
+[02:09] directamente desde fuera de mi red
+[02:10] aunque esto se ve como un extra de
+[02:13] seguridad lo pongo entre comillas porque
+[02:17] realmente la seguridad de la red no debe
+[02:19] recibir ahí
+[02:22] si ponemos un router que hace nada y un
+[02:25] host de la red local por ejemplo el de
+[02:28] ip 1000 2 y quiere enviar desde el
+[02:32] proceso en su puerto 33 45 un data grama
+[02:37] a un servidor web fuera de la red
+[02:40] por ejemplo el 128
+[02:44] 119 40 186 el router cambiará la
+[02:49] dirección ip de origen por la única
+[02:51] dirección ip pública que tiene que es la
+[02:54] 138 76 29 7
+[02:58] y un nuevo puerto por ejemplo el 5000 1
+[03:02] esta conversión la almacena
+[03:05] en una tabla de traducciones que se
+[03:08] utilizará cuando llegue la respuesta del
+[03:10] servidor para poder volver a poner la
+[03:13] dirección privada correcta convirtiendo
+[03:18] de la 138 76 29 7 puerto 5000 uno a las
+[03:23] 1000 2 puerto
+[03:25] 33 45 que es el que tenía de origen
+[03:31] gracias a nat tendremos entonces más de
+[03:33] 60.000 posibles conexiones simultáneas
+[03:35] con una única ip pues daríamos el número
+[03:39] de puerto que tiene 16 bits sin embargo
+[03:42] nada es un parche que ha servido para
+[03:44] retrasar el agotamiento de ips en ipv4
+[03:46] algo que se debería resolver con la
+[03:49] llegada de ipv6 y que vio el enfoque
+[03:51] terminal a terminal
+[03:53] pues los nodos de la red no deberían
+[03:55] modificar los data gr más un router
+[03:58] debería llegar a la capa de red y no
+[04:00] alterar su contenido
+[04:02] la tabla de enap se puede ir rellenando
+[04:04] de forma automática siempre que el que
+[04:06] inicie la comunicación sea el equipo de
+[04:08] la red local pero el problema con la 'q'
+[04:10] surge cuando queremos hacer público un
+[04:13] servicio para que la gente se pueda
+[04:15] conectar por ejemplo cuando queremos
+[04:17] utilizar una aplicación peer to peer y
+[04:19] que se conecte en otros a mi equipo ya
+[04:21] que al tener direccionamiento privado mi
+[04:24] equipo no puede ser direccionado desde
+[04:26] fuera una una solución snap transversal
+[04:29] que son diversas técnicas por las que
+[04:32] conseguir descubrir la ip y puerto
+[04:35] privados donde se publica un servicio
+[04:38] típicamente en la transversal emplea
+[04:40] rileys o retransmisores que están fuera
+[04:43] de la red y por tanto del mnac para que
+[04:46] hagan de enlace y publiquen los
+[04:48] servicios por mí
+[04:50] un claro ejemplo de la transversal son
+[04:53] aplicaciones de voz sobre ip como skype
+[04:55] donde si estamos detrás de un app
+[04:58] tendremos que establecer una conexión
+[05:00] con un riley
+[05:02] para que nos puedan llamar cuando
+[05:05] alguien quiera llamarnos se conectará a
+[05:07] ese riley que tiene una ip pública que
+[05:09] hará de puente de la comunicación
+[05:15] universal plug-and-play es un protocolo
+[05:17] que surgió para hacer la transversal de
+[05:19] forma sencilla en redes domésticas ya
+[05:21] que permite descubrir y configurar el
+[05:24] traductor nat de forma automática si el
+[05:26] traductor y el equipo soportan este
+[05:28] protocolo con un pnp una aplicación
+[05:31] puede solicitar al traductor nada la
+[05:33] correspondencia entre su ip puerto
+[05:36] privados y la ip puerto públicos que les
+[05:39] asigna el nap de forma que al conocer
+[05:41] sus direcciones públicas pueda
+[05:43] anunciarse y todo esto de forma
+[05:45] transparente al usuario
+[05:48] veamos el siguiente ejemplo con
+[05:50] bittorrent si mi equipo con ip privada
+[05:53] 10 004 está detrás de un router now
+[05:58] con ip pública y 138 76 29 7 que es
+[06:03] compatible con un pnp y tengo ejecutando
+[06:06] bittorrent en el puerto 33 45
+[06:10] quiero poder aceptar conexiones tcp
+[06:13] entrantes a ese puerto
+[06:17] con un pmp mi equipo pedirá al router
+[06:20] now que creé un túnel entre mi ip y
+[06:24] puerto privados en 1000 433 45 y la ip
+[06:30] pública 138 216 29 7 y un puerto público
+[06:34] que elijo el 5000 1 por ejemplo de esta
+[06:38] forma mi cliente de bittorrent puede
+[06:40] anunciar al tracker que está disponible
+[06:42] en la 138 76 29 7 puerto 5001 así
+[06:47] cualquier host que se quiera conectar
+[06:49] conmigo ya puede hacerlo a través del
+[06:51] nada porque éste hará la conversión de
+[06:54] las direcciones ip y puerto públicas y
+[06:57] privadas de las cabeceras

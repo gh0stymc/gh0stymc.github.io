@@ -1,0 +1,174 @@
+Topic 4 - Routing Algorithms: Distance Vector
+https://www.youtube.com/watch?v=bAQvWvpuhzY
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] el otro tipo de algoritmos de
+[00:05] enrutamiento que vamos a ver es el de
+[00:07] vector distancias este algoritmo se basa
+[00:10] en la ecuación de belman fort que define
+[00:12] el coste de la ruta de coste mínimo de x
+[00:14] y calculando todas las rutas y
+[00:17] quedándose con la mínima para ello y
+[00:21] tendrá que sumar lo que le cuesta llegar
+[00:23] a cada vecino v que lo sabe con lo que
+[00:27] éste le diga que le cuesta llegar al
+[00:29] destino x
+[00:32] si vemos el ejemplo de antes la
+[00:34] distancia de eeuu a z será el mínimo de
+[00:38] las tres posibles rutas si va por su
+[00:41] vecino v que le cuesta 2 este además le
+[00:44] dice que a él le cuesta llegar 5 por lo
+[00:49] tanto dos más 57 le costaría ir por v si
+[00:56] va por su vecino x que le cuesta llegar
+[00:58] 1 éste llega z en 3 así que el total de
+[01:02] esta ruta sería 4 y si elige ir por su
+[01:06] vecino w que le cuesta 5 llegar a él
+[01:10] sumados a los 3 que le cuesta w llegar a
+[01:14] z sale una ruta de 8 por lo tanto la
+[01:17] ruta mínima será ir por equis
+[01:20] te le cuesta 4
+[01:24] para incrementar el algoritmo cada nodo
+[01:26] mantendrá un vector distancias con las
+[01:28] estimaciones del coste de sus vecinos y
+[01:31] guardará también los vectores distancias
+[01:33] que le envíen sus vecinos para poder
+[01:35] calcular las rutas
+[01:37] de esta forma de manera asíncrona de vez
+[01:40] en cuando cada nodo envía su estimación
+[01:42] de vector distancias a los vecinos
+[01:44] cuando un nodo recibe una nueva
+[01:46] estimación de un vecino actualizar su
+[01:48] propio vector de distancias
+[01:50] esto hace que este algoritmo sea
+[01:52] distribuido y cada nodo notifique a sus
+[01:54] vecinos solo cuando cambie su vector de
+[01:56] distancias bien porque un vecino suyo
+[01:59] haya cambiado el suyo bien porque haya
+[02:01] cambiado el coste de algún enlace
+[02:04] veamos un ejemplo con esta sencilla red
+[02:06] de 3 reuters en la que todos son vecinos
+[02:09] al principio cada nodo tiene su tabla
+[02:11] con su propio vector de distancias a sus
+[02:14] vecinos x tiene su vector de distancias
+[02:17] y su vector de distancias y z su vector
+[02:19] de distancias
+[02:21] este vector se lo envía a sus vecinos
+[02:23] por ejemplo x recibe de iu y dz este
+[02:29] vector
+[02:33] cuando lo reciben por ejemplo en el caso
+[02:35] de este nuevo x recalcula sus distancias
+[02:37] a los nudos teniendo en cuenta esta
+[02:39] información que le han proporcionado a
+[02:40] sus vecinos y la ecuación de bell manfor
+[02:42] de esta forma xb que para ir a y le
+[02:46] sigue costando 2 yendo directamente pero
+[02:50] que para ir a z y conoce un camino
+[02:54] que llega en 1 y como a x le cuesta 2
+[02:59] y en total serían 3 mucho menos que 7
+[03:02] que le costaba llegar antes directamente
+[03:07] también z tiene que actualizar su vector
+[03:10] de distancias con la nueva información
+[03:12] como x iceta han cambiado sus vectores
+[03:16] de distancias se los vuelven a enviar a
+[03:19] sus vecinos
+[03:22] y se vuelve a calcular parece que ya
+[03:24] hemos llegado a una situación estable en
+[03:26] la que no se cambia ningún vector por lo
+[03:28] que ya habríamos terminado
+[03:30] pero qué sucede si cambia el coste de
+[03:32] algún enlace pues el nodo tiene que
+[03:34] actualizar su vector distancias y
+[03:36] decírselo a sus vecinos si el cambio
+[03:38] está mejor todo suele estabilizarse
+[03:40] rápido como vemos en este ejemplo dónde
+[03:43] y detecta que su enlace x le costaba 4 y
+[03:48] ahora pasa a costar solo 1
+[03:50] actualiza su vector distancias que dice
+[03:53] que a equis le cuesta uno y acepta le
+[03:56] cuesta a uno
+[03:59] y se lo envía a sus vecinos tanto a x
+[04:03] como a zeta
+[04:04] cuando z recibe la actualización de y
+[04:07] actualizar su vector distancias y ahora
+[04:09] z le cuesta 2 en lugar de cinco ir a x y
+[04:16] x hace lo mismo estos se envían
+[04:19] nuevamente sus vectores y que es su
+[04:22] vecino
+[04:23] pero al no mejorar más la cosa pues se
+[04:25] llega a la estabilidad y el algoritmo
+[04:26] entra en reposo como vemos las buenas
+[04:29] noticias viajan rápido
+[04:33] pero qué sucede si en lugar de bajar el
+[04:35] coste de un enlace sube por ejemplo de 4
+[04:38] a 60 pues que tenemos un problema
+[04:42] denominado de cuentas de infinito que
+[04:44] nos hace tirar numerosas veces hasta
+[04:46] llegar a la estabilidad de nuevo esto se
+[04:48] puede comprobar en el ejemplo pues
+[04:50] cuando y detecta el cambio calcula su
+[04:54] nueva ruta de forma errónea porque
+[04:55] emplea información que tienen otros y
+[04:57] que se ha quedado obsoleta de esta forma
+[05:00] y calculará por ejemplo su distancia a x
+[05:03] con el vector distancias de z que decía
+[05:07] que podía llegar a x en 5
+[05:11] a través de y que antes era verdad por
+[05:14] lo que si z puede llegar a x en 5 y
+[05:18] puede llegar a z en 1 pues y x puede
+[05:23] llegar en 6 lo calcula así se crea de
+[05:27] esta forma un bucle de enrutamiento
+[05:29] porque para llegar a x y en ruta por z
+[05:32] iceta en duda pool y esto se hace de
+[05:36] forma errónea
+[05:37] el paquete va rebotando de un nudo a
+[05:39] otro mientras se van actualizando las
+[05:40] tablas lentamente lo veremos así como y
+[05:43] ha calculado un nuevo al coste mínimo x
+[05:46] de 6 informa a z de este vector
+[05:49] distancias y z calcula su nuevo vector
+[05:52] distancias que tendrá una distancia de x
+[05:55] de 7 porque si y le cuesta 6 que se lo
+[06:00] acaba de decir a z y acepta le cuesta 1
+[06:03] llegará y pues uno más 6 7 y así
+[06:06] sucesivamente
+[06:07] se está comunica este cambio y se vuelve
+[06:10] a actualizar y así va aumentando de uno
+[06:12] en uno hasta llegar a 50 en el que z se
+[06:15] va a dar cuenta de que ahora le cuesta
+[06:16] menos llegar directamente
+[06:19] a equis que le cuesta 50 que por y iii y
+[06:24] se va a dar cuenta de que le cuesta
+[06:26] menos llegar a x por z que le va a
+[06:29] costar 51
+[06:32] que directamente que ahora le cuesta 60
+[06:35] para solucionar este problema hay una
+[06:37] técnica que se denomina la inversa
+[06:39] envenenada y qué consiste
+[06:44] que si la ruta de x de z a x pasa x y z
+[06:49] le dirá y que su distancia x es infinito
+[06:52] por lo que y no querrá enrutar a x por z
+[06:57] sin embargo la inversa envenenada no
+[06:59] resuelve el problema de cuenta hasta el
+[07:01] infinito si hay tres o más nodos
+[07:03] implicados en el bucle
+[07:06] si comparamos los algoritmos de estado
+[07:08] de enlaces y de vector de distancias
+[07:09] vistos
+[07:10] vemos que en complejidad por envío de
+[07:13] mensajes entrenados el de vector
+[07:15] distancias es mejor pues se envían
+[07:17] mensajes solo entre vecinos aunque
+[07:19] también variará dependiendo de la
+[07:21] convergencia de hecho la velocidad de
+[07:23] convergencia de ambos algoritmos es
+[07:25] variable porque mientras en estado
+[07:27] enlaces puede haber oscilaciones en
+[07:30] vector distancias pueden producirse
+[07:32] bucles de enrutamiento
+[07:34] por último en cuanto a robustez
+[07:37] en el caso de que un router falle el
+[07:40] estado de enlace es el error no se
+[07:42] propaga por la red porque se calcula
+[07:44] cada nodo su propia tabla sin embargo en
+[07:47] vector distancias el error se puede
+[07:50] propagar por toda la red

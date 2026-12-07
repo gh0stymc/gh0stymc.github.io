@@ -1,0 +1,522 @@
+[
+  {
+    "text": "Otro aspecto que se ha de tener en",
+    "start": 4.32,
+    "duration": 3.28
+  },
+  {
+    "text": "cuenta en TCP es cómo establecer el",
+    "start": 5.6,
+    "duration": 4.32
+  },
+  {
+    "text": "valor del temporizador.",
+    "start": 7.6,
+    "duration": 4.88
+  },
+  {
+    "text": "Es decir, cuánto espera el emisor al ACK",
+    "start": 9.92,
+    "duration": 4.04
+  },
+  {
+    "text": "de un segmento.",
+    "start": 12.48,
+    "duration": 3.64
+  },
+  {
+    "text": "Es lógico que ese valor debe ser mayor",
+    "start": 13.96,
+    "duration": 4.52
+  },
+  {
+    "text": "que el RTT para darle tiempo al segmento",
+    "start": 16.12,
+    "duration": 4.64
+  },
+  {
+    "text": "a llegar a destino y a que el ACK viaje",
+    "start": 18.48,
+    "duration": 5.4
+  },
+  {
+    "text": "de vuelta. Pero el RTT varía.",
+    "start": 20.76,
+    "duration": 5.16
+  },
+  {
+    "text": "Si establecemos un temporizador muy",
+    "start": 23.88,
+    "duration": 3.24
+  },
+  {
+    "text": "corto,",
+    "start": 25.92,
+    "duration": 3.04
+  },
+  {
+    "text": "no le daremos tiempo y retransmitiremos",
+    "start": 27.12,
+    "duration": 3.44
+  },
+  {
+    "text": "muchos segmentos que ya llegaron a",
+    "start": 28.96,
+    "duration": 2.76
+  },
+  {
+    "text": "destino.",
+    "start": 30.56,
+    "duration": 2.92
+  },
+  {
+    "text": "Mientras que si ponemos un temporizador",
+    "start": 31.72,
+    "duration": 4.4
+  },
+  {
+    "text": "muy largo, esperaremos demasiado cuando",
+    "start": 33.48,
+    "duration": 4.6
+  },
+  {
+    "text": "se pierda un segmento y reaccionaremos",
+    "start": 36.12,
+    "duration": 3.24
+  },
+  {
+    "text": "tarde.",
+    "start": 38.08,
+    "duration": 3.56
+  },
+  {
+    "text": "Así que tendremos que ajustarlo lo más",
+    "start": 39.36,
+    "duration": 4.28
+  },
+  {
+    "text": "posible al RTT.",
+    "start": 41.64,
+    "duration": 4.2
+  },
+  {
+    "text": "Pero cómo sabemos de antemano cuánto va",
+    "start": 43.64,
+    "duration": 3.72
+  },
+  {
+    "text": "a tardar un segmento en viajar por la",
+    "start": 45.84,
+    "duration": 4.04
+  },
+  {
+    "text": "red y en volver su ACK?",
+    "start": 47.36,
+    "duration": 5.12
+  },
+  {
+    "text": "Lo que se hace es tomar el último tiempo",
+    "start": 49.88,
+    "duration": 5.28
+  },
+  {
+    "text": "que tenemos como muestra.",
+    "start": 52.48,
+    "duration": 4.24
+  },
+  {
+    "text": "Pero como este puede dar la casualidad",
+    "start": 55.16,
+    "duration": 4.24
+  },
+  {
+    "text": "que sea uno atípico, se hace el promedio",
+    "start": 56.72,
+    "duration": 6.32
+  },
+  {
+    "text": "con las medidas recientes.",
+    "start": 59.4,
+    "duration": 3.64
+  },
+  {
+    "text": "De esta forma, para estimar el RTT,",
+    "start": 65.12,
+    "duration": 3.72
+  },
+  {
+    "text": "emplearemos una media móvil",
+    "start": 67.28,
+    "duration": 3.72
+  },
+  {
+    "text": "exponencialmente ponderada,",
+    "start": 68.84,
+    "duration": 4.92
+  },
+  {
+    "text": "tomando la última muestra y dándole un",
+    "start": 71.0,
+    "duration": 4.28
+  },
+  {
+    "text": "peso de alfa,",
+    "start": 73.76,
+    "duration": 4.68
+  },
+  {
+    "text": "típicamente un 12 y medio por cien,",
+    "start": 75.28,
+    "duration": 4.92
+  },
+  {
+    "text": "y añadiéndola al histórico de",
+    "start": 78.44,
+    "duration": 5.72
+  },
+  {
+    "text": "estimaciones que tendrán mayor peso.",
+    "start": 80.2,
+    "duration": 5.76
+  },
+  {
+    "text": "La influencia de estas muestras más",
+    "start": 84.16,
+    "duration": 3.64
+  },
+  {
+    "text": "antiguas irá decreciendo",
+    "start": 85.96,
+    "duration": 4.76
+  },
+  {
+    "text": "exponencialmente.",
+    "start": 87.8,
+    "duration": 4.56
+  },
+  {
+    "text": "Así logramos que los valores que se",
+    "start": 90.72,
+    "duration": 3.64
+  },
+  {
+    "text": "salen de la normalidad,",
+    "start": 92.36,
+    "duration": 5.04
+  },
+  {
+    "text": "como estos picos,",
+    "start": 94.36,
+    "duration": 3.04
+  },
+  {
+    "text": "no afecten demasiado a la estimación del",
+    "start": 97.56,
+    "duration": 6.6
+  },
+  {
+    "text": "RTT, que irá por aquí en medio.",
+    "start": 99.68,
+    "duration": 4.48
+  },
+  {
+    "text": "Una vez tengamos la estimación del",
+    "start": 105.04,
+    "duration": 3.48
+  },
+  {
+    "text": "tiempo de ida y vuelta en un determinado",
+    "start": 106.6,
+    "duration": 3.8
+  },
+  {
+    "text": "momento, podremos establecer el",
+    "start": 108.52,
+    "duration": 5.28
+  },
+  {
+    "text": "temporizador, añadiendo al RTT estimado",
+    "start": 110.4,
+    "duration": 5.72
+  },
+  {
+    "text": "un margen de seguridad",
+    "start": 113.8,
+    "duration": 4.2
+  },
+  {
+    "text": "para no ser muy estrictos.",
+    "start": 116.12,
+    "duration": 4.08
+  },
+  {
+    "text": "Ese margen, lo ideal es que si el RTT",
+    "start": 118.0,
+    "duration": 4.6
+  },
+  {
+    "text": "estimado varía mucho, el margen que",
+    "start": 120.2,
+    "duration": 4.16
+  },
+  {
+    "text": "demos sea mayor que si tenemos una",
+    "start": 122.6,
+    "duration": 3.92
+  },
+  {
+    "text": "estimación de RTT que sea bastante",
+    "start": 124.36,
+    "duration": 4.44
+  },
+  {
+    "text": "constante. Entonces, podremos ajustar",
+    "start": 126.52,
+    "duration": 3.879
+  },
+  {
+    "text": "más ese margen.",
+    "start": 128.8,
+    "duration": 3.6
+  },
+  {
+    "text": "De esta forma, si calculamos el error en",
+    "start": 130.399,
+    "duration": 4.361
+  },
+  {
+    "text": "cada muestra de RTT con lo que se había",
+    "start": 132.4,
+    "duration": 3.68
+  },
+  {
+    "text": "estimado,",
+    "start": 134.76,
+    "duration": 3.8
+  },
+  {
+    "text": "lo que sería la desviación,",
+    "start": 136.08,
+    "duration": 4.96
+  },
+  {
+    "text": "y se vuelve a hacer una media móvil eh",
+    "start": 138.56,
+    "duration": 4.64
+  },
+  {
+    "text": "exponencialmente ponderada con un valor",
+    "start": 141.04,
+    "duration": 5.52
+  },
+  {
+    "text": "típico de 25 por 100",
+    "start": 143.2,
+    "duration": 4.28
+  },
+  {
+    "text": "para",
+    "start": 146.56,
+    "duration": 5.24
+  },
+  {
+    "text": "la desviación de la muestra última",
+    "start": 147.48,
+    "duration": 7.32
+  },
+  {
+    "text": "y tomando el histórico igual que antes,",
+    "start": 151.8,
+    "duration": 7.72
+  },
+  {
+    "text": "podemos tener la desviación del RTT.",
+    "start": 154.8,
+    "duration": 6.48
+  },
+  {
+    "text": "El margen que daremos para establecer el",
+    "start": 159.52,
+    "duration": 5.56
+  },
+  {
+    "text": "temporizador será de ese RTT estimado",
+    "start": 161.28,
+    "duration": 5.84
+  },
+  {
+    "text": "más cuatro veces",
+    "start": 165.08,
+    "duration": 3.8
+  },
+  {
+    "text": "esa desviación",
+    "start": 167.12,
+    "duration": 6.0
+  },
+  {
+    "text": "eh del RTT que se acaba de calcular.",
+    "start": 168.88,
+    "duration": 4.24
+  },
+  {
+    "text": "Aquí podemos ver cómo se establecía",
+    "start": 174.56,
+    "duration": 5.959
+  },
+  {
+    "text": "antes del TCP Tahoe en 1988",
+    "start": 176.6,
+    "duration": 5.68
+  },
+  {
+    "text": "el margen de seguridad con un",
+    "start": 180.519,
+    "duration": 4.361
+  },
+  {
+    "text": "temporizador el doble del RTT estimado.",
+    "start": 182.28,
+    "duration": 5.959
+  },
+  {
+    "text": "Nosotros estimábamos este RTT y poníamos",
+    "start": 184.88,
+    "duration": 5.16
+  },
+  {
+    "text": "el doble.",
+    "start": 188.239,
+    "duration": 3.841
+  },
+  {
+    "text": "Es a partir del TCP Tahoe",
+    "start": 190.04,
+    "duration": 4.199
+  },
+  {
+    "text": "donde se incluye ese margen de cuatro",
+    "start": 192.08,
+    "duration": 5.56
+  },
+  {
+    "text": "veces la variación del RTT estimado.",
+    "start": 194.239,
+    "duration": 5.201
+  },
+  {
+    "text": "Y vemos cómo la curva se ajusta mucho",
+    "start": 197.64,
+    "duration": 3.76
+  },
+  {
+    "text": "más y no establecemos un temporizador",
+    "start": 199.44,
+    "duration": 3.96
+  },
+  {
+    "text": "tan largo.",
+    "start": 201.4,
+    "duration": 3.92
+  },
+  {
+    "text": "También es importante resaltar que si",
+    "start": 203.4,
+    "duration": 4.0
+  },
+  {
+    "text": "tenemos que retransmitir un segmento por",
+    "start": 205.32,
+    "duration": 4.0
+  },
+  {
+    "text": "fin de temporización,",
+    "start": 207.4,
+    "duration": 3.68
+  },
+  {
+    "text": "el siguiente temporizador se establecerá",
+    "start": 209.32,
+    "duration": 3.44
+  },
+  {
+    "text": "al doble de su valor.",
+    "start": 211.08,
+    "duration": 2.879
+  },
+  {
+    "text": "Mientras que si iniciamos un",
+    "start": 212.76,
+    "duration": 4.04
+  },
+  {
+    "text": "temporizador por la recepción de ACKs,",
+    "start": 213.959,
+    "duration": 6.161
+  },
+  {
+    "text": "lo establecemos según acabamos de ver.",
+    "start": 216.8,
+    "duration": 4.92
+  },
+  {
+    "text": "Esto se hace así porque si hemos tenido",
+    "start": 220.12,
+    "duration": 2.72
+  },
+  {
+    "text": "que retransmitir por fin de",
+    "start": 221.72,
+    "duration": 3.28
+  },
+  {
+    "text": "temporización, es que la red está muy",
+    "start": 222.84,
+    "duration": 4.679
+  },
+  {
+    "text": "mal, no ha llegado el ACK.",
+    "start": 225.0,
+    "duration": 4.36
+  },
+  {
+    "text": "Y vamos a darle un poquito más de tiempo",
+    "start": 227.519,
+    "duration": 3.601
+  },
+  {
+    "text": "para la próxima vez.",
+    "start": 229.36,
+    "duration": 3.72
+  },
+  {
+    "text": "Mientras que si me van llegando ACKs,",
+    "start": 231.12,
+    "duration": 4.04
+  },
+  {
+    "text": "aunque no sean el que yo esperaba, es",
+    "start": 233.08,
+    "duration": 3.72
+  },
+  {
+    "text": "que la red no está tan mal, porque al",
+    "start": 235.16,
+    "duration": 3.44
+  },
+  {
+    "text": "menos llegan paquetes, por lo que",
+    "start": 236.8,
+    "duration": 4.04
+  },
+  {
+    "text": "estableceremos un temporizador algo más",
+    "start": 238.6,
+    "duration": 4.84
+  },
+  {
+    "text": "ajustado.",
+    "start": 240.84,
+    "duration": 2.6
+  }
+]

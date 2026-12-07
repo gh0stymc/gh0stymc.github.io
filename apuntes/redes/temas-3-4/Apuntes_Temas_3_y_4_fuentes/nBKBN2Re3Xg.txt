@@ -1,0 +1,139 @@
+Topic 3 - TCP Flow Control and Connection Management
+https://www.youtube.com/watch?v=nBKBN2Re3Xg
+Idioma: es; automáticos: True
+[00:04] Vamos a ver ahora cómo hace TCP el
+[00:06] control de flujo.
+[00:08] El control de flujo se emplea para
+[00:10] evitar desbordar el buffer
+[00:12] del receptor cuando transmitimos muy
+[00:15] rápido demasiados datos.
+[00:17] Ese buffer se irá llenando,
+[00:19] si este es el buffer, se irá llenando
+[00:23] con los datos que van llegando por la
+[00:24] red y si la aplicación no va vaciando
+[00:28] con frecuencia, puede llegar a llenarse.
+[00:32] Lo que hará TCP es adaptar la velocidad
+[00:36] de envío del emisor para no llenar el
+[00:38] buffer y perder así paquetes.
+[00:41] Para ello, el receptor irá informando al
+[00:43] emisor en cada segmento que le envíe de
+[00:46] cuánto espacio
+[00:48] le queda libre en el buffer. Esto lo
+[00:50] denominaremos ventana de recepción.
+[00:53] Entonces, el emisor limitará el número
+[00:55] de bytes
+[00:56] no reconocidos, su ventana de emisión,
+[00:59] al tamaño de esa ventana de recepción
+[01:01] que le indica.
+[01:03] ¿Y si se llena el buffer? Entonces, el
+[01:05] receptor
+[01:06] dirá que su ventana de recepción es
+[01:08] cero.
+[01:10] Y el emisor no podrá enviar más
+[01:11] segmentos.
+[01:12] Pero entonces, cuando la aplicación
+[01:14] vacíe el buffer, ¿cómo se entera el
+[01:16] emisor de que el buffer ya tiene espacio
+[01:17] para recibir nuevos datos?
+[01:19] El emisor va a ir enviando segmentos de
+[01:21] prueba,
+[01:23] de sin datos o con un byte de prueba,
+[01:26] para detectar cuándo hay espacio en el
+[01:28] buffer del receptor.
+[01:30] Pasamos ahora a ver cómo se gestiona la
+[01:32] conexión en TCP.
+[01:35] Primero recordamos que TCP es un
+[01:37] protocolo orientado a conexión y que,
+[01:39] por tanto, emisor y receptor deben
+[01:41] establecer una conexión bidireccional
+[01:43] antes de enviar cualquier dato.
+[01:45] En este establecimiento de la conexión,
+[01:47] ambos inicializarán las variables con
+[01:49] sus números de secuencia, sus buffers,
+[01:52] la información de sus ventanas de
+[01:53] recepción, etcétera.
+[01:55] Será el cliente el que inicie la
+[01:57] conexión, creando un socket, mientras el
+[01:59] servidor recibirá esa conexión en su
+[02:02] socket de acogida, creando un socket
+[02:04] específico para recibir y enviar el
+[02:06] tráfico hacia ese proceso de ese
+[02:08] cliente.
+[02:10] El establecimiento de la conexión en TCP
+[02:12] se denomina acuerdo en tres fases o
+[02:14] triple handshake,
+[02:16] pues se hará en tres pasos.
+[02:18] En el primero, el cliente envía un
+[02:21] segmento especial sin datos en el que se
+[02:23] pone el indicador sin de la cabecera a
+[02:26] uno.
+[02:28] Además, este segmento indicará al
+[02:31] servidor qué número de secuencia ha
+[02:34] elegido de forma aleatoria el cliente
+[02:35] para iniciar su comunicación.
+[02:38] En el segundo paso, el servidor, cuando
+[02:41] recibe ese segmento sin, contesta con un
+[02:43] segmento sin ACK, también sin datos,
+[02:47] y ambos indicadores sin y ACK estarán a
+[02:50] uno.
+[02:53] También incluye el número de secuencia
+[02:55] que haya elegido, de forma aleatoria,
+[02:58] igual que el cliente, el servidor a su
+[03:00] vez para sus comunicaciones.
+[03:03] Además, como este segmento es un ACK del
+[03:04] sin que ha recibido el cliente, pondrá
+[03:07] que está esperando el siguiente número
+[03:08] de secuencia
+[03:10] del que envió el cliente.
+[03:13] También se comunican en estos segmentos
+[03:14] iniciales las ventanas de recepción
+[03:16] respectivas de cada uno para que el otro
+[03:18] pueda hacer su control de flujo.
+[03:21] Por último, en el tercer paso,
+[03:23] el cliente envía un ACK indicando que ha
+[03:25] recibido el sin ACK
+[03:28] del servidor,
+[03:29] y quedando la conexión establecida.
+[03:32] En este segmento tendrá, por tanto, el
+[03:33] bit sin a cero
+[03:36] y el bit ACK a uno,
+[03:38] poniendo su campo ACK
+[03:41] el siguiente número de secuencia al que
+[03:42] envió el servidor.
+[03:44] Es importante destacar que en el
+[03:46] establecimiento de la conexión es el
+[03:47] único momento de toda la comunicación en
+[03:50] que se incrementan los números de
+[03:52] secuencia
+[03:54] si os fijáis aquí
+[03:56] en uno
+[03:57] y de ACK también
+[03:59] aunque no se envíen datos. También es
+[04:02] cierto que en este último mensaje de ACK
+[04:04] del cliente al servidor, este de aquí,
+[04:06] el cliente ya podría aprovechar para
+[04:08] enviar datos al servidor.
+[04:11] Para cerrar la conexión TCP establecida
+[04:14] y liberar así los recursos empleados, el
+[04:16] cliente al cerrar el socket
+[04:19] lo que provoca es que le envía al
+[04:21] servidor un segmento de control con el
+[04:23] bit FIN a uno.
+[04:25] El servidor, cuando recibe ese segmento
+[04:27] FIN, responde con un ACK.
+[04:30] Y cuando termine de enviar, si es que
+[04:32] tiene que enviar más cosas el servidor,
+[04:34] también cerrará su socket enviando a su
+[04:36] vez un segmento FIN al cliente.
+[04:40] El servidor esperará cierto tiempo hasta
+[04:42] cerrar definitivamente la conexión.
+[04:45] Cuando el cliente reciba el FIN del
+[04:47] servidor, también responde con un ACK
+[04:50] y espera un tiempo, a su vez, para
+[04:52] cerrar la conexión.
+[04:55] Aquí tenemos los diagramas de estados
+[04:56] por los que pasan cliente y servidor
+[05:00] al establecer
+[05:03] por aquí y por aquí
+[05:06] y al cerrar
+[05:07] por aquí y por aquí la conexión.

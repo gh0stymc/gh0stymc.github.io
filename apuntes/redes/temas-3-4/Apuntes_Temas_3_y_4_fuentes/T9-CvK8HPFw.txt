@@ -1,0 +1,130 @@
+Topic 4 - ICMP
+https://www.youtube.com/watch?v=T9-CvK8HPFw
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] veamos el protocolo y cmp
+[00:07] y cmp es el protocolo de mensajes de
+[00:09] control de internet por lo que lo
+[00:12] utilizan los host y routers para enviar
+[00:14] su información de control de nivel de
+[00:16] red no para enviar datos por ejemplo el
+[00:19] conocido mensaje de pin con el que
+[00:21] podemos solicitar un eco de un equipo o
+[00:24] informes de errores como que un host o
+[00:26] un puerto no son alcanzables el mensaje
+[00:29] y cmp va directamente en un diagrama sin
+[00:32] cabeceras de la capa de transporte
+[00:34] puesto que va dirigido al sistema
+[00:36] operativo del host y no a una aplicación
+[00:38] que haya en ningún puerto
+[00:41] un mensaje y cmp tiene tres campos los
+[00:45] dos primeros tipos y código nos
+[00:48] indicarán de qué mensaje se trata
+[00:51] y después vendrán los ocho primeros
+[00:53] bytes del data gran ip que causó el
+[00:55] mensaje y cmp por ejemplo el 80 es la
+[01:00] solicitud de eco o pin
+[01:03] que será respondida por un mensaje y cmp
+[01:05] 00 que es la respuesta de eco
+[01:09] un mensaje 11 0 indicará que el tt l o
+[01:13] tiempo de vida al data grama llegó a 0 y
+[01:16] se tuvo que retirar ese data rama
+[01:19] el tipo 4 control de congestión rara vez
+[01:23] se usa ya que tcp se encarga de ello
+[01:27] el 30 se da si no se encuentra la ip
+[01:31] destino en la tabla del router entonces
+[01:34] se descarta el paquete y se envía este
+[01:36] mensaje y cmp al origen y así con el
+[01:40] resto de tipos
+[01:43] un claro ejemplo de mensajes y cmp se
+[01:46] puede ver con el comando traza router
+[01:48] con el que queremos obtener las
+[01:50] direcciones ip de los routers que hay en
+[01:53] el camino entre dos host lo que hace que
+[01:56] este comando es enviar al destino una
+[01:58] serie de tramas variando su tiempo de
+[02:00] vida para que los routers del camino
+[02:02] envíen al origen mensajes y cmp de tete
+[02:06] l agotado tipo 11 0 y de esta forma
+[02:09] obtener sus direcciones ip por ejemplo
+[02:12] si desde a hacemos un traje root ave
+[02:17] enviaremos data gramas siempre con
+[02:20] destino b
+[02:24] pero primero con un ttl de 1
+[02:29] cuando llegue al primer router este
+[02:32] le restará uno al ttl y al llegar a cero
+[02:36] descartar el data grama y enviará al
+[02:39] origen un mensaje y cmp dt l caducado de
+[02:43] esta forma ya conoce la dirección ip y
+[02:46] el nombre del primer router
+[02:49] así como su retardo hasta él
+[02:53] envía un diagrama con ttl 2
+[02:58] que al pasar por el primer router se
+[03:00] queda con tele 1 y cuando llegue al
+[03:01] segundo router de tele 0 por lo que éste
+[03:04] descarta el diagrama y envía un mensaje
+[03:06] y cmp
+[03:08] al origen indicando que ha tenido que
+[03:12] descartar ese diagrama y de esta forma
+[03:15] obtiene la dirección y nombre del
+[03:18] segundo router y así sucesivamente
+[03:22] hasta el tercer o el cuarto hasta llegar
+[03:24] a destino
+[03:27] de esta forma el origen irá teniendo las
+[03:30] direcciones de los routers del camino y
+[03:32] el rtp o tiempo de ida y vuelta a esos
+[03:34] routers y además esto lo hace tres veces
+[03:37] por cada router
+[03:39] según como esté implementado este
+[03:40] comando se hará de una u otra forma por
+[03:43] ejemplo en linux se suele hacer enviando
+[03:46] segmentos vp a un puerto
+[03:50] que probablemente esté cerrado con la ip
+[03:53] del host destino
+[03:55] de esta forma cuando el data grama
+[03:57] llegue a ese destino éste responderá con
+[03:59] un mensaje y cmt de puerto inalcanzable
+[04:02] tipo 3 código 3 que le indicará al
+[04:06] origen que ya ha llegado a su destino
+[04:09] en windows se suele implementar con
+[04:13] mensajes ping por lo que se enviarán
+[04:15] estos a destino siempre a destino y
+[04:18] sabremos que se ha llegado cuando se
+[04:20] obtenga el mensaje y cmp de respuesta de
+[04:23] eco tipo 0 código 0
+[04:27] este sería un ejemplo detrás de rute en
+[04:29] windows al servidor web de la
+[04:31] universidad en el que vemos cómo se
+[04:34] envían tres films a destino
+[04:37] con ttl 1
+[04:39] y responde el primer router que es mi
+[04:42] router gateway en 3 milisegundos 2
+[04:45] milisegundos y otra vez 2 milisegundos
+[04:48] se envían otros tres pins con ttl 2 y el
+[04:52] segundo router no responde vemos aquí
+[04:55] los asteriscos porque tal vez tenga
+[04:57] bloqueadas las respuestas a estos
+[04:58] mensajes los siguientes reuters son los
+[05:02] de mi sp y su red interna hasta llegar
+[05:05] al router 11
+[05:08] que ya entramos por el nodo de
+[05:10] interconexión espanix a rediris
+[05:14] que comunica a las universidades y
+[05:16] centros de investigación en españa desde
+[05:19] ahí a red y madrid
+[05:22] que es la que ofrece este servicio en la
+[05:23] comunidad de madrid y finalmente
+[05:25] responde el destino el servidor web de
+[05:29] nuestra universidad a las tres
+[05:30] solicitudes de ping con tres respuestas
+[05:33] de eco
+[05:37] si ejecutamos el trazo de ruta en linux
+[05:39] nos da un resultado similar tan solo
+[05:42] tener en cuenta que en este caso en
+[05:43] lugar de enviar ping estamos enviando
+[05:45] segmentos vp a un puerto que
+[05:47] probablemente esté cerrado en el
+[05:48] servidor web de la universidad y que
+[05:50] éste responderá al final cuando llegue
+[05:52] el data grama con un mensaje y cmp de
+[05:56] puerto inalcanzable

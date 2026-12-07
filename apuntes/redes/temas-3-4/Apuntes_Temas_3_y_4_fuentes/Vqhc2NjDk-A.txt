@@ -1,0 +1,99 @@
+Topic 3 - UDP
+https://www.youtube.com/watch?v=Vqhc2NjDk-A
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] vamos a ver el servicio de transporte
+[00:06] sin conexión con el protocolo de p
+[00:09] el isr está está gran protocolo es un
+[00:11] protocolo de transporte sencillo y
+[00:13] ligero que pretende comunicar dos
+[00:15] procesos de forma ágil por lo que no
+[00:17] implementa mecanismos para garantizar
+[00:19] que los segmentos lleguen ni que lleguen
+[00:22] en orden a esto se le denomina protocolo
+[00:25] de mejor esfuerzo o best effort es un
+[00:28] protocolo sin conexión por lo que no hay
+[00:31] una fase previa de negociación entre
+[00:33] emisor y receptor para establecer la
+[00:35] comunicación sino que directamente se
+[00:37] pone la ip y puerto destino al segmento
+[00:39] y se envía de forma inmediata e
+[00:41] independiente al resto de segmentos
+[00:44] pues vaya a protocolo este de peque no
+[00:46] me garantiza que el segmento llegue a
+[00:47] destino ni en orden porque vamos a
+[00:50] utilizarlo si tenemos tcp que si lo hace
+[00:52] pues principalmente por los siguientes
+[00:54] motivos muy de peso ofrece un mayor
+[00:56] control a la capa de aplicación sobre
+[00:58] qué se envía y cuando en cuanto le llega
+[01:01] un mensaje de la capa de aplicación o de
+[01:03] pelo encapsula en un segmento y lo pasa
+[01:05] a la capa de red tcp en cambio tiene
+[01:08] mecanismos como el control de congestión
+[01:09] que regula el flujo de envío o el
+[01:11] reenvío de segmentos perdidos que
+[01:13] ralentizan la emisión otro motivo es que
+[01:17] no hay un retardo inicial
+[01:20] de establecimiento de la conexión como
+[01:22] en tcp 9 directamente se comienza a
+[01:24] transmitir
+[01:27] otra ventaja es que al no tener que
+[01:30] mantener la memoria de estado de las
+[01:32] conexiones los servidores son más
+[01:33] ligeros y soportan más clientes activos
+[01:36] entonces tenemos que mantener parámetros
+[01:38] de control de congestión números de
+[01:40] secuencia de reconocimiento etcétera
+[01:43] por último como veremos a continuación
+[01:45] las cabeceras de los paquetes en un ep
+[01:47] son muy pequeñas de 8 bytes frente a los
+[01:50] 20 bytes típicos de una cabecera tgp lo
+[01:53] que introduce en menor sobrecarga en la
+[01:55] red
+[01:57] se suele por tanto emplear en
+[01:59] aplicaciones multimedia de streaming en
+[02:01] las que las pérdidas de algún paquete no
+[02:03] son muy importantes pero si son
+[02:05] sensibles a la temporización también se
+[02:08] utiliza en el protocolo de ns que ya
+[02:10] hemos visto en el protocolo snmp para
+[02:13] tareas de administración de red que ya
+[02:15] veremos con el protocolo rip para el
+[02:17] enrutamiento en caso necesario se puede
+[02:20] incluso implementar una transferencia
+[02:22] fiable sobre vp añadiendo funciones a la
+[02:25] capa de aplicación aquí podemos ver el
+[02:28] formato de un segmento de p donde
+[02:30] únicamente se añade el mensaje de la
+[02:32] aplicación una simple cabecera de 8
+[02:35] bytes con los números de puerto origen
+[02:37] puerto destino la longitud en bytes de
+[02:41] todo el segmento incluida la cabecera y
+[02:44] un campo check sum
+[02:47] este campo es un suma de comprobación
+[02:50] tiene como objetivo el detectar errores
+[02:52] en la transmisión del segmento para
+[02:54] calcular el cjex un el emisor suma todas
+[02:57] las palabras de 16 bits del segmento y
+[03:01] calcula el complemento a uno de esa suma
+[03:03] el receptor cuando recibe el segmento
+[03:06] calcula a su vez el check sum y compara
+[03:09] el recibido con el que él calcula si no
+[03:12] coinciden
+[03:13] es que hay un error y si coinciden da
+[03:17] por supuesto que no lo hay aunque si
+[03:19] podría haberlo para comprobar si
+[03:21] coinciden o no el receptor puede sumarlo
+[03:25] todo con el sexo y si no hay errores
+[03:27] debe dar todo unos
+[03:29] vp no hace nada para recuperarse del
+[03:32] error o lo descarta o se lo dice la
+[03:34] aplicación para que ella decida
+[03:37] simplemente recordad que para sumar dos
+[03:40] enteros de 16 bits lo haremos con un
+[03:42] desbordamiento por lo que al final
+[03:44] siempre obtendremos un número de 16 bits
+[03:47] como resultado y aquí tenemos como se ha
+[03:51] calculado el complemento a uno de esa
+[03:53] suma para dar el sexo

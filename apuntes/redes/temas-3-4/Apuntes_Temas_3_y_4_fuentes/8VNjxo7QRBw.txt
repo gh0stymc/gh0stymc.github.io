@@ -1,0 +1,143 @@
+Topic 3 - Transport Services
+https://www.youtube.com/watch?v=8VNjxo7QRBw
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:05] comenzamos el tema tres de la asignatura
+[00:07] de redes de computadores os recuerdo que
+[00:09] estamos siguiendo el enfoque descendente
+[00:11] por la pila de protocolos propuesto por
+[00:13] kurose en su libro de computer
+[00:14] networking y que en el tema anterior ya
+[00:16] hemos visto la capa superior la de
+[00:18] aplicación en este tema vamos a ver la
+[00:21] capa de transporte que precisamente
+[00:23] ofrece sus servicios a las aplicaciones
+[00:25] que se encuentran en la capa superior es
+[00:27] esta capa de transporte la que se
+[00:28] encargará por tanto de
+[00:30] los mensajes generados por las
+[00:32] aplicaciones desde el puerto de una
+[00:33] máquina hasta el puerto de otra
+[00:37] máquina los objetivos del tema serán por
+[00:39] tanto por un lado comprender los
+[00:41] principios que sustentan los servicios
+[00:43] de la capa de transporte como pueden ser
+[00:44] la multiplexación y de multiplexación la
+[00:47] transferencia de datos fiable el control
+[00:49] de flujo o el control de la congestión y
+[00:51] por otro lado aprender los protocolos de
+[00:53] la capa de transporte en internet es
+[00:54] decir fundamentalmente udp y
+[00:58] tcp el índice tema es el que se presenta
+[01:00] en esta diapositiva Comencemos viendo
+[01:02] los servicios que ofrece la capa de
+[01:05] transporte la capa de transporte se
+[01:07] encarga de la comunicación lógica entre
+[01:09] procesos de aplicaciones que se están
+[01:11] ejecutando en distintos Host de forma
+[01:14] que parezca que estos Host estuvieran
+[01:16] comunicados directamente los protocolos
+[01:18] de esta capa de transporte tal y como
+[01:20] sucedía con los protocolos de aplicación
+[01:22] se Ejecutan en los sistemas
+[01:24] terminales y no en el núcleo de
+[01:27] red es decir ni en los routers ni en los
+[01:30] switches etcétera por tanto cuando una
+[01:33] aplicación de un Host quiere enviar un
+[01:35] mensaje ese proceso le pasa el mensaje a
+[01:37] la capa de transporte que será la que lo
+[01:39] divida en varios
+[01:42] segmentos que a su vez se los pasará la
+[01:45] capa de red que es la que se encuentra
+[01:47] inmediatamente debajo una vez
+[01:49] encapsulado el mensaje con las
+[01:51] correspondientes cabeceras de transporte
+[01:52] red y enlace este se transmite por la
+[01:55] red hasta el destino donde se
+[01:57] desencapsulamiento
+[01:59] transporte la encargada de recoger los
+[02:01] distintos segmentos en los que se
+[02:03] dividió el mensaje en origen también de
+[02:05] recomponer el mensaje y entregarlo al
+[02:08] proceso correspondiente de la capa de
+[02:09] aplicación los protocolos de transporte
+[02:12] más habituales en internet son tcp y
+[02:16] udp como digo ya vimos estos protocolos
+[02:18] por encima en el tema anterior pero
+[02:20] vamos a recordarlos tcp Es un protocolo
+[02:23] orientado a conexión esto significa que
+[02:25] antes de enviar ningún dato entre los
+[02:27] procesos se establece una conexión full
+[02:29] dúplex es decir en ambos sentidos entre
+[02:32] las dos máquinas Además este protocolo
+[02:35] garantiza que la entrega sea
+[02:38] fiable esto es sin errores ni pérdidas
+[02:41] ni duplicados y en el orden correcto
+[02:45] también se va a controlar el flujo Lo
+[02:47] que implica que el emisor no inunde al
+[02:51] receptor así como la congestión de la
+[02:53] red regulando la velocidad de emisión
+[02:56] cuando la red se encuentra saturada eso
+[02:59] sí CP no proporciona mecanismos de
+[03:02] temporización ni garantiza una tasa de
+[03:05] transferencia mínima ni seguridad
+[03:08] alguna frente al complejo protocolo tcp
+[03:12] tenemos el simple protocolo udp se trata
+[03:15] de un protocolo ligero que no precisa
+[03:17] establecer conexión ninguna previa entre
+[03:20] los procesos pero que tampoco nos va a
+[03:22] ofrecer ninguna garantía ni de que los
+[03:25] mensajes llegan a destino ni de que
+[03:27] llegan en orden ni controles de flujo de
+[03:29] de congestión únicamente tiene un
+[03:31] pequeño control de errores muy básico
+[03:33] para qué existe udp entonces y no hace
+[03:36] nada Es un protocolo muy simple que
+[03:38] únicamente coge el mensaje que le pasa a
+[03:40] la aplicación le añade una cabecera con
+[03:42] los puertos de origen y destino y se lo
+[03:44] pasa a la capa de red para su envío
+[03:46] inmediato la ventaja que tiene es que al
+[03:48] ser tan ligero las aplicaciones
+[03:49] multimedia en tiempo real funcionan
+[03:51] mejor con udp que con La regulación de
+[03:54] velocidad que impone tcp en su mecanismo
+[03:55] de control de congestión podemos
+[03:58] observar que ni tcp ni
+[04:00] proporcionan temporización ni tasa de
+[04:03] transferencia mínima ni seguridad para
+[04:08] cubrir esos aspectos se hacen diseños
+[04:09] inteligentes pero en internet no se
+[04:11] pueden
+[04:14] garantizar mientras la capa de
+[04:16] aplicación se encargaba de la
+[04:17] comunicación lógica entre aplicaciones
+[04:19] la capa de transporte se va a encargar
+[04:20] de la comunicación lógica entre procesos
+[04:23] y que tiene por debajo la capa de
+[04:26] red esta capa ofrece sus servicios a la
+[04:29] capa de transporte porte que básicamente
+[04:30] es la comunicación lógica entre los Host
+[04:33] Por tanto la capa de red se encarga de
+[04:35] comunicar dos
+[04:37] máquinas la de transporte los procesos
+[04:40] de esas máquinas y la de aplicación
+[04:42] comunica las aplicaciones que se
+[04:44] Ejecutan en esos
+[04:46] procesos la comunicación que ofrece la
+[04:48] capa de red en internet es mediante el
+[04:51] protocolo
+[04:51] IP que ofrece un servicio de entrega de
+[04:54] mejor esfuerzo es decir no fiable IP no
+[04:59] es fiable por lo tanto la capa de red No
+[05:02] garantiza ni la entrega ni el orden ni
+[05:05] la integridad de los segmentos que le
+[05:07] pasa la capa de transporte para ser
+[05:09] enviados Si queremos garantizar esas
+[05:12] cosas debemos emplear como protocolo tcp
+[05:14] en la capa de transporte la capa de red
+[05:17] identificaremos a cada Host mediante una
+[05:20] dirección IP al igual que en la de
+[05:23] transporte identificamos cada proceso
+[05:24] con un número de
+[05:28] puerto y

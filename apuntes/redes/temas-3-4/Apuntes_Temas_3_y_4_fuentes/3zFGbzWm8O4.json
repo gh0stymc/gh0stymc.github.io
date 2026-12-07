@@ -1,0 +1,867 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 6.32
+  },
+  {
+    "text": "El protocolo Go-Back-N permite llenar el",
+    "start": 4.36,
+    "duration": 4.6
+  },
+  {
+    "text": "conducto, pero tiene pegas, como por",
+    "start": 6.72,
+    "duration": 3.8
+  },
+  {
+    "text": "ejemplo, que puede retransmitir de",
+    "start": 8.96,
+    "duration": 3.68
+  },
+  {
+    "text": "manera innecesaria una gran cantidad de",
+    "start": 10.52,
+    "duration": 3.28
+  },
+  {
+    "text": "paquetes.",
+    "start": 12.64,
+    "duration": 2.56
+  },
+  {
+    "text": "Aparece entonces el protocolo de",
+    "start": 13.8,
+    "duration": 3.4
+  },
+  {
+    "text": "repetición selectiva, en el que el",
+    "start": 15.2,
+    "duration": 5.32
+  },
+  {
+    "text": "receptor enviará ACKs individuales de",
+    "start": 17.2,
+    "duration": 5.76
+  },
+  {
+    "text": "cada paquete que reciba correctamente y",
+    "start": 20.52,
+    "duration": 4.92
+  },
+  {
+    "text": "no acumulativos como en Go-Back-N.",
+    "start": 22.96,
+    "duration": 4.92
+  },
+  {
+    "text": "De esta forma, el emisor podrá reenviar",
+    "start": 25.44,
+    "duration": 4.8
+  },
+  {
+    "text": "únicamente los paquetes que piense que",
+    "start": 27.88,
+    "duration": 4.36
+  },
+  {
+    "text": "se han perdido o que han llegado mal al",
+    "start": 30.24,
+    "duration": 4.88
+  },
+  {
+    "text": "receptor, manteniendo un temporizador",
+    "start": 32.24,
+    "duration": 4.72
+  },
+  {
+    "text": "por cada paquete.",
+    "start": 35.12,
+    "duration": 3.68
+  },
+  {
+    "text": "En recepción, también tendremos que",
+    "start": 36.96,
+    "duration": 4.2
+  },
+  {
+    "text": "tener un buffer para ir almacenando los",
+    "start": 38.8,
+    "duration": 4.48
+  },
+  {
+    "text": "paquetes que no lleguen en orden y poder",
+    "start": 41.16,
+    "duration": 4.04
+  },
+  {
+    "text": "así entregarlos a la capa de aplicación",
+    "start": 43.28,
+    "duration": 4.32
+  },
+  {
+    "text": "en cuanto rellenemos ese hueco.",
+    "start": 45.2,
+    "duration": 4.36
+  },
+  {
+    "text": "No descartaremos, por tanto, tantos",
+    "start": 47.6,
+    "duration": 4.16
+  },
+  {
+    "text": "paquetes como en Go-Back-N.",
+    "start": 49.56,
+    "duration": 3.92
+  },
+  {
+    "text": "También se vuelve a utilizar una ventana",
+    "start": 51.76,
+    "duration": 3.52
+  },
+  {
+    "text": "deslizante, pero a diferencia de",
+    "start": 53.48,
+    "duration": 4.0
+  },
+  {
+    "text": "Go-Back-N, en repetición selectiva,",
+    "start": 55.28,
+    "duration": 4.6
+  },
+  {
+    "text": "puede que se hayan recibido ACKs de",
+    "start": 57.48,
+    "duration": 4.32
+  },
+  {
+    "text": "algunos de los paquetes en la ventana,",
+    "start": 59.88,
+    "duration": 3.64
+  },
+  {
+    "text": "por lo que tendremos también una ventana",
+    "start": 61.8,
+    "duration": 4.32
+  },
+  {
+    "text": "de recepción.",
+    "start": 63.52,
+    "duration": 4.56
+  },
+  {
+    "text": "En este ejemplo, vemos las ventanas de",
+    "start": 66.12,
+    "duration": 4.84
+  },
+  {
+    "text": "emisión y recepción y cómo el emisor ha",
+    "start": 68.08,
+    "duration": 6.0
+  },
+  {
+    "text": "enviado ya ocho de los 14 paquetes que",
+    "start": 70.96,
+    "duration": 4.96
+  },
+  {
+    "text": "puede enviar en su ventana.",
+    "start": 74.08,
+    "duration": 3.48
+  },
+  {
+    "text": "Los dos primeros,",
+    "start": 75.92,
+    "duration": 3.88
+  },
+  {
+    "text": "que están aquí, vemos que el receptor ya",
+    "start": 77.56,
+    "duration": 4.48
+  },
+  {
+    "text": "lo recibió",
+    "start": 79.8,
+    "duration": 5.48
+  },
+  {
+    "text": "y debió enviar un ACK",
+    "start": 82.04,
+    "duration": 4.96
+  },
+  {
+    "text": "por cada uno de ellos,",
+    "start": 85.28,
+    "duration": 4.08
+  },
+  {
+    "text": "pero no debió llegar al emisor, pues aún",
+    "start": 87.0,
+    "duration": 4.96
+  },
+  {
+    "text": "no están reconocidos ninguno de los dos.",
+    "start": 89.36,
+    "duration": 4.24
+  },
+  {
+    "text": "El emisor esperará el tiempo establecido",
+    "start": 91.96,
+    "duration": 3.28
+  },
+  {
+    "text": "por el temporizador de cada uno de estos",
+    "start": 93.6,
+    "duration": 4.76
+  },
+  {
+    "text": "paquetes para volver a enviarlos.",
+    "start": 95.24,
+    "duration": 5.44
+  },
+  {
+    "text": "Al llegar duplicados al receptor, este",
+    "start": 98.36,
+    "duration": 4.48
+  },
+  {
+    "text": "los descartará.",
+    "start": 100.68,
+    "duration": 4.16
+  },
+  {
+    "text": "También vemos cómo el emisor puede tener",
+    "start": 102.84,
+    "duration": 4.32
+  },
+  {
+    "text": "algunos paquetes reconocidos, como",
+    "start": 104.84,
+    "duration": 5.52
+  },
+  {
+    "text": "estos, y otros que no, en su ventana,",
+    "start": 107.16,
+    "duration": 5.0
+  },
+  {
+    "text": "como estos,",
+    "start": 110.36,
+    "duration": 3.92
+  },
+  {
+    "text": "dado que los ACKs son individuales y no",
+    "start": 112.16,
+    "duration": 3.72
+  },
+  {
+    "text": "acumulativos.",
+    "start": 114.28,
+    "duration": 3.44
+  },
+  {
+    "text": "El receptor está esperando los paquetes",
+    "start": 115.88,
+    "duration": 4.12
+  },
+  {
+    "text": "dentro de su ventana de recepción, esta",
+    "start": 117.72,
+    "duration": 3.4
+  },
+  {
+    "text": "de aquí,",
+    "start": 120.0,
+    "duration": 3.76
+  },
+  {
+    "text": "y ha recibido ya dos de ellos,",
+    "start": 121.12,
+    "duration": 4.84
+  },
+  {
+    "text": "estos dos en rojo, pero aún no los",
+    "start": 123.76,
+    "duration": 4.08
+  },
+  {
+    "text": "entrega a la capa de aplicación porque",
+    "start": 125.96,
+    "duration": 4.799
+  },
+  {
+    "text": "le falta uno que va justo antes y",
+    "start": 127.84,
+    "duration": 4.48
+  },
+  {
+    "text": "entonces no entregaría los datos en",
+    "start": 130.759,
+    "duration": 4.641
+  },
+  {
+    "text": "orden. En cuanto llegue este paquete,",
+    "start": 132.32,
+    "duration": 5.36
+  },
+  {
+    "text": "moverá la ventana de recepción al",
+    "start": 135.4,
+    "duration": 5.08
+  },
+  {
+    "text": "siguiente paquete no reconocido",
+    "start": 137.68,
+    "duration": 6.16
+  },
+  {
+    "text": "y seguirá esperando.",
+    "start": 140.48,
+    "duration": 5.12
+  },
+  {
+    "text": "En definitiva, el emisor tendrá que",
+    "start": 143.84,
+    "duration": 3.92
+  },
+  {
+    "text": "enviar el paquete si el siguiente número",
+    "start": 145.6,
+    "duration": 4.32
+  },
+  {
+    "text": "de secuencia está dentro de la ventana",
+    "start": 147.76,
+    "duration": 4.24
+  },
+  {
+    "text": "de emisión e iniciará el temporizador de",
+    "start": 149.92,
+    "duration": 3.4
+  },
+  {
+    "text": "ese paquete.",
+    "start": 152.0,
+    "duration": 3.28
+  },
+  {
+    "text": "Según vaya recibiendo ACKs, irá",
+    "start": 153.32,
+    "duration": 3.64
+  },
+  {
+    "text": "avanzando la base de la ventana al",
+    "start": 155.28,
+    "duration": 3.16
+  },
+  {
+    "text": "siguiente número de secuencia no",
+    "start": 156.96,
+    "duration": 2.8
+  },
+  {
+    "text": "reconocido.",
+    "start": 158.44,
+    "duration": 3.04
+  },
+  {
+    "text": "Y si llega a un fin de temporizador,",
+    "start": 159.76,
+    "duration": 4.08
+  },
+  {
+    "text": "mirará de qué paquete es, lo reenviará y",
+    "start": 161.48,
+    "duration": 4.68
+  },
+  {
+    "text": "reiniciará el temporizador.",
+    "start": 163.84,
+    "duration": 4.68
+  },
+  {
+    "text": "El receptor, por su parte, cuando reciba",
+    "start": 166.16,
+    "duration": 5.52
+  },
+  {
+    "text": "un paquete, enviará su ACK.",
+    "start": 168.52,
+    "duration": 5.2
+  },
+  {
+    "text": "Si es el paquete que esperaba, lo",
+    "start": 171.68,
+    "duration": 4.76
+  },
+  {
+    "text": "entrega a la capa de aplicación y si no",
+    "start": 173.72,
+    "duration": 5.8
+  },
+  {
+    "text": "lo es, lo almacena en el buffer.",
+    "start": 176.44,
+    "duration": 5.52
+  },
+  {
+    "text": "Si recibe un paquete anterior a la",
+    "start": 179.52,
+    "duration": 4.16
+  },
+  {
+    "text": "ventana de recepción,",
+    "start": 181.96,
+    "duration": 3.56
+  },
+  {
+    "text": "envía de nuevo su ACK",
+    "start": 183.68,
+    "duration": 3.48
+  },
+  {
+    "text": "y en cualquier otro caso, ignora el",
+    "start": 185.52,
+    "duration": 4.04
+  },
+  {
+    "text": "paquete.",
+    "start": 187.16,
+    "duration": 4.4
+  },
+  {
+    "text": "Veamos un ejemplo, como el de antes en",
+    "start": 189.56,
+    "duration": 3.48
+  },
+  {
+    "text": "Go-Back-N, pero ahora en repetición",
+    "start": 191.56,
+    "duration": 3.8
+  },
+  {
+    "text": "selectiva, con una ventana de emisión de",
+    "start": 193.04,
+    "duration": 4.08
+  },
+  {
+    "text": "N = 4.",
+    "start": 195.36,
+    "duration": 3.52
+  },
+  {
+    "text": "El emisor puede, por tanto, enviar los",
+    "start": 197.12,
+    "duration": 6.04
+  },
+  {
+    "text": "paquetes 0, 1, 2 y 3.",
+    "start": 198.88,
+    "duration": 5.84
+  },
+  {
+    "text": "El receptor, según va recibiendo estos",
+    "start": 203.16,
+    "duration": 4.16
+  },
+  {
+    "text": "paquetes, va desplazando su ventana de",
+    "start": 204.72,
+    "duration": 4.96
+  },
+  {
+    "text": "recepción, como vemos aquí, y haciendo",
+    "start": 207.32,
+    "duration": 4.72
+  },
+  {
+    "text": "ACKs individuales",
+    "start": 209.68,
+    "duration": 4.32
+  },
+  {
+    "text": "de cada uno de ellos. Así, cuando le",
+    "start": 212.04,
+    "duration": 5.24
+  },
+  {
+    "text": "llega el 3, en Go-Back-N hacíamos un ACK",
+    "start": 214.0,
+    "duration": 5.0
+  },
+  {
+    "text": "1, que era el último paquete recibido",
+    "start": 217.28,
+    "duration": 4.0
+  },
+  {
+    "text": "correctamente, pero ahora, en repetición",
+    "start": 219.0,
+    "duration": 4.28
+  },
+  {
+    "text": "selectiva, se hace un ACK 3, porque el",
+    "start": 221.28,
+    "duration": 4.2
+  },
+  {
+    "text": "ACK es individual.",
+    "start": 223.28,
+    "duration": 3.8
+  },
+  {
+    "text": "El emisor, a su vez, según vaya",
+    "start": 225.48,
+    "duration": 3.8
+  },
+  {
+    "text": "recibiendo estos ACKs,",
+    "start": 227.08,
+    "duration": 3.16
+  },
+  {
+    "text": "irá",
+    "start": 229.28,
+    "duration": 3.04
+  },
+  {
+    "text": "moviendo su ventana de emisión y",
+    "start": 230.24,
+    "duration": 6.44
+  },
+  {
+    "text": "enviando nuevos paquetes, el 4, el 5.",
+    "start": 232.32,
+    "duration": 6.28
+  },
+  {
+    "text": "Cuando el temporizador correspondiente",
+    "start": 236.68,
+    "duration": 3.72
+  },
+  {
+    "text": "al paquete 2, que como vemos se ha",
+    "start": 238.6,
+    "duration": 3.4
+  },
+  {
+    "text": "perdido",
+    "start": 240.4,
+    "duration": 3.48
+  },
+  {
+    "text": "y por tanto el emisor no ha recibido su",
+    "start": 242.0,
+    "duration": 3.16
+  },
+  {
+    "text": "ACK,",
+    "start": 243.88,
+    "duration": 3.32
+  },
+  {
+    "text": "pues cuando ese temporizador",
+    "start": 245.16,
+    "duration": 3.6
+  },
+  {
+    "text": "finaliza,",
+    "start": 247.2,
+    "duration": 4.68
+  },
+  {
+    "text": "el emisor reenviará únicamente ese",
+    "start": 248.76,
+    "duration": 5.52
+  },
+  {
+    "text": "paquete, que es el que detecta que se ha",
+    "start": 251.88,
+    "duration": 4.8
+  },
+  {
+    "text": "perdido. Y cuando reciba correctamente",
+    "start": 254.28,
+    "duration": 3.72
+  },
+  {
+    "text": "su ACK,",
+    "start": 256.68,
+    "duration": 2.88
+  },
+  {
+    "text": "aquí,",
+    "start": 258.0,
+    "duration": 3.359
+  },
+  {
+    "text": "pues podrá, por fin, mover la ventana de",
+    "start": 259.56,
+    "duration": 5.36
+  },
+  {
+    "text": "emisión que tenía bloqueada.",
+    "start": 261.359,
+    "duration": 5.361
+  },
+  {
+    "text": "Pero en repetición selectiva, podemos",
+    "start": 264.92,
+    "duration": 3.96
+  },
+  {
+    "text": "tener un problema, dependiendo de cómo",
+    "start": 266.72,
+    "duration": 3.88
+  },
+  {
+    "text": "elijamos los números de secuencia y el",
+    "start": 268.88,
+    "duration": 3.96
+  },
+  {
+    "text": "tamaño de ventana, ya que podríamos",
+    "start": 270.6,
+    "duration": 4.24
+  },
+  {
+    "text": "confundir estos dos casos que vamos a",
+    "start": 272.84,
+    "duration": 3.12
+  },
+  {
+    "text": "ver.",
+    "start": 274.84,
+    "duration": 4.08
+  },
+  {
+    "text": "Supongamos una ventana de tres paquetes",
+    "start": 275.96,
+    "duration": 5.32
+  },
+  {
+    "text": "y cuatro números de secuencia.",
+    "start": 278.92,
+    "duration": 4.6
+  },
+  {
+    "text": "En el primer caso, más arriba, se envían",
+    "start": 281.28,
+    "duration": 3.68
+  },
+  {
+    "text": "los tres paquetes que permite la",
+    "start": 283.52,
+    "duration": 2.64
+  },
+  {
+    "text": "ventana,",
+    "start": 284.96,
+    "duration": 3.88
+  },
+  {
+    "text": "el 0, el 1 y el 2.",
+    "start": 286.16,
+    "duration": 4.08
+  },
+  {
+    "text": "Y el receptor lo recibe de forma",
+    "start": 288.84,
+    "duration": 3.16
+  },
+  {
+    "text": "correcta, por lo que va avanzando su",
+    "start": 290.24,
+    "duration": 3.6
+  },
+  {
+    "text": "ventana de recepción,",
+    "start": 292.0,
+    "duration": 4.32
+  },
+  {
+    "text": "esperando ahora, al final, los paquetes",
+    "start": 293.84,
+    "duration": 5.44
+  },
+  {
+    "text": "3, 0 y 1.",
+    "start": 296.32,
+    "duration": 6.48
+  },
+  {
+    "text": "Si se pierden los tres ACKs,",
+    "start": 299.28,
+    "duration": 4.92
+  },
+  {
+    "text": "cuando el temporizador del primer",
+    "start": 302.8,
+    "duration": 2.52
+  },
+  {
+    "text": "paquete",
+    "start": 304.2,
+    "duration": 4.08
+  },
+  {
+    "text": "finaliza, el emisor lo reenviará, el",
+    "start": 305.32,
+    "duration": 4.4
+  },
+  {
+    "text": "paquete 0.",
+    "start": 308.28,
+    "duration": 3.92
+  },
+  {
+    "text": "Y el receptor pensará que se trata de",
+    "start": 309.72,
+    "duration": 5.6
+  },
+  {
+    "text": "este nuevo paquete 0 que está esperando",
+    "start": 312.2,
+    "duration": 5.2
+  },
+  {
+    "text": "dentro de su ventana de recepción.",
+    "start": 315.32,
+    "duration": 5.16
+  },
+  {
+    "text": "Y realmente es una retransmisión de uno",
+    "start": 317.4,
+    "duration": 4.6
+  },
+  {
+    "text": "que ya tiene,",
+    "start": 320.48,
+    "duration": 3.64
+  },
+  {
+    "text": "que es el primer paquete 0.",
+    "start": 322.0,
+    "duration": 3.84
+  },
+  {
+    "text": "El receptor va a ser, por tanto, incapaz",
+    "start": 324.12,
+    "duration": 4.08
+  },
+  {
+    "text": "de diferenciar esta situación de la que",
+    "start": 325.84,
+    "duration": 4.64
+  },
+  {
+    "text": "figura más abajo, donde se ha perdido el",
+    "start": 328.2,
+    "duration": 3.96
+  },
+  {
+    "text": "paquete 3",
+    "start": 330.48,
+    "duration": 4.56
+  },
+  {
+    "text": "y el que llega sí que es el paquete 0",
+    "start": 332.16,
+    "duration": 4.2
+  },
+  {
+    "text": "nuevo,",
+    "start": 335.04,
+    "duration": 3.0
+  },
+  {
+    "text": "este.",
+    "start": 336.36,
+    "duration": 3.28
+  },
+  {
+    "text": "Este problema se da por la falta de",
+    "start": 338.04,
+    "duration": 3.4
+  },
+  {
+    "text": "sincronización entre la ventana del",
+    "start": 339.64,
+    "duration": 4.04
+  },
+  {
+    "text": "emisor y la del receptor, dado que la",
+    "start": 341.44,
+    "duration": 4.36
+  },
+  {
+    "text": "ventana del receptor puede avanzar mucho",
+    "start": 343.68,
+    "duration": 4.44
+  },
+  {
+    "text": "más deprisa que la del emisor.",
+    "start": 345.8,
+    "duration": 4.2
+  },
+  {
+    "text": "Por lo tanto, para no confundir paquetes",
+    "start": 348.12,
+    "duration": 3.6
+  },
+  {
+    "text": "nuevos y antiguos con el mismo número de",
+    "start": 350.0,
+    "duration": 3.84
+  },
+  {
+    "text": "secuencia, aquí se preguntaba qué",
+    "start": 351.72,
+    "duration": 3.96
+  },
+  {
+    "text": "relación debe haber entre el rango de",
+    "start": 353.84,
+    "duration": 3.12
+  },
+  {
+    "text": "los números de secuencia y el tamaño de",
+    "start": 355.68,
+    "duration": 2.48
+  },
+  {
+    "text": "la ventana.",
+    "start": 356.96,
+    "duration": 2.72
+  },
+  {
+    "text": "Pues bien,",
+    "start": 358.16,
+    "duration": 4.68
+  },
+  {
+    "text": "se necesita que la ventana tenga una",
+    "start": 359.68,
+    "duration": 5.72
+  },
+  {
+    "text": "longitud máxima,",
+    "start": 362.84,
+    "duration": 6.64
+  },
+  {
+    "text": "el N máximo tiene que ser igual",
+    "start": 365.4,
+    "duration": 8.68
+  },
+  {
+    "text": "al rango de los números de secuencia",
+    "start": 369.48,
+    "duration": 7.44
+  },
+  {
+    "text": "partido por dos.",
+    "start": 374.08,
+    "duration": 2.84
+  }
+]

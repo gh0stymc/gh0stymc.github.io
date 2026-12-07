@@ -1,0 +1,547 @@
+[
+  {
+    "text": "Pero RDT 2.0 tiene un problema y es que,",
+    "start": 4.4,
+    "duration": 4.6
+  },
+  {
+    "text": "como el canal puede corromper los",
+    "start": 7.5,
+    "duration": 3.6
+  },
+  {
+    "text": "paquetes, hemos dado por supuesto que",
+    "start": 9.0,
+    "duration": 4.7
+  },
+  {
+    "text": "los ACK o NAK no se corrompían al viajar",
+    "start": 11.1,
+    "duration": 4.3
+  },
+  {
+    "text": "del receptor al emisor,",
+    "start": 13.7,
+    "duration": 3.3
+  },
+  {
+    "text": "pero podría ser que esos paquetes",
+    "start": 15.4,
+    "duration": 3.6
+  },
+  {
+    "text": "también tuviesen errores.",
+    "start": 17.0,
+    "duration": 4.7
+  },
+  {
+    "text": "En ese caso, el emisor no sabe si el",
+    "start": 19.0,
+    "duration": 4.6
+  },
+  {
+    "text": "receptor ha recibido correctamente o no",
+    "start": 21.7,
+    "duration": 3.3
+  },
+  {
+    "text": "el paquete.",
+    "start": 23.6,
+    "duration": 2.9
+  },
+  {
+    "text": "Podría volver a preguntarle si lo ha",
+    "start": 25.0,
+    "duration": 3.6
+  },
+  {
+    "text": "recibido correctamente, pero ese paquete",
+    "start": 26.5,
+    "duration": 4.4
+  },
+  {
+    "text": "también se puede corromper y entraríamos",
+    "start": 28.6,
+    "duration": 4.2
+  },
+  {
+    "text": "en un bucle de preguntas y respuestas",
+    "start": 30.9,
+    "duration": 3.9
+  },
+  {
+    "text": "con posibles errores e imposible de",
+    "start": 32.8,
+    "duration": 3.5
+  },
+  {
+    "text": "salir de él.",
+    "start": 34.8,
+    "duration": 3.7
+  },
+  {
+    "text": "La otra opción es retransmitir",
+    "start": 36.3,
+    "duration": 4.6
+  },
+  {
+    "text": "igualmente,",
+    "start": 38.5,
+    "duration": 4.5
+  },
+  {
+    "text": "pero entonces, si realmente llegó bien,",
+    "start": 40.9,
+    "duration": 3.7
+  },
+  {
+    "text": "tendríamos el paquete duplicado en",
+    "start": 43.0,
+    "duration": 4.2
+  },
+  {
+    "text": "recepción.",
+    "start": 44.6,
+    "duration": 4.1
+  },
+  {
+    "text": "Hay, por tanto, que manejar esos",
+    "start": 47.2,
+    "duration": 4.1
+  },
+  {
+    "text": "posibles duplicados y para ello el",
+    "start": 48.7,
+    "duration": 5.9
+  },
+  {
+    "text": "emisor añade un número de secuencia al",
+    "start": 51.3,
+    "duration": 5.4
+  },
+  {
+    "text": "paquete de forma que el receptor puede",
+    "start": 54.6,
+    "duration": 4.3
+  },
+  {
+    "text": "identificar el paquete que le llega y",
+    "start": 56.7,
+    "duration": 4.2
+  },
+  {
+    "text": "compararlo con el que ya tiene para",
+    "start": 58.9,
+    "duration": 4.6
+  },
+  {
+    "text": "poder descartar el duplicado.",
+    "start": 60.9,
+    "duration": 4.6
+  },
+  {
+    "text": "En un protocolo de parada espera, stop",
+    "start": 63.5,
+    "duration": 3.2
+  },
+  {
+    "text": "and wait,",
+    "start": 65.5,
+    "duration": 4.1
+  },
+  {
+    "text": "en el que el emisor espera a recibir la",
+    "start": 66.7,
+    "duration": 4.5
+  },
+  {
+    "text": "respuesta del receptor para enviar el",
+    "start": 69.6,
+    "duration": 4.2
+  },
+  {
+    "text": "siguiente paquete, bastará con dos",
+    "start": 71.2,
+    "duration": 5.5
+  },
+  {
+    "text": "números de secuencia, uno o cero, según",
+    "start": 73.8,
+    "duration": 5.0
+  },
+  {
+    "text": "si está transmitiendo por primera vez o",
+    "start": 76.7,
+    "duration": 4.2
+  },
+  {
+    "text": "retransmitiendo un paquete.",
+    "start": 78.8,
+    "duration": 5.6
+  },
+  {
+    "text": "Además, como en RDT 2.0 suponemos que no",
+    "start": 80.9,
+    "duration": 5.9
+  },
+  {
+    "text": "hay pérdida de datos, no hace falta que",
+    "start": 84.4,
+    "duration": 4.8
+  },
+  {
+    "text": "el ACK o NAK indique a qué paquete está",
+    "start": 86.8,
+    "duration": 4.5
+  },
+  {
+    "text": "contestando porque será el último",
+    "start": 89.2,
+    "duration": 4.7
+  },
+  {
+    "text": "transmitido.",
+    "start": 91.3,
+    "duration": 4.6
+  },
+  {
+    "text": "De esta forma introducimos la variante",
+    "start": 93.9,
+    "duration": 6.1
+  },
+  {
+    "text": "RDT 2.1 en la que se manejan los ACK o",
+    "start": 95.9,
+    "duration": 6.0
+  },
+  {
+    "text": "NAK ilegibles.",
+    "start": 100.0,
+    "duration": 3.9
+  },
+  {
+    "text": "El emisor tendrá entonces cuatro",
+    "start": 101.9,
+    "duration": 5.2
+  },
+  {
+    "text": "estados, los dos de arriba para crear el",
+    "start": 103.9,
+    "duration": 5.6
+  },
+  {
+    "text": "paquete",
+    "start": 107.1,
+    "duration": 4.7
+  },
+  {
+    "text": "de secuencia cero",
+    "start": 109.5,
+    "duration": 5.6
+  },
+  {
+    "text": "y recibir su ACK.",
+    "start": 111.8,
+    "duration": 6.1
+  },
+  {
+    "text": "En ese caso pasaría",
+    "start": 115.1,
+    "duration": 5.192
+  },
+  {
+    "text": "a los dos de",
+    "start": 117.9,
+    "duration": 5.492
+  },
+  {
+    "text": "creando el siguiente paquete",
+    "start": 120.292,
+    "duration": 7.1
+  },
+  {
+    "text": "con el número de secuencia uno",
+    "start": 123.392,
+    "duration": 7.6
+  },
+  {
+    "text": "y esperando su ACK.",
+    "start": 127.392,
+    "duration": 3.6
+  },
+  {
+    "text": "En el lado del receptor, si todo va",
+    "start": 131.592,
+    "duration": 3.5
+  },
+  {
+    "text": "bien, se va transicionando desde esperar",
+    "start": 132.992,
+    "duration": 4.8
+  },
+  {
+    "text": "el paquete de número de secuencia cero",
+    "start": 135.092,
+    "duration": 4.1
+  },
+  {
+    "text": "a esperar el paquete con el número de",
+    "start": 137.792,
+    "duration": 3.7
+  },
+  {
+    "text": "secuencia uno, a volver a esperar el",
+    "start": 139.192,
+    "duration": 4.4
+  },
+  {
+    "text": "número de secuencia cero y así todo el",
+    "start": 141.492,
+    "duration": 4.7
+  },
+  {
+    "text": "tiempo, enviando cada vez el ACK",
+    "start": 143.592,
+    "duration": 5.6
+  },
+  {
+    "text": "correspondiente con su propio checksum",
+    "start": 146.192,
+    "duration": 6.1
+  },
+  {
+    "text": "para detectar los ACK son ACK ilegibles.",
+    "start": 149.192,
+    "duration": 6.5
+  },
+  {
+    "text": "En caso de recibir un paquete corrupto,",
+    "start": 152.292,
+    "duration": 5.3
+  },
+  {
+    "text": "se envía un NAK",
+    "start": 155.692,
+    "duration": 4.0
+  },
+  {
+    "text": "también con su checksum.",
+    "start": 157.592,
+    "duration": 5.3
+  },
+  {
+    "text": "En caso de recibir un paquete íntegro,",
+    "start": 159.692,
+    "duration": 4.3
+  },
+  {
+    "text": "pero",
+    "start": 162.892,
+    "duration": 3.2
+  },
+  {
+    "text": "que tiene un número de secuencia",
+    "start": 163.992,
+    "duration": 4.0
+  },
+  {
+    "text": "incorrecto,",
+    "start": 166.092,
+    "duration": 3.8
+  },
+  {
+    "text": "es decir, un duplicado, se vuelve a",
+    "start": 167.992,
+    "duration": 4.9
+  },
+  {
+    "text": "enviar el ACK para recordar al emisor",
+    "start": 169.892,
+    "duration": 5.6
+  },
+  {
+    "text": "que ese paquete ya está en recepción y",
+    "start": 172.892,
+    "duration": 6.3
+  },
+  {
+    "text": "que, por tanto, no es necesario.",
+    "start": 175.492,
+    "duration": 6.1
+  },
+  {
+    "text": "A modo de análisis del protocolo RDT",
+    "start": 179.192,
+    "duration": 5.3
+  },
+  {
+    "text": "2.1, en el emisor hemos tenido que",
+    "start": 181.592,
+    "duration": 5.3
+  },
+  {
+    "text": "añadir un número de secuencia a cada",
+    "start": 184.492,
+    "duration": 4.0
+  },
+  {
+    "text": "paquete. En protocolos de parada y",
+    "start": 186.892,
+    "duration": 4.9
+  },
+  {
+    "text": "espera con dos números 0 1 bastan.",
+    "start": 188.492,
+    "duration": 5.1
+  },
+  {
+    "text": "Cuando reciba el emisor un paquete,",
+    "start": 191.792,
+    "duration": 4.2
+  },
+  {
+    "text": "tendrá que comprobar si es un ACK o un",
+    "start": 193.592,
+    "duration": 5.6
+  },
+  {
+    "text": "NAK válido o si está corrupto.",
+    "start": 195.992,
+    "duration": 5.3
+  },
+  {
+    "text": "En el receptor, a su vez,",
+    "start": 199.192,
+    "duration": 3.9
+  },
+  {
+    "text": "comprueba que el paquete que recibe está",
+    "start": 201.292,
+    "duration": 5.6
+  },
+  {
+    "text": "bien y que no es un duplicado.",
+    "start": 203.092,
+    "duration": 5.7
+  },
+  {
+    "text": "El receptor no puede saber si el ACK o",
+    "start": 206.892,
+    "duration": 4.5
+  },
+  {
+    "text": "el NAK último que envió lo recibió",
+    "start": 208.792,
+    "duration": 5.8
+  },
+  {
+    "text": "correctamente el emisor.",
+    "start": 211.392,
+    "duration": 3.2
+  },
+  {
+    "text": "Vamos a ver ahora una variante del",
+    "start": 215.492,
+    "duration": 4.4
+  },
+  {
+    "text": "protocolo RDT 2.1 que llamaremos, por",
+    "start": 217.092,
+    "duration": 5.5
+  },
+  {
+    "text": "tanto, RDT 2.2.",
+    "start": 219.892,
+    "duration": 5.0
+  },
+  {
+    "text": "Simplemente es hacer lo mismo, pero solo",
+    "start": 222.592,
+    "duration": 5.4
+  },
+  {
+    "text": "utilizando ACKs sin NAK.",
+    "start": 224.892,
+    "duration": 6.0
+  },
+  {
+    "text": "En su lugar se envía un ACK",
+    "start": 227.992,
+    "duration": 5.1
+  },
+  {
+    "text": "con el último paquete recibido",
+    "start": 230.892,
+    "duration": 5.0
+  },
+  {
+    "text": "correctamente.",
+    "start": 233.092,
+    "duration": 2.8
+  },
+  {
+    "text": "Por tanto, si el emisor recibe ACKs",
+    "start": 236.192,
+    "duration": 4.7
+  },
+  {
+    "text": "duplicados,",
+    "start": 238.292,
+    "duration": 4.602
+  },
+  {
+    "text": "el emisor deberá retransmitir el",
+    "start": 240.892,
+    "duration": 4.402
+  },
+  {
+    "text": "paquete,",
+    "start": 242.894,
+    "duration": 2.4
+  },
+  {
+    "text": "porque se indica que ha llegado mal.",
+    "start": 246.194,
+    "duration": 5.0
+  },
+  {
+    "text": "Mejor dicho, que el que llegó bien fue",
+    "start": 248.494,
+    "duration": 5.2
+  },
+  {
+    "text": "el otro.",
+    "start": 251.194,
+    "duration": 2.5
+  },
+  {
+    "text": "Los cambios que se han de introducir en",
+    "start": 253.894,
+    "duration": 3.8
+  },
+  {
+    "text": "las máquinas de estado son simplemente",
+    "start": 255.494,
+    "duration": 5.3
+  },
+  {
+    "text": "sustituir los NACK por la comprobación",
+    "start": 257.694,
+    "duration": 6.1
+  },
+  {
+    "text": "de que llega el ACK erróneo.",
+    "start": 260.794,
+    "duration": 4.8
+  },
+  {
+    "text": "Además, tendremos que introducir el",
+    "start": 263.794,
+    "duration": 5.9
+  },
+  {
+    "text": "número de secuencia para los ACK.",
+    "start": 265.594,
+    "duration": 4.1
+  }
+]

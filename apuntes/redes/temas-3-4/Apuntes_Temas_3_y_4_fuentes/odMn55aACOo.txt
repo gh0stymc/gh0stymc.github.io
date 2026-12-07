@@ -1,0 +1,112 @@
+Tema 3 - RDT 2
+https://www.youtube.com/watch?v=odMn55aACOo
+Idioma: es; automáticos: True
+[00:04] Pero RDT 2.0 tiene un problema y es que,
+[00:07] como el canal puede corromper los
+[00:09] paquetes, hemos dado por supuesto que
+[00:11] los ACK o NAK no se corrompían al viajar
+[00:13] del receptor al emisor,
+[00:15] pero podría ser que esos paquetes
+[00:17] también tuviesen errores.
+[00:19] En ese caso, el emisor no sabe si el
+[00:21] receptor ha recibido correctamente o no
+[00:23] el paquete.
+[00:25] Podría volver a preguntarle si lo ha
+[00:26] recibido correctamente, pero ese paquete
+[00:28] también se puede corromper y entraríamos
+[00:30] en un bucle de preguntas y respuestas
+[00:32] con posibles errores e imposible de
+[00:34] salir de él.
+[00:36] La otra opción es retransmitir
+[00:38] igualmente,
+[00:40] pero entonces, si realmente llegó bien,
+[00:43] tendríamos el paquete duplicado en
+[00:44] recepción.
+[00:47] Hay, por tanto, que manejar esos
+[00:48] posibles duplicados y para ello el
+[00:51] emisor añade un número de secuencia al
+[00:54] paquete de forma que el receptor puede
+[00:56] identificar el paquete que le llega y
+[00:58] compararlo con el que ya tiene para
+[01:00] poder descartar el duplicado.
+[01:03] En un protocolo de parada espera, stop
+[01:05] and wait,
+[01:06] en el que el emisor espera a recibir la
+[01:09] respuesta del receptor para enviar el
+[01:11] siguiente paquete, bastará con dos
+[01:13] números de secuencia, uno o cero, según
+[01:16] si está transmitiendo por primera vez o
+[01:18] retransmitiendo un paquete.
+[01:20] Además, como en RDT 2.0 suponemos que no
+[01:24] hay pérdida de datos, no hace falta que
+[01:26] el ACK o NAK indique a qué paquete está
+[01:29] contestando porque será el último
+[01:31] transmitido.
+[01:33] De esta forma introducimos la variante
+[01:35] RDT 2.1 en la que se manejan los ACK o
+[01:40] NAK ilegibles.
+[01:41] El emisor tendrá entonces cuatro
+[01:43] estados, los dos de arriba para crear el
+[01:47] paquete
+[01:49] de secuencia cero
+[01:51] y recibir su ACK.
+[01:55] En ese caso pasaría
+[01:57] a los dos de
+[02:00] creando el siguiente paquete
+[02:03] con el número de secuencia uno
+[02:07] y esperando su ACK.
+[02:11] En el lado del receptor, si todo va
+[02:12] bien, se va transicionando desde esperar
+[02:15] el paquete de número de secuencia cero
+[02:17] a esperar el paquete con el número de
+[02:19] secuencia uno, a volver a esperar el
+[02:21] número de secuencia cero y así todo el
+[02:23] tiempo, enviando cada vez el ACK
+[02:26] correspondiente con su propio checksum
+[02:29] para detectar los ACK son ACK ilegibles.
+[02:32] En caso de recibir un paquete corrupto,
+[02:35] se envía un NAK
+[02:37] también con su checksum.
+[02:39] En caso de recibir un paquete íntegro,
+[02:42] pero
+[02:43] que tiene un número de secuencia
+[02:46] incorrecto,
+[02:47] es decir, un duplicado, se vuelve a
+[02:49] enviar el ACK para recordar al emisor
+[02:52] que ese paquete ya está en recepción y
+[02:55] que, por tanto, no es necesario.
+[02:59] A modo de análisis del protocolo RDT
+[03:01] 2.1, en el emisor hemos tenido que
+[03:04] añadir un número de secuencia a cada
+[03:06] paquete. En protocolos de parada y
+[03:08] espera con dos números 0 1 bastan.
+[03:11] Cuando reciba el emisor un paquete,
+[03:13] tendrá que comprobar si es un ACK o un
+[03:15] NAK válido o si está corrupto.
+[03:19] En el receptor, a su vez,
+[03:21] comprueba que el paquete que recibe está
+[03:23] bien y que no es un duplicado.
+[03:26] El receptor no puede saber si el ACK o
+[03:28] el NAK último que envió lo recibió
+[03:31] correctamente el emisor.
+[03:35] Vamos a ver ahora una variante del
+[03:37] protocolo RDT 2.1 que llamaremos, por
+[03:39] tanto, RDT 2.2.
+[03:42] Simplemente es hacer lo mismo, pero solo
+[03:44] utilizando ACKs sin NAK.
+[03:47] En su lugar se envía un ACK
+[03:50] con el último paquete recibido
+[03:53] correctamente.
+[03:56] Por tanto, si el emisor recibe ACKs
+[03:58] duplicados,
+[04:00] el emisor deberá retransmitir el
+[04:02] paquete,
+[04:06] porque se indica que ha llegado mal.
+[04:08] Mejor dicho, que el que llegó bien fue
+[04:11] el otro.
+[04:13] Los cambios que se han de introducir en
+[04:15] las máquinas de estado son simplemente
+[04:17] sustituir los NACK por la comprobación
+[04:20] de que llega el ACK erróneo.
+[04:23] Además, tendremos que introducir el
+[04:25] número de secuencia para los ACK.

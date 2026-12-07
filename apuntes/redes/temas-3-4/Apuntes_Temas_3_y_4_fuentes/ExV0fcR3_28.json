@@ -1,0 +1,327 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 2.15
+  },
+  {
+    "text": "a continuación en el otro protocolo de",
+    "start": 3.56,
+    "duration": 4.72
+  },
+  {
+    "text": "enrutamiento interno que vamos a ver es",
+    "start": 6.029,
+    "duration": 4.501
+  },
+  {
+    "text": "o spf",
+    "start": 8.28,
+    "duration": 4.8
+  },
+  {
+    "text": "spf es un protocolo abierto es decir",
+    "start": 10.53,
+    "duration": 5.31
+  },
+  {
+    "text": "público que utiliza el algoritmo de",
+    "start": 13.08,
+    "duration": 5.01
+  },
+  {
+    "text": "estado del enlace que hemos visto",
+    "start": 15.84,
+    "duration": 4.47
+  },
+  {
+    "text": "anteriormente para enrutar dentro de un",
+    "start": 18.09,
+    "duration": 4.919
+  },
+  {
+    "text": "sistema autónomo cada router conoce por",
+    "start": 20.31,
+    "duration": 5.58
+  },
+  {
+    "text": "tanto la estructura completa de la red y",
+    "start": 23.009,
+    "duration": 4.8
+  },
+  {
+    "text": "calcula las rutas óptimas mediante el",
+    "start": 25.89,
+    "duration": 4.05
+  },
+  {
+    "text": "algoritmo de diestra",
+    "start": 27.809,
+    "duration": 4.801
+  },
+  {
+    "text": "los anuncios o spf llevan una entrada",
+    "start": 29.94,
+    "duration": 4.63
+  },
+  {
+    "text": "por cada vecino",
+    "start": 32.61,
+    "duration": 4.93
+  },
+  {
+    "text": "y se envían a todo el sistema autónomo",
+    "start": 34.57,
+    "duration": 6.15
+  },
+  {
+    "text": "por inundación",
+    "start": 37.54,
+    "duration": 5.53
+  },
+  {
+    "text": "cada 30 minutos",
+    "start": 40.72,
+    "duration": 4.269
+  },
+  {
+    "text": "a no ser que se necesita actualizar",
+    "start": 43.07,
+    "duration": 4.83
+  },
+  {
+    "text": "algún valor y se envié antes en este",
+    "start": 44.989,
+    "duration": 5.131
+  },
+  {
+    "text": "caso los anuncios o spf van directamente",
+    "start": 47.9,
+    "duration": 4.32
+  },
+  {
+    "text": "sobre ip",
+    "start": 50.12,
+    "duration": 4.2
+  },
+  {
+    "text": "sin emplear por tanto la capa de",
+    "start": 52.22,
+    "duration": 3.73
+  },
+  {
+    "text": "transporte",
+    "start": 54.32,
+    "duration": 3.94
+  },
+  {
+    "text": "pues epc se suele implementar en los",
+    "start": 55.95,
+    "duration": 4.68
+  },
+  {
+    "text": "sietes de nivel superior mientras que",
+    "start": 58.26,
+    "duration": 4.74
+  },
+  {
+    "text": "rick se suele implantar en los 7 p de",
+    "start": 60.63,
+    "duration": 6.02
+  },
+  {
+    "text": "nivel inferior y redes empresariales",
+    "start": 63.0,
+    "duration": 3.65
+  },
+  {
+    "text": "y qué cosas tiene spf que no tenga rip",
+    "start": 68.19,
+    "duration": 4.32
+  },
+  {
+    "text": "pues de momento que no tiene esa",
+    "start": 70.62,
+    "duration": 4.05
+  },
+  {
+    "text": "limitación que tenía arriba de un máximo",
+    "start": 72.51,
+    "duration": 4.38
+  },
+  {
+    "text": "de 15 saltos y se puede utilizar por",
+    "start": 74.67,
+    "duration": 4.11
+  },
+  {
+    "text": "tanto en grandes redes",
+    "start": 76.89,
+    "duration": 4.68
+  },
+  {
+    "text": "en este caso lo más cómodo sería dividir",
+    "start": 78.78,
+    "duration": 4.949
+  },
+  {
+    "text": "el sistema autónomo en áreas o dominios",
+    "start": 81.57,
+    "duration": 4.53
+  },
+  {
+    "text": "y emplear un spf jerárquico que veremos",
+    "start": 83.729,
+    "duration": 4.041
+  },
+  {
+    "text": "a continuación",
+    "start": 86.1,
+    "duration": 5.119
+  },
+  {
+    "text": "además spf puede ser más seguro que río",
+    "start": 87.77,
+    "duration": 5.58
+  },
+  {
+    "text": "pues podemos autenticar los mensajes",
+    "start": 91.219,
+    "duration": 4.58
+  },
+  {
+    "text": "para prevenir intrusiones maliciosas",
+    "start": 93.35,
+    "duration": 5.309
+  },
+  {
+    "text": "también se permiten varias rutas de",
+    "start": 95.799,
+    "duration": 5.14
+  },
+  {
+    "text": "igual coste en red sólo se permitía una",
+    "start": 98.659,
+    "duration": 6.681
+  },
+  {
+    "text": "y así como varias métricas de coste para",
+    "start": 100.939,
+    "duration": 7.64
+  },
+  {
+    "text": "diferentes tipos de servicio por ejemplo",
+    "start": 105.34,
+    "duration": 6.129
+  },
+  {
+    "text": "un coste un enlace satélite se puede",
+    "start": 108.579,
+    "duration": 4.63
+  },
+  {
+    "text": "configurar bajo para un tráfico best",
+    "start": 111.469,
+    "duration": 3.811
+  },
+  {
+    "text": "effort o alto para un tráfico en tiempo",
+    "start": 113.209,
+    "duration": 3.501
+  },
+  {
+    "text": "real",
+    "start": 115.28,
+    "duration": 7.39
+  },
+  {
+    "text": "por último o spf soporta multidifusión",
+    "start": 116.71,
+    "duration": 5.96
+  },
+  {
+    "text": "aquí vemos como mediante o spf si se",
+    "start": 123.02,
+    "duration": 5.219
+  },
+  {
+    "text": "pueden establecer áreas para dividir un",
+    "start": 125.899,
+    "duration": 4.681
+  },
+  {
+    "text": "sistema autónomo grande de forma que se",
+    "start": 128.239,
+    "duration": 6.801
+  },
+  {
+    "text": "suelen crear dos niveles la zona troncal",
+    "start": 130.58,
+    "duration": 9.34
+  },
+  {
+    "text": "el verbo y las áreas locales",
+    "start": 135.04,
+    "duration": 4.88
+  },
+  {
+    "text": "de esta forma como los mensajes se",
+    "start": 141.319,
+    "duration": 5.01
+  },
+  {
+    "text": "envían por inundación puedo contener su",
+    "start": 143.749,
+    "duration": 6.36
+  },
+  {
+    "text": "difusión en áreas más pequeñas tanto la",
+    "start": 146.329,
+    "duration": 6.03
+  },
+  {
+    "text": "zona troncal como las redes de áreas",
+    "start": 150.109,
+    "duration": 5.761
+  },
+  {
+    "text": "locales tienen su router frontera que",
+    "start": 152.359,
+    "duration": 5.431
+  },
+  {
+    "text": "los comunican entre sí este sería el",
+    "start": 155.87,
+    "duration": 6.089
+  },
+  {
+    "text": "router frontera de las áreas locales y",
+    "start": 157.79,
+    "duration": 8.61
+  },
+  {
+    "text": "estos serían los routers fronteras de el",
+    "start": 161.959,
+    "duration": 7.64
+  },
+  {
+    "text": "área troncal",
+    "start": 166.4,
+    "duration": 3.199
+  },
+  {
+    "text": "de esta forma cada router va a conocer",
+    "start": 170.48,
+    "duration": 6.69
+  },
+  {
+    "text": "la topología de su área y el camino más",
+    "start": 173.569,
+    "duration": 8.181
+  },
+  {
+    "text": "corto a las subredes de otras áreas",
+    "start": 177.17,
+    "duration": 4.58
+  }
+]

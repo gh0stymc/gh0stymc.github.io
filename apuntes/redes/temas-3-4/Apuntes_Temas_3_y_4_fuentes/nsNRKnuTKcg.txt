@@ -1,0 +1,178 @@
+Tema 3 - TCP 2
+https://www.youtube.com/watch?v=nsNRKnuTKcg
+Idioma: es; automáticos: True
+[00:04] Hay tres eventos ante los que debe
+[00:05] responder un emisor en TCP. El primero
+[00:08] es, lógicamente, que reciba datos desde
+[00:10] la capa de aplicación que deben ser
+[00:12] enviados. En ese caso crea un segmento
+[00:15] TCP con esos datos poniendo el número de
+[00:17] secuencia que le corresponda a su primer
+[00:20] byte dentro de todo el flujo de bytes de
+[00:22] la comunicación que lleve con ese host
+[00:24] destino.
+[00:26] Inicia también el temporizador,
+[00:28] si no estaba ya corriendo, fijando su
+[00:30] valor. Ya veremos más adelante cómo.
+[00:33] Otro evento que puede suceder es el que
+[00:35] llegue un fin de temporización
+[00:38] ante el cual el emisor debe retransmitir
+[00:41] el segmento que lo causó
+[00:43] y reiniciar el temporizador asociado al
+[00:46] segmento no reconocido más antiguo.
+[00:49] Por último, si el emisor recibe una ACK,
+[00:52] en el caso de que este reconozca
+[00:54] segmentos previamente no reconocidos,
+[00:58] actualiza esa información reconociendo
+[01:01] esos segmentos e inicia el temporizador
+[01:04] si hay segmentos aún no reconocidos.
+[01:08] Aquí vemos en pseudocódigo cómo podría
+[01:10] ser un emisor TCP simplificado.
+[01:16] Veamos algunos ejemplos de
+[01:17] retransmisiones. En el primero, el host
+[01:20] A envía un primer segmento con 8 bytes
+[01:23] de datos a B
+[01:25] desde el 92 al 99,
+[01:29] que lo recibe correctamente y envía el
+[01:31] ACK indicando que espera el byte 100.
+[01:34] Imaginemos que se pierde este ACK. El
+[01:36] emisor se dará cuenta porque el
+[01:38] temporizador finaliza
+[01:40] y tendrá, por tanto, que reenviar el
+[01:42] segmento
+[01:43] porque no sabe si se perdió el ACK o el
+[01:45] segmento.
+[01:46] Cuando B recibe nuevamente el segmento
+[01:49] 92 al 99
+[01:51] lo desecha porque ya lo tiene y vuelve a
+[01:54] enviar el ACK 100.
+[01:57] En cuanto el emisor reciba este ACK,
+[01:59] moverá su ventana de emisión
+[02:02] a su valor correspondiente.
+[02:05] En el segundo ejemplo, A envía dos
+[02:08] segmentos, el primero como antes de 8
+[02:10] bytes y el segundo de 20 bytes, desde el
+[02:15] 100
+[02:16] hasta el 119.
+[02:19] Supongamos ahora que los ACK, que son el
+[02:22] 100
+[02:23] y el 120,
+[02:25] llegan más tarde que el fin de
+[02:27] temporización que tenía A para el primer
+[02:30] segmento.
+[02:31] A reenvía ese primer segmento
+[02:35] y B responderá con un ACK 120, que es el
+[02:38] siguiente byte que está esperando.
+[02:42] Pero A
+[02:43] ya había movido su ventana de emisión
+[02:45] porque los ACK 100
+[02:48] y 120
+[02:50] no no se habían perdido, simplemente se
+[02:52] habían y en cuanto llegaron a
+[02:54] A,
+[02:55] A cambió su ventana de emisión
+[02:59] a 100 y 120 respectivamente.
+[03:04] En este tercer ejemplo vemos como al
+[03:05] tener TCP un ACK acumulativo, si se
+[03:09] pierde un ACK,
+[03:11] como es este caso, pero llega el
+[03:12] siguiente, que es este de aquí, me
+[03:15] estará reconociendo que llegó
+[03:16] correctamente el anterior segmento, ya
+[03:18] que me está diciendo que está esperando
+[03:20] el byte 120, por lo que llegó
+[03:23] correctamente hasta el 119.
+[03:25] De esta forma, el host A no tiene que
+[03:27] retransmitir el primer segmento.
+[03:31] Los posibles eventos que se pueden dar
+[03:33] en un receptor son los siguientes,
+[03:36] que llegue un segmento correctamente y
+[03:38] en orden, es decir, con el número de
+[03:40] secuencia esperado.
+[03:41] En este caso, el receptor tiene
+[03:43] implementado un mecanismo para no enviar
+[03:45] tantos ACK, que se denomina ACK
+[03:49] Lo que hace es esperar medio segundo
+[03:53] a ver si llega otro segmento en orden,
+[03:56] que será lo más habitual y probable.
+[03:58] En caso de que llegue,
+[04:00] enviará un único ACK
+[04:04]  reconociendo ambos segmentos.
+[04:08] Si tras ese primer segmento recibido no
+[04:11] llega otro,
+[04:13] envía
+[04:14] un ACK para ese segmento.
+[04:18] Otro posible evento sería la llegada de
+[04:20] un segmento con un número
+[04:23] de secuencia mayor que el esperado,
+[04:28] creando, por tanto, un hueco en la
+[04:29] recepción,
+[04:31] por lo que el receptor enviará un ACK
+[04:35] que estará duplicado, pues volverá a
+[04:37] decir que espera el byte que estaba en
+[04:39] el límite inferior de ese hueco.
+[04:41] En cuanto llegue un segmento que
+[04:43] complete ese hueco,
+[04:46] enviará el receptor un ACK
+[04:50] con el siguiente byte esperado.
+[04:54] En este ejemplo vemos como el host A
+[04:56] quiere enviar 65 bytes repartidos en
+[04:58] cinco segmentos. Supongamos que tiene
+[05:01] una ventana de emisión de 50 bytes,
+[05:03] por lo que únicamente puede enviar los
+[05:05] cuatro primeros de momento que suman 49
+[05:07] bytes.
+[05:09] Cuando el receptor recibe el primer
+[05:10] segmento con los ocho primeros bytes, en
+[05:13] lugar de enviar el ACK 100, espera medio
+[05:16] segundo por si llega otro segmento.
+[05:19] Y, efectivamente, llega el segundo con
+[05:21] otros 20 bytes
+[05:23] y es en ese momento cuando envía ese ACK
+[05:26]  diciendo que espera el byte
+[05:29] 120,
+[05:30] reconociendo, por tanto, ambos segmentos
+[05:33] en un solo ACK.
+[05:35] Cuando recibe el tercer segmento, vuelve
+[05:37] a esperar medio segundo y cuando llega
+[05:40] el cuarto hace nuevamente un ACK
+[05:42]  de ambos
+[05:44] diciendo que espera el 141.
+[05:49] El emisor cuando recibe el ACK 120,
+[05:52] en este momento,
+[05:53] desplaza su ventana de emisión y puede
+[05:55] enviar los 16 bytes restantes en el
+[05:58] último segmento.
+[06:01] El receptor espera nuevamente medio
+[06:03] segundo
+[06:06] y al ver que no llega ningún otro
+[06:07] segmento, envía el ACK
+[06:10] diciendo que espera recibir el byte 157.
+[06:16] Otro mecanismo que se implementa en TCP
+[06:18] a partir de su versión TCP Reno en 1990
+[06:22] es la retransmisión rápida.
+[06:25] El emisor tenía que esperar al fin de
+[06:27] temporizador para retransmitir un
+[06:29] paquete cuando estaba recibiendo ACK
+[06:32] duplicados del receptor que ya le
+[06:33] estaban indicando que ese paquete muy
+[06:35] probablemente se había perdido.
+[06:37] Para disminuir el tiempo de respuesta
+[06:40] ante pérdidas de paquetes, la
+[06:41] retransmisión rápida se realiza cuando
+[06:43] el emisor recibe tres paquetes ACK
+[06:47] duplicados, es decir, el ACK original y
+[06:49] tres ACK posteriores reconociendo los
+[06:52] mismos datos. En ese caso, el emisor
+[06:55] retransmite el segmento sin esperar
+[06:59] al fin de temporización.
+[07:02] En este ejemplo se ve cómo se pierde el
+[07:05] segmento con número de secuencia 100
+[07:08] y el receptor indica que está esperando
+[07:11] ese segmento tres veces
+[07:14] además de la primera,
+[07:15] por lo que el emisor antes de que
+[07:17] finalice el temporizador
+[07:21] retransmite ese segmento.
+[07:25] Aquí se puede ver este algoritmo para la
+[07:27] retransmisión rápida en pseudocódigo.

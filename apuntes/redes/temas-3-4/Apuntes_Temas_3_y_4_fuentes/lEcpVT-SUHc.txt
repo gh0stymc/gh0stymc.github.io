@@ -1,0 +1,137 @@
+Tema 3 - GBN
+https://www.youtube.com/watch?v=lEcpVT-SUHc
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] hay dos métodos básicos de recuperación
+[00:06] de errores mediante procesamiento en
+[00:07] cadena retrocede rn y repetición
+[00:10] selectiva veamos el primero de ellos en
+[00:13] retroceder n go back en el emisor podrá
+[00:17] tener una ventana de emisión de hasta n
+[00:19] paquetes consecutivos sin reconocer en
+[00:23] el canal manteniendo un temporizador
+[00:25] único para todos los paquetes de la
+[00:27] ventana que se corresponderá con el del
+[00:30] paquete no reconocido más antiguo en
+[00:33] cuanto a los números de secuencia
+[00:34] debemos tener al menos n posibles por lo
+[00:38] que si empleamos cada bit para
+[00:39] representar los 2 ^ k tendrá que ser
+[00:44] mayor o igual que n
+[00:48] la base de la ventana vendrá determinada
+[00:51] por el número de secuencia del paquete
+[00:54] no reconocido más antiguo los que están
+[00:56] en amarillo estos de aquí son los que se
+[01:00] han enviado pero se está esperando su
+[01:01] reconocimiento los azules son los que se
+[01:05] pueden enviar porque están dentro de la
+[01:08] ventana pero aún no se han enviado los
+[01:10] verdes son los que ya han sido
+[01:13] reconocidos
+[01:14] el receptor enviará una ceca acumulativo
+[01:19] es decir que le dirá al emisor que ha
+[01:22] recibido bien hasta un determinado el
+[01:24] número de secuencia
+[01:26] según vaya recibiendo acercas el emisor
+[01:28] y that está desplazando esta ventana de
+[01:31] emisión hacia adelante por lo que estos
+[01:33] protocolos se llaman comúnmente
+[01:35] protocolos de ventana deslizante si el
+[01:38] temporizador finaliza el emisor
+[01:41] retransmite todos los paquetes enviados
+[01:44] no reconocidos por eso se denomina
+[01:47] retroceder n
+[01:50] si analizamos la máquina de estados
+[01:51] finitos del emisor podemos ver como si
+[01:54] se reciben datos para enviar tendremos
+[01:57] que mirar si hay hueco en la ventana de
+[01:58] emisión y en ese caso crear el paquete
+[02:01] con el siguiente nombre secuencia los
+[02:03] datos y el sexo y enviarlo también
+[02:07] iniciaremos el temporizador y
+[02:09] actualizaremos las variables si no hay
+[02:12] hueco en la ventana hay que devolver los
+[02:15] datos a la capa superior que volver a
+[02:17] intentarlo más tarde
+[02:20] nos quedamos esperando el hace acá y
+[02:23] pueden pasar tres cosas que se reciba
+[02:26] una cerca correcto
+[02:29] en este caso movemos si se puede la
+[02:33] ventana
+[02:36] hacia adelante y reiniciamos el
+[02:39] temporizador
+[02:42] también podemos recibir una ceca
+[02:44] corrupto
+[02:47] en cuyo caso lo desechamos y seguimos
+[02:49] esperando a la ceca bueno
+[02:52] por último si no llega nada y finaliza
+[02:55] el temporizador
+[02:57] el emisor retransmite todos los paquetes
+[03:00] enviados no reconocidos y reinicia el
+[03:03] temporizador
+[03:06] en el receptor cuando llega un paquete
+[03:08] correcto es decir sin errores y con el
+[03:11] número de secuencia que esperábamos
+[03:12] entregamos los datos a la capa de
+[03:14] aplicación y enviamos el acerca de ese
+[03:17] número de secuencia
+[03:18] indicando por tanto que hasta s hemos
+[03:21] recibido bien todo en cualquier otro
+[03:23] caso por ejemplo si recibimos el paquete
+[03:26] con errores o si recibimos uno que no
+[03:28] corresponde aún se envía al emisor de la
+[03:31] ceca del último paquete recibido
+[03:33] correctamente y en orden para
+[03:34] recordárselo ese paquete que llega
+[03:37] desordenado al receptor lo que hará será
+[03:40] descartarlo
+[03:42] luego el emisor como va a reenviar toda
+[03:45] la ventana no habrá problema en otros
+[03:47] casos cuando se pierde un paquete lo
+[03:50] peor será que se pierda el primer
+[03:51] paquete que se ha enviado desde la
+[03:53] ventana porque el receptor va a
+[03:54] descartar los todos vamos que ha
+[03:57] trabajado para nada
+[03:59] veamos el siguiente ejemplo de go back n
+[04:02] con una ventana de emisión de n igual a
+[04:04] 4 por lo que el emisor de momento podrá
+[04:07] enviar los paquetes con números de
+[04:09] secuencia 0 1 2 y 3 como vemos que hace
+[04:13] y se queda a la espera de los aztecas
+[04:16] supongamos que el paquete 2 se pierde
+[04:20] el receptor irá reconociendo los
+[04:22] paquetes que recibe el 0 y el 1
+[04:26] entregando los a la capa de aplicación
+[04:28] pues han llegado correctamente y en
+[04:31] orden cuando recibe el paquete 3 en este
+[04:35] momento
+[04:38] como estaba esperando el 2 descarta este
+[04:41] paquete y envía de nuevo el acerca del
+[04:44] último paquete recibido correctamente
+[04:46] que es el 1
+[04:48] el emisor por su lado cuando recibe la
+[04:52] ceca 0
+[04:54] en este caso
+[04:56] mueve la ventana de emisión como vemos
+[04:59] aquí
+[05:01] y puedes ya enviar el paquete 4
+[05:04] que también será descartado por el
+[05:06] receptor porque no es el que esperaba y
+[05:09] vuelve a enviar el ac cada uno
+[05:13] y cuando recibe el emisor él hace cada
+[05:16] uno la primera vez vuelve a desplazar la
+[05:19] ventana de emisión
+[05:21] y envía el paquete 5
+[05:25] que también lo descarta el receptor
+[05:28] porque no llega en orden quedando
+[05:31] nuevamente a la espera de nuevos aztecas
+[05:34] aquí no puede enviar nada al final el
+[05:38] temporizador de la ventana finaliza
+[05:44] y el emisor le envía todos los paquetes
+[05:47] no reconocidos el 2 el 3 el 4 y el 5
+[05:53] el receptor según los vaya recibiendo
+[05:58] los va a ir entregando a la capa
+[05:59] superior
+[06:02] iba a ir enviando los aztecas
+[06:04] correspondientes al emisor

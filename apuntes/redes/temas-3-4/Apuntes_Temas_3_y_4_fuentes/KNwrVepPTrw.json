@@ -1,0 +1,817 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 6.08
+  },
+  {
+    "text": "aunque en este curso nos centramos en la",
+    "start": 3.89,
+    "duration": 5.2
+  },
+  {
+    "text": "versión 4 del protocolo ip vamos a ver",
+    "start": 6.48,
+    "duration": 6.96
+  },
+  {
+    "text": "una introducción a ip versión 6 en 1991",
+    "start": 9.09,
+    "duration": 5.999
+  },
+  {
+    "text": "la jetée efe empezó a estudiar el",
+    "start": 13.44,
+    "duration": 3.3
+  },
+  {
+    "text": "problema de expandir el límite en el",
+    "start": 15.089,
+    "duration": 3.841
+  },
+  {
+    "text": "número de direcciones de internet como",
+    "start": 16.74,
+    "duration": 3.84
+  },
+  {
+    "text": "la dirección y bbva en la cabecera el",
+    "start": 18.93,
+    "duration": 3.78
+  },
+  {
+    "text": "protocolo esto implicaba cambiar la",
+    "start": 20.58,
+    "duration": 4.08
+  },
+  {
+    "text": "cabecera o lo que es lo mismo una nueva",
+    "start": 22.71,
+    "duration": 4.68
+  },
+  {
+    "text": "versión de ip nuevo software para cada",
+    "start": 24.66,
+    "duration": 4.76
+  },
+  {
+    "text": "host y para cada router en internet",
+    "start": 27.39,
+    "duration": 5.52
+  },
+  {
+    "text": "desde el 94 al 98 se trabajó en este",
+    "start": 29.42,
+    "duration": 6.069
+  },
+  {
+    "text": "nuevo protocolo que se denominó ip",
+    "start": 32.91,
+    "duration": 7.38
+  },
+  {
+    "text": "versión 6 hubo una ip versión 5 pero que",
+    "start": 35.489,
+    "duration": 6.451
+  },
+  {
+    "text": "fue un protocolo experimental que no se",
+    "start": 40.29,
+    "duration": 4.05
+  },
+  {
+    "text": "llevó a utilizar la especificación",
+    "start": 41.94,
+    "duration": 5.84
+  },
+  {
+    "text": "general de ip versión 6 está en el rfc",
+    "start": 44.34,
+    "duration": 5.61
+  },
+  {
+    "text": "2.460 y su estructura de",
+    "start": 47.78,
+    "duration": 6.66
+  },
+  {
+    "text": "direccionamiento en el 3500 13",
+    "start": 49.95,
+    "duration": 7.64
+  },
+  {
+    "text": "las direcciones en ipv4 tienen 32 bits",
+    "start": 54.44,
+    "duration": 5.34
+  },
+  {
+    "text": "por lo que tenemos más de 4000 millones",
+    "start": 57.59,
+    "duration": 4.379
+  },
+  {
+    "text": "de direcciones que en un principio se",
+    "start": 59.78,
+    "duration": 3.809
+  },
+  {
+    "text": "pensaron suficientes pero con la",
+    "start": 61.969,
+    "duration": 3.571
+  },
+  {
+    "text": "expansión de internet se han quedado muy",
+    "start": 63.589,
+    "duration": 4.771
+  },
+  {
+    "text": "muy cortas para retrasar en lo posible",
+    "start": 65.54,
+    "duration": 4.68
+  },
+  {
+    "text": "el agotamiento de direcciones se",
+    "start": 68.36,
+    "duration": 4.56
+  },
+  {
+    "text": "recurrió técnicas como el renombrado y",
+    "start": 70.22,
+    "duration": 4.76
+  },
+  {
+    "text": "división de redes",
+    "start": 72.92,
+    "duration": 5.72
+  },
+  {
+    "text": "la compartición de direcciones el nada",
+    "start": 74.98,
+    "duration": 6.57
+  },
+  {
+    "text": "que ya hemos visto o el direccionamiento",
+    "start": 78.64,
+    "duration": 6.28
+  },
+  {
+    "text": "sin clases que también hemos visto",
+    "start": 81.55,
+    "duration": 5.859
+  },
+  {
+    "text": "pero como se asignan las direcciones en",
+    "start": 84.92,
+    "duration": 6.78
+  },
+  {
+    "text": "ipv4 son gestionadas por el organismo y",
+    "start": 87.409,
+    "duration": 6.561
+  },
+  {
+    "text": "anna",
+    "start": 91.7,
+    "duration": 2.27
+  },
+  {
+    "text": "internet assigned numbers authority que",
+    "start": 94.3,
+    "duration": 5.99
+  },
+  {
+    "text": "a su vez la reparte en los cinco",
+    "start": 98.02,
+    "duration": 6.78
+  },
+  {
+    "text": "regional internet registry o read que",
+    "start": 100.29,
+    "duration": 6.19
+  },
+  {
+    "text": "son responsables de la asignación a los",
+    "start": 104.8,
+    "duration": 3.21
+  },
+  {
+    "text": "usuarios finales en cada una de sus",
+    "start": 106.48,
+    "duration": 5.64
+  },
+  {
+    "text": "zonas ripe para europa y oriente medio",
+    "start": 108.01,
+    "duration": 7.41
+  },
+  {
+    "text": "apnic para asia-pacífico are in para",
+    "start": 112.12,
+    "duration": 4.16
+  },
+  {
+    "text": "norte américa",
+    "start": 115.42,
+    "duration": 4.74
+  },
+  {
+    "text": "lacnic para centro y suramérica y áfrica",
+    "start": 116.28,
+    "duration": 6.44
+  },
+  {
+    "text": "para áfrica",
+    "start": 120.16,
+    "duration": 6.46
+  },
+  {
+    "text": "en febrero de 2011 eliana repartió entre",
+    "start": 122.72,
+    "duration": 6.42
+  },
+  {
+    "text": "los cinco ríos los últimos cinco bloques",
+    "start": 126.62,
+    "duration": 6.45
+  },
+  {
+    "text": "y ocho de direcciones ipv4 que le",
+    "start": 129.14,
+    "duration": 6.69
+  },
+  {
+    "text": "quedaban el rápido crecimiento y la",
+    "start": 133.07,
+    "duration": 5.16
+  },
+  {
+    "text": "demanda en asia hace que se agoten las",
+    "start": 135.83,
+    "duration": 6.63
+  },
+  {
+    "text": "direcciones ahí en dos meses en 2012 se",
+    "start": 138.23,
+    "duration": 7.11
+  },
+  {
+    "text": "agotan también en europa y en 2014 en",
+    "start": 142.46,
+    "duration": 5.58
+  },
+  {
+    "text": "toda américa está previsto que en áfrica",
+    "start": 145.34,
+    "duration": 7.49
+  },
+  {
+    "text": "se agoten las direcciones ipv4 en 2018",
+    "start": 148.04,
+    "duration": 7.16
+  },
+  {
+    "text": "además del problema de un número de ip",
+    "start": 152.83,
+    "duration": 4.65
+  },
+  {
+    "text": "es insuficiente con el pib 4 también",
+    "start": 155.2,
+    "duration": 4.62
+  },
+  {
+    "text": "tenemos limitaciones porque se generan",
+    "start": 157.48,
+    "duration": 4.41
+  },
+  {
+    "text": "unas tablas de enrutamiento enormes",
+    "start": 159.82,
+    "duration": 4.11
+  },
+  {
+    "text": "además de que es un protocolo muy",
+    "start": 161.89,
+    "duration": 4.71
+  },
+  {
+    "text": "complejo difícil de procesar los routers",
+    "start": 163.93,
+    "duration": 4.62
+  },
+  {
+    "text": "y que tiene problemas cuando intentamos",
+    "start": 166.6,
+    "duration": 4.29
+  },
+  {
+    "text": "dar soluciones de movilidad o de plug",
+    "start": 168.55,
+    "duration": 4.269
+  },
+  {
+    "text": "and play",
+    "start": 170.89,
+    "duration": 3.969
+  },
+  {
+    "text": "con youtube 6 se soluciona el problema",
+    "start": 172.819,
+    "duration": 4.14
+  },
+  {
+    "text": "del espacio de direccionamiento al",
+    "start": 174.859,
+    "duration": 4.931
+  },
+  {
+    "text": "aumentar de 32 bits",
+    "start": 176.959,
+    "duration": 7.191
+  },
+  {
+    "text": "128 bits la dirección ya no es por tanto",
+    "start": 179.79,
+    "duration": 6.43
+  },
+  {
+    "text": "necesario el direccionamiento privado ni",
+    "start": 184.15,
+    "duration": 4.62
+  },
+  {
+    "text": "nada y podemos poner una dirección",
+    "start": 186.22,
+    "duration": 5.01
+  },
+  {
+    "text": "pública a todo dispositivo que queramos",
+    "start": 188.77,
+    "duration": 4.44
+  },
+  {
+    "text": "conectar a internet haciendo las",
+    "start": 191.23,
+    "duration": 4.35
+  },
+  {
+    "text": "comunicaciones transparentes de extremo",
+    "start": 193.21,
+    "duration": 5.07
+  },
+  {
+    "text": "a extremo la estructura de red está",
+    "start": 195.58,
+    "duration": 4.36
+  },
+  {
+    "text": "jerarquizada",
+    "start": 198.28,
+    "duration": 3.76
+  },
+  {
+    "text": "para mejorar la eficiencia en el",
+    "start": 199.94,
+    "duration": 4.38
+  },
+  {
+    "text": "tratamiento algo parecido al",
+    "start": 202.04,
+    "duration": 4.86
+  },
+  {
+    "text": "direccionamiento sin clases se",
+    "start": 204.32,
+    "duration": 4.8
+  },
+  {
+    "text": "simplifica la cabecera lo que facilita",
+    "start": 206.9,
+    "duration": 5.22
+  },
+  {
+    "text": "normalmente el trabajo de los routers se",
+    "start": 209.12,
+    "duration": 5.76
+  },
+  {
+    "text": "implementa y pesek por defecto aunque",
+    "start": 212.12,
+    "duration": 5.37
+  },
+  {
+    "text": "hay que habilitarlo por lo que se pueden",
+    "start": 214.88,
+    "duration": 4.14
+  },
+  {
+    "text": "cifrar y autenticar todas las",
+    "start": 217.49,
+    "duration": 4.17
+  },
+  {
+    "text": "comunicaciones de manera sencilla se",
+    "start": 219.02,
+    "duration": 5.85
+  },
+  {
+    "text": "crea una nueva versión del cmp y se",
+    "start": 221.66,
+    "duration": 5.69
+  },
+  {
+    "text": "emplean multi cash en lugar de brocas",
+    "start": 224.87,
+    "duration": 4.65
+  },
+  {
+    "text": "también se ofrecen mecanismos de",
+    "start": 227.35,
+    "duration": 4.0
+  },
+  {
+    "text": "autoconfiguración y plug and play que",
+    "start": 229.52,
+    "duration": 4.48
+  },
+  {
+    "text": "facilitan la vida al usuario",
+    "start": 231.35,
+    "duration": 4.93
+  },
+  {
+    "text": "como vemos el formato de cabecera nipe",
+    "start": 234.0,
+    "duration": 4.98
+  },
+  {
+    "text": "v6 se ha simplificado enormemente con",
+    "start": 236.28,
+    "duration": 6.0
+  },
+  {
+    "text": "una longitud fija de 40 bytes por lo que",
+    "start": 238.98,
+    "duration": 5.1
+  },
+  {
+    "text": "ya no hace falta el campo de longitud de",
+    "start": 242.28,
+    "duration": 4.47
+  },
+  {
+    "text": "cabecera acelerando el procesamiento y",
+    "start": 244.08,
+    "duration": 4.47
+  },
+  {
+    "text": "reenvío en los routers y mejorando la",
+    "start": 246.75,
+    "duration": 3.51
+  },
+  {
+    "text": "calidad de servicio",
+    "start": 248.55,
+    "duration": 4.32
+  },
+  {
+    "text": "además no admite fragmentación y lo que",
+    "start": 250.26,
+    "duration": 5.6
+  },
+  {
+    "text": "también elimina varios campos de ipv4",
+    "start": 252.87,
+    "duration": 5.6
+  },
+  {
+    "text": "otros campos se mantienen como son el",
+    "start": 255.86,
+    "duration": 4.92
+  },
+  {
+    "text": "número de versión del protocolo la clase",
+    "start": 258.47,
+    "duration": 4.8
+  },
+  {
+    "text": "de tráfico la longitud de los datos en",
+    "start": 260.78,
+    "duration": 7.44
+  },
+  {
+    "text": "bytes o el límite de saltos ttl o el",
+    "start": 263.27,
+    "duration": 7.05
+  },
+  {
+    "text": "campo de siguiente cabecera o protocolo",
+    "start": 268.22,
+    "duration": 4.86
+  },
+  {
+    "text": "que también sirve para apuntar a las",
+    "start": 270.32,
+    "duration": 6.03
+  },
+  {
+    "text": "opciones y luego las direcciones ip de",
+    "start": 273.08,
+    "duration": 6.45
+  },
+  {
+    "text": "origen y destino esta vez de 128 bits",
+    "start": 276.35,
+    "duration": 4.339
+  },
+  {
+    "text": "cada una",
+    "start": 279.53,
+    "duration": 3.559
+  },
+  {
+    "text": "se añade un nuevo campo de etiqueta de",
+    "start": 280.689,
+    "duration": 4.74
+  },
+  {
+    "text": "flujo para poder identificar grupos de",
+    "start": 283.089,
+    "duration": 4.53
+  },
+  {
+    "text": "data gr más que se podrá utilizar para",
+    "start": 285.429,
+    "duration": 3.72
+  },
+  {
+    "text": "una gran variedad de servicios en un",
+    "start": 287.619,
+    "duration": 3.291
+  },
+  {
+    "text": "futuro",
+    "start": 289.149,
+    "duration": 5.001
+  },
+  {
+    "text": "las direcciones ahora tendrán 128 bits y",
+    "start": 290.91,
+    "duration": 5.82
+  },
+  {
+    "text": "se representan con 48 números en formato",
+    "start": 294.15,
+    "duration": 5.34
+  },
+  {
+    "text": "hexadecimal en 8 grupos de 4 como",
+    "start": 296.73,
+    "duration": 4.67
+  },
+  {
+    "text": "podemos ver en este ejemplo",
+    "start": 299.49,
+    "duration": 4.01
+  },
+  {
+    "text": "además como hemos visto se ha quitado el",
+    "start": 301.4,
+    "duration": 4.0
+  },
+  {
+    "text": "campo de check sum",
+    "start": 303.5,
+    "duration": 4.69
+  },
+  {
+    "text": "porque así no es necesario procesar en",
+    "start": 305.4,
+    "duration": 4.53
+  },
+  {
+    "text": "cada router el data grama y la",
+    "start": 308.19,
+    "duration": 3.21
+  },
+  {
+    "text": "comprobación de errores ya se hacía en",
+    "start": 309.93,
+    "duration": 3.98
+  },
+  {
+    "text": "la capa de transporte y en la de enlace",
+    "start": 311.4,
+    "duration": 5.69
+  },
+  {
+    "text": "las opciones en ipv6 están permitidas",
+    "start": 313.91,
+    "duration": 6.66
+  },
+  {
+    "text": "pero quedan fuera de la cabecera y se ha",
+    "start": 317.09,
+    "duration": 6.09
+  },
+  {
+    "text": "actualizado el protocolo y cmp a su",
+    "start": 320.57,
+    "duration": 5.76
+  },
+  {
+    "text": "versión 6 que añade algunos mensajes y",
+    "start": 323.18,
+    "duration": 5.46
+  },
+  {
+    "text": "funciones para la gestión de los grupos",
+    "start": 326.33,
+    "duration": 4.53
+  },
+  {
+    "text": "de multidifusión",
+    "start": 328.64,
+    "duration": 4.38
+  },
+  {
+    "text": "lo más complejo de todo esto es la",
+    "start": 330.86,
+    "duration": 4.92
+  },
+  {
+    "text": "transición de ipv4 ipv6 porque no se",
+    "start": 333.02,
+    "duration": 4.41
+  },
+  {
+    "text": "puede hacer la migración en un momento",
+    "start": 335.78,
+    "duration": 3.87
+  },
+  {
+    "text": "concreto todos a la vez sino que hay que",
+    "start": 337.43,
+    "duration": 3.81
+  },
+  {
+    "text": "ir actualizando toda la infraestructura",
+    "start": 339.65,
+    "duration": 4.739
+  },
+  {
+    "text": "y mantener ambos protocolos conviviendo",
+    "start": 341.24,
+    "duration": 5.699
+  },
+  {
+    "text": "un tiempo esto se logra de dos formas",
+    "start": 344.389,
+    "duration": 5.25
+  },
+  {
+    "text": "distintas mediante la denominada pila",
+    "start": 346.939,
+    "duration": 5.641
+  },
+  {
+    "text": "dual o dual stack donde los nodos",
+    "start": 349.639,
+    "duration": 5.761
+  },
+  {
+    "text": "entienden ambos protocolos o mediante",
+    "start": 352.58,
+    "duration": 5.399
+  },
+  {
+    "text": "tunelización donde si un nodo no",
+    "start": 355.4,
+    "duration": 5.28
+  },
+  {
+    "text": "entiende ipv6 este tráfico se encapsulan",
+    "start": 357.979,
+    "duration": 5.99
+  },
+  {
+    "text": "data grama 7 v 4",
+    "start": 360.68,
+    "duration": 3.289
+  },
+  {
+    "text": "aquí vemos cómo funcionaría una pila",
+    "start": 364.04,
+    "duration": 4.44
+  },
+  {
+    "text": "dual en la que los extremos se entienden",
+    "start": 366.23,
+    "duration": 5.22
+  },
+  {
+    "text": "y p v 6 pero en el camino hay reuters",
+    "start": 368.48,
+    "duration": 6.48
+  },
+  {
+    "text": "ipv4 en este caso se perderá información",
+    "start": 371.45,
+    "duration": 6.78
+  },
+  {
+    "text": "como por ejemplo la etiqueta de flujo",
+    "start": 374.96,
+    "duration": 7.53
+  },
+  {
+    "text": "que iba en ipv6 y que al pasar la itv 4",
+    "start": 378.23,
+    "duration": 7.25
+  },
+  {
+    "text": "se pierde",
+    "start": 382.49,
+    "duration": 5.12
+  },
+  {
+    "text": "en cambio con la naturalización lo que",
+    "start": 385.48,
+    "duration": 4.05
+  },
+  {
+    "text": "hacemos es meter esos data gran lasitud",
+    "start": 387.61,
+    "duration": 4.35
+  },
+  {
+    "text": "de seis completos en data gramas y pv",
+    "start": 389.53,
+    "duration": 4.77
+  },
+  {
+    "text": "cuatro por lo que no perdemos la",
+    "start": 391.96,
+    "duration": 5.22
+  },
+  {
+    "text": "información aquí vemos el ejemplo de",
+    "start": 394.3,
+    "duration": 6.87
+  },
+  {
+    "text": "antes entre a efe y cómo se crea una",
+    "start": 397.18,
+    "duration": 6.63
+  },
+  {
+    "text": "especie de túnel entre",
+    "start": 401.17,
+    "duration": 5.719
+  },
+  {
+    "text": "que serán el nuevo origen",
+    "start": 403.81,
+    "duration": 6.169
+  },
+  {
+    "text": "y destino de los data gr más ipv4",
+    "start": 406.889,
+    "duration": 6.421
+  },
+  {
+    "text": "intermedios que llevan dentro los data",
+    "start": 409.979,
+    "duration": 8.131
+  },
+  {
+    "text": "gr más ipv6 que van de origen a destino",
+    "start": 413.31,
+    "duration": 6.659
+  },
+  {
+    "text": "final",
+    "start": 418.11,
+    "duration": 4.559
+  },
+  {
+    "text": "en esta gráfica google nos muestra a sus",
+    "start": 419.969,
+    "duration": 5.76
+  },
+  {
+    "text": "usuarios que emplean ipv6 que ya",
+    "start": 422.669,
+    "duration": 6.54
+  },
+  {
+    "text": "alcanzan el 14% del total en abril de",
+    "start": 425.729,
+    "duration": 6.35
+  },
+  {
+    "text": "2017",
+    "start": 429.209,
+    "duration": 2.87
+  }
+]

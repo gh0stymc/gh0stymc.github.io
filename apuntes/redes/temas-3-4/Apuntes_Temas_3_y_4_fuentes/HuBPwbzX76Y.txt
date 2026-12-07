@@ -1,0 +1,144 @@
+Tema 3 - TCP 1
+https://www.youtube.com/watch?v=HuBPwbzX76Y
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:02] y yo
+[00:04] vamos ya por fin a ver el protocolo de
+[00:07] transporte orientado a conexión tcp
+[00:10] tcp es un protocolo de la capa de
+[00:12] transporte en internet fiable y
+[00:14] orientado a conexión en el que
+[00:16] participan un emisor y un receptor que
+[00:19] tras establecer la conexión con un
+[00:22] acuerdo en tres fases se envían datos de
+[00:25] forma bidireccional o full duplex
+[00:28] por esa misma conexión es un protocolo
+[00:31] de procesamiento en cadena
+[00:34] en el que tendremos una ventana de
+[00:36] misión que podremos controlar para
+[00:38] minimizar tanto la congestión de la red
+[00:41] como controlar el flujo y no saturar al
+[00:45] receptor además tendremos woofers tanto
+[00:49] en la misión como en recepción
+[00:53] esta es la estructura de un segmento tcp
+[00:55] tienen los siguientes campos de cabecera
+[00:58] como tendrá los 16 bits del puerto de
+[01:02] origen y del puerto destino además del
+[01:05] sexo
+[01:08] también tiene un campo longitud como el
+[01:10] vp pero en este caso es solo de la
+[01:13] cabecera indicando el número de palabras
+[01:15] de 32 bits que tiene la cabecera y que
+[01:18] ocupa únicamente 4 bits
+[01:21] se debe indicar esta longitud de la
+[01:23] cabecera porque tiene un campo de
+[01:25] opciones que vemos aquí
+[01:28] que tiene una longitud variable es
+[01:30] opcional y por tanto el tamaño de la
+[01:32] cabecera es variable aunque normalmente
+[01:35] será de unos 20 bytes este campo de
+[01:38] opciones se suele utilizar para por
+[01:42] ejemplo negociar el tamaño máximo de
+[01:44] segmento o m s s maxim serment size otro
+[01:51] de los nuevos campos son los números de
+[01:54] secuencia que tenemos aquí y de
+[01:57] reconocimiento de 32 bits cada uno que
+[02:01] hacen referencia a bytes en la secuencia
+[02:04] de datos no son números de segmentos
+[02:06] aunque ya lo veremos más adelante
+[02:09] también tenemos el campo ventana de
+[02:11] recepción
+[02:14] utilizaremos para el control de flujo
+[02:16] con el número de bytes que está
+[02:18] dispuesto a aceptar el host que ha
+[02:21] enviado este segmento
+[02:23] hay también un campo de puntero de datos
+[02:26] urgente que está en desuso
+[02:28] por último tenemos un grupo de bits este
+[02:32] de aquí
+[02:34] para indicar si son datos urgentes por
+[02:38] ejemplo o si era ceca es válido este
+[02:41] número que ponemos aquí el número de
+[02:43] reconocimiento o si el receptor debe
+[02:47] pasar los datos inmediatamente a la capa
+[02:49] superior o si se trata de un segmento de
+[02:52] establecimiento o cierre de la conexión
+[02:56] y luego finalmente tras la cabecera que
+[02:59] es todo esto de aquí vienen los datos
+[03:04] esos datos son los datos de la capa de
+[03:06] aplicación que lleva el segmento en su
+[03:07] interior
+[03:09] veamos a continuación cómo hace tcp para
+[03:12] garantizar la entrega de los datos
+[03:15] tcp debe garantizar la transferencia
+[03:17] fiable de los datos sobre un servicio
+[03:19] como ip que no es fiable para ello va a
+[03:24] emplear hace cash acumulativos para
+[03:27] reconocer los paquetes recibidos y un
+[03:30] temporizador para responder a las
+[03:33] pérdidas de paquetes tendrá también una
+[03:36] ventana de misión que determinará el
+[03:38] número de segmentos a enviar en cadena
+[03:42] posteriormente veremos que decidiremos
+[03:45] retransmitir segmentos cuando el emisor
+[03:48] reciba a secas duplicados aparte de
+[03:51] cuando hay un fin de temporizador pero
+[03:53] de un momento vamos a considerar el
+[03:55] escenario simplificado en el que vamos a
+[03:57] ignorar estos acercas duplicados y que
+[04:01] además vamos a ignorar tanto el control
+[04:04] de flujo como el control de congestión
+[04:06] que veremos más adelante
+[04:09] como la comunicación es bidireccional
+[04:11] cada segmento llevará en su campo el
+[04:13] número de secuencia el número del primer
+[04:16] byte en la secuencia de datos que está
+[04:19] enviando en este ejemplo en el que el
+[04:21] host envía la letra c
+[04:25] al host de
+[04:28] y ve le envía de vuelta la letra c
+[04:33] como un eco ambas letras ocupan un byte
+[04:37] vemos que el número de secuencia del
+[04:40] primer segmento de ave este de aquí el
+[04:43] número de secuencia es 42 como envía un
+[04:47] byte el siguiente número de secuencia
+[04:49] que envíe a ave
+[04:51] el este de aquí será el 43
+[04:56] si enviara 10 bytes en vez de 1
+[04:59] el siguiente número de secuencias
+[05:01] hubiese sido en vez del 43
+[05:04] el 52
+[05:05] a su vez me envía un byte a
+[05:09] este de aquí con la letra
+[05:14] en el primer segmento y tiene el número
+[05:16] de secuencia
+[05:17] 79 el siguiente segmento que envié a que
+[05:21] podría venir por aquí tendría el número
+[05:24] de secuencia
+[05:29] 80
+[05:33] en cuanto al número de reconocimiento
+[05:35] cada extremo de la comunicación indicará
+[05:37] cuál es el siguiente número
+[05:41] de secuencia que espera recibir y
+[05:44] recordemos que son aztecas acumulativos
+[05:47] en el ejemplo a le indica a ve que el
+[05:51] número de secuencia que espera es el 79
+[05:54] o lo que es lo mismo
+[05:57] y ha recibido todos los bytes hasta el
+[05:59] 78 correctamente y el 79 es precisamente
+[06:03] el que me envía a diciéndole a su vez
+[06:08] que él está esperando
+[06:11] el 43 lógico pues acaba de recibir el 42
+[06:18] como ve le ha enviado un byte a el 79 a
+[06:22] le dice a b que el siguiente segmento
+[06:24] que espera es el 80
+[06:28] y así sucesivamente
+[06:31] y qué hace el receptor cuando llega un
+[06:33] segmento fuera de orden lo descarta como
+[06:35] en go back n o lo almacena como en
+[06:37] repetición selectiva pues en la
+[06:40] especificación de tcp no se dice nada
+[06:42] dependerá por tanto de la implementación
+[06:44] del protocolo en cada caso
+[06:46] normalmente se almacena para su
+[06:48] posterior entrega

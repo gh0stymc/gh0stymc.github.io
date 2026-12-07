@@ -1,0 +1,112 @@
+Tema 4 - DHCP
+https://www.youtube.com/watch?v=Pt1IY-dHLmU
+Idioma: es; automáticos: True
+[00:04] ¿Y cómo obtiene un host su dirección IP?
+[00:06] Pues de dos formas, o bien se la ponemos
+[00:09] manualmente en las propiedades de IP en
+[00:11] Windows o en el fichero de configuración
+[00:13] rc.config en Linux
+[00:15] o bien se le asigna una de forma
+[00:17] dinámica mediante el protocolo DHCP.
+[00:21] Se trata este de un protocolo plug and
+[00:23] play
+[00:25] que vamos a ver a continuación cómo
+[00:26] funciona.
+[00:28] La idea es que cuando un host se conecta
+[00:30] a la red este no tiene una dirección IP
+[00:32] de esa red y se la tendrá que pedir al
+[00:34] servidor DHCP que tenga la red.
+[00:37] Además, me permitirá renovar esa IP y
+[00:41] reutilizar esa dirección cuando ya no la
+[00:43] esté utilizando yo, soportando, por
+[00:45] tanto, más usuarios.
+[00:47] Y, además, me será mucho más cómoda la
+[00:50] configuración de los equipos móviles que
+[00:51] se conectan a una o otra red según donde
+[00:54] se encuentren.
+[00:55] Este protocolo tiene cuatro fases.
+[00:58] La primera, de descubrimiento del
+[00:59] servidor, en la que buscamos el servidor
+[01:02] DHCP de la red
+[01:03] y este nos responderá en la segunda fase
+[01:07] con una oferta de DHCP.
+[01:09] Estas dos fases son opcionales,
+[01:12] pero no las dos siguientes en las que el
+[01:15] host tendrá que hacer una solicitud de
+[01:17] dirección y el servidor de DHCP
+[01:20] responderá con una ACK y la dirección
+[01:22] que ha solicitado.
+[01:25] Veamos este ejemplo en el que tenemos un
+[01:27] servidor de DHCP en esta red en la
+[01:29] dirección 223 1 2 5
+[01:34] y a la que llega un nuevo host
+[01:37] que necesita una dirección IP para
+[01:39] comunicarse en esa red.
+[01:42] El nuevo host no sabe dónde está el
+[01:44] servidor de DHCP de la red, así que
+[01:46] envía un paquete de descubrimiento de
+[01:48] DHCP poniendo en su IP la 0 0 0 0 porque
+[01:52] no tiene y como destino la dirección de
+[01:54] broadcast 255 255 255 255.
+[01:58] Este paquete un identificador,
+[02:02] que es el 654 en este caso.
+[02:05] Cuando le llega este paquete al servidor
+[02:06] de DHCP,
+[02:08] este responde con una oferta de DHCP.
+[02:11] Desde su dirección,
+[02:13] la cinco, hace un broadcast para
+[02:16] asegurarse de que le llega la oferta
+[02:18] porque el cliente no tiene todavía
+[02:20] dirección IP
+[02:21] y le ofrece la dirección
+[02:24] 223 124.
+[02:27] Su identificador debe coincidir
+[02:29] con el de la solicitud.
+[02:33] Entonces, el cliente de DHCP ya sabe que
+[02:36] tiene una oferta con la IP 223 124
+[02:40] y envía de nuevo un broadcast diciendo
+[02:43] que solicita tomar esa IP como propia,
+[02:46] diciendo que esta IP se lo manda a todo
+[02:49] el mundo
+[02:50] y aún no se la asigna.
+[02:53] Y ese es el paquete de solicitud de
+[02:55] DHCP.
+[02:56] El servidor de DHCP responderá con un
+[02:59] ACK de DHCP
+[03:02] y
+[03:03] diciéndole que le asigna esa IP a ese
+[03:06] host.
+[03:07] Se la asigna.
+[03:09] Estos dos últimos mensajes tendrán
+[03:11] también un identificador
+[03:13] que debe coincidir entre sí, en este
+[03:15] caso el 655.
+[03:18] Pero DHCP no solo asigna una dirección
+[03:20] IP al host, sino que también le devuelve
+[03:22] la dirección IP del router de primer
+[03:24] salto o router gateway para esa red.
+[03:28] También los nombres y direcciones IP de
+[03:30] los servidores DNS locales,
+[03:32] así como la máscara de subred
+[03:35] con la que el host sabrá cuándo está
+[03:36] dentro y cuándo está fuera de esa red.
+[03:40] A modo de ejemplo, si queremos conectar
+[03:42] un portátil a una red, este necesitará
+[03:44] una dirección IP,
+[03:46] la dirección IP del gateway, la del
+[03:48] servidor DNS y la máscara de red.
+[03:51] Para ello usará DHCP.
+[03:53] Crea una solicitud que se encapsula en
+[03:55] UDP, está en IP y por fin en una trama
+[03:58] Ethernet.
+[03:59] Esa trama con la solicitud de DHCP se
+[04:02] difunde con un broadcast por la red y lo
+[04:04] recibe el servidor de DHCP que la
+[04:06] desencapsula.
+[04:11] El servidor responde a la solicitud con
+[04:13] un ACK de DHCP con la IP del cliente, la
+[04:17] IP del gateway, la máscara de red y el
+[04:19] nombre IP del servidor DNS. Encapsula
+[04:22] nuevamente y el portátil recibe esa
+[04:25] respuesta obteniendo toda la información
+[04:27] que necesita.

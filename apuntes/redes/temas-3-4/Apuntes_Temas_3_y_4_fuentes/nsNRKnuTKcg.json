@@ -1,0 +1,877 @@
+[
+  {
+    "text": "Hay tres eventos ante los que debe",
+    "start": 4.3,
+    "duration": 3.8
+  },
+  {
+    "text": "responder un emisor en TCP. El primero",
+    "start": 5.9,
+    "duration": 4.5
+  },
+  {
+    "text": "es, lógicamente, que reciba datos desde",
+    "start": 8.1,
+    "duration": 4.1
+  },
+  {
+    "text": "la capa de aplicación que deben ser",
+    "start": 10.4,
+    "duration": 4.7
+  },
+  {
+    "text": "enviados. En ese caso crea un segmento",
+    "start": 12.2,
+    "duration": 5.6
+  },
+  {
+    "text": "TCP con esos datos poniendo el número de",
+    "start": 15.1,
+    "duration": 5.4
+  },
+  {
+    "text": "secuencia que le corresponda a su primer",
+    "start": 17.8,
+    "duration": 5.0
+  },
+  {
+    "text": "byte dentro de todo el flujo de bytes de",
+    "start": 20.5,
+    "duration": 4.1
+  },
+  {
+    "text": "la comunicación que lleve con ese host",
+    "start": 22.8,
+    "duration": 3.5
+  },
+  {
+    "text": "destino.",
+    "start": 24.6,
+    "duration": 4.0
+  },
+  {
+    "text": "Inicia también el temporizador,",
+    "start": 26.3,
+    "duration": 4.2
+  },
+  {
+    "text": "si no estaba ya corriendo, fijando su",
+    "start": 28.6,
+    "duration": 5.1
+  },
+  {
+    "text": "valor. Ya veremos más adelante cómo.",
+    "start": 30.5,
+    "duration": 5.4
+  },
+  {
+    "text": "Otro evento que puede suceder es el que",
+    "start": 33.7,
+    "duration": 4.9
+  },
+  {
+    "text": "llegue un fin de temporización",
+    "start": 35.9,
+    "duration": 5.4
+  },
+  {
+    "text": "ante el cual el emisor debe retransmitir",
+    "start": 38.6,
+    "duration": 4.9
+  },
+  {
+    "text": "el segmento que lo causó",
+    "start": 41.3,
+    "duration": 4.7
+  },
+  {
+    "text": "y reiniciar el temporizador asociado al",
+    "start": 43.5,
+    "duration": 5.9
+  },
+  {
+    "text": "segmento no reconocido más antiguo.",
+    "start": 46.0,
+    "duration": 6.6
+  },
+  {
+    "text": "Por último, si el emisor recibe una ACK,",
+    "start": 49.4,
+    "duration": 5.5
+  },
+  {
+    "text": "en el caso de que este reconozca",
+    "start": 52.6,
+    "duration": 5.9
+  },
+  {
+    "text": "segmentos previamente no reconocidos,",
+    "start": 54.9,
+    "duration": 6.3
+  },
+  {
+    "text": "actualiza esa información reconociendo",
+    "start": 58.5,
+    "duration": 5.8
+  },
+  {
+    "text": "esos segmentos e inicia el temporizador",
+    "start": 61.2,
+    "duration": 7.0
+  },
+  {
+    "text": "si hay segmentos aún no reconocidos.",
+    "start": 64.3,
+    "duration": 3.9
+  },
+  {
+    "text": "Aquí vemos en pseudocódigo cómo podría",
+    "start": 68.4,
+    "duration": 6.5
+  },
+  {
+    "text": "ser un emisor TCP simplificado.",
+    "start": 70.8,
+    "duration": 4.1
+  },
+  {
+    "text": "Veamos algunos ejemplos de",
+    "start": 76.2,
+    "duration": 3.9
+  },
+  {
+    "text": "retransmisiones. En el primero, el host",
+    "start": 77.4,
+    "duration": 5.9
+  },
+  {
+    "text": "A envía un primer segmento con 8 bytes",
+    "start": 80.1,
+    "duration": 5.3
+  },
+  {
+    "text": "de datos a B",
+    "start": 83.3,
+    "duration": 5.9
+  },
+  {
+    "text": "desde el 92 al 99,",
+    "start": 85.4,
+    "duration": 5.8
+  },
+  {
+    "text": "que lo recibe correctamente y envía el",
+    "start": 89.2,
+    "duration": 5.3
+  },
+  {
+    "text": "ACK indicando que espera el byte 100.",
+    "start": 91.2,
+    "duration": 5.7
+  },
+  {
+    "text": "Imaginemos que se pierde este ACK. El",
+    "start": 94.5,
+    "duration": 3.7
+  },
+  {
+    "text": "emisor se dará cuenta porque el",
+    "start": 96.9,
+    "duration": 4.0
+  },
+  {
+    "text": "temporizador finaliza",
+    "start": 98.2,
+    "duration": 4.4
+  },
+  {
+    "text": "y tendrá, por tanto, que reenviar el",
+    "start": 100.9,
+    "duration": 2.9
+  },
+  {
+    "text": "segmento",
+    "start": 102.6,
+    "duration": 2.8
+  },
+  {
+    "text": "porque no sabe si se perdió el ACK o el",
+    "start": 103.8,
+    "duration": 2.8
+  },
+  {
+    "text": "segmento.",
+    "start": 105.4,
+    "duration": 3.6
+  },
+  {
+    "text": "Cuando B recibe nuevamente el segmento",
+    "start": 106.6,
+    "duration": 5.0
+  },
+  {
+    "text": "92 al 99",
+    "start": 109.0,
+    "duration": 5.4
+  },
+  {
+    "text": "lo desecha porque ya lo tiene y vuelve a",
+    "start": 111.6,
+    "duration": 5.6
+  },
+  {
+    "text": "enviar el ACK 100.",
+    "start": 114.4,
+    "duration": 5.392
+  },
+  {
+    "text": "En cuanto el emisor reciba este ACK,",
+    "start": 117.2,
+    "duration": 5.392
+  },
+  {
+    "text": "moverá su ventana de emisión",
+    "start": 119.792,
+    "duration": 5.6
+  },
+  {
+    "text": "a su valor correspondiente.",
+    "start": 122.592,
+    "duration": 6.0
+  },
+  {
+    "text": "En el segundo ejemplo, A envía dos",
+    "start": 125.392,
+    "duration": 5.5
+  },
+  {
+    "text": "segmentos, el primero como antes de 8",
+    "start": 128.592,
+    "duration": 6.5
+  },
+  {
+    "text": "bytes y el segundo de 20 bytes, desde el",
+    "start": 130.892,
+    "duration": 5.8
+  },
+  {
+    "text": "100",
+    "start": 135.092,
+    "duration": 4.6
+  },
+  {
+    "text": "hasta el 119.",
+    "start": 136.692,
+    "duration": 5.7
+  },
+  {
+    "text": "Supongamos ahora que los ACK, que son el",
+    "start": 139.692,
+    "duration": 4.2
+  },
+  {
+    "text": "100",
+    "start": 142.392,
+    "duration": 3.1
+  },
+  {
+    "text": "y el 120,",
+    "start": 143.892,
+    "duration": 3.9
+  },
+  {
+    "text": "llegan más tarde que el fin de",
+    "start": 145.492,
+    "duration": 4.6
+  },
+  {
+    "text": "temporización que tenía A para el primer",
+    "start": 147.792,
+    "duration": 4.1
+  },
+  {
+    "text": "segmento.",
+    "start": 150.092,
+    "duration": 5.0
+  },
+  {
+    "text": "A reenvía ese primer segmento",
+    "start": 151.892,
+    "duration": 7.1
+  },
+  {
+    "text": "y B responderá con un ACK 120, que es el",
+    "start": 155.092,
+    "duration": 7.0
+  },
+  {
+    "text": "siguiente byte que está esperando.",
+    "start": 158.992,
+    "duration": 4.1
+  },
+  {
+    "text": "Pero A",
+    "start": 162.092,
+    "duration": 3.2
+  },
+  {
+    "text": "ya había movido su ventana de emisión",
+    "start": 163.092,
+    "duration": 5.4
+  },
+  {
+    "text": "porque los ACK 100",
+    "start": 165.292,
+    "duration": 5.0
+  },
+  {
+    "text": "y 120",
+    "start": 168.492,
+    "duration": 3.6
+  },
+  {
+    "text": "no no se habían perdido, simplemente se",
+    "start": 170.292,
+    "duration": 4.0
+  },
+  {
+    "text": "habían y en cuanto llegaron a",
+    "start": 172.092,
+    "duration": 3.1
+  },
+  {
+    "text": "A,",
+    "start": 174.292,
+    "duration": 5.0
+  },
+  {
+    "text": "A cambió su ventana de emisión",
+    "start": 175.192,
+    "duration": 8.6
+  },
+  {
+    "text": "a 100 y 120 respectivamente.",
+    "start": 179.292,
+    "duration": 4.5
+  },
+  {
+    "text": "En este tercer ejemplo vemos como al",
+    "start": 184.092,
+    "duration": 5.1
+  },
+  {
+    "text": "tener TCP un ACK acumulativo, si se",
+    "start": 185.692,
+    "duration": 5.4
+  },
+  {
+    "text": "pierde un ACK,",
+    "start": 189.192,
+    "duration": 3.7
+  },
+  {
+    "text": "como es este caso, pero llega el",
+    "start": 191.092,
+    "duration": 4.2
+  },
+  {
+    "text": "siguiente, que es este de aquí, me",
+    "start": 192.892,
+    "duration": 3.7
+  },
+  {
+    "text": "estará reconociendo que llegó",
+    "start": 195.292,
+    "duration": 3.5
+  },
+  {
+    "text": "correctamente el anterior segmento, ya",
+    "start": 196.592,
+    "duration": 4.0
+  },
+  {
+    "text": "que me está diciendo que está esperando",
+    "start": 198.792,
+    "duration": 4.4
+  },
+  {
+    "text": "el byte 120, por lo que llegó",
+    "start": 200.592,
+    "duration": 5.3
+  },
+  {
+    "text": "correctamente hasta el 119.",
+    "start": 203.192,
+    "duration": 4.6
+  },
+  {
+    "text": "De esta forma, el host A no tiene que",
+    "start": 205.892,
+    "duration": 5.6
+  },
+  {
+    "text": "retransmitir el primer segmento.",
+    "start": 207.792,
+    "duration": 3.7
+  },
+  {
+    "text": "Los posibles eventos que se pueden dar",
+    "start": 211.592,
+    "duration": 4.5
+  },
+  {
+    "text": "en un receptor son los siguientes,",
+    "start": 213.292,
+    "duration": 5.2
+  },
+  {
+    "text": "que llegue un segmento correctamente y",
+    "start": 216.092,
+    "duration": 4.0
+  },
+  {
+    "text": "en orden, es decir, con el número de",
+    "start": 218.492,
+    "duration": 3.2
+  },
+  {
+    "text": "secuencia esperado.",
+    "start": 220.092,
+    "duration": 3.1
+  },
+  {
+    "text": "En este caso, el receptor tiene",
+    "start": 221.692,
+    "duration": 3.4
+  },
+  {
+    "text": "implementado un mecanismo para no enviar",
+    "start": 223.192,
+    "duration": 4.4
+  },
+  {
+    "text": "tantos ACK, que se denomina ACK",
+    "start": 225.092,
+    "duration": 4.4
+  },
+  {
+    "text": "Lo que hace es esperar medio segundo",
+    "start": 229.492,
+    "duration": 6.7
+  },
+  {
+    "text": "a ver si llega otro segmento en orden,",
+    "start": 233.792,
+    "duration": 4.6
+  },
+  {
+    "text": "que será lo más habitual y probable.",
+    "start": 236.192,
+    "duration": 4.1
+  },
+  {
+    "text": "En caso de que llegue,",
+    "start": 238.392,
+    "duration": 5.902
+  },
+  {
+    "text": "enviará un único ACK",
+    "start": 240.292,
+    "duration": 4.002
+  },
+  {
+    "text": " reconociendo ambos segmentos.",
+    "start": 244.494,
+    "duration": 7.2
+  },
+  {
+    "text": "Si tras ese primer segmento recibido no",
+    "start": 248.894,
+    "duration": 4.4
+  },
+  {
+    "text": "llega otro,",
+    "start": 251.694,
+    "duration": 2.9
+  },
+  {
+    "text": "envía",
+    "start": 253.294,
+    "duration": 4.9
+  },
+  {
+    "text": "un ACK para ese segmento.",
+    "start": 254.594,
+    "duration": 3.6
+  },
+  {
+    "text": "Otro posible evento sería la llegada de",
+    "start": 258.894,
+    "duration": 4.7
+  },
+  {
+    "text": "un segmento con un número",
+    "start": 260.794,
+    "duration": 7.1
+  },
+  {
+    "text": "de secuencia mayor que el esperado,",
+    "start": 263.594,
+    "duration": 4.3
+  },
+  {
+    "text": "creando, por tanto, un hueco en la",
+    "start": 268.394,
+    "duration": 2.9
+  },
+  {
+    "text": "recepción,",
+    "start": 269.994,
+    "duration": 5.3
+  },
+  {
+    "text": "por lo que el receptor enviará un ACK",
+    "start": 271.294,
+    "duration": 5.8
+  },
+  {
+    "text": "que estará duplicado, pues volverá a",
+    "start": 275.294,
+    "duration": 4.0
+  },
+  {
+    "text": "decir que espera el byte que estaba en",
+    "start": 277.094,
+    "duration": 4.6
+  },
+  {
+    "text": "el límite inferior de ese hueco.",
+    "start": 279.294,
+    "duration": 3.8
+  },
+  {
+    "text": "En cuanto llegue un segmento que",
+    "start": 281.694,
+    "duration": 4.3
+  },
+  {
+    "text": "complete ese hueco,",
+    "start": 283.094,
+    "duration": 2.9
+  },
+  {
+    "text": "enviará el receptor un ACK",
+    "start": 286.494,
+    "duration": 7.3
+  },
+  {
+    "text": "con el siguiente byte esperado.",
+    "start": 290.294,
+    "duration": 3.5
+  },
+  {
+    "text": "En este ejemplo vemos como el host A",
+    "start": 294.494,
+    "duration": 4.4
+  },
+  {
+    "text": "quiere enviar 65 bytes repartidos en",
+    "start": 296.794,
+    "duration": 4.3
+  },
+  {
+    "text": "cinco segmentos. Supongamos que tiene",
+    "start": 298.894,
+    "duration": 4.9
+  },
+  {
+    "text": "una ventana de emisión de 50 bytes,",
+    "start": 301.094,
+    "duration": 4.3
+  },
+  {
+    "text": "por lo que únicamente puede enviar los",
+    "start": 303.794,
+    "duration": 4.2
+  },
+  {
+    "text": "cuatro primeros de momento que suman 49",
+    "start": 305.394,
+    "duration": 3.7
+  },
+  {
+    "text": "bytes.",
+    "start": 307.994,
+    "duration": 2.9
+  },
+  {
+    "text": "Cuando el receptor recibe el primer",
+    "start": 309.094,
+    "duration": 4.7
+  },
+  {
+    "text": "segmento con los ocho primeros bytes, en",
+    "start": 310.894,
+    "duration": 5.9
+  },
+  {
+    "text": "lugar de enviar el ACK 100, espera medio",
+    "start": 313.794,
+    "duration": 5.5
+  },
+  {
+    "text": "segundo por si llega otro segmento.",
+    "start": 316.794,
+    "duration": 4.9
+  },
+  {
+    "text": "Y, efectivamente, llega el segundo con",
+    "start": 319.294,
+    "duration": 4.5
+  },
+  {
+    "text": "otros 20 bytes",
+    "start": 321.694,
+    "duration": 5.2
+  },
+  {
+    "text": "y es en ese momento cuando envía ese ACK",
+    "start": 323.794,
+    "duration": 5.6
+  },
+  {
+    "text": " diciendo que espera el byte",
+    "start": 326.894,
+    "duration": 4.1
+  },
+  {
+    "text": "120,",
+    "start": 329.394,
+    "duration": 3.7
+  },
+  {
+    "text": "reconociendo, por tanto, ambos segmentos",
+    "start": 330.994,
+    "duration": 4.6
+  },
+  {
+    "text": "en un solo ACK.",
+    "start": 333.094,
+    "duration": 4.9
+  },
+  {
+    "text": "Cuando recibe el tercer segmento, vuelve",
+    "start": 335.594,
+    "duration": 4.9
+  },
+  {
+    "text": "a esperar medio segundo y cuando llega",
+    "start": 337.994,
+    "duration": 4.9
+  },
+  {
+    "text": "el cuarto hace nuevamente un ACK",
+    "start": 340.494,
+    "duration": 4.5
+  },
+  {
+    "text": " de ambos",
+    "start": 342.894,
+    "duration": 6.3
+  },
+  {
+    "text": "diciendo que espera el 141.",
+    "start": 344.994,
+    "duration": 7.2
+  },
+  {
+    "text": "El emisor cuando recibe el ACK 120,",
+    "start": 349.194,
+    "duration": 4.8
+  },
+  {
+    "text": "en este momento,",
+    "start": 352.194,
+    "duration": 3.8
+  },
+  {
+    "text": "desplaza su ventana de emisión y puede",
+    "start": 353.994,
+    "duration": 4.8
+  },
+  {
+    "text": "enviar los 16 bytes restantes en el",
+    "start": 355.994,
+    "duration": 5.3
+  },
+  {
+    "text": "último segmento.",
+    "start": 358.794,
+    "duration": 5.0
+  },
+  {
+    "text": "El receptor espera nuevamente medio",
+    "start": 361.294,
+    "duration": 4.8
+  },
+  {
+    "text": "segundo",
+    "start": 363.794,
+    "duration": 3.701
+  },
+  {
+    "text": "y al ver que no llega ningún otro",
+    "start": 366.094,
+    "duration": 4.201
+  },
+  {
+    "text": "segmento, envía el ACK",
+    "start": 367.495,
+    "duration": 7.9
+  },
+  {
+    "text": "diciendo que espera recibir el byte 157.",
+    "start": 370.295,
+    "duration": 5.1
+  },
+  {
+    "text": "Otro mecanismo que se implementa en TCP",
+    "start": 376.495,
+    "duration": 6.4
+  },
+  {
+    "text": "a partir de su versión TCP Reno en 1990",
+    "start": 378.695,
+    "duration": 6.7
+  },
+  {
+    "text": "es la retransmisión rápida.",
+    "start": 382.895,
+    "duration": 4.6
+  },
+  {
+    "text": "El emisor tenía que esperar al fin de",
+    "start": 385.395,
+    "duration": 4.4
+  },
+  {
+    "text": "temporizador para retransmitir un",
+    "start": 387.495,
+    "duration": 4.6
+  },
+  {
+    "text": "paquete cuando estaba recibiendo ACK",
+    "start": 389.795,
+    "duration": 4.2
+  },
+  {
+    "text": "duplicados del receptor que ya le",
+    "start": 392.095,
+    "duration": 3.6
+  },
+  {
+    "text": "estaban indicando que ese paquete muy",
+    "start": 393.995,
+    "duration": 4.0
+  },
+  {
+    "text": "probablemente se había perdido.",
+    "start": 395.695,
+    "duration": 4.5
+  },
+  {
+    "text": "Para disminuir el tiempo de respuesta",
+    "start": 397.995,
+    "duration": 3.9
+  },
+  {
+    "text": "ante pérdidas de paquetes, la",
+    "start": 400.195,
+    "duration": 3.6
+  },
+  {
+    "text": "retransmisión rápida se realiza cuando",
+    "start": 401.895,
+    "duration": 5.2
+  },
+  {
+    "text": "el emisor recibe tres paquetes ACK",
+    "start": 403.795,
+    "duration": 6.0
+  },
+  {
+    "text": "duplicados, es decir, el ACK original y",
+    "start": 407.095,
+    "duration": 5.0
+  },
+  {
+    "text": "tres ACK posteriores reconociendo los",
+    "start": 409.795,
+    "duration": 5.7
+  },
+  {
+    "text": "mismos datos. En ese caso, el emisor",
+    "start": 412.095,
+    "duration": 7.8
+  },
+  {
+    "text": "retransmite el segmento sin esperar",
+    "start": 415.495,
+    "duration": 7.5
+  },
+  {
+    "text": "al fin de temporización.",
+    "start": 419.895,
+    "duration": 5.2
+  },
+  {
+    "text": "En este ejemplo se ve cómo se pierde el",
+    "start": 422.995,
+    "duration": 5.8
+  },
+  {
+    "text": "segmento con número de secuencia 100",
+    "start": 425.095,
+    "duration": 6.3
+  },
+  {
+    "text": "y el receptor indica que está esperando",
+    "start": 428.795,
+    "duration": 5.3
+  },
+  {
+    "text": "ese segmento tres veces",
+    "start": 431.395,
+    "duration": 4.5
+  },
+  {
+    "text": "además de la primera,",
+    "start": 434.095,
+    "duration": 3.6
+  },
+  {
+    "text": "por lo que el emisor antes de que",
+    "start": 435.895,
+    "duration": 5.2
+  },
+  {
+    "text": "finalice el temporizador",
+    "start": 437.695,
+    "duration": 7.5
+  },
+  {
+    "text": "retransmite ese segmento.",
+    "start": 441.095,
+    "duration": 4.1
+  },
+  {
+    "text": "Aquí se puede ver este algoritmo para la",
+    "start": 445.795,
+    "duration": 5.8
+  },
+  {
+    "text": "retransmisión rápida en pseudocódigo.",
+    "start": 447.595,
+    "duration": 4.0
+  }
+]

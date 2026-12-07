@@ -1,0 +1,68 @@
+Topic 4 - OSPF
+https://www.youtube.com/watch?v=ExV0fcR3_28
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] a continuación en el otro protocolo de
+[00:06] enrutamiento interno que vamos a ver es
+[00:08] o spf
+[00:10] spf es un protocolo abierto es decir
+[00:13] público que utiliza el algoritmo de
+[00:15] estado del enlace que hemos visto
+[00:18] anteriormente para enrutar dentro de un
+[00:20] sistema autónomo cada router conoce por
+[00:23] tanto la estructura completa de la red y
+[00:25] calcula las rutas óptimas mediante el
+[00:27] algoritmo de diestra
+[00:29] los anuncios o spf llevan una entrada
+[00:32] por cada vecino
+[00:34] y se envían a todo el sistema autónomo
+[00:37] por inundación
+[00:40] cada 30 minutos
+[00:43] a no ser que se necesita actualizar
+[00:44] algún valor y se envié antes en este
+[00:47] caso los anuncios o spf van directamente
+[00:50] sobre ip
+[00:52] sin emplear por tanto la capa de
+[00:54] transporte
+[00:55] pues epc se suele implementar en los
+[00:58] sietes de nivel superior mientras que
+[01:00] rick se suele implantar en los 7 p de
+[01:03] nivel inferior y redes empresariales
+[01:08] y qué cosas tiene spf que no tenga rip
+[01:10] pues de momento que no tiene esa
+[01:12] limitación que tenía arriba de un máximo
+[01:14] de 15 saltos y se puede utilizar por
+[01:16] tanto en grandes redes
+[01:18] en este caso lo más cómodo sería dividir
+[01:21] el sistema autónomo en áreas o dominios
+[01:23] y emplear un spf jerárquico que veremos
+[01:26] a continuación
+[01:27] además spf puede ser más seguro que río
+[01:31] pues podemos autenticar los mensajes
+[01:33] para prevenir intrusiones maliciosas
+[01:35] también se permiten varias rutas de
+[01:38] igual coste en red sólo se permitía una
+[01:40] y así como varias métricas de coste para
+[01:45] diferentes tipos de servicio por ejemplo
+[01:48] un coste un enlace satélite se puede
+[01:51] configurar bajo para un tráfico best
+[01:53] effort o alto para un tráfico en tiempo
+[01:55] real
+[01:56] por último o spf soporta multidifusión
+[02:03] aquí vemos como mediante o spf si se
+[02:05] pueden establecer áreas para dividir un
+[02:08] sistema autónomo grande de forma que se
+[02:10] suelen crear dos niveles la zona troncal
+[02:15] el verbo y las áreas locales
+[02:21] de esta forma como los mensajes se
+[02:23] envían por inundación puedo contener su
+[02:26] difusión en áreas más pequeñas tanto la
+[02:30] zona troncal como las redes de áreas
+[02:32] locales tienen su router frontera que
+[02:35] los comunican entre sí este sería el
+[02:37] router frontera de las áreas locales y
+[02:41] estos serían los routers fronteras de el
+[02:46] área troncal
+[02:50] de esta forma cada router va a conocer
+[02:53] la topología de su área y el camino más
+[02:57] corto a las subredes de otras áreas

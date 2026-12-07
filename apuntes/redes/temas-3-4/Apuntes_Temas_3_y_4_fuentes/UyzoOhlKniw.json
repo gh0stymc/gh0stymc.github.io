@@ -1,0 +1,792 @@
+[
+  {
+    "text": "Veamos a continuación la jerarquía",
+    "start": 4.5,
+    "duration": 4.2
+  },
+  {
+    "text": "necesaria para el enrutamiento.",
+    "start": 6.0,
+    "duration": 3.7
+  },
+  {
+    "text": "Hasta ahora hemos planteado el",
+    "start": 8.7,
+    "duration": 3.1
+  },
+  {
+    "text": "enrutamiento en un escenario ideal, con",
+    "start": 9.7,
+    "duration": 4.5
+  },
+  {
+    "text": "todos los routers iguales en una red",
+    "start": 11.8,
+    "duration": 4.4
+  },
+  {
+    "text": "plana y pequeña, pero en realidad",
+    "start": 14.2,
+    "duration": 3.7
+  },
+  {
+    "text": "internet tiene millones de host",
+    "start": 16.2,
+    "duration": 4.1
+  },
+  {
+    "text": "conectados, lo que significa millones de",
+    "start": 17.9,
+    "duration": 4.5
+  },
+  {
+    "text": "posibles destinos que no se podrían",
+    "start": 20.3,
+    "duration": 4.1
+  },
+  {
+    "text": "mantener en tablas de reenvío en todos",
+    "start": 22.4,
+    "duration": 3.5
+  },
+  {
+    "text": "los routers.",
+    "start": 24.4,
+    "duration": 3.2
+  },
+  {
+    "text": "Se define entonces una autonomía",
+    "start": 25.9,
+    "duration": 3.6
+  },
+  {
+    "text": "administrativa por la que cada",
+    "start": 27.6,
+    "duration": 4.1
+  },
+  {
+    "text": "administrador controla su red.",
+    "start": 29.5,
+    "duration": 4.3
+  },
+  {
+    "text": "No olvidar que internet es una red de",
+    "start": 31.7,
+    "duration": 3.2
+  },
+  {
+    "text": "redes",
+    "start": 33.8,
+    "duration": 3.0
+  },
+  {
+    "text": "y que cada administrador decide cómo",
+    "start": 34.9,
+    "duration": 5.0
+  },
+  {
+    "text": "enrutar dentro de su red.",
+    "start": 36.8,
+    "duration": 5.1
+  },
+  {
+    "text": "A estas regiones dentro de internet se",
+    "start": 39.9,
+    "duration": 5.5
+  },
+  {
+    "text": "las denomina sistemas autónomos o AS.",
+    "start": 41.9,
+    "duration": 5.1
+  },
+  {
+    "text": "De forma que los routers dentro del",
+    "start": 45.4,
+    "duration": 4.4
+  },
+  {
+    "text": "mismo AS ejecutarán el mismo protocolo",
+    "start": 47.0,
+    "duration": 5.1
+  },
+  {
+    "text": "de enrutamiento interno que decidirá el",
+    "start": 49.8,
+    "duration": 4.4
+  },
+  {
+    "text": "administrador de ese",
+    "start": 52.1,
+    "duration": 3.6
+  },
+  {
+    "text": "sistema autónomo.",
+    "start": 54.2,
+    "duration": 3.9
+  },
+  {
+    "text": "Y entre distintos AS se comunicarán",
+    "start": 55.7,
+    "duration": 4.7
+  },
+  {
+    "text": "mediante los routers gateway que sí que",
+    "start": 58.1,
+    "duration": 4.0
+  },
+  {
+    "text": "emplearán un único protocolo de",
+    "start": 60.4,
+    "duration": 4.799
+  },
+  {
+    "text": "enrutamiento en internet, el denominado",
+    "start": 62.1,
+    "duration": 6.099
+  },
+  {
+    "text": "BGP.",
+    "start": 65.199,
+    "duration": 3.0
+  },
+  {
+    "text": "En este ejemplo con tres AS conectados,",
+    "start": 69.6,
+    "duration": 5.2
+  },
+  {
+    "text": "el tres,",
+    "start": 73.5,
+    "duration": 2.6
+  },
+  {
+    "text": "el uno",
+    "start": 74.8,
+    "duration": 3.6
+  },
+  {
+    "text": "y el dos,",
+    "start": 76.1,
+    "duration": 4.8
+  },
+  {
+    "text": "las tablas de reenvío de los routers",
+    "start": 78.4,
+    "duration": 5.0
+  },
+  {
+    "text": "dentro de los AS",
+    "start": 80.9,
+    "duration": 4.2
+  },
+  {
+    "text": "se configuran con los algoritmos de",
+    "start": 83.4,
+    "duration": 5.3
+  },
+  {
+    "text": "enrutamiento internos o intra",
+    "start": 85.1,
+    "duration": 5.0
+  },
+  {
+    "text": "AS",
+    "start": 88.7,
+    "duration": 4.6
+  },
+  {
+    "text": "para los destinos internos de la AS, por",
+    "start": 90.1,
+    "duration": 7.1
+  },
+  {
+    "text": "ejemplo de 1D a 1B o a 1A o a 1C,",
+    "start": 93.3,
+    "duration": 5.5
+  },
+  {
+    "text": "a los que se suman los algoritmos de",
+    "start": 97.2,
+    "duration": 5.3
+  },
+  {
+    "text": "enrutamiento inter AS",
+    "start": 98.8,
+    "duration": 6.0
+  },
+  {
+    "text": "cuando los destinos son externos, por",
+    "start": 102.5,
+    "duration": 3.5
+  },
+  {
+    "text": "ejemplo",
+    "start": 104.8,
+    "duration": 4.6
+  },
+  {
+    "text": "al router 2B.",
+    "start": 106.0,
+    "duration": 3.4
+  },
+  {
+    "text": "En este esquema de la Universidad de",
+    "start": 109.5,
+    "duration": 2.7
+  },
+  {
+    "text": "Washington podemos ver una tabla",
+    "start": 110.7,
+    "duration": 3.9
+  },
+  {
+    "text": "jerárquica para el router 1A que está",
+    "start": 112.2,
+    "duration": 6.3
+  },
+  {
+    "text": "dentro de la región o AS 1.",
+    "start": 114.6,
+    "duration": 6.192
+  },
+  {
+    "text": "La tabla completa a todos los posibles",
+    "start": 118.5,
+    "duration": 4.892
+  },
+  {
+    "text": "sería la de la izquierda, donde elegirá",
+    "start": 120.792,
+    "duration": 6.5
+  },
+  {
+    "text": "el router gateway 1B o 1C según el",
+    "start": 123.392,
+    "duration": 5.9
+  },
+  {
+    "text": "router destino. Por ejemplo, si queremos",
+    "start": 127.292,
+    "duration": 4.0
+  },
+  {
+    "text": "ir al 4A,",
+    "start": 129.292,
+    "duration": 4.5
+  },
+  {
+    "text": "que está aquí en la tabla,",
+    "start": 131.292,
+    "duration": 4.0
+  },
+  {
+    "text": "se dice que",
+    "start": 133.792,
+    "duration": 3.2
+  },
+  {
+    "text": "va a ir por el",
+    "start": 135.292,
+    "duration": 5.6
+  },
+  {
+    "text": "gateway 1C, es decir, y en tres saltos.",
+    "start": 136.992,
+    "duration": 6.9
+  },
+  {
+    "text": "Es decir, uno, dos",
+    "start": 140.892,
+    "duration": 7.0
+  },
+  {
+    "text": "y tres y llego al router 4A.",
+    "start": 143.892,
+    "duration": 5.5
+  },
+  {
+    "text": "Sin embargo, cuando hagamos la tabla",
+    "start": 147.892,
+    "duration": 4.0
+  },
+  {
+    "text": "jerárquica de la derecha,",
+    "start": 149.392,
+    "duration": 4.4
+  },
+  {
+    "text": "en la que decidimos únicamente según el",
+    "start": 151.892,
+    "duration": 4.2
+  },
+  {
+    "text": "AS destino y no del router dentro de ese",
+    "start": 153.792,
+    "duration": 3.9
+  },
+  {
+    "text": "AS porque no conocemos su estructura",
+    "start": 156.092,
+    "duration": 2.7
+  },
+  {
+    "text": "interna,",
+    "start": 157.692,
+    "duration": 3.1
+  },
+  {
+    "text": "vemos cómo simplificamos enormemente la",
+    "start": 158.792,
+    "duration": 4.2
+  },
+  {
+    "text": "tabla a costa a veces de no elegir la",
+    "start": 160.792,
+    "duration": 3.9
+  },
+  {
+    "text": "ruta más corta.",
+    "start": 162.992,
+    "duration": 3.2
+  },
+  {
+    "text": "Por ejemplo,",
+    "start": 164.692,
+    "duration": 2.7
+  },
+  {
+    "text": "si",
+    "start": 166.192,
+    "duration": 4.4
+  },
+  {
+    "text": "vamos de 1A",
+    "start": 167.392,
+    "duration": 8.2
+  },
+  {
+    "text": "a 5C, que está aquí en la región 5,",
+    "start": 170.592,
+    "duration": 8.4
+  },
+  {
+    "text": "la más corta sería por 1B",
+    "start": 175.592,
+    "duration": 6.0
+  },
+  {
+    "text": "y el AS 2",
+    "start": 178.992,
+    "duration": 4.9
+  },
+  {
+    "text": "en cinco saltos. Uno,",
+    "start": 181.592,
+    "duration": 5.5
+  },
+  {
+    "text": "dos, tres, cuatro",
+    "start": 183.892,
+    "duration": 5.3
+  },
+  {
+    "text": "y cinco.",
+    "start": 187.092,
+    "duration": 3.9
+  },
+  {
+    "text": "Sin embargo,",
+    "start": 189.192,
+    "duration": 6.5
+  },
+  {
+    "text": "aquí vemos que para ir a la región 5,",
+    "start": 190.992,
+    "duration": 4.7
+  },
+  {
+    "text": "que está el 5C ahí,",
+    "start": 195.992,
+    "duration": 5.2
+  },
+  {
+    "text": "elegimos el router 1C",
+    "start": 198.292,
+    "duration": 4.1
+  },
+  {
+    "text": "que está",
+    "start": 201.192,
+    "duration": 3.8
+  },
+  {
+    "text": "a cuatro saltos, pero luego",
+    "start": 202.392,
+    "duration": 4.3
+  },
+  {
+    "text": "la región 5 está a cuatro saltos, pero",
+    "start": 204.992,
+    "duration": 3.2
+  },
+  {
+    "text": "luego tenemos que dar",
+    "start": 206.692,
+    "duration": 3.3
+  },
+  {
+    "text": "otros dos más.",
+    "start": 208.192,
+    "duration": 4.6
+  },
+  {
+    "text": "Desde el 1C serían uno,",
+    "start": 209.992,
+    "duration": 4.0
+  },
+  {
+    "text": "dos,",
+    "start": 212.792,
+    "duration": 2.7
+  },
+  {
+    "text": "tres,",
+    "start": 213.992,
+    "duration": 5.1
+  },
+  {
+    "text": "cuatro, cinco y seis saltos en lugar de",
+    "start": 215.492,
+    "duration": 8.7
+  },
+  {
+    "text": "cinco. Por lo tanto, sería más larga.",
+    "start": 219.092,
+    "duration": 5.1
+  },
+  {
+    "text": "En este ejemplo tengo tres sistemas",
+    "start": 225.592,
+    "duration": 7.0
+  },
+  {
+    "text": "autónomos, el uno, el dos y el tres.",
+    "start": 227.492,
+    "duration": 6.6
+  },
+  {
+    "text": "Imaginemos que un router del sistema",
+    "start": 232.592,
+    "duration": 3.6
+  },
+  {
+    "text": "autónomo uno recibe un datagrama con",
+    "start": 234.092,
+    "duration": 4.6
+  },
+  {
+    "text": "destino fuera de ese sistema autónomo.",
+    "start": 236.192,
+    "duration": 4.6
+  },
+  {
+    "text": "Tengo que enviarlo a un router gateway,",
+    "start": 238.692,
+    "duration": 3.5
+  },
+  {
+    "text": "pero en caso de haber más de uno, ¿a",
+    "start": 240.792,
+    "duration": 2.802
+  },
+  {
+    "text": "cuál se lo mando.",
+    "start": 242.192,
+    "duration": 4.002
+  },
+  {
+    "text": "En este caso tengo el router 1C, que me",
+    "start": 243.594,
+    "duration": 5.4
+  },
+  {
+    "text": "conecta con el sistema autónomo 3, y",
+    "start": 246.194,
+    "duration": 5.7
+  },
+  {
+    "text": "tengo el router 1B, que va al sistema",
+    "start": 248.994,
+    "duration": 4.7
+  },
+  {
+    "text": "autónomo 2.",
+    "start": 251.894,
+    "duration": 4.6
+  },
+  {
+    "text": "El trabajo de enrutamiento inter-AS debe",
+    "start": 253.694,
+    "duration": 5.1
+  },
+  {
+    "text": "ser capaz de permitir a este sistema",
+    "start": 256.494,
+    "duration": 3.7
+  },
+  {
+    "text": "autónomo 1",
+    "start": 258.794,
+    "duration": 4.1
+  },
+  {
+    "text": "aprender qué destinos son alcanzables",
+    "start": 260.194,
+    "duration": 5.1
+  },
+  {
+    "text": "desde AS2",
+    "start": 262.894,
+    "duration": 4.5
+  },
+  {
+    "text": "y desde AS3",
+    "start": 265.294,
+    "duration": 4.7
+  },
+  {
+    "text": "y comunicar esa información a todos los",
+    "start": 267.394,
+    "duration": 5.1
+  },
+  {
+    "text": "routers del sistema autónomo 1.",
+    "start": 269.994,
+    "duration": 4.5
+  },
+  {
+    "text": "Eso el protocolo",
+    "start": 272.494,
+    "duration": 5.0
+  },
+  {
+    "text": "inter-AS.",
+    "start": 274.494,
+    "duration": 3.0
+  },
+  {
+    "text": "Siguiendo con el ejemplo, veamos cómo",
+    "start": 277.694,
+    "duration": 5.0
+  },
+  {
+    "text": "sería la tabla de reenvío del router 1D,",
+    "start": 279.494,
+    "duration": 5.4
+  },
+  {
+    "text": "que tenemos aquí.",
+    "start": 282.694,
+    "duration": 4.4
+  },
+  {
+    "text": "Si este sistema autónomo 1 aprende por",
+    "start": 284.894,
+    "duration": 4.7
+  },
+  {
+    "text": "su protocolo que hemos dicho inter-AS",
+    "start": 287.094,
+    "duration": 5.0
+  },
+  {
+    "text": "que la subred X",
+    "start": 289.594,
+    "duration": 6.0
+  },
+  {
+    "text": "se alcanza por AS3,",
+    "start": 292.094,
+    "duration": 5.3
+  },
+  {
+    "text": "tiene que ir por aquí,",
+    "start": 295.594,
+    "duration": 5.2
+  },
+  {
+    "text": "es decir, por el router gateway 1C",
+    "start": 297.394,
+    "duration": 6.4
+  },
+  {
+    "text": "y no por AS2",
+    "start": 300.794,
+    "duration": 4.5
+  },
+  {
+    "text": "y esa información se ha propagado",
+    "start": 303.794,
+    "duration": 3.8
+  },
+  {
+    "text": "también con el protocolo inter-AS por",
+    "start": 305.294,
+    "duration": 4.8
+  },
+  {
+    "text": "todos los routers del sistema autónomo",
+    "start": 307.594,
+    "duration": 5.1
+  },
+  {
+    "text": "1, el router 1D",
+    "start": 310.094,
+    "duration": 4.9
+  },
+  {
+    "text": "insertará en su tabla de reenvío la",
+    "start": 312.694,
+    "duration": 3.6
+  },
+  {
+    "text": "entrada",
+    "start": 314.994,
+    "duration": 2.6
+  },
+  {
+    "text": "X",
+    "start": 316.294,
+    "duration": 2.2
+  },
+  {
+    "text": "Y",
+    "start": 317.594,
+    "duration": 3.8
+  },
+  {
+    "text": "diciéndole que esta interfaz",
+    "start": 318.494,
+    "duration": 4.6
+  },
+  {
+    "text": "es la que tiene que utilizar para llegar",
+    "start": 321.394,
+    "duration": 4.2
+  },
+  {
+    "text": "a 1C.",
+    "start": 323.094,
+    "duration": 2.5
+  },
+  {
+    "text": "Los paquetes con destino X deberán salir",
+    "start": 325.694,
+    "duration": 4.7
+  },
+  {
+    "text": "por esta interfaz Y, que es la que",
+    "start": 328.094,
+    "duration": 6.3
+  },
+  {
+    "text": "proporciona, según el protocolo intra-AS",
+    "start": 330.394,
+    "duration": 5.6
+  },
+  {
+    "text": "de enrutamiento,",
+    "start": 334.394,
+    "duration": 4.6
+  },
+  {
+    "text": "que es el protocolo dentro del propio",
+    "start": 335.994,
+    "duration": 5.7
+  },
+  {
+    "text": "sistema autónomo, la ruta más corta al",
+    "start": 338.994,
+    "duration": 6.1
+  },
+  {
+    "text": "router gateway 1C en dos saltos.",
+    "start": 341.694,
+    "duration": 4.8
+  },
+  {
+    "text": "Porque por aquí",
+    "start": 345.094,
+    "duration": 5.3
+  },
+  {
+    "text": "sería en tres saltos.",
+    "start": 346.494,
+    "duration": 3.9
+  },
+  {
+    "text": "¿Y qué sucede si la subred X se puede",
+    "start": 351.194,
+    "duration": 6.1
+  },
+  {
+    "text": "alcanzar tanto desde AS2",
+    "start": 354.094,
+    "duration": 5.8
+  },
+  {
+    "text": "como desde AS3?",
+    "start": 357.294,
+    "duration": 4.5
+  },
+  {
+    "text": "Pues se envía al router gateway con",
+    "start": 359.894,
+    "duration": 4.4
+  },
+  {
+    "text": "menor coste interno.",
+    "start": 361.794,
+    "duration": 3.901
+  },
+  {
+    "text": "A este enrutamiento se le conoce como",
+    "start": 364.294,
+    "duration": 3.701
+  },
+  {
+    "text": "enrutamiento de patata caliente,",
+    "start": 365.695,
+    "duration": 4.8
+  },
+  {
+    "text": "que en este caso podría ser el router",
+    "start": 367.995,
+    "duration": 5.7
+  },
+  {
+    "text": "1B. Desde el 1D",
+    "start": 370.495,
+    "duration": 4.9
+  },
+  {
+    "text": "el más cercano, el router gateway más",
+    "start": 373.695,
+    "duration": 2.8
+  },
+  {
+    "text": "cercano,",
+    "start": 375.395,
+    "duration": 4.5
+  },
+  {
+    "text": "es 1B que está a un salto y no 1C",
+    "start": 376.495,
+    "duration": 6.7
+  },
+  {
+    "text": "que está a dos saltos.",
+    "start": 379.895,
+    "duration": 3.3
+  }
+]

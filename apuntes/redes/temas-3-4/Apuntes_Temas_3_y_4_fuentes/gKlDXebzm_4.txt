@@ -1,0 +1,152 @@
+Teme 3 - RDT 1
+https://www.youtube.com/watch?v=gKlDXebzm_4
+Idioma: es; automáticos: True
+[00:04] Antes de ver el protocolo TCP, vamos a
+[00:06] ver los principios de un servicio de
+[00:07] transferencia de datos fiable.
+[00:11] Si queremos ofrecer a la capa de
+[00:12] aplicación
+[00:14] un servicio de transporte de datos
+[00:16] fiable,
+[00:17] que sería este, teniendo en cuenta que
+[00:20] por debajo
+[00:22] en la capa de red tenemos el protocolo
+[00:24] IP,
+[00:25] que nos ofrece un canal no fiable,
+[00:27] debemos implementar un protocolo que
+[00:29] cuando desde la capa de aplicación
+[00:32] se solicite enviar los datos de forma
+[00:34] fiable,
+[00:35] reliable data transfer o RDT,
+[00:38] la capa de transporte los envíe
+[00:41] de forma no fiable, unreliable data
+[00:43] transfer o UDT,
+[00:45] y en recepción se puedan recibir los
+[00:47] datos de manera fiable
+[00:49] y entregarlos a la capa de aplicación
+[00:52] en orden, sin errores ni pérdidas de
+[00:55] información.
+[00:57] Aquí vemos en mayor detalle estas
+[00:59] funciones genéricas de la capa de
+[01:01] transporte.
+[01:05] Para aprender los principios de la
+[01:06] transferencia de datos fiable, Kurose
+[01:08] propone en su libro seguir un desarrollo
+[01:10] incremental de un protocolo genérico RDT
+[01:14] considerando únicamente la transferencia
+[01:16] desde el emisor al receptor y utilizando
+[01:19] máquinas de estados finitos para
+[01:21] representar los estados en que se
+[01:22] encuentran en cada momento tanto el
+[01:25] emisor como el receptor y las
+[01:27] transiciones entre los mismos
+[01:29] dependiendo del evento que ocurra.
+[01:31] Representaremos los eventos en las
+[01:33] transiciones arriba
+[01:36] y debajo las acciones realizadas
+[01:39] al ir de un lado a otro.
+[01:41] El evento o acción vacía lo
+[01:43] representaremos con lambda.
+[01:48] El caso más sencillo que denominaremos
+[01:50] RDT 1.0 asume que el canal subyacente es
+[01:53] totalmente fiable,
+[01:55] por lo que no tendremos ni errores de
+[01:57] bit
+[01:58] ni pérdidas de paquetes.
+[02:00] En este caso, el emisor está esperando
+[02:03] la llamada de la capa de aplicación con
+[02:05] datos para enviar.
+[02:07] Cuando le pasan los datos, llama a la
+[02:09] función RDT enviar
+[02:12] y crea un paquete con esos datos
+[02:15] y le pasa
+[02:17] el paquete a la función UDT enviar
+[02:21] poniéndose de nuevo a la espera.
+[02:24] El receptor, a su vez, está esperando un
+[02:27] paquete
+[02:29] de la capa de red. En cuanto lo recibe,
+[02:32] llama a la función RDT recibir,
+[02:36] extrae los datos del paquete
+[02:40] y los entrega a la capa de aplicación.
+[02:43] Como el canal de la capa de red lo
+[02:45] estamos suponiendo fiable, no tenemos
+[02:47] que hacer nada más.
+[02:49] Pero veamos ahora el caso en el que el
+[02:52] canal pueda corromper los bits de un
+[02:54] paquete introduciendo errores, aunque
+[02:57] aún es lo suficientemente fiable como
+[02:59] para no perder paquetes.
+[03:01] Este caso será el del protocolo RDT 2.0,
+[03:05] en el que el canal puede tener errores
+[03:06] de bit.
+[03:08] Por un lado, necesitaremos detectar que
+[03:10] ha habido un error, para lo que
+[03:11] utilizaremos un checksum, como el que
+[03:13] vimos en UDP.
+[03:15] Pero ahora, además, debemos implementar
+[03:17] un mecanismo para recuperarnos de esos
+[03:19] errores.
+[03:20] Para ello, podemos hacerlo mediante un
+[03:22] reconocimiento positivo,
+[03:25] acknowledgement o ACK,
+[03:27] en los que el receptor le indica al
+[03:29] emisor que ha recibido el paquete
+[03:30] correctamente, o con reconocimientos
+[03:33] negativos,
+[03:35] o NACKs,
+[03:36] en los que el receptor le indica al
+[03:38] emisor que no ha recibido correctamente
+[03:40] el paquete y, por tanto, el emisor debe
+[03:42] retransmitirlo.
+[03:44] Los protocolos de transferencia de datos
+[03:46] fiables, basados en retransmisiones, se
+[03:48] conocen como protocolos ARQ,
+[03:52] o automatic repeat request.
+[04:02] Por lo tanto, ahora en RDT 2.0 frente al
+[04:06] 1.0, el receptor tendrá que detectar los
+[04:08] errores, decírselo al emisor y en caso
+[04:11] de haberlos, este tendrá que
+[04:13] retransmitir el paquete.
+[04:15] Veamos la máquina de estados del emisor.
+[04:18] Primero, estará esperando los datos de
+[04:20] la capa de aplicación, como antes. En
+[04:23] cuanto lo recibe, llama a la función RDT
+[04:26] enviar, crea el paquete con esos datos,
+[04:29] añadiendo esta vez el checksum de los
+[04:31] datos para que el receptor pueda
+[04:33] comprobar si ha habido errores en la
+[04:35] comunicación.
+[04:36] Envía por el canal ese paquete y pasa al
+[04:39] estado de esperar el reconocimiento
+[04:42] positivo o negativo del receptor.
+[04:44] Supongamos que todo va bien y que el
+[04:46] paquete llega bien al receptor.
+[04:49] En este caso, el receptor que estaba
+[04:51] esperando
+[04:53] el paquete, comprueba que no está
+[04:55] corrupto
+[04:58] y extrae los datos del mismo para
+[05:01] entregarlos, a continuación, a la capa
+[05:03] de aplicación.
+[05:05] Entonces, envía un ACK reconociendo al
+[05:08] emisor que el paquete ha llegado
+[05:10] correctamente.
+[05:12] Cuando el emisor recibe un paquete,
+[05:15] comprueba
+[05:16] si es un ACK.
+[05:18] En ese caso,
+[05:21] no hace nada,
+[05:23] salvo volver al estado
+[05:26] de esperar nuevos datos de la capa de
+[05:28] aplicación para enviar.
+[05:30] En el caso de que hubiese habido algún
+[05:32] error en la comunicación y el paquete
+[05:35] llegara corrupto al receptor,
+[05:39] este enviará un NAK
+[05:42] al emisor,
+[05:43] que cuando lo reciba,
+[05:46] simplemente
+[05:48] recibe un NAC, simplemente volverá a
+[05:50] enviar el paquete
+[05:52] y se quedará de nuevo a la espera de
+[05:54] recibir el reconocimiento.

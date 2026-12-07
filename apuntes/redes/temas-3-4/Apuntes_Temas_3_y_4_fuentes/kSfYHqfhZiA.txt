@@ -1,0 +1,171 @@
+Topic 4 - Introduction to the Network Layer
+https://www.youtube.com/watch?v=kSfYHqfhZiA
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:04] comenzamos el tema cuatro de la capa de
+[00:07] red Este es el índice del tema que
+[00:09] comenzaremos ahora con una breve
+[00:12] introducción la capa de red se centra en
+[00:14] la transmisión de los segmentos de la
+[00:16] capa de transporte entre un Host emisor
+[00:18] y un receptor estos segmentos los
+[00:20] encapsular el emisor en datagramas que
+[00:23] tendrá que
+[00:28] desencapsulamiento transporte que
+[00:30] comunicaba procesos ahora comunicaremos
+[00:32] sistemas terminales y el núcleo de red
+[00:35] participa en dicha comunicación porque
+[00:38] será el encargado de que el datagrama
+[00:39] viaje correctamente de un Host emisor a
+[00:41] uno receptor por tanto Los rutes del
+[00:44] Camino deberán examinar los campos de
+[00:46] cabecera de red del datagrama que le
+[00:48] llegue para reenviarlo por el camino
+[00:51] adecuado las funciones clave por tanto
+[00:54] en la capa de red serán por un lado ese
+[00:57] reenvío o forwarding de paquetes en los
+[00:59] rutter desde sus entradas a sus salidas
+[01:02] y por otro lado el enrutamiento o
+[01:04] routing donde se decide la ruta que
+[01:07] deben seguir los paquetes mediante unos
+[01:09] algoritmos que determinarán cómo
+[01:11] Posteriormente se hará ese reenvío en
+[01:14] los routers es decir el enrutamiento
+[01:17] será como la planificación del viaje de
+[01:19] origen a destino y el reenvío es el
+[01:22] proceso de pasar por cada uno de esos
+[01:24] cruces de
+[01:26] carreteras por lo tanto primero los
+[01:29] algoritmos de de enrutamiento
+[01:31] rellenarán las tablas de reenvío que hay
+[01:34] en los routers diciendo por qué enlace
+[01:37] de salida debe salir un paquete
+[01:39] dependiendo de determinado valor de su
+[01:41] cabecera Como por ejemplo la dirección
+[01:43] IP del Host destino de esta forma cuando
+[01:46] le llegue un paquete a un router podrá
+[01:51] reenviarlo correctamente por el enlace
+[01:54] de salida que le corresponda
+[01:57] según el valor de esta tabla
+[02:02] veamos ahora los dos principales tipos
+[02:03] de redes las de circuitos virtuales y
+[02:06] las de
+[02:07] datagramas la red de datagramas nos
+[02:09] proporcionará un servicio sin conexión
+[02:12] mientras que la de circuitos virtuales
+[02:14] nos ofrecerá una conexión terminal a
+[02:17] terminal es como en tcp y udp en la capa
+[02:20] de transporte pero en este caso como
+[02:22] digo terminal a terminal y además no se
+[02:25] puede elegir entre uno y otro en una red
+[02:28] ya que nos vendrá determin por esa red
+[02:31] que es la que implementa este servicio
+[02:33] en su
+[02:35] núcleo en una red de circuitos virtuales
+[02:38] se establece una conexión entre origen y
+[02:40] destino antes de enviar los datos como
+[02:43] en las redes de conmutación de circuitos
+[02:45] que vimos en el tema un como por ejemplo
+[02:47] la red telefónica básica en este caso lo
+[02:50] que circula son
+[02:51] paquetes por lo que le pondremos un
+[02:53] identificador a cada uno de estos
+[02:55] paquetes con el número de circuito
+[02:57] virtual al que pertenece en ese momento
+[03:00] momento cada router tendrá una tabla de
+[03:03] reenvío que le indica los paquetes que
+[03:06] entran con un determinado identificador
+[03:07] de circuito virtual por una entrada Qué
+[03:10] salida y qué nuevo identificador de
+[03:12] circuito les
+[03:13] corresponde es como ponerse una pegatina
+[03:16] de un color según donde vayas y en cada
+[03:18] cruce te miren la pegatina y te dirijan
+[03:20] la dirección adecuada y te pongan una
+[03:22] nueva
+[03:23] pegatina la ventaja de establecer
+[03:26] circuitos virtuales es que se pueden
+[03:28] asignar recursos eh de routers y enlaces
+[03:32] para cada circuito de forma
+[03:35] diferenciada en este ejemplo vemos la
+[03:38] tabla de reenvío del router de arriba a
+[03:40] la izquierda y como los paquetes que le
+[03:42] lleguen por su entrada
+[03:45] uno con el identificador de circuito
+[03:48] virtual 12 tiene que sacarlos por su
+[03:51] salida tres poniéndole el nuevo
+[03:53] identificador de circuito número
+[03:55] 22 la información que mantienen los
+[03:58] routers es que cada vez que se establece
+[04:01] una conexión nueva que pasa por el
+[04:03] router tiene que añadirse una nueva
+[04:06] entrada en la tabla de reenvío del
+[04:09] router y cuando se libere esa conexión
+[04:12] se tiene que
+[04:14] borrar en una red de datagramas En
+[04:17] cambio no se establece la conexión en la
+[04:20] capa de red por lo que los routers no
+[04:22] necesitan mantener el estado de esa
+[04:24] conexión los paquetes se van a reenviar
+[04:27] utilizando la dirección del
+[04:30] destino por lo que dependiendo del
+[04:33] momento los paquetes entre un origen y
+[04:35] un destino podrán tomar diferentes Rutas
+[04:37] para llegar por ejemplo por aquí o por
+[04:40] aquí o por aquí
+[04:44] etcétera En este caso la información que
+[04:47] tendrá el router en su tabla de reenvío
+[04:49] será únicamente dependiente de la
+[04:50] dirección destino y no dependerá para
+[04:53] nada de dónde venga estas direcciones de
+[04:55] Host son las direcciones IP que en su
+[04:58] versión ipv4 tienen 32 bits por lo que
+[05:01] en el router podremos decir que si nos
+[05:03] llega un paquete con destino entre esta
+[05:06] y esta dirección que lo saque por su
+[05:09] interfaz de salida cer0 o si llega entre
+[05:12] esta y esta que lo saque por su interfaz
+[05:15] de salida uno o entre estas por la dos o
+[05:19] en cualquier otro caso por la
+[05:23] tres para indicar esos rangos de forma
+[05:25] más sencilla se emplea la regla de la
+[05:27] coincidencia con el prefijo más largo
+[05:30] de forma que únicamente se indica el
+[05:32] prefijo de la dirección y en caso de
+[05:35] coincidir con varios se toma la
+[05:36] coincidencia con el más largo de ellos
+[05:39] por ejemplo en la destination address de
+[05:41] aquí arriba vemos que coincide con la
+[05:46] entrada de arriba y saldrá por tanto por
+[05:49] la interfaz cero sin embargo la
+[05:52] dirección de
+[05:54] abajo coincide con la
+[05:56] segunda
+[05:58] entrada porque coincide hasta aquí y con
+[06:01] tercera porque coincide hasta aquí pero
+[06:04] como es
+[06:06] lga saldrá elete poraz
+[06:10] un entonces utilizamos una otra internet
+[06:14] es bsicamente una red de datagramas dce
+[06:17] un servicio els en intelcia reside funde
+[06:21] en los sistemas terminales que son los
+[06:23] que se adaptan controlan se recuperan de
+[06:25] errores Mientras que el núcle deed pere
+[06:28] simple además hay muchos tipos de
+[06:32] enlace distintos por lo que ofrecer un
+[06:35] servicio uniforme es
+[06:37] complicado sin embargo las redes de
+[06:40] circuitos virtuales como ATM que han
+[06:42] evolucionado desde la telefonía y que
+[06:43] tenían unas necesidades de reservar y
+[06:46] garantizar recursos empleando sistemas
+[06:48] terminales tontos como los teléfonos y
+[06:51] poniendo la inteligencia en la
+[06:53] red tienen también su cabida hoy en día
+[06:57] de hecho muchos operadores e isp
+[07:00] emplean redes de circuitos virtuales
+[07:02] internamente para controlar más Cómo Y
+[07:04] por dónde envían el tráfico ya que
+[07:06] conocen su infraestructura y además su
+[07:09] calidad de servicio por ejemplo con el
+[07:11] protocolo mpls

@@ -1,0 +1,507 @@
+[
+  {
+    "text": "Ahora vamos a presentar el protocolo IP,",
+    "start": 5.6,
+    "duration": 4.88
+  },
+  {
+    "text": "que es el protocolo de red en internet.",
+    "start": 7.52,
+    "duration": 4.68
+  },
+  {
+    "text": "En la capa de red de internet tenemos",
+    "start": 10.48,
+    "duration": 3.76
+  },
+  {
+    "text": "tres componentes principales. Los",
+    "start": 12.2,
+    "duration": 3.919
+  },
+  {
+    "text": "protocolos de enrutamiento para elegir",
+    "start": 14.24,
+    "duration": 4.24
+  },
+  {
+    "text": "las mejores rutas y rellenar conforme a",
+    "start": 16.119,
+    "duration": 4.281
+  },
+  {
+    "text": "las mismas las tablas de reenvío de los",
+    "start": 18.48,
+    "duration": 5.719
+  },
+  {
+    "text": "routers. El protocolo ICMP, que nos va a",
+    "start": 20.4,
+    "duration": 5.68
+  },
+  {
+    "text": "servir para enviar señales de control y",
+    "start": 24.199,
+    "duration": 5.56
+  },
+  {
+    "text": "errores por la red, y el protocolo IP.",
+    "start": 26.08,
+    "duration": 5.32
+  },
+  {
+    "text": "que determina el formato de los",
+    "start": 29.759,
+    "duration": 3.881
+  },
+  {
+    "text": "datagramas, las direcciones de los host",
+    "start": 31.4,
+    "duration": 5.88
+  },
+  {
+    "text": "y cómo se transmiten por la red.",
+    "start": 33.64,
+    "duration": 5.12
+  },
+  {
+    "text": "Vamos a ver ahora el formato de un",
+    "start": 37.28,
+    "duration": 5.72
+  },
+  {
+    "text": "datagrama definido por el protocolo IP.",
+    "start": 38.76,
+    "duration": 6.0
+  },
+  {
+    "text": "Este sería el formato de un datagrama",
+    "start": 43.0,
+    "duration": 4.0
+  },
+  {
+    "text": "según la versión 4 del protocolo IP, que",
+    "start": 44.76,
+    "duration": 3.2
+  },
+  {
+    "text": "es la empleada hoy en día",
+    "start": 47.0,
+    "duration": 2.92
+  },
+  {
+    "text": "mayoritariamente en internet y que",
+    "start": 47.96,
+    "duration": 3.599
+  },
+  {
+    "text": "vendrá indicada en el primer campo del",
+    "start": 49.92,
+    "duration": 3.4
+  },
+  {
+    "text": "cabecera IP.",
+    "start": 51.559,
+    "duration": 3.16
+  },
+  {
+    "text": "Como esta cabecera es de longitud",
+    "start": 53.32,
+    "duration": 3.039
+  },
+  {
+    "text": "variable, tendremos que indicar su",
+    "start": 54.719,
+    "duration": 3.8
+  },
+  {
+    "text": "longitud en bytes en el siguiente campo",
+    "start": 56.359,
+    "duration": 4.321
+  },
+  {
+    "text": "y en otro más adelante la longitud total",
+    "start": 58.519,
+    "duration": 4.56
+  },
+  {
+    "text": "del datagrama. También hay un campo para",
+    "start": 60.68,
+    "duration": 4.199
+  },
+  {
+    "text": "decir el tipo de datos o servicio que se",
+    "start": 63.079,
+    "duration": 4.4
+  },
+  {
+    "text": "transporta. Después hay tres campos que",
+    "start": 64.879,
+    "duration": 4.001
+  },
+  {
+    "text": "se emplean para la fragmentación de",
+    "start": 67.479,
+    "duration": 3.361
+  },
+  {
+    "text": "datagramas que veremos después. un",
+    "start": 68.88,
+    "duration": 4.16
+  },
+  {
+    "text": "identificador de 16 bits, un indicador",
+    "start": 70.84,
+    "duration": 4.48
+  },
+  {
+    "text": "de fragmentación o un indicador de",
+    "start": 73.04,
+    "duration": 4.719
+  },
+  {
+    "text": "desplazamiento.",
+    "start": 75.32,
+    "duration": 4.72
+  },
+  {
+    "text": "Un campo de tiempo de vida TTL va a",
+    "start": 77.759,
+    "duration": 3.921
+  },
+  {
+    "text": "llevar el número de pasos por router",
+    "start": 80.04,
+    "duration": 4.039
+  },
+  {
+    "text": "máximo del datagrama",
+    "start": 81.68,
+    "duration": 4.68
+  },
+  {
+    "text": "y un campo con el protocolo de la capa",
+    "start": 84.079,
+    "duration": 4.321
+  },
+  {
+    "text": "superior que lleva en su interior el",
+    "start": 86.36,
+    "duration": 4.28
+  },
+  {
+    "text": "datagrama para su desencapsulación en",
+    "start": 88.4,
+    "duration": 4.399
+  },
+  {
+    "text": "destino.",
+    "start": 90.64,
+    "duration": 3.72
+  },
+  {
+    "text": "Hay un campo de checksum para la",
+    "start": 92.799,
+    "duration": 3.801
+  },
+  {
+    "text": "comprobación de errores como en TCP o",
+    "start": 94.36,
+    "duration": 5.36
+  },
+  {
+    "text": "UDP. Y por último, los dos campos con",
+    "start": 96.6,
+    "duration": 6.559
+  },
+  {
+    "text": "las direcciones IP de origen y destino,",
+    "start": 99.72,
+    "duration": 6.96
+  },
+  {
+    "text": "que en IPV4 son de 32 bits cada una.",
+    "start": 103.159,
+    "duration": 5.041
+  },
+  {
+    "text": "También se pueden añadir unos campos",
+    "start": 106.68,
+    "duration": 3.399
+  },
+  {
+    "text": "opcionales,",
+    "start": 108.2,
+    "duration": 3.239
+  },
+  {
+    "text": "por eso es variable la longitud de",
+    "start": 110.079,
+    "duration": 3.521
+  },
+  {
+    "text": "cabecera en IPv4, pero no se suelen",
+    "start": 111.439,
+    "duration": 3.72
+  },
+  {
+    "text": "emplear, por lo que la cabecera típica",
+    "start": 113.6,
+    "duration": 3.24
+  },
+  {
+    "text": "en IP",
+    "start": 115.159,
+    "duration": 5.6
+  },
+  {
+    "text": "bytes, igual que en TCP.",
+    "start": 116.84,
+    "duration": 7.08
+  },
+  {
+    "text": "Tras la cabecera vienen los datos",
+    "start": 120.759,
+    "duration": 6.72
+  },
+  {
+    "text": "que serán probablemente un segmento TCP",
+    "start": 123.92,
+    "duration": 5.92
+  },
+  {
+    "text": "o UDP.",
+    "start": 127.479,
+    "duration": 4.4
+  },
+  {
+    "text": "Los datagramas IP se encapsularán en",
+    "start": 129.84,
+    "duration": 4.24
+  },
+  {
+    "text": "tramas de la capa de enlace, pero estas",
+    "start": 131.879,
+    "duration": 5.0
+  },
+  {
+    "text": "tienen un tamaño máximo o MTU que",
+    "start": 134.08,
+    "duration": 5.239
+  },
+  {
+    "text": "depende del enlace que se trate. Por",
+    "start": 136.879,
+    "duration": 5.481
+  },
+  {
+    "text": "ejemplo, en Ethernet el MTU es de 1500",
+    "start": 139.319,
+    "duration": 5.841
+  },
+  {
+    "text": "bytes. Esto hace que a veces el router",
+    "start": 142.36,
+    "duration": 4.56
+  },
+  {
+    "text": "tenga que dividir el datagrama en varias",
+    "start": 145.16,
+    "duration": 4.359
+  },
+  {
+    "text": "tramas. Por ejemplo, aquí lo divide en",
+    "start": 146.92,
+    "duration": 5.599
+  },
+  {
+    "text": "tres",
+    "start": 149.519,
+    "duration": 3.0
+  },
+  {
+    "text": "para que entre por el enlace. A este",
+    "start": 152.64,
+    "duration": 5.04
+  },
+  {
+    "text": "proceso se le denomina fragmentación y",
+    "start": 155.12,
+    "duration": 5.44
+  },
+  {
+    "text": "el datagrama viajará fragmentado",
+    "start": 157.68,
+    "duration": 5.16
+  },
+  {
+    "text": "por la red hasta el destino donde se",
+    "start": 160.56,
+    "duration": 4.759
+  },
+  {
+    "text": "reensambla",
+    "start": 162.84,
+    "duration": 6.44
+  },
+  {
+    "text": "mirando determinados bits de cabecera.",
+    "start": 165.319,
+    "duration": 5.881
+  },
+  {
+    "text": "Por ejemplo, si tengo un datagrama de",
+    "start": 169.28,
+    "duration": 5.16
+  },
+  {
+    "text": "4000 bytes, que son 3,980 de datos, si",
+    "start": 171.2,
+    "duration": 6.039
+  },
+  {
+    "text": "quitamos los 20 de cabecera y la MTU del",
+    "start": 174.44,
+    "duration": 5.36
+  },
+  {
+    "text": "enlace es de 1500 bytes, tendré que",
+    "start": 177.239,
+    "duration": 6.161
+  },
+  {
+    "text": "fragmentar esos 3980 bytes de datos en",
+    "start": 179.8,
+    "duration": 6.4
+  },
+  {
+    "text": "tres datagramas.",
+    "start": 183.4,
+    "duration": 7.04
+  },
+  {
+    "text": "En el primero del byte 0",
+    "start": 186.2,
+    "duration": 7.52
+  },
+  {
+    "text": "al 1479.",
+    "start": 190.44,
+    "duration": 7.719
+  },
+  {
+    "text": "En el segundo del 1480",
+    "start": 193.72,
+    "duration": 7.28
+  },
+  {
+    "text": "al 2959",
+    "start": 198.159,
+    "duration": 7.241
+  },
+  {
+    "text": "y en el tercero del 2960",
+    "start": 201.0,
+    "duration": 7.799
+  },
+  {
+    "text": "al 3000",
+    "start": 205.4,
+    "duration": 5.96
+  },
+  {
+    "text": "900",
+    "start": 208.799,
+    "duration": 5.561
+  },
+  {
+    "text": "79.",
+    "start": 211.36,
+    "duration": 3.0
+  },
+  {
+    "text": "Estos datagramas tendrán el mismo",
+    "start": 214.959,
+    "duration": 3.92
+  },
+  {
+    "text": "identificador",
+    "start": 216.599,
+    "duration": 4.241
+  },
+  {
+    "text": "que tenía el datagrama original sin",
+    "start": 218.879,
+    "duration": 5.161
+  },
+  {
+    "text": "fragmentar. Ese no lo cambiamos en la",
+    "start": 220.84,
+    "duration": 5.28
+  },
+  {
+    "text": "cabecera. Y en el campo de",
+    "start": 224.04,
+    "duration": 5.36
+  },
+  {
+    "text": "desplazamiento o offset se indicará el",
+    "start": 226.12,
+    "duration": 5.64
+  },
+  {
+    "text": "primer byte que lleva cada uno dividido",
+    "start": 229.4,
+    "duration": 5.72
+  },
+  {
+    "text": "por 8. En el primer caso 0, en el",
+    "start": 231.76,
+    "duration": 7.52
+  },
+  {
+    "text": "segundo caso 185 que es",
+    "start": 235.12,
+    "duration": 8.72
+  },
+  {
+    "text": "entre 8 y en el tercer caso 370 que es",
+    "start": 239.28,
+    "duration": 8.159
+  },
+  {
+    "text": "2960 / 8.",
+    "start": 243.84,
+    "duration": 4.72
+  },
+  {
+    "text": "Finalmente, el indicador de",
+    "start": 247.439,
+    "duration": 5.16
+  },
+  {
+    "text": "fragmentación que está aquí",
+    "start": 248.56,
+    "duration": 6.64
+  },
+  {
+    "text": "dirá si hay más fragmentos tras él, por",
+    "start": 252.599,
+    "duration": 5.281
+  },
+  {
+    "text": "lo que en el primero estará uno, en el",
+    "start": 255.2,
+    "duration": 5.879
+  },
+  {
+    "text": "segundo estará uno y en el último estará",
+    "start": 257.88,
+    "duration": 6.479
+  },
+  {
+    "text": "cero. No.",
+    "start": 261.079,
+    "duration": 3.28
+  }
+]

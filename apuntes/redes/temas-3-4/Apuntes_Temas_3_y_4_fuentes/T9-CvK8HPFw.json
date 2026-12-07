@@ -1,0 +1,637 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 6.63
+  },
+  {
+    "text": "veamos el protocolo y cmp",
+    "start": 3.859,
+    "duration": 5.751
+  },
+  {
+    "text": "y cmp es el protocolo de mensajes de",
+    "start": 7.03,
+    "duration": 4.98
+  },
+  {
+    "text": "control de internet por lo que lo",
+    "start": 9.61,
+    "duration": 4.92
+  },
+  {
+    "text": "utilizan los host y routers para enviar",
+    "start": 12.01,
+    "duration": 4.23
+  },
+  {
+    "text": "su información de control de nivel de",
+    "start": 14.53,
+    "duration": 5.19
+  },
+  {
+    "text": "red no para enviar datos por ejemplo el",
+    "start": 16.24,
+    "duration": 5.549
+  },
+  {
+    "text": "conocido mensaje de pin con el que",
+    "start": 19.72,
+    "duration": 4.32
+  },
+  {
+    "text": "podemos solicitar un eco de un equipo o",
+    "start": 21.789,
+    "duration": 4.381
+  },
+  {
+    "text": "informes de errores como que un host o",
+    "start": 24.04,
+    "duration": 5.25
+  },
+  {
+    "text": "un puerto no son alcanzables el mensaje",
+    "start": 26.17,
+    "duration": 6.03
+  },
+  {
+    "text": "y cmp va directamente en un diagrama sin",
+    "start": 29.29,
+    "duration": 5.039
+  },
+  {
+    "text": "cabeceras de la capa de transporte",
+    "start": 32.2,
+    "duration": 4.289
+  },
+  {
+    "text": "puesto que va dirigido al sistema",
+    "start": 34.329,
+    "duration": 4.381
+  },
+  {
+    "text": "operativo del host y no a una aplicación",
+    "start": 36.489,
+    "duration": 5.071
+  },
+  {
+    "text": "que haya en ningún puerto",
+    "start": 38.71,
+    "duration": 6.93
+  },
+  {
+    "text": "un mensaje y cmp tiene tres campos los",
+    "start": 41.56,
+    "duration": 6.9
+  },
+  {
+    "text": "dos primeros tipos y código nos",
+    "start": 45.64,
+    "duration": 5.56
+  },
+  {
+    "text": "indicarán de qué mensaje se trata",
+    "start": 48.46,
+    "duration": 5.23
+  },
+  {
+    "text": "y después vendrán los ocho primeros",
+    "start": 51.2,
+    "duration": 4.56
+  },
+  {
+    "text": "bytes del data gran ip que causó el",
+    "start": 53.69,
+    "duration": 7.26
+  },
+  {
+    "text": "mensaje y cmp por ejemplo el 80 es la",
+    "start": 55.76,
+    "duration": 7.4
+  },
+  {
+    "text": "solicitud de eco o pin",
+    "start": 60.95,
+    "duration": 4.75
+  },
+  {
+    "text": "que será respondida por un mensaje y cmp",
+    "start": 63.16,
+    "duration": 6.36
+  },
+  {
+    "text": "00 que es la respuesta de eco",
+    "start": 65.7,
+    "duration": 8.29
+  },
+  {
+    "text": "un mensaje 11 0 indicará que el tt l o",
+    "start": 69.52,
+    "duration": 7.409
+  },
+  {
+    "text": "tiempo de vida al data grama llegó a 0 y",
+    "start": 73.99,
+    "duration": 5.6
+  },
+  {
+    "text": "se tuvo que retirar ese data rama",
+    "start": 76.929,
+    "duration": 6.561
+  },
+  {
+    "text": "el tipo 4 control de congestión rara vez",
+    "start": 79.59,
+    "duration": 7.73
+  },
+  {
+    "text": "se usa ya que tcp se encarga de ello",
+    "start": 83.49,
+    "duration": 8.18
+  },
+  {
+    "text": "el 30 se da si no se encuentra la ip",
+    "start": 87.32,
+    "duration": 7.2
+  },
+  {
+    "text": "destino en la tabla del router entonces",
+    "start": 91.67,
+    "duration": 4.98
+  },
+  {
+    "text": "se descarta el paquete y se envía este",
+    "start": 94.52,
+    "duration": 5.55
+  },
+  {
+    "text": "mensaje y cmp al origen y así con el",
+    "start": 96.65,
+    "duration": 6.05
+  },
+  {
+    "text": "resto de tipos",
+    "start": 100.07,
+    "duration": 2.63
+  },
+  {
+    "text": "un claro ejemplo de mensajes y cmp se",
+    "start": 103.55,
+    "duration": 5.19
+  },
+  {
+    "text": "puede ver con el comando traza router",
+    "start": 106.67,
+    "duration": 4.26
+  },
+  {
+    "text": "con el que queremos obtener las",
+    "start": 108.74,
+    "duration": 4.44
+  },
+  {
+    "text": "direcciones ip de los routers que hay en",
+    "start": 110.93,
+    "duration": 5.1
+  },
+  {
+    "text": "el camino entre dos host lo que hace que",
+    "start": 113.18,
+    "duration": 5.49
+  },
+  {
+    "text": "este comando es enviar al destino una",
+    "start": 116.03,
+    "duration": 4.65
+  },
+  {
+    "text": "serie de tramas variando su tiempo de",
+    "start": 118.67,
+    "duration": 4.11
+  },
+  {
+    "text": "vida para que los routers del camino",
+    "start": 120.68,
+    "duration": 5.7
+  },
+  {
+    "text": "envíen al origen mensajes y cmp de tete",
+    "start": 122.78,
+    "duration": 7.05
+  },
+  {
+    "text": "l agotado tipo 11 0 y de esta forma",
+    "start": 126.38,
+    "duration": 6.57
+  },
+  {
+    "text": "obtener sus direcciones ip por ejemplo",
+    "start": 129.83,
+    "duration": 8.1
+  },
+  {
+    "text": "si desde a hacemos un traje root ave",
+    "start": 132.95,
+    "duration": 7.709
+  },
+  {
+    "text": "enviaremos data gramas siempre con",
+    "start": 137.93,
+    "duration": 5.99
+  },
+  {
+    "text": "destino b",
+    "start": 140.659,
+    "duration": 3.261
+  },
+  {
+    "text": "pero primero con un ttl de 1",
+    "start": 144.83,
+    "duration": 8.09
+  },
+  {
+    "text": "cuando llegue al primer router este",
+    "start": 149.02,
+    "duration": 7.17
+  },
+  {
+    "text": "le restará uno al ttl y al llegar a cero",
+    "start": 152.92,
+    "duration": 6.69
+  },
+  {
+    "text": "descartar el data grama y enviará al",
+    "start": 156.19,
+    "duration": 7.47
+  },
+  {
+    "text": "origen un mensaje y cmp dt l caducado de",
+    "start": 159.61,
+    "duration": 7.14
+  },
+  {
+    "text": "esta forma ya conoce la dirección ip y",
+    "start": 163.66,
+    "duration": 5.92
+  },
+  {
+    "text": "el nombre del primer router",
+    "start": 166.75,
+    "duration": 7.14
+  },
+  {
+    "text": "así como su retardo hasta él",
+    "start": 169.58,
+    "duration": 8.71
+  },
+  {
+    "text": "envía un diagrama con ttl 2",
+    "start": 173.89,
+    "duration": 4.4
+  },
+  {
+    "text": "que al pasar por el primer router se",
+    "start": 178.47,
+    "duration": 3.3
+  },
+  {
+    "text": "queda con tele 1 y cuando llegue al",
+    "start": 180.21,
+    "duration": 4.56
+  },
+  {
+    "text": "segundo router de tele 0 por lo que éste",
+    "start": 181.77,
+    "duration": 5.22
+  },
+  {
+    "text": "descarta el diagrama y envía un mensaje",
+    "start": 184.77,
+    "duration": 4.06
+  },
+  {
+    "text": "y cmp",
+    "start": 186.99,
+    "duration": 5.17
+  },
+  {
+    "text": "al origen indicando que ha tenido que",
+    "start": 188.83,
+    "duration": 6.6
+  },
+  {
+    "text": "descartar ese diagrama y de esta forma",
+    "start": 192.16,
+    "duration": 5.85
+  },
+  {
+    "text": "obtiene la dirección y nombre del",
+    "start": 195.43,
+    "duration": 6.9
+  },
+  {
+    "text": "segundo router y así sucesivamente",
+    "start": 198.01,
+    "duration": 6.81
+  },
+  {
+    "text": "hasta el tercer o el cuarto hasta llegar",
+    "start": 202.33,
+    "duration": 4.97
+  },
+  {
+    "text": "a destino",
+    "start": 204.82,
+    "duration": 2.48
+  },
+  {
+    "text": "de esta forma el origen irá teniendo las",
+    "start": 207.63,
+    "duration": 4.68
+  },
+  {
+    "text": "direcciones de los routers del camino y",
+    "start": 210.3,
+    "duration": 4.2
+  },
+  {
+    "text": "el rtp o tiempo de ida y vuelta a esos",
+    "start": 212.31,
+    "duration": 5.22
+  },
+  {
+    "text": "routers y además esto lo hace tres veces",
+    "start": 214.5,
+    "duration": 4.63
+  },
+  {
+    "text": "por cada router",
+    "start": 217.53,
+    "duration": 3.34
+  },
+  {
+    "text": "según como esté implementado este",
+    "start": 219.13,
+    "duration": 3.93
+  },
+  {
+    "text": "comando se hará de una u otra forma por",
+    "start": 220.87,
+    "duration": 5.52
+  },
+  {
+    "text": "ejemplo en linux se suele hacer enviando",
+    "start": 223.06,
+    "duration": 7.63
+  },
+  {
+    "text": "segmentos vp a un puerto",
+    "start": 226.39,
+    "duration": 7.15
+  },
+  {
+    "text": "que probablemente esté cerrado con la ip",
+    "start": 230.69,
+    "duration": 4.94
+  },
+  {
+    "text": "del host destino",
+    "start": 233.54,
+    "duration": 3.89
+  },
+  {
+    "text": "de esta forma cuando el data grama",
+    "start": 235.63,
+    "duration": 4.23
+  },
+  {
+    "text": "llegue a ese destino éste responderá con",
+    "start": 237.43,
+    "duration": 5.13
+  },
+  {
+    "text": "un mensaje y cmt de puerto inalcanzable",
+    "start": 239.86,
+    "duration": 6.39
+  },
+  {
+    "text": "tipo 3 código 3 que le indicará al",
+    "start": 242.56,
+    "duration": 7.24
+  },
+  {
+    "text": "origen que ya ha llegado a su destino",
+    "start": 246.25,
+    "duration": 7.0
+  },
+  {
+    "text": "en windows se suele implementar con",
+    "start": 249.8,
+    "duration": 5.7
+  },
+  {
+    "text": "mensajes ping por lo que se enviarán",
+    "start": 253.25,
+    "duration": 5.64
+  },
+  {
+    "text": "estos a destino siempre a destino y",
+    "start": 255.5,
+    "duration": 5.4
+  },
+  {
+    "text": "sabremos que se ha llegado cuando se",
+    "start": 258.89,
+    "duration": 4.83
+  },
+  {
+    "text": "obtenga el mensaje y cmp de respuesta de",
+    "start": 260.9,
+    "duration": 6.52
+  },
+  {
+    "text": "eco tipo 0 código 0",
+    "start": 263.72,
+    "duration": 5.95
+  },
+  {
+    "text": "este sería un ejemplo detrás de rute en",
+    "start": 267.42,
+    "duration": 4.44
+  },
+  {
+    "text": "windows al servidor web de la",
+    "start": 269.67,
+    "duration": 4.35
+  },
+  {
+    "text": "universidad en el que vemos cómo se",
+    "start": 271.86,
+    "duration": 5.5
+  },
+  {
+    "text": "envían tres films a destino",
+    "start": 274.02,
+    "duration": 5.85
+  },
+  {
+    "text": "con ttl 1",
+    "start": 277.36,
+    "duration": 5.24
+  },
+  {
+    "text": "y responde el primer router que es mi",
+    "start": 279.87,
+    "duration": 5.46
+  },
+  {
+    "text": "router gateway en 3 milisegundos 2",
+    "start": 282.6,
+    "duration": 5.76
+  },
+  {
+    "text": "milisegundos y otra vez 2 milisegundos",
+    "start": 285.33,
+    "duration": 6.72
+  },
+  {
+    "text": "se envían otros tres pins con ttl 2 y el",
+    "start": 288.36,
+    "duration": 6.869
+  },
+  {
+    "text": "segundo router no responde vemos aquí",
+    "start": 292.05,
+    "duration": 5.28
+  },
+  {
+    "text": "los asteriscos porque tal vez tenga",
+    "start": 295.229,
+    "duration": 3.601
+  },
+  {
+    "text": "bloqueadas las respuestas a estos",
+    "start": 297.33,
+    "duration": 5.01
+  },
+  {
+    "text": "mensajes los siguientes reuters son los",
+    "start": 298.83,
+    "duration": 7.049
+  },
+  {
+    "text": "de mi sp y su red interna hasta llegar",
+    "start": 302.34,
+    "duration": 6.34
+  },
+  {
+    "text": "al router 11",
+    "start": 305.879,
+    "duration": 4.6
+  },
+  {
+    "text": "que ya entramos por el nodo de",
+    "start": 308.68,
+    "duration": 6.16
+  },
+  {
+    "text": "interconexión espanix a rediris",
+    "start": 310.479,
+    "duration": 6.041
+  },
+  {
+    "text": "que comunica a las universidades y",
+    "start": 314.84,
+    "duration": 4.59
+  },
+  {
+    "text": "centros de investigación en españa desde",
+    "start": 316.52,
+    "duration": 5.51
+  },
+  {
+    "text": "ahí a red y madrid",
+    "start": 319.43,
+    "duration": 4.46
+  },
+  {
+    "text": "que es la que ofrece este servicio en la",
+    "start": 322.03,
+    "duration": 3.59
+  },
+  {
+    "text": "comunidad de madrid y finalmente",
+    "start": 323.89,
+    "duration": 5.13
+  },
+  {
+    "text": "responde el destino el servidor web de",
+    "start": 325.62,
+    "duration": 5.29
+  },
+  {
+    "text": "nuestra universidad a las tres",
+    "start": 329.02,
+    "duration": 4.14
+  },
+  {
+    "text": "solicitudes de ping con tres respuestas",
+    "start": 330.91,
+    "duration": 4.88
+  },
+  {
+    "text": "de eco",
+    "start": 333.16,
+    "duration": 2.63
+  },
+  {
+    "text": "si ejecutamos el trazo de ruta en linux",
+    "start": 337.04,
+    "duration": 5.01
+  },
+  {
+    "text": "nos da un resultado similar tan solo",
+    "start": 339.14,
+    "duration": 4.38
+  },
+  {
+    "text": "tener en cuenta que en este caso en",
+    "start": 342.05,
+    "duration": 3.39
+  },
+  {
+    "text": "lugar de enviar ping estamos enviando",
+    "start": 343.52,
+    "duration": 3.66
+  },
+  {
+    "text": "segmentos vp a un puerto que",
+    "start": 345.44,
+    "duration": 3.03
+  },
+  {
+    "text": "probablemente esté cerrado en el",
+    "start": 347.18,
+    "duration": 3.54
+  },
+  {
+    "text": "servidor web de la universidad y que",
+    "start": 348.47,
+    "duration": 4.41
+  },
+  {
+    "text": "éste responderá al final cuando llegue",
+    "start": 350.72,
+    "duration": 6.0
+  },
+  {
+    "text": "el data grama con un mensaje y cmp de",
+    "start": 352.88,
+    "duration": 6.83
+  },
+  {
+    "text": "puerto inalcanzable",
+    "start": 356.72,
+    "duration": 2.99
+  }
+]

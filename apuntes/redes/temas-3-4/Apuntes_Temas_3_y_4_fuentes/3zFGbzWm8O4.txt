@@ -1,0 +1,176 @@
+Theme 3 - SR
+https://www.youtube.com/watch?v=3zFGbzWm8O4
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:04] El protocolo Go-Back-N permite llenar el
+[00:06] conducto, pero tiene pegas, como por
+[00:08] ejemplo, que puede retransmitir de
+[00:10] manera innecesaria una gran cantidad de
+[00:12] paquetes.
+[00:13] Aparece entonces el protocolo de
+[00:15] repetición selectiva, en el que el
+[00:17] receptor enviará ACKs individuales de
+[00:20] cada paquete que reciba correctamente y
+[00:22] no acumulativos como en Go-Back-N.
+[00:25] De esta forma, el emisor podrá reenviar
+[00:27] únicamente los paquetes que piense que
+[00:30] se han perdido o que han llegado mal al
+[00:32] receptor, manteniendo un temporizador
+[00:35] por cada paquete.
+[00:36] En recepción, también tendremos que
+[00:38] tener un buffer para ir almacenando los
+[00:41] paquetes que no lleguen en orden y poder
+[00:43] así entregarlos a la capa de aplicación
+[00:45] en cuanto rellenemos ese hueco.
+[00:47] No descartaremos, por tanto, tantos
+[00:49] paquetes como en Go-Back-N.
+[00:51] También se vuelve a utilizar una ventana
+[00:53] deslizante, pero a diferencia de
+[00:55] Go-Back-N, en repetición selectiva,
+[00:57] puede que se hayan recibido ACKs de
+[00:59] algunos de los paquetes en la ventana,
+[01:01] por lo que tendremos también una ventana
+[01:03] de recepción.
+[01:06] En este ejemplo, vemos las ventanas de
+[01:08] emisión y recepción y cómo el emisor ha
+[01:10] enviado ya ocho de los 14 paquetes que
+[01:14] puede enviar en su ventana.
+[01:15] Los dos primeros,
+[01:17] que están aquí, vemos que el receptor ya
+[01:19] lo recibió
+[01:22] y debió enviar un ACK
+[01:25] por cada uno de ellos,
+[01:27] pero no debió llegar al emisor, pues aún
+[01:29] no están reconocidos ninguno de los dos.
+[01:31] El emisor esperará el tiempo establecido
+[01:33] por el temporizador de cada uno de estos
+[01:35] paquetes para volver a enviarlos.
+[01:38] Al llegar duplicados al receptor, este
+[01:40] los descartará.
+[01:42] También vemos cómo el emisor puede tener
+[01:44] algunos paquetes reconocidos, como
+[01:47] estos, y otros que no, en su ventana,
+[01:50] como estos,
+[01:52] dado que los ACKs son individuales y no
+[01:54] acumulativos.
+[01:55] El receptor está esperando los paquetes
+[01:57] dentro de su ventana de recepción, esta
+[02:00] de aquí,
+[02:01] y ha recibido ya dos de ellos,
+[02:03] estos dos en rojo, pero aún no los
+[02:05] entrega a la capa de aplicación porque
+[02:07] le falta uno que va justo antes y
+[02:10] entonces no entregaría los datos en
+[02:12] orden. En cuanto llegue este paquete,
+[02:15] moverá la ventana de recepción al
+[02:17] siguiente paquete no reconocido
+[02:20] y seguirá esperando.
+[02:23] En definitiva, el emisor tendrá que
+[02:25] enviar el paquete si el siguiente número
+[02:27] de secuencia está dentro de la ventana
+[02:29] de emisión e iniciará el temporizador de
+[02:32] ese paquete.
+[02:33] Según vaya recibiendo ACKs, irá
+[02:35] avanzando la base de la ventana al
+[02:36] siguiente número de secuencia no
+[02:38] reconocido.
+[02:39] Y si llega a un fin de temporizador,
+[02:41] mirará de qué paquete es, lo reenviará y
+[02:43] reiniciará el temporizador.
+[02:46] El receptor, por su parte, cuando reciba
+[02:48] un paquete, enviará su ACK.
+[02:51] Si es el paquete que esperaba, lo
+[02:53] entrega a la capa de aplicación y si no
+[02:56] lo es, lo almacena en el buffer.
+[02:59] Si recibe un paquete anterior a la
+[03:01] ventana de recepción,
+[03:03] envía de nuevo su ACK
+[03:05] y en cualquier otro caso, ignora el
+[03:07] paquete.
+[03:09] Veamos un ejemplo, como el de antes en
+[03:11] Go-Back-N, pero ahora en repetición
+[03:13] selectiva, con una ventana de emisión de
+[03:15] N = 4.
+[03:17] El emisor puede, por tanto, enviar los
+[03:18] paquetes 0, 1, 2 y 3.
+[03:23] El receptor, según va recibiendo estos
+[03:24] paquetes, va desplazando su ventana de
+[03:27] recepción, como vemos aquí, y haciendo
+[03:29] ACKs individuales
+[03:32] de cada uno de ellos. Así, cuando le
+[03:34] llega el 3, en Go-Back-N hacíamos un ACK
+[03:37] 1, que era el último paquete recibido
+[03:39] correctamente, pero ahora, en repetición
+[03:41] selectiva, se hace un ACK 3, porque el
+[03:43] ACK es individual.
+[03:45] El emisor, a su vez, según vaya
+[03:47] recibiendo estos ACKs,
+[03:49] irá
+[03:50] moviendo su ventana de emisión y
+[03:52] enviando nuevos paquetes, el 4, el 5.
+[03:56] Cuando el temporizador correspondiente
+[03:58] al paquete 2, que como vemos se ha
+[04:00] perdido
+[04:02] y por tanto el emisor no ha recibido su
+[04:03] ACK,
+[04:05] pues cuando ese temporizador
+[04:07] finaliza,
+[04:08] el emisor reenviará únicamente ese
+[04:11] paquete, que es el que detecta que se ha
+[04:14] perdido. Y cuando reciba correctamente
+[04:16] su ACK,
+[04:18] aquí,
+[04:19] pues podrá, por fin, mover la ventana de
+[04:21] emisión que tenía bloqueada.
+[04:24] Pero en repetición selectiva, podemos
+[04:26] tener un problema, dependiendo de cómo
+[04:28] elijamos los números de secuencia y el
+[04:30] tamaño de ventana, ya que podríamos
+[04:32] confundir estos dos casos que vamos a
+[04:34] ver.
+[04:35] Supongamos una ventana de tres paquetes
+[04:38] y cuatro números de secuencia.
+[04:41] En el primer caso, más arriba, se envían
+[04:43] los tres paquetes que permite la
+[04:44] ventana,
+[04:46] el 0, el 1 y el 2.
+[04:48] Y el receptor lo recibe de forma
+[04:50] correcta, por lo que va avanzando su
+[04:52] ventana de recepción,
+[04:53] esperando ahora, al final, los paquetes
+[04:56] 3, 0 y 1.
+[04:59] Si se pierden los tres ACKs,
+[05:02] cuando el temporizador del primer
+[05:04] paquete
+[05:05] finaliza, el emisor lo reenviará, el
+[05:08] paquete 0.
+[05:09] Y el receptor pensará que se trata de
+[05:12] este nuevo paquete 0 que está esperando
+[05:15] dentro de su ventana de recepción.
+[05:17] Y realmente es una retransmisión de uno
+[05:20] que ya tiene,
+[05:22] que es el primer paquete 0.
+[05:24] El receptor va a ser, por tanto, incapaz
+[05:25] de diferenciar esta situación de la que
+[05:28] figura más abajo, donde se ha perdido el
+[05:30] paquete 3
+[05:32] y el que llega sí que es el paquete 0
+[05:35] nuevo,
+[05:36] este.
+[05:38] Este problema se da por la falta de
+[05:39] sincronización entre la ventana del
+[05:41] emisor y la del receptor, dado que la
+[05:43] ventana del receptor puede avanzar mucho
+[05:45] más deprisa que la del emisor.
+[05:48] Por lo tanto, para no confundir paquetes
+[05:50] nuevos y antiguos con el mismo número de
+[05:51] secuencia, aquí se preguntaba qué
+[05:53] relación debe haber entre el rango de
+[05:55] los números de secuencia y el tamaño de
+[05:56] la ventana.
+[05:58] Pues bien,
+[05:59] se necesita que la ventana tenga una
+[06:02] longitud máxima,
+[06:05] el N máximo tiene que ser igual
+[06:09] al rango de los números de secuencia
+[06:14] partido por dos.

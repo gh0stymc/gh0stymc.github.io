@@ -1,0 +1,107 @@
+Tema 3 - TCP Temporizador
+https://www.youtube.com/watch?v=Xk_16aK665g
+Idioma: es; automáticos: True
+[00:04] Otro aspecto que se ha de tener en
+[00:05] cuenta en TCP es cómo establecer el
+[00:07] valor del temporizador.
+[00:09] Es decir, cuánto espera el emisor al ACK
+[00:12] de un segmento.
+[00:13] Es lógico que ese valor debe ser mayor
+[00:16] que el RTT para darle tiempo al segmento
+[00:18] a llegar a destino y a que el ACK viaje
+[00:20] de vuelta. Pero el RTT varía.
+[00:23] Si establecemos un temporizador muy
+[00:25] corto,
+[00:27] no le daremos tiempo y retransmitiremos
+[00:28] muchos segmentos que ya llegaron a
+[00:30] destino.
+[00:31] Mientras que si ponemos un temporizador
+[00:33] muy largo, esperaremos demasiado cuando
+[00:36] se pierda un segmento y reaccionaremos
+[00:38] tarde.
+[00:39] Así que tendremos que ajustarlo lo más
+[00:41] posible al RTT.
+[00:43] Pero cómo sabemos de antemano cuánto va
+[00:45] a tardar un segmento en viajar por la
+[00:47] red y en volver su ACK?
+[00:49] Lo que se hace es tomar el último tiempo
+[00:52] que tenemos como muestra.
+[00:55] Pero como este puede dar la casualidad
+[00:56] que sea uno atípico, se hace el promedio
+[00:59] con las medidas recientes.
+[01:05] De esta forma, para estimar el RTT,
+[01:07] emplearemos una media móvil
+[01:08] exponencialmente ponderada,
+[01:11] tomando la última muestra y dándole un
+[01:13] peso de alfa,
+[01:15] típicamente un 12 y medio por cien,
+[01:18] y añadiéndola al histórico de
+[01:20] estimaciones que tendrán mayor peso.
+[01:24] La influencia de estas muestras más
+[01:25] antiguas irá decreciendo
+[01:27] exponencialmente.
+[01:30] Así logramos que los valores que se
+[01:32] salen de la normalidad,
+[01:34] como estos picos,
+[01:37] no afecten demasiado a la estimación del
+[01:39] RTT, que irá por aquí en medio.
+[01:45] Una vez tengamos la estimación del
+[01:46] tiempo de ida y vuelta en un determinado
+[01:48] momento, podremos establecer el
+[01:50] temporizador, añadiendo al RTT estimado
+[01:53] un margen de seguridad
+[01:56] para no ser muy estrictos.
+[01:58] Ese margen, lo ideal es que si el RTT
+[02:00] estimado varía mucho, el margen que
+[02:02] demos sea mayor que si tenemos una
+[02:04] estimación de RTT que sea bastante
+[02:06] constante. Entonces, podremos ajustar
+[02:08] más ese margen.
+[02:10] De esta forma, si calculamos el error en
+[02:12] cada muestra de RTT con lo que se había
+[02:14] estimado,
+[02:16] lo que sería la desviación,
+[02:18] y se vuelve a hacer una media móvil eh
+[02:21] exponencialmente ponderada con un valor
+[02:23] típico de 25 por 100
+[02:26] para
+[02:27] la desviación de la muestra última
+[02:31] y tomando el histórico igual que antes,
+[02:34] podemos tener la desviación del RTT.
+[02:39] El margen que daremos para establecer el
+[02:41] temporizador será de ese RTT estimado
+[02:45] más cuatro veces
+[02:47] esa desviación
+[02:48] eh del RTT que se acaba de calcular.
+[02:54] Aquí podemos ver cómo se establecía
+[02:56] antes del TCP Tahoe en 1988
+[03:00] el margen de seguridad con un
+[03:02] temporizador el doble del RTT estimado.
+[03:04] Nosotros estimábamos este RTT y poníamos
+[03:08] el doble.
+[03:10] Es a partir del TCP Tahoe
+[03:12] donde se incluye ese margen de cuatro
+[03:14] veces la variación del RTT estimado.
+[03:17] Y vemos cómo la curva se ajusta mucho
+[03:19] más y no establecemos un temporizador
+[03:21] tan largo.
+[03:23] También es importante resaltar que si
+[03:25] tenemos que retransmitir un segmento por
+[03:27] fin de temporización,
+[03:29] el siguiente temporizador se establecerá
+[03:31] al doble de su valor.
+[03:32] Mientras que si iniciamos un
+[03:33] temporizador por la recepción de ACKs,
+[03:36] lo establecemos según acabamos de ver.
+[03:40] Esto se hace así porque si hemos tenido
+[03:41] que retransmitir por fin de
+[03:42] temporización, es que la red está muy
+[03:45] mal, no ha llegado el ACK.
+[03:47] Y vamos a darle un poquito más de tiempo
+[03:49] para la próxima vez.
+[03:51] Mientras que si me van llegando ACKs,
+[03:53] aunque no sean el que yo esperaba, es
+[03:55] que la red no está tan mal, porque al
+[03:56] menos llegan paquetes, por lo que
+[03:58] estableceremos un temporizador algo más
+[04:00] ajustado.

@@ -1,0 +1,166 @@
+Topic 4 - IPv6
+https://www.youtube.com/watch?v=KNwrVepPTrw
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:03] aunque en este curso nos centramos en la
+[00:06] versión 4 del protocolo ip vamos a ver
+[00:09] una introducción a ip versión 6 en 1991
+[00:13] la jetée efe empezó a estudiar el
+[00:15] problema de expandir el límite en el
+[00:16] número de direcciones de internet como
+[00:18] la dirección y bbva en la cabecera el
+[00:20] protocolo esto implicaba cambiar la
+[00:22] cabecera o lo que es lo mismo una nueva
+[00:24] versión de ip nuevo software para cada
+[00:27] host y para cada router en internet
+[00:29] desde el 94 al 98 se trabajó en este
+[00:32] nuevo protocolo que se denominó ip
+[00:35] versión 6 hubo una ip versión 5 pero que
+[00:40] fue un protocolo experimental que no se
+[00:41] llevó a utilizar la especificación
+[00:44] general de ip versión 6 está en el rfc
+[00:47] 2.460 y su estructura de
+[00:49] direccionamiento en el 3500 13
+[00:54] las direcciones en ipv4 tienen 32 bits
+[00:57] por lo que tenemos más de 4000 millones
+[00:59] de direcciones que en un principio se
+[01:01] pensaron suficientes pero con la
+[01:03] expansión de internet se han quedado muy
+[01:05] muy cortas para retrasar en lo posible
+[01:08] el agotamiento de direcciones se
+[01:10] recurrió técnicas como el renombrado y
+[01:12] división de redes
+[01:14] la compartición de direcciones el nada
+[01:18] que ya hemos visto o el direccionamiento
+[01:21] sin clases que también hemos visto
+[01:24] pero como se asignan las direcciones en
+[01:27] ipv4 son gestionadas por el organismo y
+[01:31] anna
+[01:34] internet assigned numbers authority que
+[01:38] a su vez la reparte en los cinco
+[01:40] regional internet registry o read que
+[01:44] son responsables de la asignación a los
+[01:46] usuarios finales en cada una de sus
+[01:48] zonas ripe para europa y oriente medio
+[01:52] apnic para asia-pacífico are in para
+[01:55] norte américa
+[01:56] lacnic para centro y suramérica y áfrica
+[02:00] para áfrica
+[02:02] en febrero de 2011 eliana repartió entre
+[02:06] los cinco ríos los últimos cinco bloques
+[02:09] y ocho de direcciones ipv4 que le
+[02:13] quedaban el rápido crecimiento y la
+[02:15] demanda en asia hace que se agoten las
+[02:18] direcciones ahí en dos meses en 2012 se
+[02:22] agotan también en europa y en 2014 en
+[02:25] toda américa está previsto que en áfrica
+[02:28] se agoten las direcciones ipv4 en 2018
+[02:32] además del problema de un número de ip
+[02:35] es insuficiente con el pib 4 también
+[02:37] tenemos limitaciones porque se generan
+[02:39] unas tablas de enrutamiento enormes
+[02:41] además de que es un protocolo muy
+[02:43] complejo difícil de procesar los routers
+[02:46] y que tiene problemas cuando intentamos
+[02:48] dar soluciones de movilidad o de plug
+[02:50] and play
+[02:52] con youtube 6 se soluciona el problema
+[02:54] del espacio de direccionamiento al
+[02:56] aumentar de 32 bits
+[02:59] 128 bits la dirección ya no es por tanto
+[03:04] necesario el direccionamiento privado ni
+[03:06] nada y podemos poner una dirección
+[03:08] pública a todo dispositivo que queramos
+[03:11] conectar a internet haciendo las
+[03:13] comunicaciones transparentes de extremo
+[03:15] a extremo la estructura de red está
+[03:18] jerarquizada
+[03:19] para mejorar la eficiencia en el
+[03:22] tratamiento algo parecido al
+[03:24] direccionamiento sin clases se
+[03:26] simplifica la cabecera lo que facilita
+[03:29] normalmente el trabajo de los routers se
+[03:32] implementa y pesek por defecto aunque
+[03:34] hay que habilitarlo por lo que se pueden
+[03:37] cifrar y autenticar todas las
+[03:39] comunicaciones de manera sencilla se
+[03:41] crea una nueva versión del cmp y se
+[03:44] emplean multi cash en lugar de brocas
+[03:47] también se ofrecen mecanismos de
+[03:49] autoconfiguración y plug and play que
+[03:51] facilitan la vida al usuario
+[03:54] como vemos el formato de cabecera nipe
+[03:56] v6 se ha simplificado enormemente con
+[03:58] una longitud fija de 40 bytes por lo que
+[04:02] ya no hace falta el campo de longitud de
+[04:04] cabecera acelerando el procesamiento y
+[04:06] reenvío en los routers y mejorando la
+[04:08] calidad de servicio
+[04:10] además no admite fragmentación y lo que
+[04:12] también elimina varios campos de ipv4
+[04:15] otros campos se mantienen como son el
+[04:18] número de versión del protocolo la clase
+[04:20] de tráfico la longitud de los datos en
+[04:23] bytes o el límite de saltos ttl o el
+[04:28] campo de siguiente cabecera o protocolo
+[04:30] que también sirve para apuntar a las
+[04:33] opciones y luego las direcciones ip de
+[04:36] origen y destino esta vez de 128 bits
+[04:39] cada una
+[04:40] se añade un nuevo campo de etiqueta de
+[04:43] flujo para poder identificar grupos de
+[04:45] data gr más que se podrá utilizar para
+[04:47] una gran variedad de servicios en un
+[04:49] futuro
+[04:50] las direcciones ahora tendrán 128 bits y
+[04:54] se representan con 48 números en formato
+[04:56] hexadecimal en 8 grupos de 4 como
+[04:59] podemos ver en este ejemplo
+[05:01] además como hemos visto se ha quitado el
+[05:03] campo de check sum
+[05:05] porque así no es necesario procesar en
+[05:08] cada router el data grama y la
+[05:09] comprobación de errores ya se hacía en
+[05:11] la capa de transporte y en la de enlace
+[05:13] las opciones en ipv6 están permitidas
+[05:17] pero quedan fuera de la cabecera y se ha
+[05:20] actualizado el protocolo y cmp a su
+[05:23] versión 6 que añade algunos mensajes y
+[05:26] funciones para la gestión de los grupos
+[05:28] de multidifusión
+[05:30] lo más complejo de todo esto es la
+[05:33] transición de ipv4 ipv6 porque no se
+[05:35] puede hacer la migración en un momento
+[05:37] concreto todos a la vez sino que hay que
+[05:39] ir actualizando toda la infraestructura
+[05:41] y mantener ambos protocolos conviviendo
+[05:44] un tiempo esto se logra de dos formas
+[05:46] distintas mediante la denominada pila
+[05:49] dual o dual stack donde los nodos
+[05:52] entienden ambos protocolos o mediante
+[05:55] tunelización donde si un nodo no
+[05:57] entiende ipv6 este tráfico se encapsulan
+[06:00] data grama 7 v 4
+[06:04] aquí vemos cómo funcionaría una pila
+[06:06] dual en la que los extremos se entienden
+[06:08] y p v 6 pero en el camino hay reuters
+[06:11] ipv4 en este caso se perderá información
+[06:14] como por ejemplo la etiqueta de flujo
+[06:18] que iba en ipv6 y que al pasar la itv 4
+[06:22] se pierde
+[06:25] en cambio con la naturalización lo que
+[06:27] hacemos es meter esos data gran lasitud
+[06:29] de seis completos en data gramas y pv
+[06:31] cuatro por lo que no perdemos la
+[06:34] información aquí vemos el ejemplo de
+[06:37] antes entre a efe y cómo se crea una
+[06:41] especie de túnel entre
+[06:43] que serán el nuevo origen
+[06:46] y destino de los data gr más ipv4
+[06:49] intermedios que llevan dentro los data
+[06:53] gr más ipv6 que van de origen a destino
+[06:58] final
+[06:59] en esta gráfica google nos muestra a sus
+[07:02] usuarios que emplean ipv6 que ya
+[07:05] alcanzan el 14% del total en abril de
+[07:09] 2017

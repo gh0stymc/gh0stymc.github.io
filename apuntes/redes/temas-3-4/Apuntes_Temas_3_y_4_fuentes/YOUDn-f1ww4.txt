@@ -1,0 +1,109 @@
+Tema 4 - RIP
+https://www.youtube.com/watch?v=YOUDn-f1ww4
+Idioma: es; automáticos: True
+[00:00] [Música]
+[00:04] vamos a ver algunos algoritmos de
+[00:05] enrutamiento empleados en internet en
+[00:08] concreto dos protocolos intra as como
+[00:11] son RIP y ospf y el protocolo interas de
+[00:15] internet que es
+[00:17] bgp los protocolos intra as también se
+[00:21] denominan protocolos igp o interior
+[00:24] Gateway protocols o protocolos de
+[00:26] enrutamiento interno los más conocidos
+[00:28] son el protocolo de ación de
+[00:30] enrutamiento o RIP el de primer camino
+[00:34] más corto o spf o el protocolo de
+[00:37] enrutamiento de pasar al interior y grp
+[00:40] que es propiedad de
+[00:42] Cisco veamos como ejemplo el protocolo
+[00:45] RIP RIP Es un protocolo de enrutamiento
+[00:47] intra as que emplea el algoritmo de
+[00:50] vector de distancias visto anteriormente
+[00:53] este protocolo es muy antiguo y ya se
+[00:54] incluyó en 1982 en unix la métrica que
+[00:58] emplea para las distancias es el número
+[01:01] de saltos con un máximo de 15 saltos
+[01:06] este límite implica que este protocolo
+[01:08] no se puede emplear en un sistema
+[01:09] autónomo que tenga un diámetro mayor a
+[01:12] 15 por ejemplo en la red que tenemos
+[01:15] aquí podemos ver como del router a a la
+[01:19] subred
+[01:22] u llegamos en un
+[01:25] salto lo tenemos
+[01:28] aquí
+[01:30] ojo que contamos el último salto El
+[01:32] Salto al llegar a la subred a la subred
+[01:35] v por ejemplo llego por el router B en
+[01:39] dos saltos igual que la W un y dos por
+[01:45] ejemplo a la subred y me costaría tres
+[01:49] saltos 1 dos y TR bien por aquí o 1 dos
+[01:56] y 3 también por aquí en este caso
+[02:01] podemos decir tres
+[02:03] saltos para poder ejecutar el algoritmo
+[02:06] de vector de distancias en mi sistema
+[02:08] autónomo tenemos que intercambiar los
+[02:10] vectores de distancia entre los vecinos
+[02:12] y esto RIP lo hace mediante mensajes de
+[02:14] respuesta RIP cada 30 segundos estos
+[02:17] mensajes de respuesta se denominan
+[02:20] anuncios RIP llevan una lista de hasta
+[02:23] 25 subredes de destino pertenecientes al
+[02:27] sistema autónomo junto con la distancia
+[02:29] del emisor a cada una de esas subredes
+[02:32] además cada router tendrá una tabla de
+[02:34] enrutamiento RIP que incluye su vector
+[02:38] de distancias y su tabla de
+[02:41] reenvío Por ejemplo si en esta red nos
+[02:44] fijamos en el router d la tabla de
+[02:46] reenvío que tenemos aquí debería
+[02:49] decirnos por cuál de los enlaces de
+[02:51] salida del router envío el tráfico
+[02:53] dependiendo del destino de estos
+[02:54] paquetes por ejemplo si se quiere ir a
+[02:57] la subred W lo hará desde su interfaz
+[03:01] que conecta con a en dos saltos Si
+[03:05] queremos llegar a w vamos por a en uno y
+[03:09] dos saltos pero si quiero ir a la subred
+[03:14] x que está directamente conectada al
+[03:17] router d pues simplemente habrá que
+[03:18] indicar que llego a la misma en un salto
+[03:24] directamente pero imaginemos ahora que d
+[03:27] recibe del router a que está aquí al
+[03:30] lado es un vecino un mensaje de
+[03:32] respuesta
+[03:34] RIP indicando que a es capaz de llegar a
+[03:37] la subred
+[03:39] z por c en cuatro saltos es decir que a
+[03:44] en un 2 3 y cu llega a
+[03:50] Z d podrá actualizar su tabla de reenvío
+[03:54] con esta nueva información y decidir
+[03:57] enviar el tráfico que va a Z por a en
+[04:01] lugar de por B que había antes que
+[04:03] llegaba en si por a ahora va a llegar en
+[04:06] cco Porque si él llega a
+[04:12] c Perdón llega a a en un salto y a llega
+[04:18] a Z en cuat Pues de D a Z se llegará en
+[04:25] cinco y qué sucede si hay un fallo en el
+[04:28] enlace o en el router si no se escucha
+[04:30] un anuncio después de 180 segundos se
+[04:34] declara este enlace muerto y el vecino
+[04:38] también invalidando las rutas que van
+[04:42] por ese vecino y enviando nuevos
+[04:44] anuncios a los vecinos que estos a su
+[04:48] vez enviarán a sus vecinos nuevos
+[04:51] anuncios provocando una reacción en
+[04:53] cadena para prevenir los bucles de
+[04:56] enrutamiento se emplea la inversa
+[04:57] envenenada que vimos poniendo como
+[05:00] distancia infinita 16
+[05:04] saltos Aunque RIP es un protocolo de la
+[05:07] capa de red se implementa como un
+[05:10] protocolo en la capa de aplicación sobre
+[05:13] udp en el puerto
+[05:17] 520 el proceso que controla este
+[05:19] protocolo se denomina rooted los
+[05:22] anuncios RIP Irán en esos datagramas
+[05:25] udp hasta el destino que será un vecino
+[05:29] l

@@ -1,0 +1,602 @@
+[
+  {
+    "text": "En este vídeo se muestra cómo funciona",
+    "start": 4.6,
+    "duration": 4.2
+  },
+  {
+    "text": "un router por dentro.",
+    "start": 6.4,
+    "duration": 4.5
+  },
+  {
+    "text": "Un router nos va a permitir realizar dos",
+    "start": 8.8,
+    "duration": 4.3
+  },
+  {
+    "text": "funciones clave de la capa de red, el",
+    "start": 10.9,
+    "duration": 4.5
+  },
+  {
+    "text": "enrutamiento y el reenvío.",
+    "start": 13.1,
+    "duration": 4.9
+  },
+  {
+    "text": "Para enrutar, el router ejecutará los",
+    "start": 15.4,
+    "duration": 4.6
+  },
+  {
+    "text": "algoritmos y protocolos de enrutamiento",
+    "start": 18.0,
+    "duration": 5.4
+  },
+  {
+    "text": "necesarios, como RIP, OSPF o BGP.",
+    "start": 20.0,
+    "duration": 6.4
+  },
+  {
+    "text": "Y también reenviará los datagramas que",
+    "start": 23.4,
+    "duration": 4.7
+  },
+  {
+    "text": "le lleguen por los puertos de entrada a",
+    "start": 26.4,
+    "duration": 3.6
+  },
+  {
+    "text": "sus puertos de salida.",
+    "start": 28.1,
+    "duration": 4.1
+  },
+  {
+    "text": "Tendrá, por tanto, cuatro componentes,",
+    "start": 30.0,
+    "duration": 4.2
+  },
+  {
+    "text": "los puertos de entrada, los puertos de",
+    "start": 32.2,
+    "duration": 3.2
+  },
+  {
+    "text": "salida,",
+    "start": 34.2,
+    "duration": 2.9
+  },
+  {
+    "text": "el entramado de conmutación que los",
+    "start": 35.4,
+    "duration": 3.0
+  },
+  {
+    "text": "comunica",
+    "start": 37.1,
+    "duration": 4.5
+  },
+  {
+    "text": "y el procesador de enrutamiento.",
+    "start": 38.4,
+    "duration": 4.8
+  },
+  {
+    "text": "Un puerto de entrada tendrá a su vez",
+    "start": 41.6,
+    "duration": 4.1
+  },
+  {
+    "text": "tres componentes diferenciados. Primero",
+    "start": 43.2,
+    "duration": 4.2
+  },
+  {
+    "text": "estará la terminación de línea, que es",
+    "start": 45.7,
+    "duration": 3.3
+  },
+  {
+    "text": "donde se reciben los bits en la capa",
+    "start": 47.4,
+    "duration": 4.4
+  },
+  {
+    "text": "física y se pasan al siguiente elemento",
+    "start": 49.0,
+    "duration": 5.1
+  },
+  {
+    "text": "que procesa la información del enlace",
+    "start": 51.8,
+    "duration": 3.9
+  },
+  {
+    "text": "leyendo las cabeceras de enlace y",
+    "start": 54.1,
+    "duration": 3.8
+  },
+  {
+    "text": "desencapsulando el datagrama.",
+    "start": 55.7,
+    "duration": 5.2
+  },
+  {
+    "text": "Por último, se coloca el datagrama en el",
+    "start": 57.9,
+    "duration": 4.8
+  },
+  {
+    "text": "buffer de entrada mientras se busca al",
+    "start": 60.9,
+    "duration": 3.7
+  },
+  {
+    "text": "puerto de salida mirando el destino del",
+    "start": 62.7,
+    "duration": 4.0
+  },
+  {
+    "text": "datagrama y comparando con la tabla de",
+    "start": 64.6,
+    "duration": 3.9
+  },
+  {
+    "text": "reenvío que tiene en memoria el puerto",
+    "start": 66.7,
+    "duration": 3.0
+  },
+  {
+    "text": "de entrada.",
+    "start": 68.5,
+    "duration": 3.5
+  },
+  {
+    "text": "Lo ideal es realizar todo este proceso a",
+    "start": 69.7,
+    "duration": 4.5
+  },
+  {
+    "text": "igual o mayor velocidad de la que me",
+    "start": 72.0,
+    "duration": 3.9
+  },
+  {
+    "text": "llegan los paquetes por la entrada, la",
+    "start": 74.2,
+    "duration": 3.9
+  },
+  {
+    "text": "denominada velocidad de línea, para no",
+    "start": 75.9,
+    "duration": 3.7
+  },
+  {
+    "text": "tener que encolar datagramas en el",
+    "start": 78.1,
+    "duration": 2.7
+  },
+  {
+    "text": "buffer.",
+    "start": 79.6,
+    "duration": 2.9
+  },
+  {
+    "text": "Para agilizar el proceso de búsqueda en",
+    "start": 80.8,
+    "duration": 3.6
+  },
+  {
+    "text": "la tabla de reenvío se emplean las",
+    "start": 82.5,
+    "duration": 4.0
+  },
+  {
+    "text": "denominadas memorias direccionables por",
+    "start": 84.4,
+    "duration": 5.5
+  },
+  {
+    "text": "contenido o CAM.",
+    "start": 86.5,
+    "duration": 3.4
+  },
+  {
+    "text": "Una vez el puerto de entrada decide por",
+    "start": 90.9,
+    "duration": 3.8
+  },
+  {
+    "text": "dónde tiene que salir el datagrama, este",
+    "start": 92.7,
+    "duration": 4.3
+  },
+  {
+    "text": "se introduce en el entramado de conexión",
+    "start": 94.7,
+    "duration": 4.5
+  },
+  {
+    "text": "para llevarlo a su puerto de salida. Los",
+    "start": 97.0,
+    "duration": 3.6
+  },
+  {
+    "text": "entramados han ido mejorando con el",
+    "start": 99.2,
+    "duration": 3.8
+  },
+  {
+    "text": "tiempo, desde los iniciales por memoria,",
+    "start": 100.6,
+    "duration": 3.9
+  },
+  {
+    "text": "en los que se almacenaba el datagrama en",
+    "start": 103.0,
+    "duration": 3.8
+  },
+  {
+    "text": "memoria y requerían, por tanto, de",
+    "start": 104.5,
+    "duration": 4.3
+  },
+  {
+    "text": "acceder dos veces al bus, una para",
+    "start": 106.8,
+    "duration": 3.1
+  },
+  {
+    "text": "escribir",
+    "start": 108.8,
+    "duration": 3.0
+  },
+  {
+    "text": "y otra para leer, pasando por los",
+    "start": 109.9,
+    "duration": 4.7
+  },
+  {
+    "text": "entramados por bus que utilizaban un bus",
+    "start": 111.8,
+    "duration": 4.3
+  },
+  {
+    "text": "compartido,",
+    "start": 114.6,
+    "duration": 4.9
+  },
+  {
+    "text": "como el Cisco 5600 con un bus de 32 Gbps",
+    "start": 116.1,
+    "duration": 4.592
+  },
+  {
+    "text": "por",
+    "start": 119.5,
+    "duration": 2.892
+  },
+  {
+    "text": "a los más modernos entramados por",
+    "start": 120.692,
+    "duration": 3.5
+  },
+  {
+    "text": "conmutación de malla,",
+    "start": 122.392,
+    "duration": 3.9
+  },
+  {
+    "text": "que fragmentan los datagramas en celdas",
+    "start": 124.192,
+    "duration": 4.5
+  },
+  {
+    "text": "de tamaño fijo y se conmutan a las",
+    "start": 126.292,
+    "duration": 5.9
+  },
+  {
+    "text": "salidas alcanzando mayores velocidades,",
+    "start": 128.692,
+    "duration": 6.2
+  },
+  {
+    "text": "como el Cisco 12000 que conmuta a 60",
+    "start": 132.192,
+    "duration": 5.7
+  },
+  {
+    "text": "gigabits por segundo.",
+    "start": 134.892,
+    "duration": 4.6
+  },
+  {
+    "text": "Según llegan los datagramas al puerto de",
+    "start": 137.892,
+    "duration": 3.9
+  },
+  {
+    "text": "salida se van encolando en el buffer por",
+    "start": 139.492,
+    "duration": 3.9
+  },
+  {
+    "text": "si llegan más rápidos que la tasa de",
+    "start": 141.792,
+    "duration": 3.7
+  },
+  {
+    "text": "transmisión de este enlace.",
+    "start": 143.392,
+    "duration": 3.7
+  },
+  {
+    "text": "Después se encapsulan en la trama de",
+    "start": 145.492,
+    "duration": 2.9
+  },
+  {
+    "text": "enlace con las correspondientes",
+    "start": 147.092,
+    "duration": 3.5
+  },
+  {
+    "text": "cabeceras y se meten por la terminación",
+    "start": 148.392,
+    "duration": 4.4
+  },
+  {
+    "text": "de línea al enlace.",
+    "start": 150.592,
+    "duration": 4.2
+  },
+  {
+    "text": "Hay una función de puerto de salida que",
+    "start": 152.792,
+    "duration": 5.2
+  },
+  {
+    "text": "será la de elegir",
+    "start": 154.792,
+    "duration": 5.6
+  },
+  {
+    "text": "qué datagramas, entre los que tenemos",
+    "start": 157.992,
+    "duration": 4.0
+  },
+  {
+    "text": "almacenados en el buffer, voy a",
+    "start": 160.392,
+    "duration": 3.6
+  },
+  {
+    "text": "transmitir primero utilizando una",
+    "start": 161.992,
+    "duration": 5.3
+  },
+  {
+    "text": "planificación de paquetes.",
+    "start": 163.992,
+    "duration": 4.6
+  },
+  {
+    "text": "Tanto en los puertos de entrada como en",
+    "start": 167.292,
+    "duration": 3.2
+  },
+  {
+    "text": "los de salida, por tanto, se pueden",
+    "start": 168.592,
+    "duration": 4.0
+  },
+  {
+    "text": "producir encolado de paquetes. En el",
+    "start": 170.492,
+    "duration": 3.8
+  },
+  {
+    "text": "caso de los puertos de entrada, si el",
+    "start": 172.592,
+    "duration": 3.5
+  },
+  {
+    "text": "entramado no transmite rápidamente los",
+    "start": 174.292,
+    "duration": 4.1
+  },
+  {
+    "text": "datagramas, se irá llenando el buffer,",
+    "start": 176.092,
+    "duration": 5.1
+  },
+  {
+    "text": "pudiendo producirse retardos o pérdidas",
+    "start": 178.392,
+    "duration": 4.4
+  },
+  {
+    "text": "de paquetes.",
+    "start": 181.192,
+    "duration": 3.7
+  },
+  {
+    "text": "Además, se puede dar el denominado",
+    "start": 182.792,
+    "duration": 3.8
+  },
+  {
+    "text": "bloqueo",
+    "start": 184.892,
+    "duration": 3.3
+  },
+  {
+    "text": "o",
+    "start": 186.592,
+    "duration": 3.3
+  },
+  {
+    "text": "En el que un datagrama que no puede",
+    "start": 188.192,
+    "duration": 3.2
+  },
+  {
+    "text": "acceder a su puerto de salida porque",
+    "start": 189.892,
+    "duration": 3.7
+  },
+  {
+    "text": "está ocupado bloquea a otro que tiene",
+    "start": 191.392,
+    "duration": 4.1
+  },
+  {
+    "text": "detrás que sí que podía acceder a su",
+    "start": 193.592,
+    "duration": 3.7
+  },
+  {
+    "text": "puerto de salida.",
+    "start": 195.492,
+    "duration": 4.0
+  },
+  {
+    "text": "Se ve en la figura como el paquete rojo",
+    "start": 197.292,
+    "duration": 3.9
+  },
+  {
+    "text": "de abajo",
+    "start": 199.492,
+    "duration": 3.5
+  },
+  {
+    "text": "que intenta acceder a su puerto de",
+    "start": 201.192,
+    "duration": 3.8
+  },
+  {
+    "text": "salida no puede porque está siendo",
+    "start": 202.992,
+    "duration": 4.3
+  },
+  {
+    "text": "utilizado por otro paquete.",
+    "start": 204.992,
+    "duration": 5.3
+  },
+  {
+    "text": "Y este paquete bloquea a este verde que",
+    "start": 207.292,
+    "duration": 7.3
+  },
+  {
+    "text": "sí que tenía su puerto de salida libre.",
+    "start": 210.292,
+    "duration": 5.5
+  },
+  {
+    "text": "En el puerto de salida también se",
+    "start": 214.592,
+    "duration": 3.2
+  },
+  {
+    "text": "producen encolados si llegan datagramas",
+    "start": 215.792,
+    "duration": 4.3
+  },
+  {
+    "text": "más rápidos que la velocidad de línea de",
+    "start": 217.792,
+    "duration": 6.4
+  },
+  {
+    "text": "salida, produciendo retardos y pérdidas.",
+    "start": 220.092,
+    "duration": 5.5
+  },
+  {
+    "text": "Para elegir el tamaño adecuado en el",
+    "start": 224.192,
+    "duration": 3.3
+  },
+  {
+    "text": "buffer de un router se utilizaba una",
+    "start": 225.592,
+    "duration": 6.4
+  },
+  {
+    "text": "regla de multiplicar el RTT típico",
+    "start": 227.492,
+    "duration": 4.5
+  },
+  {
+    "text": "por la capacidad del enlace,",
+    "start": 232.092,
+    "duration": 3.7
+  },
+  {
+    "text": "lo que resultaba en unas cantidades",
+    "start": 234.192,
+    "duration": 4.0
+  },
+  {
+    "text": "inmensas de bits.",
+    "start": 235.792,
+    "duration": 3.8
+  },
+  {
+    "text": "Ahora se ha visto que no hacen falta",
+    "start": 238.192,
+    "duration": 3.3
+  },
+  {
+    "text": "buffers tan grandes, pues si se aumentan",
+    "start": 239.592,
+    "duration": 4.502
+  },
+  {
+    "text": "el número de flujos que atraviesan el",
+    "start": 241.492,
+    "duration": 5.802
+  },
+  {
+    "text": "router, se pueden reducir en raíz",
+    "start": 244.094,
+    "duration": 5.0
+  },
+  {
+    "text": "de ese número de flujos.",
+    "start": 247.294,
+    "duration": 3.5
+  },
+  {
+    "text": "Tened en cuenta que, si bien es cierto",
+    "start": 249.094,
+    "duration": 3.4
+  },
+  {
+    "text": "que con un buffer grande no perderemos",
+    "start": 250.794,
+    "duration": 3.7
+  },
+  {
+    "text": "tantos paquetes, lo que sí haremos será",
+    "start": 252.494,
+    "duration": 4.3
+  },
+  {
+    "text": "incrementar mucho los retardos de cola y",
+    "start": 254.494,
+    "duration": 6.1
+  },
+  {
+    "text": "se ralentizará mucho la red.",
+    "start": 256.794,
+    "duration": 3.8
+  }
+]

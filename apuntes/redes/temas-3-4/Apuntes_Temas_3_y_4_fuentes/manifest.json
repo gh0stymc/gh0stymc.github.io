@@ -1,0 +1,1018 @@
+{
+  "created": "2026-12-07T11:28:09.299548+00:00",
+  "channel": "https://www.youtube.com/@urjc_redescomputadores7105",
+  "pdfs": [
+    {
+      "filename": "Tema 3.pdf",
+      "pages": 112,
+      "reference_numbering": "1-based PDF page, not printed slide number"
+    },
+    {
+      "filename": "Tema 4 - Capa de Red.pdf",
+      "pages": 157,
+      "reference_numbering": "1-based PDF page, not printed slide number"
+    }
+  ],
+  "videos": [
+    {
+      "id": "o4lVKWD75mk",
+      "title": "Tema 3 - Protocolos RDT 2",
+      "url": "https://www.youtube.com/watch?v=o4lVKWD75mk",
+      "status": "error",
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=o4lVKWD75mk! This is most likely caused by:\n\nSubtitles are disabled for this video\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
+    },
+    {
+      "id": "-bE1imFJTQQ",
+      "title": "Topic 3 - RDT Protocols 1",
+      "url": "https://www.youtube.com/watch?v=-bE1imFJTQQ",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 205
+    },
+    {
+      "id": "g_JcIxDpJzA",
+      "title": "Tema 4 - BGP",
+      "url": "https://www.youtube.com/watch?v=g_JcIxDpJzA",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 204
+    },
+    {
+      "id": "ExV0fcR3_28",
+      "title": "Topic 4 - OSPF",
+      "url": "https://www.youtube.com/watch?v=ExV0fcR3_28",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 65
+    },
+    {
+      "id": "YOUDn-f1ww4",
+      "title": "Tema 4 - RIP",
+      "url": "https://www.youtube.com/watch?v=YOUDn-f1ww4",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 106
+    },
+    {
+      "id": "UyzoOhlKniw",
+      "title": "Topic 4 - Hierarchical Routing",
+      "url": "https://www.youtube.com/watch?v=UyzoOhlKniw",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 158
+    },
+    {
+      "id": "bAQvWvpuhzY",
+      "title": "Topic 4 - Routing Algorithms: Distance Vector",
+      "url": "https://www.youtube.com/watch?v=bAQvWvpuhzY",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 171
+    },
+    {
+      "id": "FTLfOUZuurU",
+      "title": "Tema 4 - Algoritmos de enrutamiento: Estado de enlaces",
+      "url": "https://www.youtube.com/watch?v=FTLfOUZuurU",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 184
+    },
+    {
+      "id": "KNwrVepPTrw",
+      "title": "Topic 4 - IPv6",
+      "url": "https://www.youtube.com/watch?v=KNwrVepPTrw",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 163
+    },
+    {
+      "id": "T9-CvK8HPFw",
+      "title": "Topic 4 - ICMP",
+      "url": "https://www.youtube.com/watch?v=T9-CvK8HPFw",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 127
+    },
+    {
+      "id": "hBloGXo2DlY",
+      "title": "Topic 4 - NAT",
+      "url": "https://www.youtube.com/watch?v=hBloGXo2DlY",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 149
+    },
+    {
+      "id": "Pt1IY-dHLmU",
+      "title": "Tema 4 - DHCP",
+      "url": "https://www.youtube.com/watch?v=Pt1IY-dHLmU",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 109
+    },
+    {
+      "id": "wGJjevsVx7o",
+      "title": "Topic 4 - IP Addressing",
+      "url": "https://www.youtube.com/watch?v=wGJjevsVx7o",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 156
+    },
+    {
+      "id": "f2hrdWtYwKg",
+      "title": "Topic 4 - IP Protocol: Datagrams",
+      "url": "https://www.youtube.com/watch?v=f2hrdWtYwKg",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 101
+    },
+    {
+      "id": "cVmULno-GC4",
+      "title": "Topic 4 - Inside a router",
+      "url": "https://www.youtube.com/watch?v=cVmULno-GC4",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 120
+    },
+    {
+      "id": "kSfYHqfhZiA",
+      "title": "Topic 4 - Introduction to the Network Layer",
+      "url": "https://www.youtube.com/watch?v=kSfYHqfhZiA",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 168
+    },
+    {
+      "id": "N4EREQHeY0I",
+      "title": "Tema 3 - TCP Control de congestión",
+      "url": "https://www.youtube.com/watch?v=N4EREQHeY0I",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 215
+    },
+    {
+      "id": "Y0amVWTl2a0",
+      "title": "Topic 3 - Principles of Congestion",
+      "url": "https://www.youtube.com/watch?v=Y0amVWTl2a0",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 128
+    },
+    {
+      "id": "nBKBN2Re3Xg",
+      "title": "Topic 3 - TCP Flow Control and Connection Management",
+      "url": "https://www.youtube.com/watch?v=nBKBN2Re3Xg",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 136
+    },
+    {
+      "id": "Xk_16aK665g",
+      "title": "Tema 3 - TCP Temporizador",
+      "url": "https://www.youtube.com/watch?v=Xk_16aK665g",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 104
+    },
+    {
+      "id": "nsNRKnuTKcg",
+      "title": "Tema 3 - TCP 2",
+      "url": "https://www.youtube.com/watch?v=nsNRKnuTKcg",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 175
+    },
+    {
+      "id": "HuBPwbzX76Y",
+      "title": "Tema 3 - TCP 1",
+      "url": "https://www.youtube.com/watch?v=HuBPwbzX76Y",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 141
+    },
+    {
+      "id": "3zFGbzWm8O4",
+      "title": "Theme 3 - SR",
+      "url": "https://www.youtube.com/watch?v=3zFGbzWm8O4",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 173
+    },
+    {
+      "id": "lEcpVT-SUHc",
+      "title": "Tema 3 - GBN",
+      "url": "https://www.youtube.com/watch?v=lEcpVT-SUHc",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 134
+    },
+    {
+      "id": "dgY37MNBipk",
+      "title": "Topic 3 - RDT 3",
+      "url": "https://www.youtube.com/watch?v=dgY37MNBipk",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 131
+    },
+    {
+      "id": "odMn55aACOo",
+      "title": "Tema 3 - RDT 2",
+      "url": "https://www.youtube.com/watch?v=odMn55aACOo",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 109
+    },
+    {
+      "id": "gKlDXebzm_4",
+      "title": "Teme 3 - RDT 1",
+      "url": "https://www.youtube.com/watch?v=gKlDXebzm_4",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 149
+    },
+    {
+      "id": "Vqhc2NjDk-A",
+      "title": "Topic 3 - UDP",
+      "url": "https://www.youtube.com/watch?v=Vqhc2NjDk-A",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 96
+    },
+    {
+      "id": "Nl5TJApXZcA",
+      "title": "Topic 3 - Multiplexing and Demultiplexing",
+      "url": "https://www.youtube.com/watch?v=Nl5TJApXZcA",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 225
+    },
+    {
+      "id": "8VNjxo7QRBw",
+      "title": "Topic 3 - Transport Services",
+      "url": "https://www.youtube.com/watch?v=8VNjxo7QRBw",
+      "status": "ok",
+      "language": "es",
+      "automatic": true,
+      "segments": 140
+    }
+  ],
+  "section_sources": [
+    {
+      "topic": 3,
+      "key": "servicios",
+      "title": "Qué hace la capa de transporte",
+      "pages": "4–7",
+      "videos": [
+        [
+          "8VNjxo7QRBw",
+          65
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "multiplexacion",
+      "title": "Multiplexación, puertos y sockets",
+      "pages": "9–17",
+      "videos": [
+        [
+          "Nl5TJApXZcA",
+          19
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "udp",
+      "title": "UDP y suma de comprobación",
+      "pages": "19–22",
+      "videos": [
+        [
+          "Vqhc2NjDk-A",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "rdt",
+      "title": "La construcción de un canal fiable: RDT",
+      "pages": "24–43",
+      "videos": [
+        [
+          "gKlDXebzm_4",
+          4
+        ],
+        [
+          "-bE1imFJTQQ",
+          23
+        ],
+        [
+          "odMn55aACOo",
+          4
+        ],
+        [
+          "dgY37MNBipk",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "parada-espera",
+      "title": "Pérdidas, temporización y rendimiento",
+      "pages": "42–49",
+      "videos": [
+        [
+          "dgY37MNBipk",
+          70
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "gbn-sr",
+      "title": "Ventanas deslizantes: GBN frente a SR",
+      "pages": "50–59",
+      "videos": [
+        [
+          "lEcpVT-SUHc",
+          3
+        ],
+        [
+          "3zFGbzWm8O4",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "tcp-segmento",
+      "title": "TCP: segmento y numeración de bytes",
+      "pages": "62–66",
+      "videos": [
+        [
+          "HuBPwbzX76Y",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "tcp-fiable",
+      "title": "TCP fiable: eventos, ACK y retransmisión",
+      "pages": "65–74",
+      "videos": [
+        [
+          "nsNRKnuTKcg",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "rtt",
+      "title": "RTT y cálculo del temporizador",
+      "pages": "75–79",
+      "videos": [
+        [
+          "Xk_16aK665g",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "flujo",
+      "title": "Control de flujo: proteger al receptor",
+      "pages": "81–82",
+      "videos": [
+        [
+          "nBKBN2Re3Xg",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "conexion",
+      "title": "Establecimiento y cierre de TCP",
+      "pages": "84–87",
+      "videos": [
+        [
+          "nBKBN2Re3Xg",
+          90
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "congestion",
+      "title": "Congestión: causas, costes y señales",
+      "pages": "89–93",
+      "videos": [
+        [
+          "Y0amVWTl2a0",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "tcp-congestion",
+      "title": "TCP: arranque lento, AIMD y Reno",
+      "pages": "95–106",
+      "videos": [
+        [
+          "N4EREQHeY0I",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "key": "tasa-equidad",
+      "title": "Tasa media y equidad de TCP",
+      "pages": "107–111",
+      "videos": []
+    },
+    {
+      "topic": 4,
+      "key": "red",
+      "title": "La capa de red y sus dos funciones",
+      "pages": "4–6",
+      "videos": [
+        [
+          "kSfYHqfhZiA",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "vc",
+      "title": "Circuitos virtuales y redes de datagramas",
+      "pages": "8–15",
+      "videos": [
+        [
+          "kSfYHqfhZiA",
+          122
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "prefijo",
+      "title": "Reenvío y prefijo más largo",
+      "pages": "13–14",
+      "videos": [
+        [
+          "kSfYHqfhZiA",
+          284
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "router",
+      "title": "Dentro de un router",
+      "pages": "17–23",
+      "videos": [
+        [
+          "cVmULno-GC4",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "ipv4",
+      "title": "IPv4: estructura del datagrama",
+      "pages": "25–27",
+      "videos": [
+        [
+          "f2hrdWtYwKg",
+          5
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "fragmentacion",
+      "title": "Fragmentación IPv4 paso a paso",
+      "pages": "28–29",
+      "videos": [
+        [
+          "f2hrdWtYwKg",
+          129
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "direccionamiento",
+      "title": "Direcciones IPv4, clases y subredes",
+      "pages": "31–36",
+      "videos": [
+        [
+          "wGJjevsVx7o",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "cidr",
+      "title": "CIDR y agregación de rutas",
+      "pages": "33, 37–40",
+      "videos": [
+        [
+          "wGJjevsVx7o",
+          294
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "dhcp",
+      "title": "DHCP: obtener la configuración de red",
+      "pages": "41–48",
+      "videos": [
+        [
+          "Pt1IY-dHLmU",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "nat",
+      "title": "NAT: direcciones privadas, puertos y retorno",
+      "pages": "49–53",
+      "videos": [
+        [
+          "hBloGXo2DlY",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "nat-transversal",
+      "title": "NAT transversal, relays y UPnP",
+      "pages": "54–58",
+      "videos": [
+        [
+          "hBloGXo2DlY",
+          242
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "icmp",
+      "title": "ICMP, ping y traceroute",
+      "pages": "60–61",
+      "videos": [
+        [
+          "T9-CvK8HPFw",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "ipv6",
+      "title": "IPv6: introducción y transición",
+      "pages": "63–78",
+      "videos": [
+        [
+          "KNwrVepPTrw",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "algoritmos",
+      "title": "Modelar rutas y clasificar algoritmos",
+      "pages": "80–83",
+      "videos": [
+        [
+          "FTLfOUZuurU",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "dijkstra",
+      "title": "Estado de enlaces y Dijkstra",
+      "pages": "85–89",
+      "videos": [
+        [
+          "FTLfOUZuurU",
+          76
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "vector",
+      "title": "Vector de distancias y Bellman–Ford",
+      "pages": "91–100",
+      "videos": [
+        [
+          "bAQvWvpuhzY",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "jerarquico",
+      "title": "Enrutamiento jerárquico y sistemas autónomos",
+      "pages": "102–109",
+      "videos": [
+        [
+          "UyzoOhlKniw",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "rip",
+      "title": "RIP: vector de distancias en funcionamiento",
+      "pages": "111–118",
+      "videos": [
+        [
+          "YOUDn-f1ww4",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "ospf",
+      "title": "OSPF: estado de enlaces y áreas",
+      "pages": "120–123",
+      "videos": [
+        [
+          "ExV0fcR3_28",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "bgp",
+      "title": "BGP: alcanzabilidad, atributos y selección",
+      "pages": "125–132",
+      "videos": [
+        [
+          "g_JcIxDpJzA",
+          3
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "politicas",
+      "title": "Políticas BGP y comparación final",
+      "pages": "133–135",
+      "videos": [
+        [
+          "g_JcIxDpJzA",
+          421
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "key": "difusion",
+      "title": "Difusión y árboles de recubrimiento",
+      "pages": "137–140",
+      "videos": []
+    },
+    {
+      "topic": 4,
+      "key": "multidifusion",
+      "title": "Multidifusión: RPF, poda y árboles compartidos",
+      "pages": "141–149",
+      "videos": []
+    },
+    {
+      "topic": 4,
+      "key": "pim",
+      "title": "DVMRP, túneles y PIM",
+      "pages": "150–157",
+      "videos": []
+    }
+  ],
+  "practice_test_sources": [
+    {
+      "question": "¿Dónde se ejecutan los protocolos de transporte en el modelo del tema?",
+      "section": "servicios",
+      "topic": 3
+    },
+    {
+      "question": "¿Qué servicio NO garantiza TCP según las diapositivas?",
+      "section": "servicios",
+      "topic": 3
+    },
+    {
+      "question": "Dos datagramas UDP tienen distinta IP de origen pero la misma IP y puerto de destino. En el modelo explicado…",
+      "section": "multiplexacion",
+      "topic": 3
+    },
+    {
+      "question": "¿Qué identifica un socket de conexión TCP en los ejemplos?",
+      "section": "multiplexacion",
+      "topic": 3
+    },
+    {
+      "question": "El campo longitud de UDP cuenta…",
+      "section": "udp",
+      "topic": 3
+    },
+    {
+      "question": "¿Qué mecanismo incorpora rdt2.1 para distinguir retransmisiones de paquetes nuevos?",
+      "section": "rdt",
+      "topic": 3
+    },
+    {
+      "question": "¿Qué nuevo problema hace necesario el temporizador de rdt3.0?",
+      "section": "rdt",
+      "topic": 3
+    },
+    {
+      "question": "En el ejemplo GBN se pierde el paquete 2 y llegan 3, 4 y 5 fuera de orden. El receptor…",
+      "section": "gbn-sr",
+      "topic": 3
+    },
+    {
+      "question": "En SR, si vence el temporizador del paquete 2 y el resto ya está reconocido, se retransmite…",
+      "section": "gbn-sr",
+      "topic": 3
+    },
+    {
+      "question": "Con 8 valores de número de secuencia, ¿qué tamaño máximo de ventana admite SR según la relación del vídeo?",
+      "section": "gbn-sr",
+      "topic": 3
+    },
+    {
+      "question": "Un segmento TCP lleva SEQ = 100 y 20 bytes de datos en orden. El ACK correspondiente indica…",
+      "section": "tcp-segmento",
+      "topic": 3
+    },
+    {
+      "question": "Se pierde ACK100 pero llega ACK120 antes del timeout. Si esos datos están recibidos en orden…",
+      "section": "tcp-fiable",
+      "topic": 3
+    },
+    {
+      "question": "«Tres ACK duplicados» significa, en la aclaración del profesor…",
+      "section": "tcp-fiable",
+      "topic": 3
+    },
+    {
+      "question": "¿Cuál es la expresión del intervalo de temporización presentado en el tema?",
+      "section": "rtt",
+      "topic": 3
+    },
+    {
+      "question": "El control de flujo intenta evitar…",
+      "section": "flujo",
+      "topic": 3
+    },
+    {
+      "question": "Si la ventana de congestión es 12.000 bytes y la de recepción 5.000, el límite de bytes en vuelo es…",
+      "section": "tcp-congestion",
+      "topic": 3
+    },
+    {
+      "question": "En el arranque lento del modelo del curso, la ventana crece aproximadamente…",
+      "section": "tcp-congestion",
+      "topic": 3
+    },
+    {
+      "question": "En Reno, una pérdida detectada por timeout provoca…",
+      "section": "tcp-congestion",
+      "topic": 3
+    },
+    {
+      "question": "La equidad R/K del ejemplo TCP se refiere a…",
+      "section": "tasa-equidad",
+      "topic": 3
+    },
+    {
+      "question": "Sacar un datagrama de la entrada de un router hacia la salida indicada por su tabla es…",
+      "section": "red",
+      "topic": 4
+    },
+    {
+      "question": "¿Qué afirmación es correcta sobre IP y TCP en el modelo explicado?",
+      "section": "vc",
+      "topic": 4
+    },
+    {
+      "question": "Un destino coincide con rutas /21 y /24. Se selecciona…",
+      "section": "prefijo",
+      "topic": 4
+    },
+    {
+      "question": "El bloqueo HOL ocurre cuando…",
+      "section": "router",
+      "topic": 4
+    },
+    {
+      "question": "En el ejercicio de fragmentación, el segundo fragmento empieza en el byte 1480. Su offset es…",
+      "section": "fragmentacion",
+      "topic": 4
+    },
+    {
+      "question": "Los fragmentos del datagrama del ejemplo se reensamblan…",
+      "section": "fragmentacion",
+      "topic": 4
+    },
+    {
+      "question": "La dirección de red se obtiene poniendo los bits de host…",
+      "section": "direccionamiento",
+      "topic": 4
+    },
+    {
+      "question": "Un bloque /23 tiene, en el cálculo ordinario del tema, ¿cuántos hosts asignables?",
+      "section": "cidr",
+      "topic": 4
+    },
+    {
+      "question": "¿Cuál es el orden de las cuatro fases DHCP del esquema?",
+      "section": "dhcp",
+      "topic": 4
+    },
+    {
+      "question": "En PAT, el router de salida cambia normalmente…",
+      "section": "nat",
+      "topic": 4
+    },
+    {
+      "question": "En el traceroute UDP del PDF, la señal de llegada al destino es…",
+      "section": "icmp",
+      "topic": 4
+    },
+    {
+      "question": "¿Qué se hace al tunelizar IPv6 sobre IPv4?",
+      "section": "ipv6",
+      "topic": 4
+    },
+    {
+      "question": "En Dijkstra, p(v) representa…",
+      "section": "dijkstra",
+      "topic": 4
+    },
+    {
+      "question": "La ecuación de Bellman–Ford combina…",
+      "section": "vector",
+      "topic": 4
+    },
+    {
+      "question": "La inversa envenenada del tema…",
+      "section": "vector",
+      "topic": 4
+    },
+    {
+      "question": "En RIP, el valor que representa infinito en el tema es…",
+      "section": "rip",
+      "topic": 4
+    },
+    {
+      "question": "¿Qué correspondencia de transporte de mensajes es correcta?",
+      "section": "ospf",
+      "topic": 4
+    },
+    {
+      "question": "¿Qué se compara primero en el orden de selección BGP de las diapositivas?",
+      "section": "bgp",
+      "topic": 4
+    },
+    {
+      "question": "Una sesión iBGP sirve para…",
+      "section": "bgp",
+      "topic": 4
+    },
+    {
+      "question": "RPF reenvía un paquete de multidifusión cuando…",
+      "section": "multidifusion",
+      "topic": 4
+    },
+    {
+      "question": "¿Qué enfoque corresponde a PIM disperso en el PDF?",
+      "section": "pim",
+      "topic": 4
+    }
+  ],
+  "important_points_sources": [
+    {
+      "title": "3 · Servicios y sockets",
+      "section": "servicios"
+    },
+    {
+      "title": "3 · Demultiplexación",
+      "section": "multiplexacion"
+    },
+    {
+      "title": "3 · RDT",
+      "section": "rdt"
+    },
+    {
+      "title": "3 · GBN y SR",
+      "section": "gbn-sr"
+    },
+    {
+      "title": "3 · TCP y ACK",
+      "section": "tcp-segmento"
+    },
+    {
+      "title": "3 · Dos controles",
+      "section": "flujo"
+    },
+    {
+      "title": "3 · RTT y timeout",
+      "section": "rtt"
+    },
+    {
+      "title": "3 · Congestión TCP",
+      "section": "tcp-congestion"
+    },
+    {
+      "title": "4 · Dos funciones y dos redes",
+      "section": "red"
+    },
+    {
+      "title": "4 · Prefijos y colas",
+      "section": "prefijo"
+    },
+    {
+      "title": "4 · Fragmentación",
+      "section": "fragmentacion"
+    },
+    {
+      "title": "4 · IPv4 y CIDR",
+      "section": "cidr"
+    },
+    {
+      "title": "4 · DHCP y NAT",
+      "section": "dhcp"
+    },
+    {
+      "title": "4 · ICMP y traceroute",
+      "section": "icmp"
+    },
+    {
+      "title": "4 · IPv6",
+      "section": "ipv6"
+    },
+    {
+      "title": "4 · LS y DV",
+      "section": "vector"
+    },
+    {
+      "title": "4 · RIP / OSPF / BGP",
+      "section": "politicas"
+    },
+    {
+      "title": "4 · BGP y grupos",
+      "section": "bgp"
+    }
+  ],
+  "selection": "Serie con títulos descriptivos correspondientes a los temas 3 y 4. Las versiones antiguas numeradas Vídeo 1…14 no se han usado como fuentes adicionales.",
+  "external_educational_sources_used": false
+}

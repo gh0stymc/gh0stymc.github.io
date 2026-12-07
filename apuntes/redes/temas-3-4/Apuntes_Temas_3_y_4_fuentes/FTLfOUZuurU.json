@@ -1,0 +1,922 @@
+[
+  {
+    "text": "Vamos a ver ahora los algoritmos de",
+    "start": 4.7,
+    "duration": 3.2
+  },
+  {
+    "text": "enrutamiento.",
+    "start": 6.2,
+    "duration": 3.5
+  },
+  {
+    "text": "Primero recordamos que los algoritmos de",
+    "start": 7.9,
+    "duration": 3.7
+  },
+  {
+    "text": "enrutamiento son los responsables de",
+    "start": 9.7,
+    "duration": 4.2
+  },
+  {
+    "text": "rellenar las tablas de reenvío de los",
+    "start": 11.6,
+    "duration": 4.4
+  },
+  {
+    "text": "routers para que estos puedan decidir",
+    "start": 13.9,
+    "duration": 4.5
+  },
+  {
+    "text": "mirando el destino de un paquete por qué",
+    "start": 16.0,
+    "duration": 5.6
+  },
+  {
+    "text": "salida enviarlo.",
+    "start": 18.4,
+    "duration": 5.1
+  },
+  {
+    "text": "Vamos a utilizar un modelo de grafos con",
+    "start": 21.6,
+    "duration": 3.8
+  },
+  {
+    "text": "los routers como nodos y el coste de los",
+    "start": 23.5,
+    "duration": 4.6
+  },
+  {
+    "text": "enlaces puesto sobre los mismos.",
+    "start": 25.4,
+    "duration": 4.7
+  },
+  {
+    "text": "El algoritmo de enrutamiento será el que",
+    "start": 28.1,
+    "duration": 4.1
+  },
+  {
+    "text": "encuentre la ruta de menor coste entre",
+    "start": 30.1,
+    "duration": 4.4
+  },
+  {
+    "text": "todos los routers.",
+    "start": 32.2,
+    "duration": 3.9
+  },
+  {
+    "text": "Los algoritmos de enrutamiento se pueden",
+    "start": 34.5,
+    "duration": 3.1
+  },
+  {
+    "text": "clasificar en dos tipos según la",
+    "start": 36.1,
+    "duration": 3.2
+  },
+  {
+    "text": "información que manejan.",
+    "start": 37.6,
+    "duration": 3.4
+  },
+  {
+    "text": "Globales, como el algoritmo de estado de",
+    "start": 39.3,
+    "duration": 3.8
+  },
+  {
+    "text": "enlaces, en los que todos los routers",
+    "start": 41.0,
+    "duration": 3.8
+  },
+  {
+    "text": "conocen la topología y coste de todos",
+    "start": 43.1,
+    "duration": 3.0
+  },
+  {
+    "text": "los enlaces",
+    "start": 44.8,
+    "duration": 3.7
+  },
+  {
+    "text": "o descentralizados, como es el caso del",
+    "start": 46.1,
+    "duration": 4.8
+  },
+  {
+    "text": "algoritmo de vector de distancias, en",
+    "start": 48.5,
+    "duration": 4.0
+  },
+  {
+    "text": "los que cada router conoce a sus nodos",
+    "start": 50.9,
+    "duration": 3.6
+  },
+  {
+    "text": "vecinos y el coste a ellos, por lo que",
+    "start": 52.5,
+    "duration": 3.8
+  },
+  {
+    "text": "intercambiará información con ellos para",
+    "start": 54.5,
+    "duration": 3.6
+  },
+  {
+    "text": "ir calculando los costes de todas sus",
+    "start": 56.3,
+    "duration": 3.1
+  },
+  {
+    "text": "rutas.",
+    "start": 58.1,
+    "duration": 2.9
+  },
+  {
+    "text": "También se puede hablar de algoritmos",
+    "start": 59.4,
+    "duration": 3.6
+  },
+  {
+    "text": "estáticos",
+    "start": 61.0,
+    "duration": 4.3
+  },
+  {
+    "text": "si las rutas no cambian mucho",
+    "start": 63.0,
+    "duration": 4.7
+  },
+  {
+    "text": "o dinámicos",
+    "start": 65.3,
+    "duration": 5.1
+  },
+  {
+    "text": "si eh cambian bastante la topología o el",
+    "start": 67.7,
+    "duration": 4.5
+  },
+  {
+    "text": "coste de los enlaces y el algoritmo",
+    "start": 70.4,
+    "duration": 3.5
+  },
+  {
+    "text": "tiene que adaptarse rápidamente a dichos",
+    "start": 72.2,
+    "duration": 4.1
+  },
+  {
+    "text": "cambios.",
+    "start": 73.9,
+    "duration": 3.7
+  },
+  {
+    "text": "Veamos el algoritmo de estado de",
+    "start": 76.3,
+    "duration": 2.7
+  },
+  {
+    "text": "enlaces.",
+    "start": 77.6,
+    "duration": 2.9
+  },
+  {
+    "text": "El más conocido es el algoritmo de",
+    "start": 79.0,
+    "duration": 4.4
+  },
+  {
+    "text": "Dijkstra, que es un algoritmo global en",
+    "start": 80.5,
+    "duration": 4.6
+  },
+  {
+    "text": "el que todos los nodos conocen la",
+    "start": 83.4,
+    "duration": 3.5
+  },
+  {
+    "text": "topología de la red y el coste de todos",
+    "start": 85.1,
+    "duration": 4.1
+  },
+  {
+    "text": "los enlaces, por lo que se va calculando",
+    "start": 86.9,
+    "duration": 4.4
+  },
+  {
+    "text": "la ruta de coste mínimo desde un nodo al",
+    "start": 89.2,
+    "duration": 5.6
+  },
+  {
+    "text": "resto y así para cada nodo de la red.",
+    "start": 91.3,
+    "duration": 7.8
+  },
+  {
+    "text": "Si denominamos C de X a Y al coste del",
+    "start": 94.8,
+    "duration": 7.0
+  },
+  {
+    "text": "enlace entre el nodo X y el nodo Y,",
+    "start": 99.1,
+    "duration": 5.1
+  },
+  {
+    "text": "podremos ver cuál es el coste de la ruta",
+    "start": 101.8,
+    "duration": 6.2
+  },
+  {
+    "text": "desde el nodo origen a uno destino V",
+    "start": 104.2,
+    "duration": 8.5
+  },
+  {
+    "text": "y lo denominaremos D de V, siendo P de V",
+    "start": 108.0,
+    "duration": 7.6
+  },
+  {
+    "text": "el nodo que precede a V en esa ruta.",
+    "start": 112.7,
+    "duration": 4.8
+  },
+  {
+    "text": "Iremos metiendo los nodos que ya hemos",
+    "start": 115.6,
+    "duration": 6.092
+  },
+  {
+    "text": "calculado en un conjunto N prima.",
+    "start": 117.5,
+    "duration": 4.192
+  },
+  {
+    "text": "Este sería el algoritmo de Dijkstra en",
+    "start": 121.892,
+    "duration": 3.8
+  },
+  {
+    "text": "seudocódigo, pero veámoslo mejor en un",
+    "start": 123.392,
+    "duration": 3.9
+  },
+  {
+    "text": "ejemplo.",
+    "start": 125.692,
+    "duration": 3.6
+  },
+  {
+    "text": "Si tenemos esta sencilla red y queremos",
+    "start": 127.292,
+    "duration": 3.7
+  },
+  {
+    "text": "hallar las rutas de mínimo coste desde",
+    "start": 129.292,
+    "duration": 3.0
+  },
+  {
+    "text": "el nodo U,",
+    "start": 130.992,
+    "duration": 3.7
+  },
+  {
+    "text": "lo que haremos será poner el resto de",
+    "start": 132.292,
+    "duration": 3.6
+  },
+  {
+    "text": "nodos,",
+    "start": 134.692,
+    "duration": 5.2
+  },
+  {
+    "text": "V, W, X, Y y Z,",
+    "start": 135.892,
+    "duration": 6.0
+  },
+  {
+    "text": "en una tabla e ir calculando los costes",
+    "start": 139.892,
+    "duration": 3.5
+  },
+  {
+    "text": "a los mismos,",
+    "start": 141.892,
+    "duration": 4.6
+  },
+  {
+    "text": "el D del nodo y poniendo el predecesor,",
+    "start": 143.392,
+    "duration": 4.9
+  },
+  {
+    "text": "el P del nodo.",
+    "start": 146.492,
+    "duration": 3.8
+  },
+  {
+    "text": "En el paso cero",
+    "start": 148.292,
+    "duration": 4.8
+  },
+  {
+    "text": "únicamente tenemos el nodo U,",
+    "start": 150.292,
+    "duration": 4.9
+  },
+  {
+    "text": "por lo que solo podemos ir a los nodos a",
+    "start": 153.092,
+    "duration": 4.4
+  },
+  {
+    "text": "los que U está directamente conectado,",
+    "start": 155.192,
+    "duration": 5.2
+  },
+  {
+    "text": "es decir, a V en dos,",
+    "start": 157.492,
+    "duration": 4.5
+  },
+  {
+    "text": "a W",
+    "start": 160.392,
+    "duration": 3.5
+  },
+  {
+    "text": "en cinco",
+    "start": 161.992,
+    "duration": 3.3
+  },
+  {
+    "text": "y a X",
+    "start": 163.892,
+    "duration": 2.8
+  },
+  {
+    "text": "en uno.",
+    "start": 165.292,
+    "duration": 4.8
+  },
+  {
+    "text": "Al resto la distancia es infinita, a Y y",
+    "start": 166.692,
+    "duration": 4.7
+  },
+  {
+    "text": "a Z.",
+    "start": 170.092,
+    "duration": 4.4
+  },
+  {
+    "text": "Y el predecesor en todos los casos",
+    "start": 171.392,
+    "duration": 4.5
+  },
+  {
+    "text": "es el nodo U,",
+    "start": 174.492,
+    "duration": 4.1
+  },
+  {
+    "text": "que es el único que tenemos.",
+    "start": 175.892,
+    "duration": 4.4
+  },
+  {
+    "text": "De esos costes se coge el menor de",
+    "start": 178.592,
+    "duration": 2.8
+  },
+  {
+    "text": "ellos,",
+    "start": 180.292,
+    "duration": 4.4
+  },
+  {
+    "text": "que es el nodo X, y se incorpora",
+    "start": 181.392,
+    "duration": 6.5
+  },
+  {
+    "text": "a el conjunto de nodos N prima.",
+    "start": 184.692,
+    "duration": 6.9
+  },
+  {
+    "text": "Ahora, desde U hasta V",
+    "start": 187.892,
+    "duration": 6.1
+  },
+  {
+    "text": "mi ruta mínima",
+    "start": 191.592,
+    "duration": 4.5
+  },
+  {
+    "text": "sigue siendo desde U directamente,",
+    "start": 193.992,
+    "duration": 4.5
+  },
+  {
+    "text": "porque aunque puedo ir también por X,",
+    "start": 196.092,
+    "duration": 3.9
+  },
+  {
+    "text": "por aquí,",
+    "start": 198.492,
+    "duration": 3.5
+  },
+  {
+    "text": "esta me cuesta tres",
+    "start": 199.992,
+    "duration": 4.1
+  },
+  {
+    "text": "y directamente me cuesta dos. Por lo",
+    "start": 201.992,
+    "duration": 5.9
+  },
+  {
+    "text": "tanto, dos es menor y mantengo",
+    "start": 204.092,
+    "duration": 6.2
+  },
+  {
+    "text": "que a V voy por",
+    "start": 207.892,
+    "duration": 5.7
+  },
+  {
+    "text": "U y me cuesta dos.",
+    "start": 210.292,
+    "duration": 5.1
+  },
+  {
+    "text": "Sin embargo, sí que mejoro la distancia",
+    "start": 213.592,
+    "duration": 4.2
+  },
+  {
+    "text": "a W yendo por X, porque antes me costaba",
+    "start": 215.392,
+    "duration": 4.6
+  },
+  {
+    "text": "cinco directamente",
+    "start": 217.792,
+    "duration": 6.9
+  },
+  {
+    "text": "y ahora cuesta cuatro yendo por X, uno y",
+    "start": 219.992,
+    "duration": 7.5
+  },
+  {
+    "text": "tres, cuatro.",
+    "start": 224.692,
+    "duration": 4.3
+  },
+  {
+    "text": "También ahora puedo llegar a Y, que",
+    "start": 227.492,
+    "duration": 4.2
+  },
+  {
+    "text": "antes no llegaba,",
+    "start": 228.992,
+    "duration": 5.6
+  },
+  {
+    "text": "y me cuesta dos.",
+    "start": 231.692,
+    "duration": 4.7
+  },
+  {
+    "text": "Y lo pongo aquí y el predecesor en este",
+    "start": 234.592,
+    "duration": 3.3
+  },
+  {
+    "text": "caso es X.",
+    "start": 236.392,
+    "duration": 3.6
+  },
+  {
+    "text": "Y aquí igual, es X.",
+    "start": 237.892,
+    "duration": 5.0
+  },
+  {
+    "text": "A a sigo sin",
+    "start": 239.992,
+    "duration": 2.9
+  },
+  {
+    "text": "Vuelvo a elegir entre los nodos el de",
+    "start": 243.594,
+    "duration": 4.4
+  },
+  {
+    "text": "menor coste y, en este caso, hay empate",
+    "start": 245.794,
+    "duration": 4.7
+  },
+  {
+    "text": "entre V e I.",
+    "start": 247.994,
+    "duration": 4.1
+  },
+  {
+    "text": "Así que elijo al azar y pongo, por",
+    "start": 250.494,
+    "duration": 4.1
+  },
+  {
+    "text": "ejemplo, Y.",
+    "start": 252.094,
+    "duration": 4.7
+  },
+  {
+    "text": "Como se ve,",
+    "start": 254.594,
+    "duration": 4.3
+  },
+  {
+    "text": "vuelvo a mejorar mi distancia con W",
+    "start": 256.794,
+    "duration": 3.7
+  },
+  {
+    "text": "porque si voy por",
+    "start": 258.894,
+    "duration": 6.4
+  },
+  {
+    "text": "X e Y a W, ahora tardo tres.",
+    "start": 260.494,
+    "duration": 6.2
+  },
+  {
+    "text": "Por lo tanto,",
+    "start": 265.294,
+    "duration": 2.6
+  },
+  {
+    "text": "ahora",
+    "start": 266.694,
+    "duration": 4.8
+  },
+  {
+    "text": "la distancia W será tres por Y",
+    "start": 267.894,
+    "duration": 5.5
+  },
+  {
+    "text": "como predecesor.",
+    "start": 271.494,
+    "duration": 3.6
+  },
+  {
+    "text": "Y además por fin puedo llegar a Z en",
+    "start": 273.394,
+    "duration": 3.9
+  },
+  {
+    "text": "cuatro.",
+    "start": 275.094,
+    "duration": 5.0
+  },
+  {
+    "text": "¿Vale? Por aquí.",
+    "start": 277.294,
+    "duration": 2.8
+  },
+  {
+    "text": "Por lo tanto, lo pongo ahí.",
+    "start": 280.694,
+    "duration": 4.2
+  },
+  {
+    "text": "Vuelvo a elegir el menor, que en este",
+    "start": 283.394,
+    "duration": 4.2
+  },
+  {
+    "text": "caso es el nodo",
+    "start": 284.894,
+    "duration": 4.2
+  },
+  {
+    "text": "V,",
+    "start": 287.594,
+    "duration": 3.2
+  },
+  {
+    "text": "vuelvo a calcular, en este caso no",
+    "start": 289.094,
+    "duration": 3.0
+  },
+  {
+    "text": "cambia nada,",
+    "start": 290.794,
+    "duration": 4.2
+  },
+  {
+    "text": "elijo ahora el nodo W",
+    "start": 292.094,
+    "duration": 6.8
+  },
+  {
+    "text": "y, finalmente, el nodo Z.",
+    "start": 294.994,
+    "duration": 3.9
+  },
+  {
+    "text": "Por lo que veo en los valores finales",
+    "start": 299.594,
+    "duration": 3.1
+  },
+  {
+    "text": "que me han quedado en cada columna de la",
+    "start": 301.094,
+    "duration": 3.2
+  },
+  {
+    "text": "tabla,",
+    "start": 302.694,
+    "duration": 4.9
+  },
+  {
+    "text": "de U a X",
+    "start": 304.294,
+    "duration": 6.4
+  },
+  {
+    "text": "y a V voy directamente, mientras que",
+    "start": 307.594,
+    "duration": 5.3
+  },
+  {
+    "text": "para ir a W,",
+    "start": 310.694,
+    "duration": 6.5
+  },
+  {
+    "text": "Z o Y tengo que ir por X.",
+    "start": 312.894,
+    "duration": 6.2
+  },
+  {
+    "text": "Puedo entonces dibujar el árbol de rutas",
+    "start": 317.194,
+    "duration": 4.6
+  },
+  {
+    "text": "mínimas desde el nodo U, así como la",
+    "start": 319.094,
+    "duration": 4.6
+  },
+  {
+    "text": "tabla de reenvío",
+    "start": 321.794,
+    "duration": 3.4
+  },
+  {
+    "text": "de este router U,",
+    "start": 323.694,
+    "duration": 4.2
+  },
+  {
+    "text": "en la que vemos como enviaré por el",
+    "start": 325.194,
+    "duration": 5.3
+  },
+  {
+    "text": "enlace que tiene con V",
+    "start": 327.894,
+    "duration": 5.1
+  },
+  {
+    "text": "lo que tenga destino V,",
+    "start": 330.494,
+    "duration": 5.2
+  },
+  {
+    "text": "pero todo lo demás lo enviaré por el",
+    "start": 332.994,
+    "duration": 6.3
+  },
+  {
+    "text": "enlace que tiene el nodo U con X.",
+    "start": 335.694,
+    "duration": 6.0
+  },
+  {
+    "text": "Por aquí.",
+    "start": 339.294,
+    "duration": 2.4
+  },
+  {
+    "text": "Este algoritmo tiene dos problemas. Uno",
+    "start": 342.394,
+    "duration": 4.2
+  },
+  {
+    "text": "es la complejidad, ya que en cada",
+    "start": 344.194,
+    "duration": 4.0
+  },
+  {
+    "text": "iteración tenemos que comprobar todos",
+    "start": 346.594,
+    "duration": 3.4
+  },
+  {
+    "text": "los nodos que quedan. Aunque si",
+    "start": 348.194,
+    "duration": 3.5
+  },
+  {
+    "text": "mejoramos la implementación podemos",
+    "start": 349.994,
+    "duration": 3.6
+  },
+  {
+    "text": "llegar a una complejidad de N logaritmo",
+    "start": 351.694,
+    "duration": 3.2
+  },
+  {
+    "text": "de N.",
+    "start": 353.594,
+    "duration": 3.2
+  },
+  {
+    "text": "El otro problema son las oscilaciones",
+    "start": 354.894,
+    "duration": 3.9
+  },
+  {
+    "text": "por congestión, en el caso de que el",
+    "start": 356.794,
+    "duration": 3.5
+  },
+  {
+    "text": "coste de los enlaces dependa de la",
+    "start": 358.794,
+    "duration": 3.9
+  },
+  {
+    "text": "misma, algo bastante habitual,",
+    "start": 360.294,
+    "duration": 3.6
+  },
+  {
+    "text": "ya que al tener todos la misma",
+    "start": 362.694,
+    "duration": 3.301
+  },
+  {
+    "text": "información todos querrán ir por la ruta",
+    "start": 363.894,
+    "duration": 4.801
+  },
+  {
+    "text": "más barata y la congestionarán, dejando",
+    "start": 365.995,
+    "duration": 4.4
+  },
+  {
+    "text": "otra más libre, que pasa a ser la más",
+    "start": 368.695,
+    "duration": 3.5
+  },
+  {
+    "text": "barata, la eligen todos en la siguiente",
+    "start": 370.395,
+    "duration": 4.8
+  },
+  {
+    "text": "iteración y la congestionan de nuevo.",
+    "start": 372.195,
+    "duration": 5.1
+  },
+  {
+    "text": "Y así sucesivamente.",
+    "start": 375.195,
+    "duration": 5.1
+  },
+  {
+    "text": "Como vemos en este ejemplo, aquí la ruta",
+    "start": 377.295,
+    "duration": 6.2
+  },
+  {
+    "text": "más barata para C, por ejemplo, enviar",
+    "start": 380.295,
+    "duration": 5.8
+  },
+  {
+    "text": "aquí a A es por aquí.",
+    "start": 383.495,
+    "duration": 4.9
+  },
+  {
+    "text": "Sin embargo, cuando todos envían por",
+    "start": 386.095,
+    "duration": 5.4
+  },
+  {
+    "text": "aquí y para B también es por aquí,",
+    "start": 388.395,
+    "duration": 4.3
+  },
+  {
+    "text": "cuando todos envían por aquí",
+    "start": 391.495,
+    "duration": 3.9
+  },
+  {
+    "text": "congestionan esta ruta y queda esta más",
+    "start": 392.695,
+    "duration": 5.2
+  },
+  {
+    "text": "libre, por lo tanto vuelven a calcular y",
+    "start": 395.395,
+    "duration": 4.0
+  },
+  {
+    "text": "todos van por ahí,",
+    "start": 397.895,
+    "duration": 3.8
+  },
+  {
+    "text": "la congestionan también y esta queda más",
+    "start": 399.395,
+    "duration": 3.3
+  },
+  {
+    "text": "libre.",
+    "start": 401.695,
+    "duration": 2.6
+  },
+  {
+    "text": "Entonces van todos por aquí,",
+    "start": 402.695,
+    "duration": 3.2
+  },
+  {
+    "text": "congestionan esta ruta y esta de aquí",
+    "start": 404.295,
+    "duration": 4.0
+  },
+  {
+    "text": "queda más libre, etcétera.",
+    "start": 405.895,
+    "duration": 3.7
+  },
+  {
+    "text": "La solución a este problema es que se",
+    "start": 408.295,
+    "duration": 3.3
+  },
+  {
+    "text": "ejecuten los algoritmos en los routers",
+    "start": 409.595,
+    "duration": 4.4
+  },
+  {
+    "text": "en distintos momentos aleatorios, porque",
+    "start": 411.595,
+    "duration": 4.2
+  },
+  {
+    "text": "si no se sincronizan y volvemos a tener",
+    "start": 413.995,
+    "duration": 4.7
+  },
+  {
+    "text": "el problema de oscilación.",
+    "start": 415.795,
+    "duration": 2.9
+  }
+]

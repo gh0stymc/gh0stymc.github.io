@@ -1,0 +1,547 @@
+[
+  {
+    "text": "¿Y cómo obtiene un host su dirección IP?",
+    "start": 4.5,
+    "duration": 4.6
+  },
+  {
+    "text": "Pues de dos formas, o bien se la ponemos",
+    "start": 6.9,
+    "duration": 4.7
+  },
+  {
+    "text": "manualmente en las propiedades de IP en",
+    "start": 9.1,
+    "duration": 4.7
+  },
+  {
+    "text": "Windows o en el fichero de configuración",
+    "start": 11.6,
+    "duration": 4.3
+  },
+  {
+    "text": "rc.config en Linux",
+    "start": 13.8,
+    "duration": 4.1
+  },
+  {
+    "text": "o bien se le asigna una de forma",
+    "start": 15.9,
+    "duration": 5.2
+  },
+  {
+    "text": "dinámica mediante el protocolo DHCP.",
+    "start": 17.9,
+    "duration": 6.0
+  },
+  {
+    "text": "Se trata este de un protocolo plug and",
+    "start": 21.1,
+    "duration": 3.9
+  },
+  {
+    "text": "play",
+    "start": 23.9,
+    "duration": 2.6
+  },
+  {
+    "text": "que vamos a ver a continuación cómo",
+    "start": 25.0,
+    "duration": 3.2
+  },
+  {
+    "text": "funciona.",
+    "start": 26.5,
+    "duration": 3.7
+  },
+  {
+    "text": "La idea es que cuando un host se conecta",
+    "start": 28.2,
+    "duration": 4.3
+  },
+  {
+    "text": "a la red este no tiene una dirección IP",
+    "start": 30.2,
+    "duration": 4.2
+  },
+  {
+    "text": "de esa red y se la tendrá que pedir al",
+    "start": 32.5,
+    "duration": 4.7
+  },
+  {
+    "text": "servidor DHCP que tenga la red.",
+    "start": 34.4,
+    "duration": 6.8
+  },
+  {
+    "text": "Además, me permitirá renovar esa IP y",
+    "start": 37.2,
+    "duration": 6.5
+  },
+  {
+    "text": "reutilizar esa dirección cuando ya no la",
+    "start": 41.2,
+    "duration": 4.4
+  },
+  {
+    "text": "esté utilizando yo, soportando, por",
+    "start": 43.7,
+    "duration": 3.8
+  },
+  {
+    "text": "tanto, más usuarios.",
+    "start": 45.6,
+    "duration": 4.4
+  },
+  {
+    "text": "Y, además, me será mucho más cómoda la",
+    "start": 47.5,
+    "duration": 4.3
+  },
+  {
+    "text": "configuración de los equipos móviles que",
+    "start": 50.0,
+    "duration": 4.2
+  },
+  {
+    "text": "se conectan a una o otra red según donde",
+    "start": 51.8,
+    "duration": 3.9
+  },
+  {
+    "text": "se encuentren.",
+    "start": 54.2,
+    "duration": 4.0
+  },
+  {
+    "text": "Este protocolo tiene cuatro fases.",
+    "start": 55.7,
+    "duration": 4.2
+  },
+  {
+    "text": "La primera, de descubrimiento del",
+    "start": 58.2,
+    "duration": 3.8
+  },
+  {
+    "text": "servidor, en la que buscamos el servidor",
+    "start": 59.9,
+    "duration": 3.9
+  },
+  {
+    "text": "DHCP de la red",
+    "start": 62.0,
+    "duration": 5.1
+  },
+  {
+    "text": "y este nos responderá en la segunda fase",
+    "start": 63.8,
+    "duration": 5.9
+  },
+  {
+    "text": "con una oferta de DHCP.",
+    "start": 67.1,
+    "duration": 5.7
+  },
+  {
+    "text": "Estas dos fases son opcionales,",
+    "start": 69.7,
+    "duration": 5.3
+  },
+  {
+    "text": "pero no las dos siguientes en las que el",
+    "start": 72.8,
+    "duration": 4.6
+  },
+  {
+    "text": "host tendrá que hacer una solicitud de",
+    "start": 75.0,
+    "duration": 5.0
+  },
+  {
+    "text": "dirección y el servidor de DHCP",
+    "start": 77.4,
+    "duration": 5.4
+  },
+  {
+    "text": "responderá con una ACK y la dirección",
+    "start": 80.0,
+    "duration": 5.3
+  },
+  {
+    "text": "que ha solicitado.",
+    "start": 82.8,
+    "duration": 4.6
+  },
+  {
+    "text": "Veamos este ejemplo en el que tenemos un",
+    "start": 85.3,
+    "duration": 4.6
+  },
+  {
+    "text": "servidor de DHCP en esta red en la",
+    "start": 87.4,
+    "duration": 7.4
+  },
+  {
+    "text": "dirección 223 1 2 5",
+    "start": 89.9,
+    "duration": 7.5
+  },
+  {
+    "text": "y a la que llega un nuevo host",
+    "start": 94.8,
+    "duration": 4.4
+  },
+  {
+    "text": "que necesita una dirección IP para",
+    "start": 97.4,
+    "duration": 4.9
+  },
+  {
+    "text": "comunicarse en esa red.",
+    "start": 99.2,
+    "duration": 5.0
+  },
+  {
+    "text": "El nuevo host no sabe dónde está el",
+    "start": 102.3,
+    "duration": 4.0
+  },
+  {
+    "text": "servidor de DHCP de la red, así que",
+    "start": 104.2,
+    "duration": 4.0
+  },
+  {
+    "text": "envía un paquete de descubrimiento de",
+    "start": 106.3,
+    "duration": 6.1
+  },
+  {
+    "text": "DHCP poniendo en su IP la 0 0 0 0 porque",
+    "start": 108.2,
+    "duration": 6.7
+  },
+  {
+    "text": "no tiene y como destino la dirección de",
+    "start": 112.4,
+    "duration": 6.5
+  },
+  {
+    "text": "broadcast 255 255 255 255.",
+    "start": 114.9,
+    "duration": 7.692
+  },
+  {
+    "text": "Este paquete un identificador,",
+    "start": 118.9,
+    "duration": 6.392
+  },
+  {
+    "text": "que es el 654 en este caso.",
+    "start": 122.592,
+    "duration": 4.3
+  },
+  {
+    "text": "Cuando le llega este paquete al servidor",
+    "start": 125.292,
+    "duration": 3.0
+  },
+  {
+    "text": "de DHCP,",
+    "start": 126.892,
+    "duration": 4.6
+  },
+  {
+    "text": "este responde con una oferta de DHCP.",
+    "start": 128.292,
+    "duration": 4.9
+  },
+  {
+    "text": "Desde su dirección,",
+    "start": 131.492,
+    "duration": 4.6
+  },
+  {
+    "text": "la cinco, hace un broadcast para",
+    "start": 133.192,
+    "duration": 5.3
+  },
+  {
+    "text": "asegurarse de que le llega la oferta",
+    "start": 136.092,
+    "duration": 4.6
+  },
+  {
+    "text": "porque el cliente no tiene todavía",
+    "start": 138.492,
+    "duration": 3.5
+  },
+  {
+    "text": "dirección IP",
+    "start": 140.692,
+    "duration": 3.9
+  },
+  {
+    "text": "y le ofrece la dirección",
+    "start": 141.992,
+    "duration": 5.5
+  },
+  {
+    "text": "223 124.",
+    "start": 144.592,
+    "duration": 5.4
+  },
+  {
+    "text": "Su identificador debe coincidir",
+    "start": 147.492,
+    "duration": 5.5
+  },
+  {
+    "text": "con el de la solicitud.",
+    "start": 149.992,
+    "duration": 3.0
+  },
+  {
+    "text": "Entonces, el cliente de DHCP ya sabe que",
+    "start": 153.292,
+    "duration": 7.7
+  },
+  {
+    "text": "tiene una oferta con la IP 223 124",
+    "start": 156.392,
+    "duration": 7.3
+  },
+  {
+    "text": "y envía de nuevo un broadcast diciendo",
+    "start": 160.992,
+    "duration": 5.7
+  },
+  {
+    "text": "que solicita tomar esa IP como propia,",
+    "start": 163.692,
+    "duration": 5.5
+  },
+  {
+    "text": "diciendo que esta IP se lo manda a todo",
+    "start": 166.692,
+    "duration": 3.9
+  },
+  {
+    "text": "el mundo",
+    "start": 169.192,
+    "duration": 4.2
+  },
+  {
+    "text": "y aún no se la asigna.",
+    "start": 170.592,
+    "duration": 4.5
+  },
+  {
+    "text": "Y ese es el paquete de solicitud de",
+    "start": 173.392,
+    "duration": 3.0
+  },
+  {
+    "text": "DHCP.",
+    "start": 175.092,
+    "duration": 4.2
+  },
+  {
+    "text": "El servidor de DHCP responderá con un",
+    "start": 176.392,
+    "duration": 5.9
+  },
+  {
+    "text": "ACK de DHCP",
+    "start": 179.292,
+    "duration": 4.3
+  },
+  {
+    "text": "y",
+    "start": 182.292,
+    "duration": 3.9
+  },
+  {
+    "text": "diciéndole que le asigna esa IP a ese",
+    "start": 183.592,
+    "duration": 4.3
+  },
+  {
+    "text": "host.",
+    "start": 186.192,
+    "duration": 3.6
+  },
+  {
+    "text": "Se la asigna.",
+    "start": 187.892,
+    "duration": 3.6
+  },
+  {
+    "text": "Estos dos últimos mensajes tendrán",
+    "start": 189.792,
+    "duration": 3.6
+  },
+  {
+    "text": "también un identificador",
+    "start": 191.492,
+    "duration": 3.7
+  },
+  {
+    "text": "que debe coincidir entre sí, en este",
+    "start": 193.392,
+    "duration": 4.8
+  },
+  {
+    "text": "caso el 655.",
+    "start": 195.192,
+    "duration": 5.2
+  },
+  {
+    "text": "Pero DHCP no solo asigna una dirección",
+    "start": 198.192,
+    "duration": 4.4
+  },
+  {
+    "text": "IP al host, sino que también le devuelve",
+    "start": 200.392,
+    "duration": 4.4
+  },
+  {
+    "text": "la dirección IP del router de primer",
+    "start": 202.592,
+    "duration": 5.5
+  },
+  {
+    "text": "salto o router gateway para esa red.",
+    "start": 204.792,
+    "duration": 5.5
+  },
+  {
+    "text": "También los nombres y direcciones IP de",
+    "start": 208.092,
+    "duration": 4.7
+  },
+  {
+    "text": "los servidores DNS locales,",
+    "start": 210.292,
+    "duration": 5.2
+  },
+  {
+    "text": "así como la máscara de subred",
+    "start": 212.792,
+    "duration": 4.2
+  },
+  {
+    "text": "con la que el host sabrá cuándo está",
+    "start": 215.492,
+    "duration": 4.7
+  },
+  {
+    "text": "dentro y cuándo está fuera de esa red.",
+    "start": 216.992,
+    "duration": 5.2
+  },
+  {
+    "text": "A modo de ejemplo, si queremos conectar",
+    "start": 220.192,
+    "duration": 4.6
+  },
+  {
+    "text": "un portátil a una red, este necesitará",
+    "start": 222.192,
+    "duration": 4.3
+  },
+  {
+    "text": "una dirección IP,",
+    "start": 224.792,
+    "duration": 3.6
+  },
+  {
+    "text": "la dirección IP del gateway, la del",
+    "start": 226.492,
+    "duration": 4.6
+  },
+  {
+    "text": "servidor DNS y la máscara de red.",
+    "start": 228.392,
+    "duration": 5.1
+  },
+  {
+    "text": "Para ello usará DHCP.",
+    "start": 231.092,
+    "duration": 4.8
+  },
+  {
+    "text": "Crea una solicitud que se encapsula en",
+    "start": 233.492,
+    "duration": 5.0
+  },
+  {
+    "text": "UDP, está en IP y por fin en una trama",
+    "start": 235.892,
+    "duration": 3.9
+  },
+  {
+    "text": "Ethernet.",
+    "start": 238.492,
+    "duration": 3.7
+  },
+  {
+    "text": "Esa trama con la solicitud de DHCP se",
+    "start": 239.792,
+    "duration": 4.702
+  },
+  {
+    "text": "difunde con un broadcast por la red y lo",
+    "start": 242.192,
+    "duration": 4.502
+  },
+  {
+    "text": "recibe el servidor de DHCP que la",
+    "start": 244.494,
+    "duration": 4.9
+  },
+  {
+    "text": "desencapsula.",
+    "start": 246.694,
+    "duration": 2.7
+  },
+  {
+    "text": "El servidor responde a la solicitud con",
+    "start": 251.294,
+    "duration": 5.9
+  },
+  {
+    "text": "un ACK de DHCP con la IP del cliente, la",
+    "start": 253.894,
+    "duration": 6.0
+  },
+  {
+    "text": "IP del gateway, la máscara de red y el",
+    "start": 257.194,
+    "duration": 5.6
+  },
+  {
+    "text": "nombre IP del servidor DNS. Encapsula",
+    "start": 259.894,
+    "duration": 5.3
+  },
+  {
+    "text": "nuevamente y el portátil recibe esa",
+    "start": 262.794,
+    "duration": 4.8
+  },
+  {
+    "text": "respuesta obteniendo toda la información",
+    "start": 265.194,
+    "duration": 5.1
+  },
+  {
+    "text": "que necesita.",
+    "start": 267.594,
+    "duration": 2.7
+  }
+]

@@ -1,0 +1,228 @@
+Topic 3 - Multiplexing and Demultiplexing
+https://www.youtube.com/watch?v=Nl5TJApXZcA
+Idioma: es; automáticos: True
+[00:04] TCP y UDP amplían, por tanto, el
+[00:06] servicio de entrega que ofrece IP entre
+[00:08] dos terminales a un servicio de entrega
+[00:10] entre dos procesos de esos terminales.
+[00:13] Para ello emplean la multiplexación y
+[00:15] demultiplexación que veremos a
+[00:17] continuación.
+[00:19] Por multiplexación entenderemos el
+[00:21] proceso por el que el emisor recopila
+[00:23] datos de diferentes sockets, les añade
+[00:25] una cabecera y crea los segmentos que
+[00:27] pasa a la capa de red para su envío.
+[00:30] Pero el proceso más interesante es el de
+[00:32] demultiplexación,
+[00:33] ya que es en destino donde la capa de
+[00:35] transporte que recibe todos los datos de
+[00:37] la capa de red debe decidir por qué
+[00:39] socket entrega cada segmento.
+[00:42] Por ejemplo, imaginemos que en el host
+[00:44] uno estamos ejecutando un navegador, el
+[00:47] proceso uno,
+[00:48] que solicita una página web que se
+[00:50] encuentra en el host dos.
+[00:52] Esta máquina tendrá un servidor web,
+[00:55] proceso dos, ejecutándose y esperando
+[00:57] conexiones por su puerto 80.
+[01:00] Cuando la capa de transporte del host
+[01:01] dos recibe una solicitud
+[01:04] HTTP del host uno,
+[01:08] este mensaje es entregado al socket
+[01:10] abierto por el proceso dos.
+[01:13] Si además tenemos en este mismo host dos
+[01:15] un servidor FTP, que es el proceso tres,
+[01:19] que está esperando conexiones por su
+[01:20] puerto 20, cuando un proceso en otra
+[01:23] máquina quiera comunicarse con este
+[01:25] servidor,
+[01:27] por ejemplo por aquí,
+[01:31] la capa de transporte del host dos
+[01:32] enviará estos mensajes al socket que
+[01:34] abrió el proceso tres.
+[01:37] Simplemente recordad que el número de
+[01:39] puerto es un número de 16 bits, por lo
+[01:41] que podrá tener valores entre 0 y
+[01:42] 65.535,
+[01:44] aunque los primeros 1024 puertos están
+[01:47] reservados. Aquí veis algunos de los más
+[01:49] empleados, como el 25 de SMTP, el 53 de
+[01:53] DNS, el 80 de la web, el 443 de la web
+[01:57] segura.
+[01:58] Tenéis un listado completo de estos well
+[02:00] known ports en la web de IANA.
+[02:04] Veamos ahora en más detalle cómo
+[02:06] funciona la desmultiplexación, es decir,
+[02:09] cómo decide la capa de transporte a qué
+[02:11] socket envía cada segmento que recibe.
+[02:13] En el host destino la capa de transporte
+[02:15] recibe de la red un datagrama IP.
+[02:18] Este datagrama tendrá en su cabecera los
+[02:20] datos de dirección IP origen, la del
+[02:22] host emisor, y de dirección IP destino,
+[02:25] la del host destino.
+[02:26] Dentro de ese datagrama va el segmento
+[02:28] de transporte que hemos de entregar al
+[02:30] socket.
+[02:31] Aquí vemos un ejemplo de segmento de
+[02:32] transporte con la información de los
+[02:35] números de puerto origen y destino en su
+[02:37] cabecera y con el mensaje de aplicación
+[02:41] dentro del mismo.
+[02:43] El host va a emplear para identificar el
+[02:45] socket adecuado las direcciones IP y los
+[02:48] números de puerto dependiendo del
+[02:49] protocolo de transporte empleado.
+[02:52] Veamos, por ejemplo, cómo se identifica
+[02:54] un socket en una comunicación que emplea
+[02:56] UDP como protocolo de transporte, es
+[02:58] decir, sin conexión.
+[03:01] Ese socket UDP vendrá identificado
+[03:03] únicamente por la dirección IP del host
+[03:05] destino y con el número de puerto del
+[03:08] proceso destino. Por lo tanto, cuando un
+[03:10] host recibe un segmento UDP porque la IP
+[03:13] destino se corresponde con la del host,
+[03:15] mirará el número de puerto destino en el
+[03:17] segmento y enviará el mismo al socket
+[03:20] correspondiente a ese número de puerto.
+[03:23] Esto significa que el origen de los
+[03:24] datagramas, IP y puerto, no importa, ya
+[03:28] que todos irán al mismo socket de la
+[03:29] máquina destino si el puerto de destino
+[03:31] es el mismo.
+[03:33] La IP y puerto origen se utilizan
+[03:34] únicamente para poner la dirección de
+[03:36] retorno, pero no para identificar al
+[03:39] socket.
+[03:41] Aquí tenemos un ejemplo de cómo un
+[03:42] cliente consulta un servidor DNS.
+[03:44] Cada máquina tiene su dirección IP
+[03:47] que empleará la capa de red para enviar
+[03:49] la información entre ellas.
+[03:51] Lo primero es que el proceso dos, en el
+[03:54] servidor C,
+[03:56] crea un socket UDP
+[04:00] que se queda a la escucha en el puerto
+[04:01] 53, que es el puerto reservado para DNS.
+[04:05] Todos los mensajes DNS que lleguen a
+[04:07] esta máquina C se recibirán por este
+[04:09] socket.
+[04:12] El proceso 1 del cliente A
+[04:14] crea entonces un socket
+[04:20] en un puerto aleatorio por encima de
+[04:22] 1023 y envía una solicitud DNS
+[04:30] al puerto 53 del servidor C.
+[04:33] La desmultiplexación en C, es decir,
+[04:35] decidir a qué socket envío ese segmento
+[04:37] que me acaba de llegar, al ser sin
+[04:39] conexiones muy sencilla. Simplemente me
+[04:41] fijo en el puerto destino y envío el
+[04:43] segmento al socket que está en ese
+[04:45] puerto escuchando.
+[04:46] La respuesta del servidor tendrá
+[04:48] entonces como puerto origen el 53
+[04:51] y como destino
+[04:55] el puerto origen de la solicitud, así
+[04:58] como su IP,
+[05:00] para que de esta forma llegue la
+[05:02] respuesta al mismo proceso de la misma
+[05:04] máquina que hizo la solicitud.
+[05:07] Por lo tanto, la IP y el puerto origen
+[05:08] únicamente se emplean para crear la
+[05:10] dirección de retorno de los segmentos,
+[05:12] no para decidir a qué socket se entrega
+[05:14] en destino al desmultiplexar.
+[05:17] Si tuviésemos un segundo cliente que
+[05:19] quiere realizar una nueva petición a
+[05:21] nuestro servidor DNS,
+[05:23] como puede ser este de aquí,
+[05:28] ese cliente creará también un socket en
+[05:29] un puerto aleatorio y hará una solicitud
+[05:31] al puerto 53
+[05:35] de nuestro servidor C. Esa solicitud
+[05:37] entrará, por tanto, por el mismo socket
+[05:39] que está en el puerto 53 del servidor.
+[05:41] Como solo tenemos un socket escuchando
+[05:43] en ese puerto, tendremos que atender a
+[05:45] muchas solicitudes, se pone en dicho
+[05:47] puerto una cola
+[05:49] o buffer UDP
+[05:51] para ir recibiendo las peticiones y que
+[05:52] el proceso 2 las vaya atendiendo en
+[05:54] orden.
+[05:57] Si queréis ver los comandos que se
+[05:58] emplean en las llamadas en UDP, los
+[06:00] podéis ver en esta gráfica temporal.
+[06:02] Primero el servidor se prepara para
+[06:04] recibir peticiones creando un socket,
+[06:06] vinculándolo a un puerto,
+[06:08] y quedando a la espera de recibir
+[06:10] solicitudes.
+[06:11] El cliente abre un socket en un puerto
+[06:13] aleatorio y envía la solicitud quedando
+[06:15] a la espera de recibir respuesta.
+[06:18] En cuanto el servidor recibe la
+[06:19] solicitud,
+[06:22] envía la respuesta y cierra el socket o
+[06:24] lo deja abierto si es lo que nos
+[06:25] interesa. Finalmente, en cuanto el
+[06:27] cliente recibe la respuesta del
+[06:29] servidor,
+[06:30] cierra el socket.
+[06:34] Pasemos ahora a la te multiplexación
+[06:35] cuando tenemos una comunicación
+[06:37] orientada a conexión, como cuando
+[06:39] utilizamos TCP en lugar de UDP.
+[06:42] En estos casos el socket TCP vendrá
+[06:44] identificado no solo por la IP y puerto
+[06:47] destino
+[06:49] como antes, sino también por la IP y
+[06:51] puerto de origen, de forma que en un
+[06:53] servidor se podrán tener varios sockets
+[06:55] en el mismo puerto, tantos como procesos
+[06:58] cliente de otras máquinas estén
+[06:59] conectadas a ese puerto.
+[07:01] Es decir, al contrario que en UDP, dos
+[07:04] segmentos entrantes con distinta IP de
+[07:07] origen se dirigirán a sockets diferentes
+[07:09] que podrían estar escuchando en el mismo
+[07:11] puerto.
+[07:12] Por tanto, los servidores web tendrán
+[07:14] diferentes sockets para cada cliente que
+[07:16] se conecte a ellos. Si consideramos HTTP
+[07:19] no persistente, en ese caso el servidor
+[07:21] utilizaría un socket para cada petición
+[07:23] y lo cerraría al finalizar la misma.
+[07:27] En este ejemplo, el host B inicia dos
+[07:30] sesiones HTTP con el servidor C y el
+[07:33] host A inicia una sesión HTTP también
+[07:35] con C.
+[07:36] El host B asigna dos números de puerto
+[07:38] distintos a sus dos conexiones HTTP,
+[07:41] el 5775
+[07:44] y el 9157, por ejemplo. Puede dar la
+[07:47] casualidad de que el host A asigne a su
+[07:48] conexión HTTP el mismo puerto que B, el
+[07:52] 9157, por casualidad, pero el servidor
+[07:55] no tendrá problema en de multiplexar
+[07:57] correctamente las dos conexiones usando
+[07:59] la dirección IP de los host
+[08:01] A
+[08:02] y B
+[08:04] de origen
+[08:05] respectivamente.
+[08:08] Los servidores web actuales normalmente
+[08:10] utilizan solamente un proceso
+[08:12] y crean un nuevo hilo o hebra para cada
+[08:15] socket.
+[08:16] En un servidor así, en un momento dado
+[08:18] pueden existir muchos sockets de
+[08:20] conexión con distintos IDs asociados al
+[08:22] mismo proceso. En conexiones
+[08:24] persistentes se utiliza el mismo socket
+[08:27] durante el intercambio de información y
+[08:29] en conexiones no persistentes se crea un
+[08:31] socket para cada solicitud-respuesta.

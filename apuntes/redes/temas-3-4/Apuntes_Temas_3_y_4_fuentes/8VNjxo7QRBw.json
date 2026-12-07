@@ -1,0 +1,702 @@
+[
+  {
+    "text": "[Música]",
+    "start": 0.4,
+    "duration": 6.72
+  },
+  {
+    "text": "comenzamos el tema tres de la asignatura",
+    "start": 5.279,
+    "duration": 4.161
+  },
+  {
+    "text": "de redes de computadores os recuerdo que",
+    "start": 7.12,
+    "duration": 4.08
+  },
+  {
+    "text": "estamos siguiendo el enfoque descendente",
+    "start": 9.44,
+    "duration": 3.8
+  },
+  {
+    "text": "por la pila de protocolos propuesto por",
+    "start": 11.2,
+    "duration": 3.599
+  },
+  {
+    "text": "kurose en su libro de computer",
+    "start": 13.24,
+    "duration": 3.68
+  },
+  {
+    "text": "networking y que en el tema anterior ya",
+    "start": 14.799,
+    "duration": 3.841
+  },
+  {
+    "text": "hemos visto la capa superior la de",
+    "start": 16.92,
+    "duration": 4.119
+  },
+  {
+    "text": "aplicación en este tema vamos a ver la",
+    "start": 18.64,
+    "duration": 4.36
+  },
+  {
+    "text": "capa de transporte que precisamente",
+    "start": 21.039,
+    "duration": 3.961
+  },
+  {
+    "text": "ofrece sus servicios a las aplicaciones",
+    "start": 23.0,
+    "duration": 4.439
+  },
+  {
+    "text": "que se encuentran en la capa superior es",
+    "start": 25.0,
+    "duration": 3.84
+  },
+  {
+    "text": "esta capa de transporte la que se",
+    "start": 27.439,
+    "duration": 3.121
+  },
+  {
+    "text": "encargará por tanto de",
+    "start": 28.84,
+    "duration": 3.16
+  },
+  {
+    "text": "los mensajes generados por las",
+    "start": 30.56,
+    "duration": 3.12
+  },
+  {
+    "text": "aplicaciones desde el puerto de una",
+    "start": 32.0,
+    "duration": 5.0
+  },
+  {
+    "text": "máquina hasta el puerto de otra",
+    "start": 33.68,
+    "duration": 5.68
+  },
+  {
+    "text": "máquina los objetivos del tema serán por",
+    "start": 37.0,
+    "duration": 4.6
+  },
+  {
+    "text": "tanto por un lado comprender los",
+    "start": 39.36,
+    "duration": 3.84
+  },
+  {
+    "text": "principios que sustentan los servicios",
+    "start": 41.6,
+    "duration": 3.279
+  },
+  {
+    "text": "de la capa de transporte como pueden ser",
+    "start": 43.2,
+    "duration": 3.96
+  },
+  {
+    "text": "la multiplexación y de multiplexación la",
+    "start": 44.879,
+    "duration": 4.281
+  },
+  {
+    "text": "transferencia de datos fiable el control",
+    "start": 47.16,
+    "duration": 4.12
+  },
+  {
+    "text": "de flujo o el control de la congestión y",
+    "start": 49.16,
+    "duration": 3.919
+  },
+  {
+    "text": "por otro lado aprender los protocolos de",
+    "start": 51.28,
+    "duration": 3.32
+  },
+  {
+    "text": "la capa de transporte en internet es",
+    "start": 53.079,
+    "duration": 4.921
+  },
+  {
+    "text": "decir fundamentalmente udp y",
+    "start": 54.6,
+    "duration": 6.279
+  },
+  {
+    "text": "tcp el índice tema es el que se presenta",
+    "start": 58.0,
+    "duration": 4.96
+  },
+  {
+    "text": "en esta diapositiva Comencemos viendo",
+    "start": 60.879,
+    "duration": 4.641
+  },
+  {
+    "text": "los servicios que ofrece la capa de",
+    "start": 62.96,
+    "duration": 4.799
+  },
+  {
+    "text": "transporte la capa de transporte se",
+    "start": 65.52,
+    "duration": 4.16
+  },
+  {
+    "text": "encarga de la comunicación lógica entre",
+    "start": 67.759,
+    "duration": 4.04
+  },
+  {
+    "text": "procesos de aplicaciones que se están",
+    "start": 69.68,
+    "duration": 4.439
+  },
+  {
+    "text": "ejecutando en distintos Host de forma",
+    "start": 71.799,
+    "duration": 4.201
+  },
+  {
+    "text": "que parezca que estos Host estuvieran",
+    "start": 74.119,
+    "duration": 4.481
+  },
+  {
+    "text": "comunicados directamente los protocolos",
+    "start": 76.0,
+    "duration": 4.439
+  },
+  {
+    "text": "de esta capa de transporte tal y como",
+    "start": 78.6,
+    "duration": 3.76
+  },
+  {
+    "text": "sucedía con los protocolos de aplicación",
+    "start": 80.439,
+    "duration": 3.761
+  },
+  {
+    "text": "se Ejecutan en los sistemas",
+    "start": 82.36,
+    "duration": 5.24
+  },
+  {
+    "text": "terminales y no en el núcleo de",
+    "start": 84.2,
+    "duration": 6.559
+  },
+  {
+    "text": "red es decir ni en los routers ni en los",
+    "start": 87.6,
+    "duration": 5.92
+  },
+  {
+    "text": "switches etcétera por tanto cuando una",
+    "start": 90.759,
+    "duration": 4.4
+  },
+  {
+    "text": "aplicación de un Host quiere enviar un",
+    "start": 93.52,
+    "duration": 4.04
+  },
+  {
+    "text": "mensaje ese proceso le pasa el mensaje a",
+    "start": 95.159,
+    "duration": 4.761
+  },
+  {
+    "text": "la capa de transporte que será la que lo",
+    "start": 97.56,
+    "duration": 5.199
+  },
+  {
+    "text": "divida en varios",
+    "start": 99.92,
+    "duration": 5.4
+  },
+  {
+    "text": "segmentos que a su vez se los pasará la",
+    "start": 102.759,
+    "duration": 4.481
+  },
+  {
+    "text": "capa de red que es la que se encuentra",
+    "start": 105.32,
+    "duration": 4.119
+  },
+  {
+    "text": "inmediatamente debajo una vez",
+    "start": 107.24,
+    "duration": 3.839
+  },
+  {
+    "text": "encapsulado el mensaje con las",
+    "start": 109.439,
+    "duration": 3.401
+  },
+  {
+    "text": "correspondientes cabeceras de transporte",
+    "start": 111.079,
+    "duration": 4.161
+  },
+  {
+    "text": "red y enlace este se transmite por la",
+    "start": 112.84,
+    "duration": 4.4
+  },
+  {
+    "text": "red hasta el destino donde se",
+    "start": 115.24,
+    "duration": 4.6
+  },
+  {
+    "text": "desencapsulamiento",
+    "start": 117.24,
+    "duration": 2.6
+  },
+  {
+    "text": "transporte la encargada de recoger los",
+    "start": 119.88,
+    "duration": 3.32
+  },
+  {
+    "text": "distintos segmentos en los que se",
+    "start": 121.64,
+    "duration": 4.04
+  },
+  {
+    "text": "dividió el mensaje en origen también de",
+    "start": 123.2,
+    "duration": 4.919
+  },
+  {
+    "text": "recomponer el mensaje y entregarlo al",
+    "start": 125.68,
+    "duration": 4.16
+  },
+  {
+    "text": "proceso correspondiente de la capa de",
+    "start": 128.119,
+    "duration": 4.041
+  },
+  {
+    "text": "aplicación los protocolos de transporte",
+    "start": 129.84,
+    "duration": 6.28
+  },
+  {
+    "text": "más habituales en internet son tcp y",
+    "start": 132.16,
+    "duration": 6.799
+  },
+  {
+    "text": "udp como digo ya vimos estos protocolos",
+    "start": 136.12,
+    "duration": 4.32
+  },
+  {
+    "text": "por encima en el tema anterior pero",
+    "start": 138.959,
+    "duration": 4.601
+  },
+  {
+    "text": "vamos a recordarlos tcp Es un protocolo",
+    "start": 140.44,
+    "duration": 5.519
+  },
+  {
+    "text": "orientado a conexión esto significa que",
+    "start": 143.56,
+    "duration": 4.16
+  },
+  {
+    "text": "antes de enviar ningún dato entre los",
+    "start": 145.959,
+    "duration": 3.92
+  },
+  {
+    "text": "procesos se establece una conexión full",
+    "start": 147.72,
+    "duration": 4.879
+  },
+  {
+    "text": "dúplex es decir en ambos sentidos entre",
+    "start": 149.879,
+    "duration": 5.841
+  },
+  {
+    "text": "las dos máquinas Además este protocolo",
+    "start": 152.599,
+    "duration": 5.841
+  },
+  {
+    "text": "garantiza que la entrega sea",
+    "start": 155.72,
+    "duration": 5.72
+  },
+  {
+    "text": "fiable esto es sin errores ni pérdidas",
+    "start": 158.44,
+    "duration": 6.6
+  },
+  {
+    "text": "ni duplicados y en el orden correcto",
+    "start": 161.44,
+    "duration": 6.4
+  },
+  {
+    "text": "también se va a controlar el flujo Lo",
+    "start": 165.04,
+    "duration": 6.32
+  },
+  {
+    "text": "que implica que el emisor no inunde al",
+    "start": 167.84,
+    "duration": 6.039
+  },
+  {
+    "text": "receptor así como la congestión de la",
+    "start": 171.36,
+    "duration": 5.12
+  },
+  {
+    "text": "red regulando la velocidad de emisión",
+    "start": 173.879,
+    "duration": 5.201
+  },
+  {
+    "text": "cuando la red se encuentra saturada eso",
+    "start": 176.48,
+    "duration": 5.88
+  },
+  {
+    "text": "sí CP no proporciona mecanismos de",
+    "start": 179.08,
+    "duration": 6.159
+  },
+  {
+    "text": "temporización ni garantiza una tasa de",
+    "start": 182.36,
+    "duration": 6.599
+  },
+  {
+    "text": "transferencia mínima ni seguridad",
+    "start": 185.239,
+    "duration": 7.08
+  },
+  {
+    "text": "alguna frente al complejo protocolo tcp",
+    "start": 188.959,
+    "duration": 6.521
+  },
+  {
+    "text": "tenemos el simple protocolo udp se trata",
+    "start": 192.319,
+    "duration": 5.521
+  },
+  {
+    "text": "de un protocolo ligero que no precisa",
+    "start": 195.48,
+    "duration": 4.92
+  },
+  {
+    "text": "establecer conexión ninguna previa entre",
+    "start": 197.84,
+    "duration": 4.84
+  },
+  {
+    "text": "los procesos pero que tampoco nos va a",
+    "start": 200.4,
+    "duration": 4.919
+  },
+  {
+    "text": "ofrecer ninguna garantía ni de que los",
+    "start": 202.68,
+    "duration": 4.44
+  },
+  {
+    "text": "mensajes llegan a destino ni de que",
+    "start": 205.319,
+    "duration": 4.441
+  },
+  {
+    "text": "llegan en orden ni controles de flujo de",
+    "start": 207.12,
+    "duration": 4.28
+  },
+  {
+    "text": "de congestión únicamente tiene un",
+    "start": 209.76,
+    "duration": 4.0
+  },
+  {
+    "text": "pequeño control de errores muy básico",
+    "start": 211.4,
+    "duration": 4.6
+  },
+  {
+    "text": "para qué existe udp entonces y no hace",
+    "start": 213.76,
+    "duration": 4.679
+  },
+  {
+    "text": "nada Es un protocolo muy simple que",
+    "start": 216.0,
+    "duration": 4.56
+  },
+  {
+    "text": "únicamente coge el mensaje que le pasa a",
+    "start": 218.439,
+    "duration": 4.16
+  },
+  {
+    "text": "la aplicación le añade una cabecera con",
+    "start": 220.56,
+    "duration": 3.959
+  },
+  {
+    "text": "los puertos de origen y destino y se lo",
+    "start": 222.599,
+    "duration": 3.521
+  },
+  {
+    "text": "pasa a la capa de red para su envío",
+    "start": 224.519,
+    "duration": 3.841
+  },
+  {
+    "text": "inmediato la ventaja que tiene es que al",
+    "start": 226.12,
+    "duration": 3.8
+  },
+  {
+    "text": "ser tan ligero las aplicaciones",
+    "start": 228.36,
+    "duration": 3.12
+  },
+  {
+    "text": "multimedia en tiempo real funcionan",
+    "start": 229.92,
+    "duration": 4.08
+  },
+  {
+    "text": "mejor con udp que con La regulación de",
+    "start": 231.48,
+    "duration": 4.36
+  },
+  {
+    "text": "velocidad que impone tcp en su mecanismo",
+    "start": 234.0,
+    "duration": 4.159
+  },
+  {
+    "text": "de control de congestión podemos",
+    "start": 235.84,
+    "duration": 4.52
+  },
+  {
+    "text": "observar que ni tcp ni",
+    "start": 238.159,
+    "duration": 5.28
+  },
+  {
+    "text": "proporcionan temporización ni tasa de",
+    "start": 240.36,
+    "duration": 7.64
+  },
+  {
+    "text": "transferencia mínima ni seguridad para",
+    "start": 243.439,
+    "duration": 6.401
+  },
+  {
+    "text": "cubrir esos aspectos se hacen diseños",
+    "start": 248.0,
+    "duration": 3.879
+  },
+  {
+    "text": "inteligentes pero en internet no se",
+    "start": 249.84,
+    "duration": 4.399
+  },
+  {
+    "text": "pueden",
+    "start": 251.879,
+    "duration": 4.281
+  },
+  {
+    "text": "garantizar mientras la capa de",
+    "start": 254.239,
+    "duration": 3.0
+  },
+  {
+    "text": "aplicación se encargaba de la",
+    "start": 256.16,
+    "duration": 3.079
+  },
+  {
+    "text": "comunicación lógica entre aplicaciones",
+    "start": 257.239,
+    "duration": 3.601
+  },
+  {
+    "text": "la capa de transporte se va a encargar",
+    "start": 259.239,
+    "duration": 3.96
+  },
+  {
+    "text": "de la comunicación lógica entre procesos",
+    "start": 260.84,
+    "duration": 5.56
+  },
+  {
+    "text": "y que tiene por debajo la capa de",
+    "start": 263.199,
+    "duration": 5.881
+  },
+  {
+    "text": "red esta capa ofrece sus servicios a la",
+    "start": 266.4,
+    "duration": 4.519
+  },
+  {
+    "text": "capa de transporte porte que básicamente",
+    "start": 269.08,
+    "duration": 4.839
+  },
+  {
+    "text": "es la comunicación lógica entre los Host",
+    "start": 270.919,
+    "duration": 4.881
+  },
+  {
+    "text": "Por tanto la capa de red se encarga de",
+    "start": 273.919,
+    "duration": 3.641
+  },
+  {
+    "text": "comunicar dos",
+    "start": 275.8,
+    "duration": 4.72
+  },
+  {
+    "text": "máquinas la de transporte los procesos",
+    "start": 277.56,
+    "duration": 5.12
+  },
+  {
+    "text": "de esas máquinas y la de aplicación",
+    "start": 280.52,
+    "duration": 3.679
+  },
+  {
+    "text": "comunica las aplicaciones que se",
+    "start": 282.68,
+    "duration": 3.32
+  },
+  {
+    "text": "Ejecutan en esos",
+    "start": 284.199,
+    "duration": 4.321
+  },
+  {
+    "text": "procesos la comunicación que ofrece la",
+    "start": 286.0,
+    "duration": 5.0
+  },
+  {
+    "text": "capa de red en internet es mediante el",
+    "start": 288.52,
+    "duration": 3.44
+  },
+  {
+    "text": "protocolo",
+    "start": 291.0,
+    "duration": 3.759
+  },
+  {
+    "text": "IP que ofrece un servicio de entrega de",
+    "start": 291.96,
+    "duration": 7.76
+  },
+  {
+    "text": "mejor esfuerzo es decir no fiable IP no",
+    "start": 294.759,
+    "duration": 7.601
+  },
+  {
+    "text": "es fiable por lo tanto la capa de red No",
+    "start": 299.72,
+    "duration": 6.08
+  },
+  {
+    "text": "garantiza ni la entrega ni el orden ni",
+    "start": 302.36,
+    "duration": 5.44
+  },
+  {
+    "text": "la integridad de los segmentos que le",
+    "start": 305.8,
+    "duration": 3.8
+  },
+  {
+    "text": "pasa la capa de transporte para ser",
+    "start": 307.8,
+    "duration": 4.32
+  },
+  {
+    "text": "enviados Si queremos garantizar esas",
+    "start": 309.6,
+    "duration": 5.2
+  },
+  {
+    "text": "cosas debemos emplear como protocolo tcp",
+    "start": 312.12,
+    "duration": 5.48
+  },
+  {
+    "text": "en la capa de transporte la capa de red",
+    "start": 314.8,
+    "duration": 5.48
+  },
+  {
+    "text": "identificaremos a cada Host mediante una",
+    "start": 317.6,
+    "duration": 5.68
+  },
+  {
+    "text": "dirección IP al igual que en la de",
+    "start": 320.28,
+    "duration": 4.639
+  },
+  {
+    "text": "transporte identificamos cada proceso",
+    "start": 323.28,
+    "duration": 4.32
+  },
+  {
+    "text": "con un número de",
+    "start": 324.919,
+    "duration": 2.681
+  },
+  {
+    "text": "puerto y",
+    "start": 328.639,
+    "duration": 3.12
+  }
+]
