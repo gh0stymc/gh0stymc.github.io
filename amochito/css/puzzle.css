@@ -1,0 +1,49 @@
+#modal.puzzle-dialog { max-width: min(580px, 94vw); }
+.memory-puzzle { text-align: center; padding: 8px 0; }
+.memory-puzzle h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 12px 0; }
+.puzzle-instructions { font-size: .79rem; line-height: 1.5; margin: 10px 0 16px; }
+.puzzle-meta { display: flex; justify-content: space-between; gap: 12px; max-width: 360px; margin: 0 auto 8px; color: #975568; font-size: .6rem; letter-spacing: .08em; }
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  width: min(100%, clamp(240px, calc(60dvh * .562226), 360px));
+  aspect-ratio: 899 / 1599;
+  margin: auto;
+  padding: 0;
+  border: 5px solid #fff9f0;
+  border-radius: 6px;
+  background: #e4c4bd;
+  box-shadow: 0 10px 30px #703b4826, 0 0 0 1px #dcb4bd;
+  overflow: hidden;
+  touch-action: none;
+}
+.puzzle-piece {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #e4c4bd;
+  background-size: 400% 600%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 .5px #fff8ee66;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.puzzle-piece:disabled { opacity: .5; }
+.puzzle-piece.is-selected, .puzzle-piece:focus-visible { outline: 3px solid #ffd1de; outline-offset: -4px; }
+.puzzle-piece.is-dragging { opacity: .55; cursor: grabbing; }
+.puzzle-piece.is-target { outline: 3px dashed #fff8ee; outline-offset: -4px; }
+.puzzle-status { min-height: 2.8em; font-size: .75rem; margin: 14px auto 10px; max-width: 360px; }
+.puzzle-photo { display: block; width: min(100%, 360px); height: auto; margin: 22px auto; border: 7px solid #fffdf8; border-radius: 6px; box-shadow: 0 12px 28px #703b4826; }
+.puzzle-letter { max-width: 400px; margin: 20px auto; font: 1.2rem/1.7 Georgia, serif; }
+.puzzle-reset { display: block; margin: 16px auto 0; padding: 7px 10px; border: 0; background: transparent; text-decoration: underline; font-size: .7rem; }
+.puzzle-play[hidden], .puzzle-finished[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .puzzle-finished { animation: puzzle-reveal .6s ease both; }
+  @keyframes puzzle-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
