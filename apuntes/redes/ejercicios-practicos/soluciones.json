@@ -1,0 +1,280 @@
+{
+  "title": "Guía práctica: captura TCP y subnetting",
+  "status": "Resolución elaborada de forma independiente; no es una solución oficial ni una validación de la calificación de la alumna.",
+  "sources": [
+    {
+      "file": "wuolah-free-EXAMEN-PRACTICO-TEMA-3.pdf",
+      "page": 2,
+      "used": "Datos impresos legibles; números de captura ilegibles conservados como null; dibujo manuscrito no utilizado como autoridad."
+    },
+    {
+      "file": "wuolah-free-EXAMEN-PRACTICO-TEMA-4-Subnetting.pdf",
+      "page": 2,
+      "used": "Bloques, necesidades y criterio de asignación del enunciado; anotaciones no utilizadas como solución."
+    },
+    {
+      "file": "Tema 3.pdf",
+      "pages": [
+        63,
+        66,
+        71,
+        85
+      ]
+    },
+    {
+      "file": "Tema 4 - Capa de Red.pdf",
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40
+      ]
+    }
+  ],
+  "tcp": {
+    "assumptions": [
+      "Sin pérdidas ni retransmisiones en los 11 registros del enunciado.",
+      "Numeración relativa independiente en cada extremo.",
+      "Sin tiempos de captura recuperables de la imagen.",
+      "El ACK del primer SYN no es válido y se representa como null.",
+      "No se añaden FIN ni segmentos no incluidos en la captura."
+    ],
+    "client": "10.0.2.4:37722",
+    "server": "115.29.150.113:80",
+    "packets": [
+      {
+        "row": 1,
+        "capture_number": null,
+        "direction": "C → S",
+        "label": "SYN",
+        "seq": 0,
+        "ack": null,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 74
+      },
+      {
+        "row": 2,
+        "capture_number": null,
+        "direction": "S → C",
+        "label": "SYN + ACK",
+        "seq": 0,
+        "ack": 1,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 60
+      },
+      {
+        "row": 3,
+        "capture_number": null,
+        "direction": "C → S",
+        "label": "ACK",
+        "seq": 1,
+        "ack": 1,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 54
+      },
+      {
+        "row": 4,
+        "capture_number": null,
+        "direction": "C → S",
+        "label": "GET / datos",
+        "seq": 1,
+        "ack": 1,
+        "payload_bytes": 322,
+        "first_byte": 1,
+        "last_byte": 322,
+        "frame_length": 376
+      },
+      {
+        "row": 5,
+        "capture_number": null,
+        "direction": "S → C",
+        "label": "ACK",
+        "seq": 1,
+        "ack": 323,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 60
+      },
+      {
+        "row": 6,
+        "capture_number": 334,
+        "direction": "S → C",
+        "label": "Datos + ACK",
+        "seq": 1,
+        "ack": 323,
+        "payload_bytes": 2920,
+        "first_byte": 1,
+        "last_byte": 2920,
+        "frame_length": 2974
+      },
+      {
+        "row": 7,
+        "capture_number": 335,
+        "direction": "C → S",
+        "label": "ACK",
+        "seq": 323,
+        "ack": 2921,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 54
+      },
+      {
+        "row": 8,
+        "capture_number": 336,
+        "direction": "S → C",
+        "label": "Datos + ACK",
+        "seq": 2921,
+        "ack": 323,
+        "payload_bytes": 1460,
+        "first_byte": 2921,
+        "last_byte": 4380,
+        "frame_length": 1514
+      },
+      {
+        "row": 9,
+        "capture_number": 337,
+        "direction": "C → S",
+        "label": "ACK",
+        "seq": 323,
+        "ack": 4381,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 54
+      },
+      {
+        "row": 10,
+        "capture_number": 338,
+        "direction": "S → C",
+        "label": "HTTP / datos",
+        "seq": 4381,
+        "ack": 323,
+        "payload_bytes": 385,
+        "first_byte": 4381,
+        "last_byte": 4765,
+        "frame_length": 439
+      },
+      {
+        "row": 11,
+        "capture_number": 339,
+        "direction": "C → S",
+        "label": "ACK",
+        "seq": 323,
+        "ack": 4766,
+        "payload_bytes": 0,
+        "first_byte": null,
+        "last_byte": null,
+        "frame_length": 54
+      }
+    ],
+    "client_data_bytes": 322,
+    "server_data_bytes": 4765,
+    "last_server_payload_bytes": 385
+  },
+  "ipv4": {
+    "assumptions": [
+      "Modelo ordinario IPv4 del curso: se reservan red y broadcast.",
+      "Se cuentan H como necesidades asignables de la tabla; añadir una interfaz de router a cada LAN no cambia sus prefijos en estos datos.",
+      "Los enlaces iguales se asignan por orden de la tabla; pueden intercambiarse."
+    ],
+    "link_pool": "172.16.0.0/28",
+    "lan_pool": "192.168.0.0/16",
+    "allocations": [
+      {
+        "name": "Router–Campus1",
+        "hosts": 2,
+        "host_bits": 2,
+        "network": "172.16.0.0/30",
+        "netmask": "255.255.255.252",
+        "broadcast": "172.16.0.3",
+        "first_host": "172.16.0.1",
+        "last_host": "172.16.0.2",
+        "addresses": 4,
+        "capacity": 2
+      },
+      {
+        "name": "Router–Campus2",
+        "hosts": 2,
+        "host_bits": 2,
+        "network": "172.16.0.4/30",
+        "netmask": "255.255.255.252",
+        "broadcast": "172.16.0.7",
+        "first_host": "172.16.0.5",
+        "last_host": "172.16.0.6",
+        "addresses": 4,
+        "capacity": 2
+      },
+      {
+        "name": "Switch0",
+        "hosts": 30000,
+        "host_bits": 15,
+        "network": "192.168.0.0/17",
+        "netmask": "255.255.128.0",
+        "broadcast": "192.168.127.255",
+        "first_host": "192.168.0.1",
+        "last_host": "192.168.127.254",
+        "addresses": 32768,
+        "capacity": 32766
+      },
+      {
+        "name": "Switch1",
+        "hosts": 5000,
+        "host_bits": 13,
+        "network": "192.168.128.0/19",
+        "netmask": "255.255.224.0",
+        "broadcast": "192.168.159.255",
+        "first_host": "192.168.128.1",
+        "last_host": "192.168.159.254",
+        "addresses": 8192,
+        "capacity": 8190
+      },
+      {
+        "name": "Switch2",
+        "hosts": 3000,
+        "host_bits": 12,
+        "network": "192.168.160.0/20",
+        "netmask": "255.255.240.0",
+        "broadcast": "192.168.175.255",
+        "first_host": "192.168.160.1",
+        "last_host": "192.168.175.254",
+        "addresses": 4096,
+        "capacity": 4094
+      },
+      {
+        "name": "Switch3",
+        "hosts": 1000,
+        "host_bits": 10,
+        "network": "192.168.176.0/22",
+        "netmask": "255.255.252.0",
+        "broadcast": "192.168.179.255",
+        "first_host": "192.168.176.1",
+        "last_host": "192.168.179.254",
+        "addresses": 1024,
+        "capacity": 1022
+      }
+    ],
+    "free_link_blocks": [
+      "172.16.0.8/29"
+    ],
+    "free_link_addresses": 8,
+    "free_lan_blocks": [
+      "192.168.180.0/22",
+      "192.168.184.0/21",
+      "192.168.192.0/18"
+    ],
+    "free_lan_addresses": 19456
+  }
+}
