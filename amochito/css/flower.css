@@ -1,0 +1,190 @@
+#modal.flower-dialog { max-width: min(560px, 94vw); }
+.flower-day { max-width: 460px; margin: auto; padding: 8px 0 4px; text-align: center; }
+.flower-header h2 { margin: 12px 0 6px; font-size: clamp(1.8rem, 6.4vw, 2.5rem); }
+.flower-header p { max-width: 320px; margin: 0 auto 12px; font-size: .8rem; }
+.flower-stage { position: relative; display: grid; place-items: center; width: 100%; }
+.flower-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd9e2b8, #f7d7cf55 48%, transparent 70%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+.flower {
+  position: relative;
+  width: min(92vw, 340px);
+  aspect-ratio: 1;
+  margin: 2px auto 0;
+  filter: drop-shadow(0 18px 22px #703b4826);
+}
+.flower-petals { position: absolute; inset: 0; }
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 108px;
+  margin: -54px 0 0 -23px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  transform: rotate(var(--angle)) translateY(-88px);
+  transition: transform .72s cubic-bezier(.22, .75, .2, 1), opacity .6s ease;
+  will-change: transform, opacity;
+}
+.petal-shape {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(ellipse at 50% 18%, #fffaf5 0 9%, transparent 31%),
+    linear-gradient(180deg, #ffe4eb 0%, #f6b6ca 52%, #e88aa8 100%);
+  box-shadow:
+    inset 0 0 0 1px #fff8f4aa,
+    inset 0 -10px 18px #d86f9433,
+    0 5px 12px #a34e611f;
+  cursor: pointer;
+  transition: filter .2s ease, transform .2s ease;
+}
+.petal:nth-child(3n) .petal-shape {
+  background:
+    radial-gradient(ellipse at 50% 18%, #fffaf5 0 9%, transparent 31%),
+    linear-gradient(180deg, #ffdce6 0%, #f2a9c1 52%, #dc7f9f 100%);
+}
+.petal:nth-child(4n) .petal-shape {
+  background:
+    radial-gradient(ellipse at 50% 18%, #fffdf8 0 9%, transparent 31%),
+    linear-gradient(180deg, #ffe8ed 0%, #f7c1d1 52%, #eb97b1 100%);
+}
+.petal-shape::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 19%;
+  width: 1px;
+  height: 58%;
+  background: linear-gradient(transparent, #d87596aa 22%, #d87596aa 78%, transparent);
+}
+.petal-shape::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  top: 17%;
+  width: 11px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff9f5a8;
+  filter: blur(2px);
+  transform: rotate(-12deg);
+}
+.petal:hover .petal-shape { filter: brightness(1.04) saturate(1.04); transform: scale(1.035); }
+.petal:focus-visible { outline: 0; }
+.petal:focus-visible .petal-shape { outline: 3px solid #a34e61; outline-offset: 4px; }
+.petal.is-plucked {
+  opacity: 0;
+  transform: rotate(calc(var(--angle) + 34deg)) translateY(-150px) scale(.3);
+  pointer-events: none;
+}
+.petal[hidden] { display: none; }
+.flower-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff9f0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, #fff7d8, #f5d387 55%, #e8b968 100%);
+  box-shadow: 0 6px 16px #703b4833, inset 0 0 0 1px #dca85866;
+  color: #b5546b;
+  font: 1.65rem/1 Georgia, serif;
+}
+.flower-center span { transform: translateY(-1px); }
+.flower.is-done .flower-center { animation: flower-core 1.7s ease-in-out infinite; }
+.flower.is-done::after {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  z-index: 1;
+  border: 1px solid #d894a9aa;
+  border-radius: 50%;
+  animation: flower-ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.flower-message {
+  min-height: 2.6em;
+  margin: 10px auto 0;
+  font: normal clamp(1.22rem, 4.5vw, 1.5rem)/1.25 Georgia, serif;
+  color: #93465c;
+  transition: color .25s;
+}
+.flower-message.is-pop { animation: flower-msg-pop .38s cubic-bezier(.2, 1.4, .4, 1) both; }
+.flower-message.is-final { color: #a33f5c; font-size: clamp(1.5rem, 5.5vw, 1.9rem); }
+.flower-counter { margin: 3px 0 0; font: .62rem/1.5 monospace; color: #a37783; }
+.flower-result {
+  max-width: 350px;
+  margin: 18px auto 0;
+  padding: 22px 20px 20px;
+  border: 1px solid #dfb7c2;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffaf3, #fbe5eb);
+  box-shadow: 0 14px 30px #703b4822;
+  animation: flower-result-in .6s cubic-bezier(.16, 1.15, .35, 1) both;
+}
+.flower-result[hidden] { display: none; }
+.flower-result h3 {
+  margin: 8px 0 2px;
+  font: normal clamp(1.8rem, 6vw, 2.2rem)/1.15 Georgia, serif;
+  color: #a33f5c;
+}
+.flower-ticket { margin: 15px 0 16px; padding: 17px 12px; background: #fff9ef; }
+.flower-ticket strong { margin: 4px 0 3px; font-size: 1.35rem; color: #8f3f55; }
+.flower-vouchers { padding: 9px 18px; font-size: .74rem; }
+.flower-reset {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  font-size: .62rem;
+  color: #9b7883;
+}
+@keyframes flower-msg-pop {
+  from { opacity: 0; transform: scale(.9) translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flower-result-in {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flower-core {
+  50% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 8px 22px #a34e6144, inset 0 0 0 1px #dca85866; }
+}
+@keyframes flower-ring {
+  from { transform: scale(.88); opacity: .8; }
+  to { transform: scale(1.24); opacity: 0; }
+}
+@media (max-width: 360px) {
+  .petal { width: 41px; height: 96px; margin: -48px 0 0 -20.5px; transform: rotate(var(--angle)) translateY(-78px); }
+  .petal.is-plucked { transform: rotate(calc(var(--angle) + 34deg)) translateY(-136px) scale(.3); }
+  .flower { width: min(94vw, 300px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flower-day *, .flower-day *::before, .flower-day *::after { animation: none !important; transition-duration: .01ms !important; }
+}
