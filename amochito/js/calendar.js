@@ -11,8 +11,9 @@ import day10 from '../days/day10.js';
 import day11, { hasRouletteVoucher, renderRouletteVoucher } from '../days/day11.js';
 import day12, { hasFlowerVoucher, renderFlowerVoucher } from '../days/day12.js';
 import day13, { hasWordleVoucher, renderWordleVoucher } from '../days/day13.js';
+import day14 from '../days/day14.js';
 // Añade aquí los nuevos módulos cuando estén preparados.
-const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06,7:day07,8:day08,9:day09,10:day10,11:day11,12:day12,13:day13};
+const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06,7:day07,8:day08,9:day09,10:day10,11:day11,12:day12,13:day13,14:day14};
 const DEV=new URLSearchParams(location.search).has('dev');
 const YEAR=2026, KEY=DEV?'amochito-2026-opened-dev':'amochito-2026-opened';
 const $=s=>document.querySelector(s), modal=$('#modal'), content=$('#content');
@@ -29,7 +30,7 @@ function render() {
   const active = date.y === YEAR && date.m === 12 && date.d <= 24;
   let status = 'Un diciembre para recordar.';
   if (DEV) {
-    status = 'Modo prueba · días 7 a 13 desbloqueados.';
+    status = 'Modo prueba · días 7 a 14 desbloqueados.';
   } else if (!hasArrived(1, date)) {
     status = 'La primera sorpresa llega el 1 de diciembre.';
   } else if (active) {
@@ -46,7 +47,7 @@ function render() {
   for (let day = 1; day <= 24; day++) {
     const surprise = days[day];
     const seen = opened.includes(day);
-    const available = !!surprise && ((DEV && day >= 7 && day <= 13) || hasArrived(day, date));
+    const available = !!surprise && ((DEV && day >= 7 && day <= 14) || hasArrived(day, date));
     const button = document.createElement('button');
     button.className = 'door';
     if (seen) button.classList.add('opened');
@@ -56,7 +57,7 @@ function render() {
     button.onclick = () => {
       if (!surprise) return;
       if (!read().includes(day)) {
-        if (!(DEV && day >= 7 && day <= 13) && !hasArrived(day, today())) return;
+        if (!(DEV && day >= 7 && day <= 14) && !hasArrived(day, today())) return;
         opened.push(day);
         save();
         render();

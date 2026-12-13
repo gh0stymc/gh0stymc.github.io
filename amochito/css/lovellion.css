@@ -1,0 +1,56 @@
+.lovellion { --tier: #4db8ff; text-align: center; }
+.lovellion .sea { --ratio: 0; --scroll: 0px; position: relative; height: clamp(200px, 36vh, 290px); margin: 12px 0; overflow: hidden; border-radius: 18px; isolation: isolate; background: linear-gradient(#a8ecf2, #2f97b8 35%, #145a86 70%, #0d3560); box-shadow: inset 0 0 30px #00162c80; }
+.lovellion .sea > * { position: absolute; pointer-events: none; }
+.lovellion .rays { inset: -20% -20% 20%; background: repeating-linear-gradient(105deg, transparent 0 28px, #ffffff2e 34px 48px, transparent 58px 90px); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); opacity: calc(1 - var(--ratio) * 1.4); transition: opacity 1.6s; animation: lv-rays 7s ease-in-out infinite alternate; }
+.lovellion .abyss { inset: 0; background: linear-gradient(#06224a, #020817 60%, #01030c); opacity: var(--ratio); transition: opacity 1.6s ease; }
+.lovellion .marks { inset: 0; background: repeating-linear-gradient(transparent 0 49px, #ffffff55 49px 50px) left / 16px 100% no-repeat; background-position-y: var(--scroll); transition: background-position 1.6s cubic-bezier(.2,.7,.3,1); z-index: 1; }
+.lovellion .fish { font-size: 24px; left: -40px; z-index: 1; animation: lv-swim 11s linear infinite; }
+.lovellion .f1 { top: 22%; }
+.lovellion .f2 { top: 68%; animation-duration: 15s; animation-delay: -6s; }
+.lovellion .f3 { top: 46%; animation-duration: 19s; animation-delay: -11s; }
+.lovellion .f4 { top: 76%; animation-duration: 23s; animation-delay: -3s; }
+.lovellion .bubbles { inset: 0; z-index: 1; }
+.lovellion .bubbles i, .lovellion .sea > b { position: absolute; border-radius: 50%; border: 1px solid #ffffffb0; background: #ffffff30; }
+.lovellion .bubbles i { bottom: -16px; animation: lv-rise linear infinite; }
+.lovellion .sea > b { top: 55%; z-index: 2; opacity: 0; animation: lv-burst 1.1s ease-out forwards; }
+.lovellion .diver { left: calc(50% - 28px); top: calc(6% + var(--ratio) * 62%); width: 56px; height: 56px; z-index: 3; transition: top 1.6s cubic-bezier(.45,0,.25,1); }
+.lovellion .penguin { display: block; font-size: 44px; line-height: 56px; filter: drop-shadow(0 0 8px #ffffff90); transition: transform .5s ease; animation: lv-float 2.6s ease-in-out infinite; }
+.lovellion .diving .penguin { animation: lv-kick .35s ease-in-out infinite alternate; filter: drop-shadow(0 0 16px var(--tier)); }
+.lovellion .diving .rays { animation-duration: 1s; }
+.lovellion .diving .bubbles { transform: scaleY(1.6); transform-origin: bottom; transition: transform .6s; }
+.lovellion .flash { inset: 0; z-index: 2; background: radial-gradient(circle, transparent 25%, var(--tier)); opacity: 0; transition: opacity .5s; }
+.lovellion .flashing .flash { opacity: .65; }
+.lovellion .gain { left: 0; right: 0; top: 14px; z-index: 4; color: #fff; font: bold 30px Georgia, serif; text-shadow: 0 0 12px var(--tier), 0 2px 4px #000a; opacity: 0; }
+.lovellion .flashing .gain { animation: lv-gain 1.8s ease forwards; }
+.lovellion .depth { right: 12px; bottom: 8px; z-index: 4; padding: 3px 12px; border-radius: 99px; background: #00122799; color: #fff; font: 20px Georgia, serif; font-variant-numeric: tabular-nums; }
+.lovellion .bottom::after { content: '💗 🐚 🪸 💗 🐚 🪸'; position: absolute; left: 12px; bottom: 6px; z-index: 2; font-size: 18px; }
+
+.lovellion input { width: 100%; margin-bottom: 10px; padding: 11px 12px; border: 2px solid #bc8490; border-radius: 10px; background: #fffdf7; color: inherit; font: inherit; text-align: center; transition: background-color .35s, border-color .35s, box-shadow .35s; }
+.lovellion input.lit { border-color: var(--tier); background: var(--tier); color: #06182c; font-weight: bold; box-shadow: 0 0 8px var(--tier), 0 0 26px var(--tier); animation: lv-pop .5s ease; }
+.lovellion input.miss { animation: lv-shake .4s ease; }
+.lovellion .hint { min-height: 1.6em; }
+.lovellion .time { height: 6px; overflow: hidden; border-radius: 99px; background: #0000001a; }
+.lovellion .time div { height: 100%; background: #3b9fc2; transform-origin: left; animation: lv-time linear forwards; }
+.lovellion .hurry { color: #d1365c; font-weight: bold; }
+.lovellion .catch { padding: 10px; margin-bottom: 14px; border: 2px solid var(--tier); border-radius: 12px; background: color-mix(in srgb, var(--tier) 22%, #fffdf7); color: #06182c; box-shadow: 0 0 22px color-mix(in srgb, var(--tier) 65%, transparent); animation: lv-pop .5s ease; }
+.lovellion .catch h2 { margin: 6px 0; color: inherit; }
+.lovellion .catch small { color: inherit; }
+.lovellion .tier-100 { background: linear-gradient(120deg, #ff6f9f, #ffc2d4, #ff6f9f); background-size: 200% 100%; animation: lv-pop .5s ease, lv-shine 2s linear infinite; }
+
+@keyframes lv-rays { to { transform: translateX(8%) skewX(-6deg); } }
+@keyframes lv-swim { to { transform: translateX(min(720px, 130vw)); } }
+@keyframes lv-rise { to { transform: translate(14px, -340px); } }
+@keyframes lv-burst { 20% { opacity: 1; } to { opacity: 0; transform: translateY(-190px); } }
+@keyframes lv-float { 50% { transform: translateY(7px) rotate(-6deg); } }
+@keyframes lv-kick { from { transform: rotate(162deg); } to { transform: rotate(198deg); } }
+@keyframes lv-gain { 0% { opacity: 0; transform: translateY(16px) scale(.7); } 20%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes lv-pop { 50% { transform: scale(1.04); } }
+@keyframes lv-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes lv-time { to { transform: scaleX(0); } }
+@keyframes lv-shine { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lovellion * { animation: none !important; transition: none !important; }
+  .lovellion .time, .lovellion .bubbles, .lovellion .fish, .lovellion .sea > b { display: none; }
+  .lovellion .flashing .gain { opacity: 1; }
+}
