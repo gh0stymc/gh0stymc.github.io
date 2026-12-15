@@ -1,0 +1,129 @@
+#modal.kisses-dialog { max-width: min(560px, 94vw); }
+.kisses-day { max-width: 430px; margin: auto; padding: 8px 0 4px; text-align: center; }
+.kisses-header h2 { margin: 12px 0 6px; font-size: clamp(1.8rem, 6.2vw, 2.5rem); }
+.kisses-header p { margin: 0 0 10px; font-size: .8rem; }
+.kisses-stage[hidden], .kisses-result[hidden], .kisses-ticket[hidden] { display: none; }
+.kisses-count-wrap { margin: 8px 0 2px; }
+.kisses-number {
+  display: block;
+  font: 700 3rem/0.95 Georgia, 'Times New Roman', serif;
+  color: #c44f6d;
+  letter-spacing: -.03em;
+  transition: font-size .18s ease, transform .12s ease;
+  min-height: 1em;
+}
+.kisses-number.is-bumping { animation: kisses-bump .18s ease; }
+.kisses-label {
+  display: block;
+  margin-top: 8px;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #9a6876;
+}
+.kisses-heart-zone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 10px auto 6px;
+  min-height: 220px;
+}
+.kisses-heart {
+  position: relative;
+  z-index: 2;
+  width: min(72vw, 240px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, filter .18s ease;
+}
+.kisses-heart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 24px #c44f6d38);
+}
+.kisses-heart:hover { transform: scale(1.03); }
+.kisses-heart:active { transform: scale(.96); }
+.kisses-heart.is-popping { animation: kisses-pop .22s ease; }
+.kisses-heart:disabled { cursor: default; opacity: .72; filter: grayscale(.12); }
+.kisses-heart:disabled:hover,
+.kisses-heart:disabled:active { transform: none; }
+.kisses-floats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.kisses-float {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  margin-left: var(--x, 0px);
+  font: 700 1.1rem/1 system-ui, sans-serif;
+  color: #d45d7a;
+  text-shadow: 0 2px 8px #fff7f0;
+  animation: kisses-float 850ms ease-out forwards;
+}
+.kisses-hint { margin: 0 0 14px; font-size: .72rem; color: #9a6876; }
+.kisses-done { min-width: 160px; }
+.kisses-done:disabled { opacity: .45; cursor: default; transform: none; }
+.kisses-result {
+  max-width: 360px;
+  margin: 10px auto 0;
+  padding: 24px 20px 20px;
+  border: 1px solid #dfb7c2;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffaf3, #fbe5eb);
+  box-shadow: 0 14px 30px #703b4822;
+  animation: kisses-result-in .55s cubic-bezier(.16, 1.15, .35, 1) both;
+}
+.kisses-result h3 {
+  margin: 10px 0 6px;
+  font: normal clamp(1.6rem, 5.8vw, 2.1rem)/1.15 Georgia, serif;
+  color: #a33f5c;
+}
+.kisses-result-text { margin: 0 0 4px; font-size: .8rem; }
+.kisses-ticket { margin: 15px 0; padding: 17px 12px; background: #fff9ef; }
+.kisses-ticket strong { margin: 4px 0 3px; font-size: 1.3rem; line-height: 1.2; color: #8f3f55; }
+.kisses-vouchers { padding: 9px 18px; font-size: .74rem; }
+.kisses-reset {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  font-size: .62rem;
+  color: #9b7883;
+}
+@keyframes kisses-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(.9); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes kisses-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes kisses-float {
+  0% { opacity: 0; transform: translate(-50%, 0) rotate(0deg) scale(.8); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x, 0px)), -92px) rotate(var(--r, 0deg)) scale(1.15); }
+}
+@keyframes kisses-result-in {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 380px) {
+  .kisses-heart-zone { min-height: 190px; }
+  .kisses-heart { width: min(68vw, 210px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kisses-day *, .kisses-day *::before, .kisses-day *::after { animation: none !important; transition-duration: .01ms !important; }
+}

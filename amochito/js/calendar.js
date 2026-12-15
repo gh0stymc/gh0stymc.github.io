@@ -12,8 +12,9 @@ import day11, { hasRouletteVoucher, renderRouletteVoucher } from '../days/day11.
 import day12, { hasFlowerVoucher, renderFlowerVoucher } from '../days/day12.js';
 import day13, { hasWordleVoucher, renderWordleVoucher } from '../days/day13.js';
 import day14 from '../days/day14.js';
+import day15, { hasKissesVoucher, renderKissesVoucher } from '../days/day15.js';
 // Añade aquí los nuevos módulos cuando estén preparados.
-const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06,7:day07,8:day08,9:day09,10:day10,11:day11,12:day12,13:day13,14:day14};
+const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06,7:day07,8:day08,9:day09,10:day10,11:day11,12:day12,13:day13,14:day14,15:day15};
 const DEV=new URLSearchParams(location.search).has('dev');
 const YEAR=2026, KEY=DEV?'amochito-2026-opened-dev':'amochito-2026-opened';
 const $=s=>document.querySelector(s), modal=$('#modal'), content=$('#content');
@@ -30,7 +31,7 @@ function render() {
   const active = date.y === YEAR && date.m === 12 && date.d <= 24;
   let status = 'Un diciembre para recordar.';
   if (DEV) {
-    status = 'Modo prueba · días 7 a 14 desbloqueados.';
+    status = 'Modo prueba · días 7 a 15 desbloqueados.';
   } else if (!hasArrived(1, date)) {
     status = 'La primera sorpresa llega el 1 de diciembre.';
   } else if (active) {
@@ -47,7 +48,7 @@ function render() {
   for (let day = 1; day <= 24; day++) {
     const surprise = days[day];
     const seen = opened.includes(day);
-    const available = !!surprise && ((DEV && day >= 7 && day <= 14) || hasArrived(day, date));
+    const available = !!surprise && ((DEV && day >= 7 && day <= 15) || hasArrived(day, date));
     const button = document.createElement('button');
     button.className = 'door';
     if (seen) button.classList.add('opened');
@@ -57,7 +58,7 @@ function render() {
     button.onclick = () => {
       if (!surprise) return;
       if (!read().includes(day)) {
-        if (!(DEV && day >= 7 && day <= 14) && !hasArrived(day, today())) return;
+        if (!(DEV && day >= 7 && day <= 15) && !hasArrived(day, today())) return;
         opened.push(day);
         save();
         render();
@@ -78,6 +79,7 @@ $('#vouchers').onclick = () => {
   const rouletteVoucher = hasRouletteVoucher();
   const flowerVoucher = hasFlowerVoucher();
   const wordleVoucher = hasWordleVoucher();
+  const kissesVoucher = hasKissesVoucher();
   content.innerHTML = '<div class="center"><h2>Mis vales ♡</h2></div>';
   const vouchers = content.firstElementChild;
   if (hasDayOne) {
@@ -91,7 +93,8 @@ $('#vouchers').onclick = () => {
   if (rouletteVoucher) renderRouletteVoucher(vouchers);
   if (flowerVoucher) renderFlowerVoucher(vouchers);
   if (wordleVoucher) renderWordleVoucher(vouchers);
-  if (!hasDayOne && !dateVoucher && !scratchVoucher && !clawVouchers.length && !quizVoucher && !puzzleVoucher && !rouletteVoucher && !flowerVoucher && !wordleVoucher) {
+  if (kissesVoucher) renderKissesVoucher(vouchers);
+  if (!hasDayOne && !dateVoucher && !scratchVoucher && !clawVouchers.length && !quizVoucher && !puzzleVoucher && !rouletteVoucher && !flowerVoucher && !wordleVoucher && !kissesVoucher) {
     vouchers.insertAdjacentHTML('beforeend', '<p>Tus vales aparecerán aquí al descubrirlos.</p>');
   }
   show();
