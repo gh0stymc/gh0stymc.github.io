@@ -1,0 +1,140 @@
+#modal.pipes-dialog { max-width: min(700px, 96vw); }
+
+.pipes-day { text-align: center; padding: 4px 0 8px; }
+.pipes-day h2 { margin: 6px 0 10px; }
+.pipes-intro { max-width: 36em; margin: 0 auto 14px; font-size: .84rem; line-height: 1.55; }
+
+.pipes-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 560px);
+  margin: 0 auto 8px;
+  color: #975568;
+  font-size: .6rem;
+  letter-spacing: .08em;
+}
+
+.pipes-progress { white-space: nowrap; }
+
+.pipes-board {
+  display: grid;
+  grid-template-columns: repeat(var(--pipes-size, 7), 1fr);
+  gap: 2px;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 10px;
+  border: 1px solid #d9aaa8;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f7e2dd, #efd3ce);
+  box-shadow: inset 0 0 0 4px #fff8ee, 0 16px 34px #703b4824;
+  touch-action: manipulation;
+}
+
+.pipe-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #fdeeea;
+  box-shadow: inset 0 0 0 1px #f3d6d0;
+  transition: background .2s, transform .12s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pipe-tile:not(:disabled):hover { background: #fff7f3; }
+.pipe-tile:not(:disabled):active { transform: scale(.96); }
+.pipe-tile:focus-visible { outline: 2px solid #a34e61; outline-offset: -2px; }
+.pipe-tile.is-wet { background: #fbe6e3; }
+.pipe-tile.is-hinted { animation: pipes-hint .9s ease; }
+
+.pipe-tile svg { display: block; width: 100%; height: 100%; }
+
+.pipe-shadow { fill: none; stroke: #c98d9b; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.pipe-body { fill: none; stroke: #f8d3da; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s; }
+.pipe-shine { fill: none; stroke: #fffaf8; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.pipe-water {
+  fill: none;
+  stroke: #d26582;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  stroke-dasharray: 8 12;
+  transition: opacity .25s;
+}
+
+.pipe-tile.is-wet .pipe-shadow { stroke: #b97084; }
+.pipe-tile.is-wet .pipe-body { stroke: #f0b3c1; }
+.pipe-tile.is-wet .pipe-water { opacity: .95; animation: pipes-flow 1.4s linear infinite; }
+
+.pipe-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  height: 46%;
+  border: 1px solid #d9aaa8;
+  border-radius: 50%;
+  background: #fff8ee;
+  box-shadow: 0 2px 6px #703b4820;
+  color: #a34e61;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pipe-badge svg { width: 62%; height: 62%; }
+.pipe-badge-source { color: #c04a6b; }
+.pipe-badge-goal { color: #8d5a4a; }
+.pipe-tile.is-wet .pipe-badge-source { animation: pipes-heart 1.6s ease-in-out infinite; }
+.pipe-tile.is-wet .pipe-badge-goal { background: #fff2d9; border-color: #c9a06a; }
+
+.pipes-status { min-height: 1.8em; margin: 12px auto 6px; font-size: .8rem; }
+.pipes-actions { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 4px; }
+.pipes-actions .action { padding: 8px 18px; font-size: .85rem; }
+.pipes-moves { color: #975568; font-size: .65rem; letter-spacing: .08em; }
+.pipes-hint:disabled { opacity: .5; cursor: default; }
+
+.pipes-win { margin-top: 18px; padding-top: 8px; border-top: 1px dashed #d9aaa8; }
+.pipes-win h3 { margin: 8px 0; font: normal 1.6rem Georgia, serif; }
+.pipes-win p { max-width: 32em; margin: 8px auto 14px; }
+.pipes-ticket { max-width: 330px; margin: 0 auto 16px; }
+.pipes-vouchers { margin-bottom: 6px; }
+
+.pipes-reset {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  font-size: .68rem;
+  text-decoration: underline;
+}
+
+@keyframes pipes-flow { to { stroke-dashoffset: -40; } }
+
+@keyframes pipes-hint {
+  0%, 100% { background: #fdeeea; }
+  30% { background: #ffe3c9; }
+  60% { background: #ffd3e0; }
+}
+
+@keyframes pipes-heart {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@media (max-width: 600px) {
+  .pipes-board { gap: 1px; padding: 6px; border-radius: 14px; }
+  .pipe-tile { border-radius: 6px; }
+  .pipes-intro { font-size: .78rem; }
+  .pipes-meta { font-size: .55rem; }
+}
