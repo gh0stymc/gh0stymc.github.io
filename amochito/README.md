@@ -6,7 +6,7 @@ Si usas un generador o un workflow, copia la carpeta a su directorio de archivos
 
 Prueba local: desde la carpeta que contiene `amochito` ejecuta `python -m http.server 8000` y abre <http://localhost:8000/amochito/>. Los módulos JS requieren HTTP.
 
-Días 1 a 16 implementados. Para añadir un día, crea `days/day18.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+Días 1 a 17 implementados. Para añadir un día, crea `days/day18.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
 
 ## Día 7 · Amochito Claw Machine
 
@@ -33,7 +33,7 @@ El orden del array define la posición del objeto dentro de la máquina: se repa
 
 ## Modo prueba
 
-Abre `/amochito/?dev=1`. Desbloquea únicamente el día 7 y usa claves de progreso separadas (`amochito-2026-claw-dev` y `amochito-2026-opened-dev`), así que no toca la partida real. Dentro de la máquina aparece un botón para reiniciar la prueba.
+Abre `/amochito/?dev=1`. Desbloquea los días 7 a 17 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
 
 El modo prueba no sustituye al progreso real: para publicar, la partida de verdad empieza vacía la primera vez que se abra el día 7.
 
@@ -53,3 +53,21 @@ Ajustes rápidos en `days/day16.js`:
 - `KEY`: clave de `localStorage` (`amochito-2026-pipes`).
 
 Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar el puzle de prueba.
+
+## Día 17 · El crucigrama de nosotros
+
+Archivos propios:
+
+- `days/day17.js`: rejilla 13×13, 15 entradas, interacción, pistas y persistencia.
+- `css/crossword.css`: tablero, casillas, pistas y vale.
+
+Un crucigrama de 13×13 con 15 palabras conectadas (horizontales y verticales), sin tildes en las respuestas (la entrada las ignora) y sin pistas gratis. Se juega con teclado físico o móvil: toca una casilla para seleccionar su palabra, vuelve a tocarla para cambiar de horizontal a vertical, y usa las flechas o el tabulador para moverte. Hay 3 pistas (revelan una letra de la palabra activa) y 3 comprobaciones (marcan casillas incorrectas durante unos segundos). El vale se abre solo cuando la rejilla está completa y correcta; el progreso se guarda en `localStorage` (`amochito-2026-crossword`).
+
+Ajustes rápidos en `days/day17.js`:
+
+- `ROWS`: rejilla (`.` = casilla negra; una letra por casilla).
+- `ENTRIES`: número, dirección (`H`/`V`), fila, columna, longitud y pista de cada palabra.
+- `HINTS` / `CHECKS`: pistas y comprobaciones disponibles (3 cada una).
+- `KEY`: clave de `localStorage` (`amochito-2026-crossword`).
+
+Las respuestas se leen de `ROWS`, así que si cambias una palabra en `ENTRIES` hay que cambiar también sus letras en la rejilla. Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar el crucigrama de prueba.

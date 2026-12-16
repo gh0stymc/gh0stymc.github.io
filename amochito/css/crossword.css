@@ -1,0 +1,166 @@
+#modal.crossword-dialog { max-width: min(760px, 96vw); }
+
+.cw-day { text-align: center; padding: 4px 0 8px; }
+.cw-day h2 { margin: 6px 0 10px; }
+.cw-intro { max-width: 36em; margin: 0 auto 12px; font-size: .84rem; line-height: 1.55; }
+
+.cw-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+  margin: 0 auto 8px;
+  color: #975568;
+  font-size: .6rem;
+  letter-spacing: .08em;
+}
+.cw-progress { white-space: nowrap; }
+
+.cw-current {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 2.4em;
+  max-width: 34em;
+  margin: 0 auto 8px;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.cw-current b { color: #a34e61; white-space: nowrap; }
+
+.cw-board {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 1px;
+  width: min(100%, 500px);
+  margin: 0 auto;
+  padding: 6px;
+  border: 1px solid #d9aaa8;
+  border-radius: 16px;
+  background: #8a4b5b;
+  box-shadow: inset 0 0 0 3px #fff8ee, 0 16px 34px #703b4824;
+  touch-action: manipulation;
+}
+
+.cw-black { aspect-ratio: 1; background: #8a4b5b; }
+
+.cw-slot { position: relative; min-width: 0; aspect-ratio: 1; }
+
+.cw-cell {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #fffaf4;
+  color: #5d2f3c;
+  font: 700 clamp(.78rem, 2.7vw, 1.08rem)/1 system-ui, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: #a34e61;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s;
+}
+.cw-cell:focus { outline: none; }
+.cw-cell:disabled { opacity: 1; -webkit-text-fill-color: #5d2f3c; }
+.cw-cell.is-word { background: #f9e3e6; }
+.cw-cell.is-active { background: #f3c2cf; box-shadow: inset 0 0 0 2px #a34e61; }
+.cw-cell.is-wrong { background: #ffd9d9; box-shadow: inset 0 0 0 2px #c0392b; }
+.cw-cell.is-hinted { animation: cw-hint .9s ease; }
+.cw-board.is-solved .cw-cell { background: #f9e3e6; }
+.cw-board.is-solved .cw-cell.is-active { background: #f3c2cf; }
+
+.cw-num {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  z-index: 1;
+  color: #a06a74;
+  font-size: clamp(.42rem, 1.5vw, .58rem);
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cw-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.cw-actions .action { padding: 8px 18px; font-size: .85rem; }
+.cw-actions .action:disabled { opacity: .5; cursor: default; }
+
+.cw-clues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 22px;
+  max-width: 660px;
+  margin: 14px auto 0;
+  text-align: left;
+}
+.cw-clues h3 {
+  margin: 8px 0 6px;
+  color: #975568;
+  font: 600 .66rem system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.cw-clue {
+  display: block;
+  width: 100%;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: .76rem;
+  line-height: 1.35;
+  text-align: left;
+}
+.cw-clue b { display: inline-block; min-width: 1.5em; color: #a34e61; }
+.cw-clue:hover { background: #fdf0f1; }
+.cw-clue.is-active { background: #f9e3e6; }
+.cw-clue:focus-visible { outline: 2px solid #a34e61; outline-offset: -2px; }
+
+.cw-win { margin-top: 18px; padding-top: 8px; border-top: 1px dashed #d9aaa8; }
+.cw-win h3 { margin: 8px 0; font: normal 1.6rem Georgia, serif; }
+.cw-win p { max-width: 32em; margin: 8px auto 14px; }
+.cw-ticket { max-width: 330px; margin: 0 auto 16px; }
+.cw-vouchers { margin-bottom: 6px; }
+
+.cw-reset {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  font-size: .68rem;
+  text-decoration: underline;
+}
+
+@keyframes cw-hint {
+  0%, 100% { background: #fffaf4; }
+  30% { background: #ffe3c9; }
+  60% { background: #ffd3e0; }
+}
+
+@media (max-width: 600px) {
+  .cw-board { padding: 4px; gap: 1px; border-radius: 12px; }
+  .cw-cell { border-radius: 2px; font-size: clamp(.68rem, 3.4vw, .95rem); }
+  .cw-num { font-size: .38rem; }
+  .cw-clues { grid-template-columns: 1fr; gap: 0 0; }
+  .cw-intro { font-size: .78rem; }
+  .cw-meta { font-size: .55rem; }
+  .cw-clue { font-size: .74rem; }
+  .cw-current { font-size: .74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-cell, .cw-board { transition: none; }
+  .cw-cell.is-hinted { animation: none; }
+}
