@@ -6,7 +6,7 @@ Si usas un generador o un workflow, copia la carpeta a su directorio de archivos
 
 Prueba local: desde la carpeta que contiene `amochito` ejecuta `python -m http.server 8000` y abre <http://localhost:8000/amochito/>. Los módulos JS requieren HTTP.
 
-Días 1 a 18 implementados. Para añadir un día, crea `days/day19.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+Días 1 a 19 implementados. Para añadir un día, crea `days/day20.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
 
 ## Día 7 · Amochito Claw Machine
 
@@ -33,7 +33,7 @@ El orden del array define la posición del objeto dentro de la máquina: se repa
 
 ## Modo prueba
 
-Abre `/amochito/?dev=1`. Desbloquea los días 7 a 18 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
+Abre `/amochito/?dev=1`. Desbloquea los días 7 a 19 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
 
 El modo prueba no sustituye al progreso real: para publicar, la partida de verdad empieza vacía la primera vez que se abra el día 7.
 
@@ -88,3 +88,7 @@ Ajustes rápidos en `days/day18.js`:
 - `KEY`: clave de `localStorage` (`amochito-2026-wordsearch`).
 
 Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar la sopa de prueba.
+
+## Día 19 · Sorpresaaa
+
+Sin juego ni vale: al abrirlo sale un pop-up con el mensaje de que esa noche duerme con su amochito. Archivos: `days/day19.js` y `css/sleepover.css`. Para cambiar el texto, edita `days/day19.js`.
