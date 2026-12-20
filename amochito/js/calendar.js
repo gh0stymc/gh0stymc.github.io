@@ -18,8 +18,9 @@ import day17, { hasCrosswordVoucher, renderCrosswordVoucher } from '../days/day1
 import day18, { hasWordsearchVoucher, renderWordsearchVoucher } from '../days/day18.js';
 import day19 from '../days/day19.js';
 import day20, { hasCipherVoucher, renderCipherVoucher } from '../days/day20.js';
+import day21 from '../days/day21.js';
 // Añade aquí los nuevos módulos cuando estén preparados.
-const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06,7:day07,8:day08,9:day09,10:day10,11:day11,12:day12,13:day13,14:day14,15:day15,16:day16,17:day17,18:day18,19:day19,20:day20};
+const days={1:day01,2:day02,3:day03,4:day04,5:day05,6:day06,7:day07,8:day08,9:day09,10:day10,11:day11,12:day12,13:day13,14:day14,15:day15,16:day16,17:day17,18:day18,19:day19,20:day20,21:day21};
 const DEV=new URLSearchParams(location.search).has('dev');
 const YEAR=2026, KEY=DEV?'amochito-2026-opened-dev':'amochito-2026-opened';
 const $=s=>document.querySelector(s), modal=$('#modal'), content=$('#content');
@@ -36,7 +37,7 @@ function render() {
   const active = date.y === YEAR && date.m === 12 && date.d <= 24;
   let status = 'Un diciembre para recordar.';
   if (DEV) {
-    status = 'Modo prueba · días 7 a 20 desbloqueados.';
+    status = 'Modo prueba · días 7 a 21 desbloqueados.';
   } else if (!hasArrived(1, date)) {
     status = 'La primera sorpresa llega el 1 de diciembre.';
   } else if (active) {
@@ -53,7 +54,7 @@ function render() {
   for (let day = 1; day <= 24; day++) {
     const surprise = days[day];
     const seen = opened.includes(day);
-    const available = !!surprise && ((DEV && day >= 7 && day <= 20) || hasArrived(day, date));
+    const available = !!surprise && ((DEV && day >= 7 && day <= 21) || hasArrived(day, date));
     const button = document.createElement('button');
     button.className = 'door';
     if (seen) button.classList.add('opened');
@@ -63,7 +64,7 @@ function render() {
     button.onclick = () => {
       if (!surprise) return;
       if (!read().includes(day)) {
-        if (!(DEV && day >= 7 && day <= 20) && !hasArrived(day, today())) return;
+        if (!(DEV && day >= 7 && day <= 21) && !hasArrived(day, today())) return;
         opened.push(day);
         save();
         render();

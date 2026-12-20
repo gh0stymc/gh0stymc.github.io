@@ -6,7 +6,7 @@ Si usas un generador o un workflow, copia la carpeta a su directorio de archivos
 
 Prueba local: desde la carpeta que contiene `amochito` ejecuta `python -m http.server 8000` y abre <http://localhost:8000/amochito/>. Los módulos JS requieren HTTP.
 
-Días 1 a 20 implementados. Para añadir un día, crea `days/day21.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+Días 1 a 21 implementados. Para añadir un día, crea `days/day22.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
 
 ## Día 7 · Amochito Claw Machine
 
@@ -33,7 +33,7 @@ El orden del array define la posición del objeto dentro de la máquina: se repa
 
 ## Modo prueba
 
-Abre `/amochito/?dev=1`. Desbloquea los días 7 a 20 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
+Abre `/amochito/?dev=1`. Desbloquea los días 7 a 21 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
 
 El modo prueba no sustituye al progreso real: para publicar, la partida de verdad empieza vacía la primera vez que se abra el día 7.
 
@@ -112,3 +112,19 @@ Ajustes rápidos en `days/day20.js`:
 - `KEY`: clave de `localStorage` (`amochito-2026-cipher`).
 
 Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar la carta de prueba.
+
+## Día 21 · El rosco de nosotros
+
+Archivos propios:
+
+- `days/day21.js`: preguntas, respuestas, rosco circular, pasapalabra y persistencia.
+- `css/rosco.css`: rosco, letras, panel de pregunta y pantalla final.
+
+Un rosco de ocho letras que forman **AMOCHITO**. Cada letra tiene una pregunta sobre la relación y se responde escribiendo la palabra; no hacen falta tildes. Las dos O son preguntas distintas. Se puede usar «Pasapalabra» para dejar una letra para después y volver a ella desde el propio rosco. Al acertar las ocho se completa el rosco con un mensaje; no hay vale ni límite de fallos ni estado de derrota. El progreso se guarda en `localStorage` (`amochito-2026-rosco`).
+
+Ajustes rápidos en `days/day21.js`:
+
+- `QUESTIONS`: letra, respuesta, pista y respuestas alternativas de cada posición.
+- `KEY`: clave de `localStorage` (`amochito-2026-rosco`).
+
+Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar el rosco de prueba.
