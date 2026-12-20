@@ -6,7 +6,7 @@ Si usas un generador o un workflow, copia la carpeta a su directorio de archivos
 
 Prueba local: desde la carpeta que contiene `amochito` ejecuta `python -m http.server 8000` y abre <http://localhost:8000/amochito/>. Los módulos JS requieren HTTP.
 
-Días 1 a 19 implementados. Para añadir un día, crea `days/day20.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+Días 1 a 20 implementados. Para añadir un día, crea `days/day21.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
 
 ## Día 7 · Amochito Claw Machine
 
@@ -33,7 +33,7 @@ El orden del array define la posición del objeto dentro de la máquina: se repa
 
 ## Modo prueba
 
-Abre `/amochito/?dev=1`. Desbloquea los días 7 a 19 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
+Abre `/amochito/?dev=1`. Desbloquea los días 7 a 20 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
 
 El modo prueba no sustituye al progreso real: para publicar, la partida de verdad empieza vacía la primera vez que se abra el día 7.
 
@@ -92,3 +92,23 @@ Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar la so
 ## Día 19 · Sorpresaaa
 
 Sin juego ni vale: al abrirlo sale un pop-up con el mensaje de que esa noche duerme con su amochito. Archivos: `days/day19.js` y `css/sleepover.css`. Para cambiar el texto, edita `days/day19.js`.
+
+## Día 20 · El mensaje escondido
+
+Archivos propios:
+
+- `days/day20.js`: mensaje cifrado, símbolos, asignación de letras, pistas, comprobaciones y persistencia.
+- `css/cipher.css`: carta de símbolos, casillas, estados y vale.
+
+Una carta cifrada por sustitución: cada letra del mensaje se ha cambiado siempre por el mismo símbolo (16 símbolos distintos, sin tildes). Se toca una casilla y se escribe la letra que se cree que es ese símbolo; todas las casillas de ese símbolo se rellenan a la vez. Las letras A y O van de regalo (doradas y bloqueadas). Hay 3 pistas (revelan y fijan el símbolo elegido o, si no, el primero que falte) y 3 comprobaciones (marcan en rojo los símbolos incorrectos durante unos segundos). Si una letra se repite en dos símbolos, se avisa en rojo para que se corrija. Al completar todo bien se abre solo el vale; además del vale aparece una maldición en broma: «Si quieres seguir canjeando vales, el siguiente tendrá que ser obligatoriamente el de que me des mimitos». El progreso se guarda en `localStorage` (`amochito-2026-cipher`).
+
+Ajustes rápidos en `days/day20.js`:
+
+- `MESSAGE`: frase cifrada en mayúsculas y sin tildes (cada letra distinta necesita su icono en `ICONS`).
+- `PRETTY`: misma frase con tildes y minúsculas, como se muestra al ganar.
+- `GIVEN`: letras que empiezan reveladas y bloqueadas.
+- `HINTS` / `CHECKS`: pistas y comprobaciones disponibles (3 cada una).
+- `ICONS`: SVG de cada letra; el símbolo visible no delata la letra.
+- `KEY`: clave de `localStorage` (`amochito-2026-cipher`).
+
+Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar la carta de prueba.

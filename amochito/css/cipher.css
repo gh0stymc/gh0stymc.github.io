@@ -1,0 +1,242 @@
+#modal.cipher-dialog { max-width: min(760px, 96vw); }
+
+.cipher-day { text-align: center; padding: 4px 0 8px; }
+.cipher-day h2 { margin: 6px 0 10px; }
+.cipher-intro { max-width: 40em; margin: 0 auto 12px; font-size: .84rem; line-height: 1.55; }
+
+.cipher-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 560px);
+  margin: 0 auto 8px;
+  color: #975568;
+  font-size: .6rem;
+  letter-spacing: .08em;
+}
+.cipher-progress { white-space: nowrap; }
+
+.cipher-current {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  margin: 0 auto 2px;
+  color: #8a4b5b;
+  font-size: .7rem;
+  letter-spacing: .04em;
+}
+.cipher-current:empty { display: none; }
+.cipher-current b { min-width: 1.1em; font: 700 .95rem/1 system-ui, sans-serif; color: #5d2f3c; }
+.cipher-current-sym { display: inline-block; width: 18px; height: 18px; color: #a34e61; }
+.cipher-current-sym svg,
+.cipher-sym svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cipher-status { min-height: 1.8em; max-width: 38em; margin: 2px auto 10px; font-size: .8rem; line-height: 1.4; }
+
+.cipher-message {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px 14px;
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 14px 12px;
+  border: 1px solid #d9aaa8;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #f7e2dd, #efd3ce);
+  box-shadow: inset 0 0 0 4px #fff8ee, 0 16px 34px #703b4824;
+  touch-action: manipulation;
+}
+.cipher-word { display: inline-flex; gap: 3px; }
+
+.cipher-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 38px;
+  padding: 5px 0 3px;
+  border: 1px solid #e4c4bd;
+  border-radius: 9px;
+  background: #fffaf4;
+  box-shadow: 0 2px 5px #703b4810;
+  cursor: text;
+  touch-action: manipulation;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.cipher-cell:hover { border-color: #c98d9b; }
+.cipher-cell.is-active-symbol { background: #f9e3e6; border-color: #d9aaa8; }
+.cipher-cell.is-active,
+.cipher-cell.is-active-symbol.is-active {
+  background: #f3c2cf;
+  border-color: #a34e61;
+  box-shadow: inset 0 0 0 1px #a34e61;
+}
+.cipher-cell.is-given,
+.cipher-cell.is-hinted { background: #fff3df; border-color: #d9b98a; }
+.cipher-cell.is-given .cipher-sym,
+.cipher-cell.is-hinted .cipher-sym { color: #b8864e; }
+.cipher-cell.is-given.is-active,
+.cipher-cell.is-hinted.is-active {
+  background: #fbe6c8;
+  border-color: #b8864e;
+  box-shadow: inset 0 0 0 1px #b8864e;
+}
+.cipher-cell.is-locked { cursor: default; }
+.cipher-cell.is-locked input { caret-color: transparent; }
+.cipher-message.is-solved .cipher-cell { cursor: default; }
+.cipher-cell.is-dup input { color: #b23a3a; }
+.cipher-cell.is-wrong {
+  background: #ffd9d9;
+  border-color: #b23a3a;
+  box-shadow: inset 0 0 0 1px #b23a3a;
+}
+.cipher-cell.is-wrong input { color: #8f2424; }
+
+.cipher-sym {
+  display: block;
+  width: 17px;
+  height: 17px;
+  color: #b06a79;
+  pointer-events: none;
+  transition: color .15s;
+}
+.cipher-cell input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #5d2f3c;
+  font: 700 .95rem/1.15 system-ui, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cipher-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 16px auto 0; }
+.cipher-actions .action { min-width: 132px; }
+.cipher-actions .action:disabled { opacity: .45; cursor: default; }
+
+.cipher-win { margin-top: 20px; padding-top: 10px; border-top: 1px dashed #d9aaa8; animation: appear .5s both; }
+.cipher-win h3 { margin: 8px 0 6px; font: normal 1.5rem Georgia, serif; }
+.cipher-win p { margin: 8px auto; }
+.cipher-revealed { max-width: 24em; font: italic 1.55rem/1.35 Georgia, serif; color: #8a3d50; }
+.cipher-ticket { max-width: 340px; margin: 16px auto; }
+.cipher-vouchers { margin-bottom: 6px; }
+
+.cipher-curse {
+  position: relative;
+  max-width: 460px;
+  margin: 18px auto 8px;
+  padding: 16px 20px 18px;
+  overflow: hidden;
+  border: 1px solid #8f5a69;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 0%, #6d3a4a, #4a2432 72%);
+  color: #fff3e3;
+  box-shadow: 0 12px 26px #3a1b2633, inset 0 0 0 2px #f0c98f40;
+  animation: cipher-curse-in .55s .15s both;
+}
+.cipher-curse::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #e8bf8a80;
+  border-radius: 9px;
+  pointer-events: none;
+}
+.cipher-curse-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #f0c98f;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+}
+.cipher-curse-head span { transform: translateY(1px); }
+.cipher-curse-ghost {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cipher-ghost-float 2.8s ease-in-out infinite alternate;
+}
+.cipher-curse-ghost.is-flip { transform: scaleX(-1); }
+.cipher-curse p {
+  position: relative;
+  max-width: 34em;
+  margin: 0 auto;
+  font: italic 1.02rem/1.55 Georgia, "Times New Roman", serif;
+  color: #fff3e3;
+}
+.cipher-curse strong { color: #ffd9a2; font-weight: 700; font-style: normal; }
+
+@keyframes cipher-curse-in {
+  from { opacity: 0; translate: 0 8px; scale: .98; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes cipher-ghost-float {
+  from { translate: 0 1px; }
+  to { translate: 0 -3px; }
+}
+
+.cipher-reset {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  font-size: .68rem;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .cipher-message {
+    gap: 7px 9px;
+    padding: 10px 7px;
+    border-radius: 13px;
+    box-shadow: inset 0 0 0 3px #fff8ee, 0 12px 26px #703b4820;
+  }
+  .cipher-word { gap: 2px; }
+  .cipher-cell { width: 29px; gap: 2px; padding: 4px 0 2px; border-radius: 7px; }
+  .cipher-sym { width: 14px; height: 14px; }
+  .cipher-cell input { font-size: .8rem; }
+  .cipher-intro { font-size: .78rem; }
+  .cipher-meta { font-size: .55rem; }
+  .cipher-current { min-height: 28px; font-size: .64rem; }
+  .cipher-status { font-size: .74rem; }
+  .cipher-revealed { font-size: 1.3rem; }
+  .cipher-actions .action { min-width: 0; padding: 9px 16px; font-size: .82rem; }
+  .cipher-curse { padding: 14px 14px 16px; }
+  .cipher-curse p { font-size: .94rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cipher-cell,
+  .cipher-sym { transition: none; }
+  .cipher-win,
+  .cipher-curse,
+  .cipher-curse-ghost { animation: none; }
+}
