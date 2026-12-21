@@ -6,7 +6,7 @@ Si usas un generador o un workflow, copia la carpeta a su directorio de archivos
 
 Prueba local: desde la carpeta que contiene `amochito` ejecuta `python -m http.server 8000` y abre <http://localhost:8000/amochito/>. Los módulos JS requieren HTTP.
 
-Días 1 a 21 implementados. Para añadir un día, crea `days/day22.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+Días 1 a 22 implementados. Para añadir un día, crea `days/day23.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
 
 ## Día 7 · Amochito Claw Machine
 
@@ -33,7 +33,7 @@ El orden del array define la posición del objeto dentro de la máquina: se repa
 
 ## Modo prueba
 
-Abre `/amochito/?dev=1`. Desbloquea los días 7 a 21 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
+Abre `/amochito/?dev=1`. Desbloquea los días 7 a 22 y usa claves de progreso separadas (`-dev`), así que no toca la partida real. Cada juego con modo prueba muestra un botón para reiniciar su prueba.
 
 El modo prueba no sustituye al progreso real: para publicar, la partida de verdad empieza vacía la primera vez que se abra el día 7.
 
@@ -128,3 +128,25 @@ Ajustes rápidos en `days/day21.js`:
 - `KEY`: clave de `localStorage` (`amochito-2026-rosco`).
 
 Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar el rosco de prueba.
+
+## Día 22 · Feliz cumple, miniña
+
+Archivos propios:
+
+- `days/day22.js`: fotos, vídeos, tiempos, canción embebida y mensaje final.
+- `css/birthday.css`: portada, marco de fotos y vídeos, transiciones y pantalla final.
+- `assets/images/dia22-*.jpg`: las tres fotos de `Imágenes/Amor`.
+- `assets/videos/dia22-*.mp4`: los tres vídeos de `Imágenes/Amor`.
+
+Al abrir el día 22 aparece una portada con un botón para empezar. Al pulsarlo suena la canción y van apareciendo, una detrás de otra, las fotos y los vídeos (estos últimos en silencio para no tapar la música). Al terminar la secuencia aparece el mensaje final: **«Gracias por existir y ser parte de mi vida, feliz cumple»**. Se puede volver a ver con el botón de la pantalla final, y al cerrar la ventana se detiene la música. No hay vale.
+
+La canción es **«COLOREAME» de La Pantera**, completa, mediante el reproductor embebido de YouTube (`SONG.videoId`). El reproductor va oculto para que solo se vea el pase de fotos y vídeos. Si YouTube no deja reproducirlo, aparece un enlace para escucharlo directamente en YouTube. Para probar en local, abre con `http://localhost:8000/amochito/?dev=1`: YouTube bloquea algunos vídeos embebidos desde `127.0.0.1`.
+
+Ajustes rápidos en `days/day22.js`:
+
+- `SLIDES`: tipo (`image` o `video`), ruta, texto alternativo y pie de cada recuerdo. El orden del array es el orden en que aparecen.
+- `SONG`: `videoId` de YouTube, título visible y enlace de respaldo.
+- `SLIDE_MS`: milisegundos que dura cada foto (9000 por defecto). Los vídeos avanzan solos al terminar.
+- `FINAL_TEXT`: mensaje final.
+
+No tiene vale ni usa «Mis vales». Con `?dev=1` el día está desbloqueado.

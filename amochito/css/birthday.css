@@ -1,0 +1,265 @@
+.birthday-dialog {
+  max-width: min(720px, 94vw);
+  padding: 26px 18px 22px;
+}
+
+.birthday-day {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 4px 4px;
+  border-radius: 18px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 12% 0%, #f9dfe2, transparent 46%),
+    radial-gradient(circle at 92% 100%, #f1ddc8, transparent 48%),
+    #fff8ee;
+}
+
+.birthday-day [hidden] {
+  display: none !important;
+}
+
+.birthday-intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+}
+
+.birthday-heart {
+  margin: 6px 0 2px;
+  color: #a34e61;
+  font: normal 3.4rem/1 Georgia, serif;
+  animation: birthday-pulse 2.8s ease-in-out infinite;
+}
+
+.birthday-intro h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+}
+
+.birthday-intro p {
+  max-width: 29em;
+  margin: 0 auto 22px;
+}
+
+.birthday-start {
+  padding: 13px 30px;
+  font-size: 1.02rem;
+  box-shadow: 0 9px 22px #a34e6126;
+}
+
+.birthday-song {
+  display: block;
+  margin-top: 15px;
+  color: #975568;
+  font-size: .78rem;
+  letter-spacing: .08em;
+}
+
+.birthday-audio-note {
+  margin: 12px auto 0;
+  color: #8a3d50;
+  font-size: .82rem;
+}
+
+.birthday-audio-note a {
+  color: #8a3d50;
+}
+
+.birthday-show {
+  padding: 18px 0 0;
+  animation: birthday-appear .65s both;
+}
+
+.birthday-frame {
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 10px 10px 15px;
+  border: 1px solid #e4c4bd;
+  border-radius: 20px;
+  background: #fffdf7;
+  box-shadow: 0 18px 44px #6d394021;
+  transform: rotate(-.6deg);
+}
+
+.birthday-slides {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ead0d2;
+}
+
+.birthday-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.birthday-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+}
+
+.birthday-slide img,
+.birthday-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.birthday-slide img {
+  transform: scale(1.02);
+  transition: transform 9s linear;
+}
+
+.birthday-slide.is-active img {
+  transform: scale(1.08);
+}
+
+.birthday-slide video {
+  background: #211417;
+}
+
+.birthday-caption {
+  display: flex;
+  min-height: 3.5em;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 11px 8px 0;
+  color: #8a3d50;
+  font: italic 1.14rem/1.45 Georgia, serif;
+}
+
+.birthday-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 2px;
+}
+
+.birthday-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2bfc1;
+  transition: background .3s, transform .3s;
+}
+
+.birthday-dots span.is-active {
+  background: #a34e61;
+  transform: scale(1.25);
+}
+
+.birthday-final {
+  padding: 34px 12px 18px;
+  animation: birthday-appear .8s both;
+}
+
+.birthday-final-heart {
+  margin: 8px 0 4px;
+  color: #a34e61;
+  font: normal 3.2rem/1 Georgia, serif;
+}
+
+.birthday-final-text {
+  max-width: 10em;
+  margin: 14px auto 26px;
+  color: #8a3d50;
+  font: normal clamp(2.25rem, 7vw, 4.35rem)/1.06 Georgia, serif;
+  text-wrap: balance;
+}
+
+.birthday-final-text span {
+  display: block;
+}
+
+.birthday-replay {
+  padding: 9px 19px;
+  border: 1px solid #bc8490;
+  border-radius: 30px;
+  background: transparent;
+  color: #8a3d50;
+  font-size: .9rem;
+}
+
+.birthday-replay:hover {
+  background: #f8e4df;
+}
+
+.birthday-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes birthday-appear {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes birthday-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@media (max-width: 600px) {
+  .birthday-dialog {
+    padding: 24px 10px 18px;
+  }
+
+  .birthday-day {
+    padding: 4px 0 2px;
+  }
+
+  .birthday-intro {
+    min-height: 390px;
+    padding: 22px 10px;
+  }
+
+  .birthday-frame {
+    padding: 7px 7px 12px;
+  }
+
+  .birthday-caption {
+    font-size: 1rem;
+  }
+
+  .birthday-final {
+    padding: 26px 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-slide {
+    transition: none;
+  }
+
+  .birthday-slide img,
+  .birthday-slide.is-active img {
+    transform: none;
+    transition: none;
+  }
+}
