@@ -150,3 +150,19 @@ Ajustes rápidos en `days/day22.js`:
 - `FINAL_TEXT`: mensaje final.
 
 No tiene vale ni usa «Mis vales». Con `?dev=1` el día está desbloqueado.
+
+## Día 23 · Bingo de nuestro día
+
+Archivos propios:
+
+- `days/day23.js`: cartón de bingo 5×5, progreso guardado, detección de línea y vale.
+- `css/bingo.css`: cartón, casillas marcadas y panel de victoria.
+
+El cartón tiene 25 casillas con cosas que van pasando durante el día (de 10 a 4). Al tocar una casilla se marca. Cada vez que se completa una línea horizontal, vertical o diagonal aparece un aviso de **«Te doy un besito»** (y las casillas de la línea quedan resaltadas), pero el vale no se entrega todavía. Al completar **todo el cartón** salta **¡BINGO!** y aparece el **«Vale por una tarde de compras»**, que también se añade a «Mis vales». El progreso se guarda en `localStorage` (`amochito-2026-bingo`, con sufijo `-dev` en pruebas). No se puede desmarcar una casilla cuando ya hay bingo.
+
+Ajustes rápidos en `days/day23.js`:
+
+- `BINGO.cells`: textos de las 25 casillas en orden de lectura (5 por fila).
+- El texto del vale está en `renderGame()` y en `renderBingoVoucher()`.
+
+Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar el bingo de prueba.
