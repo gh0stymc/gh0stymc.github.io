@@ -1,0 +1,24 @@
+.tree-help{min-height:1.6em}
+.tree-scene{position:relative;width:min(400px,100%);aspect-ratio:5/6;margin:10px auto;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 55%,#4a4672,transparent 65%),linear-gradient(#141634,#322a52)}
+.tree-scene svg{position:absolute;inset:0;width:100%;height:100%}
+.tree-ball,.tree-star{position:absolute;transform:translate(-50%,-50%);padding:0}
+.tree-ball{width:10%;aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 33% 28%,#fff 0 4%,#fff6 9%,transparent 22%),radial-gradient(circle at 40% 35%,var(--ball) 0 38%,color-mix(in srgb,var(--ball),#000 55%) 100%);box-shadow:inset -2px -3px 6px #0006,0 4px 6px #0008}
+.tree-ball::before{content:'';position:absolute;left:36%;top:-13%;width:28%;height:18%;border-radius:2px;background:linear-gradient(90deg,#8d6b25,#f6dc8c,#8d6b25)}
+.tree-ball::after{content:'';position:absolute;left:43%;top:-25%;width:14%;height:14%;border:1px solid #e6c873;border-radius:50%}
+.tree-ball:not(.is-seen){animation:tree-glow 2s ease-in-out infinite}
+.tree-ball.is-seen{box-shadow:inset -2px -3px 6px #0006,0 0 12px 4px #ffd978aa}
+.tree-light{animation:tree-twinkle 3s ease-in-out infinite}
+@keyframes tree-twinkle{50%{opacity:.3}}
+.tree-star{left:50%;top:11.5%;border:0;background:none;color:#8d8799;font-size:3.2rem;line-height:1}
+.tree-star.is-lit{color:#ffd96a;text-shadow:0 0 18px #ffd96a;animation:tree-star 1.2s ease-in-out infinite}
+.tree-snow i{position:absolute;top:-8%;color:#fffb;font-style:normal;font-size:.7rem;animation:tree-snow linear infinite}
+.tree-snow{position:absolute;inset:0;pointer-events:none}
+.tree-card{max-width:400px;margin:14px auto 0;padding:14px;background:#fffdf7;border:1px solid #e3c9bf;border-radius:10px;animation:appear .5s both}
+.tree-card[hidden]{display:none}
+.tree-card img{display:block;width:100%;max-height:380px;object-fit:contain;border-radius:6px}
+.tree-card p{font:italic 1.1rem/1.6 Georgia,serif;margin:12px 0 2px}
+.tree-card h3{font:normal 1.7rem Georgia,serif;margin:6px 0}
+.tree-card .tree-letter{white-space:pre-line;text-align:left;font-style:normal}
+@keyframes tree-glow{50%{filter:brightness(1.3) drop-shadow(0 0 5px #fff)}}
+@keyframes tree-star{50%{scale:1.15}}
+@keyframes tree-snow{to{top:105%}}

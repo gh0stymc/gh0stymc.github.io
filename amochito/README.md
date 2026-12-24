@@ -6,7 +6,7 @@ Si usas un generador o un workflow, copia la carpeta a su directorio de archivos
 
 Prueba local: desde la carpeta que contiene `amochito` ejecuta `python -m http.server 8000` y abre <http://localhost:8000/amochito/>. Los módulos JS requieren HTTP.
 
-Días 1 a 22 implementados. Para añadir un día, crea `days/day23.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
+Días 1 a 24 implementados. Para añadir un día, crea `days/day23.js` con `export default {title: '...', render(root) { ... }}` e importa y registra el módulo en `js/calendar.js`. Cada casilla implementada se desbloquea en su fecha, en horario de Madrid, y queda disponible aunque no se abra ese día. El progreso se guarda por navegador; no es una protección real. Las fotos y textos publicados son accesibles públicamente; `noindex` no es privacidad. Publica fotos solo con permiso de las personas retratadas.
 
 ## Día 7 · Amochito Claw Machine
 
@@ -166,3 +166,7 @@ Ajustes rápidos en `days/day23.js`:
 - El texto del vale está en `renderGame()` y en `renderBingoVoucher()`.
 
 Con `?dev=1` el día está desbloqueado y aparece un botón para reiniciar el bingo de prueba.
+
+## Día 24 · Nuestro árbol
+
+`days/day24.js` (bolas, fotos, frases y carta final) y `css/tree.css`. Al tocar las 8 bolas se enciende la estrella y abre la carta.
